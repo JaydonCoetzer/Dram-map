@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dram map</title>
+<meta name="claude:search" content="A whisky directory with South African prices, shops, tasting notes, distillery history, match percentages between bottles, a flavour map and a beginner guide. Like or dislike bottles to get suggestions, or import a CSV to add more.">
+<style>
+/* Cool stone neutrals, one bottle-green accent. Radii: controls pill, surfaces 14px. */
+:root{--bg:#f1f3f2;--card:#fff;--ink:#131916;--mute:#56625c;--line:#dbe1de;--acc:#17634a;--on:#fff;--tint:#e3efe9;--like:#17634a;--no:#a83246;--out:cubic-bezier(.23,1,.32,1);--drawer:cubic-bezier(.32,.72,0,1);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1311;--card:#171e1b;--ink:#e8eeeb;--mute:#96a49d;--line:#27312d;--acc:#62c9a0;--on:#08130e;--tint:#1a2c25;--like:#62c9a0;--no:#f08597;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e1311;--card:#171e1b;--ink:#e8eeeb;--mute:#96a49d;--line:#27312d;--acc:#62c9a0;--on:#08130e;--tint:#1a2c25;--like:#62c9a0;--no:#f08597;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Geist",system-ui,sans-serif;padding:16px 16px calc(88px + env(safe-area-inset-bottom,0px))}
+main{max-width:760px;margin:auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.025em}h1{font-size:28px;font-weight:700}h2{font-size:28px;text-wrap:balance}h3{font-size:16px;margin:24px 0 8px}
+a{color:var(--acc)}
+button,input,select,textarea,.btn{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:9px 14px;min-height:42px}
+textarea{border-radius:14px}
+button,.btn{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;transition:transform 140ms var(--out),background-color 140ms ease,border-color 140ms ease}
+button:active,.btn:active{transform:scale(.97)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--on)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){button:not([aria-pressed=true]):hover,.btn:hover{border-color:var(--acc)}}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.mute{color:var(--mute);font-size:13px}
+.scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.scroll>*{flex:none}
+.search{position:relative}.search i{position:absolute;left:15px;top:50%;translate:0 -50%;color:var(--mute);font-size:18px}.search input{width:100%;padding-left:42px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.filters select{width:100%;font-size:14px;padding-inline:10px}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:0;background:none;padding:11px 14px}
+.item+.item{border-top:1px solid var(--line)}
+.item:active{transform:none;background:var(--tint)}
+.item b{display:block;font-weight:600;line-height:1.3}.item small{display:block;color:var(--mute);font-size:13px}.item b i{color:var(--like);margin-right:5px}.item b i.no{color:var(--no)}
+.item em{font-style:normal;text-align:right;white-space:nowrap;font:500 14px "Geist Mono",monospace}
+.spot{position:relative;width:40px;height:40px;border-radius:10px;background:var(--tint)}
+.spot::before,.spot::after{content:"";position:absolute;background:var(--line)}.spot::before{left:50%;top:5px;bottom:5px;width:1px}.spot::after{top:50%;left:5px;right:5px;height:1px}
+.spot u{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--acc);translate:-50% -50%;z-index:1}
+#tabs{position:fixed;left:50%;translate:-50% 0;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:5;display:grid;grid-template-columns:repeat(5,1fr);width:min(460px,calc(100% - 20px));background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 8px 28px rgb(10 30 22/.18)}
+#tabs button{flex-direction:column;gap:1px;border:0;background:none;font-size:11px;padding:5px 2px;min-height:48px;color:var(--mute)}#tabs i{font-size:20px}
+#tabs button[aria-pressed=true]{background:var(--acc);color:var(--on)}
+ul,ol{margin:0;padding-left:18px}li{margin-bottom:4px}[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-property:opacity,background-color,border-color,visibility!important}button:active{transform:none}#sheet{transform:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" rel="stylesheet">
+</head><body><main>
+<header><h1>Dram map</h1><div class="mute" id="count"></div></header>
+<nav class="row" id="tabs"></nav>
+<div id="tools" style="display:flex;flex-direction:column;gap:8px">
+<div class="search"><i class="ph ph-magnifying-glass"></i><input id="q" type="search" placeholder="Search a whisky" aria-label="Search a whisky"></div>
+<div class="filters"><select id="budget" aria-label="Budget"><option value="">Any price</option><option value="0-600">Under R600</option><option value="600-1200">R600 to R1,200</option><option value="1200-2500">R1,200 to R2,500</option><option value="0-2500">Up to R2,500</option></select>
+<select id="type" aria-label="Style"></select><select id="sort" aria-label="Sort by"><option value="name">A to Z</option><option value="low">Cheapest</option><option value="match">Best match</option></select></div></div>
+
+<section id="vList"><div class="scroll" id="chips"></div><div id="list"></div></section>
+
+<section id="vMap" hidden>
+<style>#wrap{position:relative}canvas{width:100%;height:min(68vh,620px);min-height:380px;background:var(--card);border:1px solid var(--line);border-radius:14px;touch-action:none;display:block}#zoom{position:absolute;right:8px;bottom:8px;display:flex;gap:6px}</style>
+<div class="row" style="margin-bottom:8px"><select id="src" aria-label="Which chart"><option value="0">Both charts blended</option><option value="1">Chart 1 only</option><option value="2">Chart 2 only</option></select></div>
+<div id="wrap"><canvas id="c" aria-label="Flavour map. Use the Directory tab for a keyboard friendly view."></canvas><div id="zoom"><button id="zi" aria-label="Zoom in"><i class="ph ph-plus"></i></button><button id="zo" aria-label="Zoom out"><i class="ph ph-minus"></i></button><button id="zr" aria-label="Reset zoom"><i class="ph ph-arrows-out"></i></button></div></div>
+<div class="mute">Pinch to zoom, drag to move, tap a dot. Green = liked, red = disliked, hollow = my estimated spot.</div></section>
+
+<section id="vPicks" hidden><div id="picks"></div></section>
+<section id="vGuide" hidden><style>#vGuide details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:8px}#vGuide summary+div{margin-top:8px}#vGuide summary{font-weight:600;cursor:pointer}</style><div id="guide"></div></section>
+
+<section id="vAdd" hidden>
+<p><b>Grow the directory.</b> Export a table from <a href="https://whiskyanalysis.com/index.php/database/">WhiskyAnalysis</a>, save as CSV and load it here.</p>
+<input type="file" id="file" accept=".csv,.tsv,.txt" aria-label="Choose CSV file">
+<p class="mute">Or paste rows, header first. Needs a Whisky or Name column. Optional: Smoky and Rich (0 to 100), Cluster, Meta Critic, Cost, Country, Type.</p>
+<textarea id="paste" rows="5" aria-label="Paste CSV rows" style="width:100%"></textarea>
+<div class="row"><button id="load">Add pasted rows</button><button id="wipe">Remove imported</button><button id="copy">Copy my ratings</button></div>
+<p id="msg" role="status"></p><p class="mute">Ratings and imports save in this browser only.</p></section>
+</main>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Whisky details">
+<style>#sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;overscroll-behavior:contain;padding:12px 16px 40px;z-index:9;visibility:hidden;opacity:0;transform:translateY(32px);transition:transform 180ms var(--out),opacity 180ms var(--out),visibility 0s 180ms}
+#sheet.open{visibility:visible;opacity:1;transform:none;transition:transform 280ms var(--drawer),opacity 200ms var(--out),visibility 0s}
+#card{max-width:720px;margin:auto}.bar{position:sticky;top:-12px;background:var(--bg);padding:12px 0;justify-content:space-between;z-index:1}
+.hero{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;margin-top:8px}.hero .spot{flex:none;width:76px;height:76px}.hero .spot u{width:12px;height:12px}
+.price{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:16px}.price strong{display:block;font:500 34px/1.1 "Geist Mono",monospace;letter-spacing:-.04em}.price .row{margin-top:10px}.price ul{margin-top:10px}</style>
+<div id="card"></div></div>
+
+<script>
+const A=`Ardbeg 10,82,60;Octomore 3.152,127,57;Ardbeg Uigeadail,290,62;Lagavulin 16,510,68;Ardbeg Corryvreckan,460,73;Laphroaig 10,149,69;Laphroaig Quarter Cask,205,79;Port Charlotte,133,97;Caol Ila 12,242,96;Laphroaig 15,477,98;Bruichladdich Peat,212,120;Talisker 10,283,122;Port Ellen 31,414,113;Bowmore 18,400,128;Bowmore 12,362,136;Talisker 18,453,137;Talisker 25,496,147;Laphroaig 18,166,139;Arran Machrie Moor,187,157;Brora 30,332,161;Highland Park 12,376,163;Yoichi 12,408,164;Yoichi 15,497,175;Yoichi 10,188,181;Laphroaig 25,267,190;Highland Park 18,505,188;Singleton 18,492,203;BenRiach 16,317,208;Highland Park 30,511,221;Highland Park 25,464,232;Bruichladdich Cuvee C Margaux,241,226;Bruichladdich Laddie Classic,101,240;Hibiki 17,396,236;Bruichladdich Cuvee E d'Yquem,447,253;Singleton 35,543,259;Hibiki 21,527,273;Balvenie 17 Peated Cask,165,279;Oban 14,310,269;Cragganmore 12,391,269;Singleton 12,360,287;GlenDronach 15,512,285;Singleton 15,406,298;Yamazaki 18,535,302;Glenmorangie Nectar D'Or,296,307;Glenmorangie 18,434,314;Dalwhinnie 15,191,322;Macallan 15,336,327;Glenmorangie Signet,363,328;Macallan 30,560,324;Macallan 12,469,332;Balvenie 21 Portwood,202,339;Macallan 21,417,343;GlenDronach 18,542,343;Arran Sauternes Finish,245,351;Arran 14,308,353;Glenmorangie Lasanta,416,355;Yamazaki 12,442,352;Bruichladdich Cuvee A Lafite,267,364;Glenmorangie 25,464,367;Macallan 25,545,361;BenRiach Heart of Speyside,189,375;Balvenie 12 DoubleWood,437,378;Macallan 18,538,375;Arran Single Cask,164,387;Arran 10,223,387;Glenmorangie 15,345,390;Glen Rothes 1988,451,393;Glenfiddich 30,555,388;Glenkinchie 12,124,405;Bruichladdich Rocks,246,402;Glenfiddich 18,428,405;Glenfiddich 21,506,401;Glenmorangie Quinta Ruban,286,416;Arran Amarone Finish,394,411;Glen Rothes 1978,543,414;Glenlivet 12,228,429;Glenmorangie 10 Original,309,428;Macallan 1700,349,427;Glenfiddich 15,466,428;Glengoyne 10,243,445;BenRiach 30,559,438;Scotch Blue 12,217,459;GlenDronach 12,417,454;Aberlour 10,444,455;Glenlivet 25,541,450;Glengoyne 17,486,461;Glenfiddich 12,243,468;Kakubin,155,477;Balvenie 15 Single Barrel,398,475;Glengoyne 21,520,474;Glenlivet 21,504,480;Glenlivet 18,477,494;Auchentoshan 12,276,518;Glen Grant,117,528;Glenlivet 15,450,533`;
+const B=`Jura Superstition,513,122;Macallan Cask Strength,961,134;Dalmore 12,602,163;Aberlour A'bunadh,1043,172;Ardbeg Uigeadail,134,192;Bowmore Darkest,345,218;Balvenie 15 Single Cask,516,235;Glenfarclas 17,736,215;Aberlour 12 Non Chill-Filtered,880,208;Macallan 18,1017,232;Macallan 12,951,259;GlenDronach 12,834,273;Laphroaig Triplewood,239,278;Balvenie 21 Portwood,612,296;Glenfarclas 12,745,310;Aberlour 12,969,320;Bunnahabhain 18,310,325;Glenmorangie Lasanta,911,360;Glenfiddich 15,1027,365;Lagavulin Distillers Edition,218,383;Lagavulin 16,326,393;Glenmorangie Quinta Ruban,662,380;Balvenie Caribbean Cask,787,405;Tomatin 12,983,402;Highland Park 25,523,432;Auchentoshan Three Wood,692,449;Pig's Nose,1040,438;Bunnahabhain 12,348,448;Lagavulin 12,115,461;Glenlivet Nadurra,913,474;Talisker Distillers Edition,290,492;Glengoyne 10,801,484;Highland Park 18,494,508;Glenlivet 18,705,521;Ardbeg Corryvreckan,213,558;Benromach Peat Smoke,369,557;Highland Park 15,661,561;Oban 18,781,545;Glenlivet 15,918,553;Balvenie Peated,367,592;Highland Park 12,554,595;Glenfiddich 12,963,597;Laphroaig Quarter Cask,143,640;Talisker 10,290,627;Springbank 10,633,614;Oban 14,782,627;Old Pulteney 12,892,652;Ardmore Traditional Peated,395,677;Cragganmore 12,635,677;Laphroaig 18,241,695;Glenmorangie Nectar D'Or,816,704;Glenlivet 12,984,703;Smokehead,356,725;Glenfiddich 18,609,725;Deanston 12,727,734;Laphroaig 10,183,755;Scapa 16,918,758;Caol Ila 12,268,771;Laphroaig 10 Cask Strength,116,806;Black Bottle,349,807;Macallan 17 Fine Oak,724,803;Johnnie Walker Black,466,829;Ardbeg 10,230,836;Balvenie 12 DoubleWood,964,850;Bruichladdich Laddie Ten,585,860;Macallan 10 Fine Oak,784,877;Kilchoman Peated,173,884;Bowmore 12,358,893;Bruichladdich Rocks,555,931;Glenmorangie 10 Original,971,941;Port Charlotte,243,974;Auchentoshan Classic,994,1000;Ledaig 10,461,1027;Dalwhinnie 15,869,1019;Octomore,118,1037;Tobermory 10,684,1045;Glenkinchie 12,949,1048`;
+// Lowest in-stock price found (buywhisky.co.za, Dec 2026): name|rand|shop|note
+const PRICES=`Ardbeg 10|769|Wild About Whisky
+Ardbeg Uigeadail|1199|Norman Goodfellows
+Ardbeg Corryvreckan|1499.90|Johnny's
+Lagavulin 16|1709|The Drink Shop
+Laphroaig 10|759.99|Solly Kramers Parkhurst
+Laphroaig Quarter Cask|879.99|Solly Kramers Parkhurst
+Caol Ila 12|1049.99|Woodstock Liquors
+Talisker 10|999.90|Johnny's
+Talisker 25|9499.90|Johnny's|700ml
+Bowmore 12|779.99|Whisky Twins
+Highland Park 12|849.99|Woodstock Liquors
+Highland Park 18|2299.99|Woodstock Liquors
+Highland Park 30|26999.99|Decanter Liquor
+Bruichladdich Laddie Classic|1327|Bar Keeper
+Balvenie 12 DoubleWood|1349.99|Mothercity Liquor
+Balvenie 21 Portwood|5250|Picardi Rebel
+Dalwhinnie 15|1500|Picardi Rebel
+GlenDronach 12|869|Norman Goodfellows
+Glenfiddich 12|599|Bar Keeper
+Glenfiddich 15|949|Norman Goodfellows
+Glenfiddich 18|1749.90|Johnny's
+Glenfiddich 21|3699.90|Johnny's
+Glenlivet 12|579|Norman Goodfellows
+Glenlivet 15|899|Norman Goodfellows
+Glenlivet 18|1749.99|Liquor.co.za
+Glenlivet 21|3619|Norman Goodfellows
+Glenlivet 25|7919|Norman Goodfellows
+Macallan 12|1349.90|Johnny's|Double Cask edition
+Macallan 15|2599.90|Johnny's|Double Cask edition
+Macallan 18|5399.90|Johnny's|Double Cask edition
+Macallan 30|78999.90|Johnny's|Double Cask edition
+Glenmorangie 10 Original|579.99|Solly Kramers Parkhurst|now sold as 12 Year Old
+Glenmorangie Signet|2999|Norman Goodfellows
+Glenmorangie Lasanta|849.90|Johnny's|15 Year Old
+Glenmorangie 18|1849.90|Johnny's
+Glenmorangie 25|13999|Norman Goodfellows
+Glengoyne 10|749.99|Whisky Twins
+Auchentoshan 12|619.99|Whisky Emporium
+Auchentoshan Three Wood|899.99|Decanter Liquor
+Dalmore 12|1099|Norman Goodfellows
+Oban 14|1499|Mothercity Liquor
+Old Pulteney 12|605|The Drink Shop
+Ledaig 10|949.99|Whisky Twins
+Bunnahabhain 12|949|Norman Goodfellows
+Glenfarclas 12|999.99|Whisky Twins
+Singleton 12|519|Norman Goodfellows
+Aberlour 12|799|Norman Goodfellows|Double Cask`;
+// Not on the charts. Position is my estimate: name|rich|smoky|style|rand|shop
+const EXTRA=`BenRiach 12|72|30|Scotch|499|Norman Goodfellows
+Aberlour A'bunadh|96|22|Scotch|1899.90|Johnny's
+Glenlivet Founders Reserve|46|12|Scotch|449.90|Johnny's
+Glenmorangie Triple Cask Reserve|48|16|Scotch|479|Norman Goodfellows
+Tamnavulin Sherry Cask|68|14|Scotch|449.99|Whisky Emporium
+Glen Grant Arboralis|34|10|Scotch|499|Norman Goodfellows
+Monkey Shoulder|56|16|Blend|399.90|Johnny's
+Johnnie Walker Black Label|60|60|Blend|359.90|Johnny's
+Johnnie Walker Double Black|62|70|Blend|469.90|Johnny's
+Johnnie Walker Red Label|34|48|Blend|239.99|Liquor City
+Chivas Regal 12|50|16|Blend|349|Norman Goodfellows
+Famous Grouse|40|26|Blend|249|Norman Goodfellows
+Bell's|34|32|Blend|209|Norman Goodfellows
+Jameson|34|8|Irish|338.99|Solly Kramers Parkhurst
+Jameson Select Reserve|56|10|Irish|478.99|Solly Kramers Parkhurst
+Tullamore D.E.W.|30|9|Irish|299|Norman Goodfellows
+Bushmills Original|26|8|Irish|329|Norman Goodfellows
+Bushmills Black Bush|64|9|Irish|439|Norman Goodfellows
+Bushmills 10|40|8|Irish|539|Norman Goodfellows
+Redbreast 12|80|11|Irish|1299|Norman Goodfellows
+Green Spot|54|10|Irish|999.90|Johnny's
+Jack Daniel's|52|30|American|299|Norman Goodfellows
+Gentleman Jack|42|20|American|369|The Drink Shop
+Jim Beam|44|24|American|269.99|Solly Kramers Parkhurst
+Maker's Mark|64|12|American|409.99|Solly Kramers Parkhurst
+Woodford Reserve|70|20|American|479|Norman Goodfellows
+Buffalo Trace|60|20|American|349.90|Johnny's
+Bulleit Bourbon|54|28|American|329|Norman Goodfellows
+Wild Turkey 101|74|28|American|439.99|Woodstock Liquors
+Bain's Cape Mountain|44|10|South African|259|Norman Goodfellows
+Three Ships Select|28|36|South African|209.99|Whisky Emporium
+Three Ships 5|36|40|South African|230|Dry Dock Liquor
+Three Ships Bourbon Cask|48|24|South African|229.99|Liquor.co.za
+Three Ships 10 Single Malt|56|38|South African|419.99|Liquor.co.za
+Suntory Toki|28|12|Japanese|449.99|Whisky Emporium
+Hibiki Harmony|64|18|Japanese|1599.99|Whisky Emporium`;
+// Big-chain prices seen: name|shop|rand|note
+const CHAINS=`Glenfiddich 12|Makro|589|
+Glenmorangie 10 Original|Makro|599|
+BenRiach 12|Makro|499|
+Aberlour 12|Makro|799|special listed to 31 Dec 2026
+Lagavulin 16|Makro|1799|
+Glenlivet 12|Makro|579|
+Glenlivet 12|Takealot|735|
+Glenlivet 15|Makro|899|
+Glenlivet Founders Reserve|Makro|479|October price
+Jack Daniel's|Makro|329|
+Maker's Mark|Makro|489.99|
+Woodford Reserve|Makro|499|
+Tullamore D.E.W.|Makro|299|
+Johnnie Walker Black Label|Makro|399|
+Jameson|Checkers|349.99|deal dated to 13 Dec, may have ended
+Jameson Select Reserve|Makro|489|
+Three Ships Select|Checkers|199.99|`;
+// prefix|founded|place|history|nose and taste
+const D=`Aberlour|1879|Speyside|James Fleming built it beside the Lour burn. Known for using both sherry and bourbon casks.|Dried fruit, toffee, spice, round and sweet.
+Ardbeg|1815|Islay|Closed for much of the 1980s and 90s, revived after Glenmorangie bought it in 1997.|Heavy peat, tar, lemon, espresso.
+Arran|1995|Isle of Arran|First legal distillery on the island in over 150 years.|Orchard fruit, malt, light spice.
+Auchentoshan|1823|Lowlands|Near Glasgow, famous for distilling everything three times.|Light, citrus, biscuit, soft.
+Balvenie|1892|Speyside|Built by William Grant next to Glenfiddich. Still does some of its own floor malting.|Honey, vanilla, nutty sweetness.
+BenRiach|1898|Speyside|Closed for decades after 1900, later known for peated and unusual cask releases.|Orchard fruit, honey, gentle spice.
+Bowmore|1779|Islay|One of Scotland's oldest, with cellars at sea level on Loch Indaal.|Medium smoke, citrus, sea salt.
+Bruichladdich|1881|Islay|Shut in 1994, reopened 2001. Makes unpeated Laddie, peated Port Charlotte and very peated Octomore.|From floral and creamy to intensely smoky.
+Port Charlotte|1881|Islay|Bruichladdich's heavily peated line.|Barbecue smoke, vanilla, brine.
+Octomore|1881|Islay|Bruichladdich's super peated series.|Huge smoke over sweet malt.
+Bunnahabhain|1881|Islay|The gentle Islay, mostly unpeated.|Nutty, sherried, salty.
+Caol Ila|1846|Islay|Largest Islay producer for years, much of it goes into Johnnie Walker.|Clean smoke, oil, citrus.
+Cragganmore|1869|Speyside|Founded by John Smith, placed to use the new railway.|Floral, malty, faint smoke.
+Dalmore|1839|Highlands|Stag emblem comes from the Mackenzie clan.|Orange, chocolate, sherry.
+Dalwhinnie|1897|Highlands|One of the highest distilleries in Scotland.|Honey, heather, soft.
+Deanston|1966|Highlands|A converted 18th century cotton mill.|Waxy, honey, cereal.
+GlenDronach|1826|Highlands|Built its name on sherry cask ageing.|Raisin, dark chocolate, rich.
+Glenfarclas|1836|Speyside|Family run by the Grants since 1865.|Sherry, fruitcake, malt.
+Glenfiddich|1887|Speyside|William Grant built it with his family. Helped popularise single malt worldwide from the 1960s. Still family owned.|Pear, apple, honey, oak.
+Glen Grant|1840|Speyside|Known for a light style from tall stills and purifiers.|Crisp apple, grassy, light.
+Glengoyne|1833|Highlands|Near Glasgow, unpeated and slowly distilled.|Apple, toffee, nutty.
+Glenkinchie|1837|Lowlands|Farm country distillery near Edinburgh.|Light, grassy, lemon.
+Glenlivet|1824|Speyside|George Smith took one of the first licences under the 1823 Excise Act.|Fruity, floral, smooth.
+Glenmorangie|1843|Highlands|Uses very tall stills and was an early champion of wine cask finishes.|Citrus, vanilla, peach, delicate.
+Glen Rothes|1879|Speyside|Long a key malt in blends.|Vanilla, fruit, spice.
+Highland Park|1798|Orkney|Uses local Orkney peat, which has heather in it.|Honey, heather smoke, sherry.
+Jura|1810|Isle of Jura|Rebuilt in the 1960s to revive island jobs.|Mild, malty, light salt.
+Kilchoman|2005|Islay|Small farm distillery, grows some of its own barley.|Peat, citrus, young and bright.
+Lagavulin|1816|Islay|Slow distillation and long ageing gave it a rich smoky name.|Deep smoke, seaweed, sweet sherry.
+Laphroaig|1815|Islay|Still floor malts some barley. Holds a royal warrant.|Medicinal smoke, iodine, sea.
+Ledaig|1798|Isle of Mull|Peated spirit from Tobermory distillery.|Smoke, pepper, brine.
+Tobermory|1798|Isle of Mull|Harbour town distillery.|Fruity, nutty, coastal.
+Macallan|1824|Speyside|Famous for small stills and sherry seasoned oak.|Dried fruit, spice, rich.
+Oban|1794|Highlands|Tiny distillery, the town grew around it.|Orange, salt, light smoke.
+Old Pulteney|1826|Highlands|In Wick, once a herring port.|Coastal, salty, citrus.
+Port Ellen|1825|Islay|Closed 1983, became a collector legend, reopened 2024.|Elegant smoke, lemon, wax.
+Brora|1819|Highlands|Closed 1983 and revived in 2021.|Waxy, farmyard smoke.
+Singleton|1896|Speyside and Highlands|A range name. The Dufftown version is common here.|Easy, sweet, nutty.
+Springbank|1828|Campbeltown|Family owned, does the whole process on site.|Briny, oily, light smoke.
+Talisker|1830|Isle of Skye|Oldest working distillery on Skye.|Pepper, sea spray, smoke.
+Tomatin|1897|Highlands|Was once among Scotland's largest.|Soft fruit, malt.
+Yamazaki|1923|Japan|Japan's first malt distillery, founded by Suntory's Shinjiro Torii.|Fruit, incense oak, silky.
+Yoichi|1934|Japan|Masataka Taketsuru's Hokkaido distillery, stills still coal fired.|Weighty, smoky, coastal.
+Hibiki|1989|Japan|Suntory's premium blend.|Honey, orange, floral.
+Suntory|1923|Japan|Toki is Suntory's easy mixing blend.|Green apple, light, crisp.
+Jameson|1780|Ireland|Started in Dublin, now made at Midleton in Cork. Triple distilled.|Vanilla, green apple, very smooth.
+Redbreast|1912|Ireland|A pot still whiskey, today made at Midleton.|Creamy, spicy, fruitcake.
+Green Spot|1920s|Ireland|Pot still originally bottled for Dublin wine merchants Mitchell and Son.|Apple, spice, creamy.
+Tullamore|1829|Ireland|From the town of Tullamore. D.E.W. are an early manager's initials.|Light, sweet, citrus.
+Bushmills|1608|Northern Ireland|Date refers to an early local distilling licence.|Malty, honey, gentle.
+Johnnie Walker|1820|Scotland blend|Began as a grocer's blend in Kilmarnock.|Red is punchy, Black is smoky and sweet.
+Chivas|1801|Scotland blend|Started as an Aberdeen grocery.|Honey, apple, smooth.
+Monkey Shoulder|2005|Speyside blended malt|Named after a strain floor maltmen got from turning barley.|Vanilla, orange, mellow.
+Famous Grouse|1896|Scotland blend|Created by the Gloag family of Perth.|Easy, malty, light spice.
+Bell's|1825|Scotland blend|Grew from a Perth merchant business.|Nutty, light smoke.
+Three Ships|1886|Wellington, South Africa|Made at the James Sedgwick Distillery.|Soft fruit with a touch of smoke.
+Bain's|1886|Wellington, South Africa|Single grain from local maize at James Sedgwick, launched 2009.|Vanilla, toffee, soft.
+Jack Daniel|1866|Tennessee|Charcoal filtered before ageing.|Banana, caramel, smoke from char.
+Gentleman Jack|1866|Tennessee|Jack Daniel's charcoal filtered twice.|Softer, vanilla, caramel.
+Jim Beam|1795|Kentucky|Family has made bourbon for generations.|Corn sweetness, vanilla.
+Maker's Mark|1953|Kentucky|Uses wheat instead of rye, hence the softness.|Caramel, soft, red wax seal.
+Woodford|1812|Kentucky|Historic distilling site, brand launched 1996.|Dried fruit, chocolate, spice.
+Buffalo Trace|1775|Kentucky|One of the longest running distilling sites in the US.|Brown sugar, vanilla.
+Bulleit|1987|Kentucky|High rye recipe.|Spicy, dry, oak.
+Wild Turkey|1869|Kentucky|Long known for higher strength bottlings.|Bold, caramel, pepper.
+BenRiach|1898|Speyside||
+Tamnavulin|1966|Speyside|Mothballed 1995, reopened 2007.|Sweet, sherry, easy.
+Glenfarclas|1836|Speyside||`;
+const GUIDE=[['Start here','Whisky is grain, water and yeast, distilled and aged in oak. Scotch must age at least 3 years. An age on the label is the youngest whisky in the bottle. Older is not automatically better.'],
+['Types','<ul><li>Single malt: malted barley, one distillery.</li><li>Blend: several distilleries, malt and grain.</li><li>Blended malt: several malts, no grain.</li><li>Single grain: one distillery, other grains allowed.</li><li>Irish pot still: malted and unmalted barley.</li><li>Bourbon: at least 51% corn, new charred oak.</li></ul>'],
+['Scotch regions','<ul><li>Speyside: fruity and sweet. Closest to what you like.</li><li>Highlands: wide range.</li><li>Lowlands: light and soft.</li><li>Islay: peat and sea.</li><li>Campbeltown: briny and oily.</li><li>Islands: coastal, often some smoke.</li></ul>'],
+['Peat and smoke','Peat is old compacted plant matter. Burning it to dry malted barley gives smoke flavour. Higher on the map means smokier.'],
+['Casks','<ul><li>Ex bourbon: vanilla, coconut, honey.</li><li>Sherry: raisins, spice, chocolate.</li><li>Port and wine: red fruit.</li><li>Finish: a last spell in a second cask.</li></ul>'],
+['How to taste','<ol><li>Pour about 25ml into a tulip glass.</li><li>Look, then smell with your mouth slightly open.</li><li>Take a small sip and hold it.</li><li>Add a few drops of water and try again.</li><li>Note how long the flavour lasts.</li></ol>'],
+['About the match %','It measures how close two bottles sit on the flavour map. 100% means the same spot. It is a guide to style, not a lab test or a quality score. Hollow dots are placed by my judgement, so treat their matches as rougher.']];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const key=n=>n.toLowerCase().replace(/\(.*?\)/g,'').replace(/^the /,'').replace(/(\d+)\s*(yo|year old|years old)\b/g,'$1').replace(/[^a-z0-9]/g,'');
+const lines=s=>s.split('\n').map(l=>l.split('|'));
+const price={};lines(PRICES).forEach(([n,p,s,note])=>price[key(n)]={p:+p,s,note});
+const chains={};lines(CHAINS).forEach(([n,s,p,note])=>(chains[key(n)]??=[]).push({s,p:+p,note}));
+const info=lines(D).filter(x=>x[3]);
+const base={};
+function add(str,n,f){str.split(';').forEach(s=>{const p=s.split(','),name=p[0],k=key(name);(base[k]??={name,k})[n]=f(+p[1],+p[2])})}
+add(A,'a',(x,y)=>[(x-52)/531*100,(580-y)/530*100]);
+add(B,'b',(x,y)=>[(1101-y)/1011*100,(1086-x)/1011*100]);
+let imported=store.get('dm_import',[]),all=[],view='List',sel=null,zone=null;
+let rate=store.get('dm_rate',null)??Object.fromEntries(['BenRiach 12','Jameson','Aberlour 12','Glenfiddich 12','Glenfiddich 15','Glenmorangie 10 Original'].map(n=>[key(n),1]));
+function build(){
+ const src=$('src').value,m={};
+ for(const k in base){const b=base[k],p=(src==='1'?[b.a]:src==='2'?[b.b]:[b.a,b.b]).filter(Boolean);if(!p.length)continue;
+  m[k]={name:b.name,k,r:p.reduce((t,v)=>t+v[0],0)/p.length,s:p.reduce((t,v)=>t+v[1],0)/p.length,type:/Yamazaki|Yoichi|Hibiki|Kakubin/.test(b.name)?'Japanese':/Scotch Blue|Black Bottle|Pig|Johnnie/.test(b.name)?'Blend':'Scotch'}}
+ lines(EXTRA).forEach(([name,r,s,type,p,shop])=>{const k=key(name);m[k]={name,k,r:+r,s:+s,type,est:true};price[k]??={p:+p,s:shop}});
+ imported.forEach(i=>{const k=key(i.name);if(!k)return;if(m[k]){m[k].extra=i;return}
+  const o={name:i.name,k,extra:i,type:'Imported'};if(i.r!=null&&i.s!=null){o.r=i.r;o.s=i.s}m[k]=o});
+ all=Object.values(m).sort((a,b)=>a.name.localeCompare(b.name));
+ const t=$('type').value;$('type').innerHTML='<option value="">All styles</option>'+[...new Set(all.map(o=>o.type))].sort().map(x=>`<option>${x}</option>`).join('');$('type').value=t;
+ render();
+}
+const placed=o=>o.r!=null;
+const words=o=>placed(o)?`${o.s>66?'Smoky':o.s>40?'Some smoke':'Gentle'}, ${o.r>66?'rich':o.r>40?'medium':'light'}`:'Not placed';
+const rand=p=>'R'+p.toLocaleString('en-US',{minimumFractionDigits:p%1?2:0});
+const fits=o=>{const b=$('budget').value,t=$('type').value;if(t&&o.type!==t)return false;if(!b)return true;const p=price[o.k]?.p,[lo,hi]=b.split('-').map(Number);return p!=null&&p>=lo&&p<=hi};
+const shown=()=>{const q=$('q').value.trim().toLowerCase();return all.filter(o=>fits(o)&&(!q||o.name.toLowerCase().includes(q)))};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dist=(a,b)=>Math.hypot(a.r-b.r,a.s-b.s);
+const match=(a,b)=>Math.max(0,Math.round(100-dist(a,b)*1.4));
+const spot=o=>`<span class="spot" aria-hidden="true">${placed(o)?`<u style="left:${12+Math.min(100,Math.max(0,o.r))*.76}%;top:${12+(100-Math.min(100,Math.max(0,o.s)))*.76}%"></u>`:''}</span>`;
+const mark=o=>rate[o.k]===1?'<i class="ph ph-thumbs-up" aria-label="Liked"></i>':rate[o.k]===-1?'<i class="ph ph-thumbs-down no" aria-label="Disliked"></i>':'';
+const item=(o,right,sub)=>`<button class="item" data-k="${o.k}">${spot(o)}<span><b>${mark(o)}${esc(o.name)}</b><small>${sub||words(o)}</small></span><em>${right??(price[o.k]?rand(price[o.k].p):'<small>No price</small>')}</em></button>`;
+const wrap=rows=>rows?`<div class="list">${rows}</div>`:'';
+const notes=o=>info.find(x=>o.name.replace(/^The /,'').toLowerCase().startsWith(x[0].toLowerCase()));
+const serve=o=>o.s>66?'Neat, then add a few drops of water to open up the smoke.':o.type==='Blend'||o.type==='American'||o.r<40?'Good over ice or in a highball with soda and lemon.':'Neat in a tulip glass, a splash of water if it feels sharp.';
+function detail(){
+ const o=all.find(x=>x.k===sel);$('sheet').classList.toggle('open',!!o);document.body.style.overflow=o?'hidden':'';if(!o)return;
+ const p=price[o.k],n=notes(o),c=chains[o.k]||[],q=encodeURIComponent(o.name),e=o.extra;
+ const near=placed(o)?all.filter(x=>x!==o&&placed(x)&&fits(x)).sort((a,b)=>dist(o,a)-dist(o,b)).slice(0,8):[];
+ $('card').innerHTML=`<div class="row bar"><button data-close><i class="ph ph-arrow-left"></i>Back</button><div class="row"><button data-rate="1" aria-pressed="${rate[o.k]===1}"><i class="ph ph-thumbs-up"></i>Like</button><button data-rate="-1" aria-pressed="${rate[o.k]===-1}"><i class="ph ph-thumbs-down"></i>Not for me</button></div></div>
+ <div class="hero"><div><h2>${esc(o.name)}</h2><div class="mute" style="margin-top:6px">${o.type}, ${words(o).toLowerCase()}${o.est?', position estimated':''}</div></div>${spot(o)}</div>
+ <div class="price"><div class="mute">${p?'Lowest price found':'No SA price found yet'}</div>${p?`<strong>${rand(p.p)}</strong><div>${p.s}${p.note?', '+p.note:''}</div>`:''}${c.length?`<ul>${c.map(x=>`<li>${x.s}: ${rand(x.p)}${x.note?' ('+x.note+')':''}</li>`).join('')}</ul>`:''}
+ <div class="row"><a class="btn" href="https://www.takealot.com/all?qsearch=${q}">Takealot</a><a class="btn" href="https://www.makro.co.za/search?q=${q}">Makro</a><a class="btn" href="https://www.checkers.co.za/search?q=${q}">Checkers</a></div><div class="mute" style="margin-top:8px">Checked Dec 2026. Confirm price and stock before buying.</div></div>
+ <h3>Tasting and serving</h3><ul>${n?`<li>${n[4]}</li>`:''}<li>${serve(o)}</li>${e?`<li>${esc([e.score&&'Meta Critic '+e.score,e.cost&&'Cost '+e.cost,e.country,e.type].filter(Boolean).join(', '))}</li>`:''}</ul>
+ ${n?`<h3>History</h3><ul><li>Dates from ${n[1]}, ${n[2]}.</li><li>${n[3]}</li></ul><div class="mute">Notes describe the brand or distillery, not this exact bottling.</div>`:''}
+ ${near.length?`<h3>Most similar${$('budget').value||$('type').value?' within your filters':''}</h3>`+wrap(near.map(x=>item(x,match(o,x)+'%',(price[x.k]?rand(price[x.k].p)+', ':'')+words(x).toLowerCase())).join('')):''}`;
+}
+function picks(){
+ const L=all.filter(o=>placed(o)&&rate[o.k]===1),Dis=all.filter(o=>placed(o)&&rate[o.k]===-1);
+ if(!L.length){$('picks').innerHTML='<p>Open a whisky you enjoy and press Like. Suggestions appear here.</p>';return}
+ const c=shown().filter(o=>placed(o)&&!rate[o.k]&&price[o.k]).map(o=>{const n=L.reduce((a,b)=>dist(o,b)<dist(o,a)?b:a);return{o,n,v:match(o,n)-(Dis.some(d=>dist(o,d)<12)?20:0)}}).sort((a,b)=>b.v-a.v||price[a.o.k].p-price[b.o.k].p).slice(0,15);
+ $('picks').innerHTML=`<p class="mute" style="margin:0 0 8px">Based on ${L.length} bottles you like. Only bottles with a price.</p>`+(wrap(c.map(x=>item(x.o,rand(price[x.o.k].p),`${x.v}% match with ${esc(x.n.name)}`)).join(''))||'<p>Nothing fits these filters. Widen the budget.</p>');
+}
+const zones={'Smoky':o=>o.s>=50,'Gentle and rich':o=>o.s<50&&o.r>=55,'Gentle and light':o=>o.s<50&&o.r<55,'Priced only':o=>!!price[o.k]};
+function list(){
+ $('chips').innerHTML=Object.keys(zones).map(z=>`<button data-zone="${z}" aria-pressed="${zone===z}">${z}</button>`).join('');
+ const l=shown().filter(o=>!zone||(placed(o)&&zones[zone](o)));
+ const L=all.filter(o=>placed(o)&&rate[o.k]===1),best=o=>placed(o)&&L.length?Math.min(...L.map(x=>dist(o,x))):999,cost=o=>price[o.k]?.p??1e9,by=$('sort').value;
+ if(by==='low')l.sort((a,b)=>cost(a)-cost(b));if(by==='match')l.sort((a,b)=>best(a)-best(b));
+ $('list').innerHTML=`<p class="mute" style="margin:8px 0">${l.length} bottles. The square shows each one on the map: up is smoky, right is rich.</p>`+(wrap(l.slice(0,300).map(o=>item(o)).join(''))||'<p>No match. Try a shorter name or a wider budget.</p>');
+}
+const cv=$('c'),g=cv.getContext('2d');let z=1,ox=0,oy=0,W=0,H=0;
+const pos=o=>[(26+o.r/100*(W-52))*z+ox,(26+(1-o.s/100)*(H-52))*z+oy];
+function draw(){
+ if(view!=='Map')return;const d=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+ const css=getComputedStyle(document.body),col=n=>css.getPropertyValue(n).trim();
+ g.strokeStyle=col('--line');g.beginPath();g.moveTo(...pos({r:50,s:0}));g.lineTo(...pos({r:50,s:100}));g.moveTo(...pos({r:0,s:50}));g.lineTo(...pos({r:100,s:50}));g.stroke();
+ const boxes=[];g.font='12px Geist,sans-serif';g.textBaseline='middle';
+ const pri=o=>rate[o.k]?1:price[o.k]?2:3;
+ shown().filter(placed).sort((a,b)=>pri(a)-pri(b)).forEach(o=>{const[x,y]=pos(o);if(x<-90||y<-10||x>W+10||y>H+10)return;
+  const c=rate[o.k]===1?col('--like'):rate[o.k]===-1?col('--no'):col('--acc');g.beginPath();g.arc(x,y,4.5,0,7);if(o.est){g.strokeStyle=c;g.lineWidth=1.5;g.stroke();g.lineWidth=1}else{g.fillStyle=c;g.fill()}
+  const w=g.measureText(o.name).width,bx=x+8+w>W?x-8-w:x+8,b=[bx,y-7,bx+w,y+7];if(!boxes.some(a=>b[0]<a[2]&&b[2]>a[0]&&b[1]<a[3]&&b[3]>a[1])){boxes.push(b);g.fillStyle=col('--ink');g.fillText(o.name,bx,y)}});
+ g.fillStyle=col('--mute');g.font='600 12px Geist,sans-serif';g.textAlign='center';g.fillText('SMOKY',W/2,11);g.fillText('DELICATE',W/2,H-11);
+ [['LIGHT',11],['RICH',W-11]].forEach(([t,x])=>{g.save();g.translate(x,H/2);g.rotate(-Math.PI/2);g.fillText(t,0,0);g.restore()});g.textAlign='left';
+}
+function clamp(){ox=Math.min(0,Math.max(W-W*z,ox));oy=Math.min(0,Math.max(H-H*z,oy))}
+function zoomAt(f,x=W/2,y=H/2){const n=Math.min(8,Math.max(1,z*f));ox=x-(x-ox)*n/z;oy=y-(y-oy)*n/z;z=n;clamp();draw()}
+const pts=new Map();let moved=0;
+const at=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,at(e));if(pts.size===1)moved=0};
+cv.onpointermove=e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),n=at(e);
+ if(pts.size===2){const t=[...pts].find(p=>p[0]!==e.pointerId)[1],a=Math.hypot(o[0]-t[0],o[1]-t[1]),b=Math.hypot(n[0]-t[0],n[1]-t[1]);moved=99;pts.set(e.pointerId,n);if(a)zoomAt(b/a,(n[0]+t[0])/2,(n[1]+t[1])/2)}
+ else{moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);ox+=n[0]-o[0];oy+=n[1]-o[1];pts.set(e.pointerId,n);clamp();draw()}};
+cv.onpointerup=e=>{const[x,y]=at(e);pts.delete(e.pointerId);if(moved<8&&!pts.size){let best=null,bd=22;shown().filter(placed).forEach(o=>{const p=pos(o),d=Math.hypot(p[0]-x,p[1]-y);if(d<bd){bd=d;best=o}});if(best){sel=best.k;detail()}}};
+cv.onpointercancel=e=>pts.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.2:1/1.2,...at(e))},{passive:false});
+$('zi').onclick=()=>zoomAt(1.5);$('zo').onclick=()=>zoomAt(1/1.5);$('zr').onclick=()=>{z=1;ox=oy=0;draw()};
+const V=[['List','Directory','list-magnifying-glass'],['Map','Map','map-trifold'],['Picks','For you','star'],['Guide','Guide','book-open'],['Add','Add','plus-circle']];
+function render(){
+ $('tabs').innerHTML=V.map(([v,t,ic])=>`<button data-view="${v}" aria-pressed="${view===v}"><i class="ph ph-${ic}"></i>${t}</button>`).join('');
+ V.forEach(([v])=>$('v'+v).hidden=view!==v);$('tools').style.display=view==='Guide'||view==='Add'?'none':'flex';
+ $('count').textContent=`${all.length} whiskies · ${all.filter(o=>price[o.k]).length} with SA prices`;
+ list();picks();detail();draw();
+}
+$('guide').innerHTML=GUIDE.map(([t,b],i)=>`<details${i?'':' open'}><summary>${t}</summary><div>${b}</div></details>`).join('');
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.view){view=d.view;render();scrollTo(0,0)}else if(d.k){sel=d.k;detail();$('sheet').scrollTop=0}else if('close'in d){sel=null;detail()}
+ else if(d.rate){const v=+d.rate;if(rate[sel]===v)delete rate[sel];else rate[sel]=v;store.set('dm_rate',rate);render()}
+ else if(d.zone){zone=zone===d.zone?null:d.zone;list()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&sel){sel=null;detail()}});
+function rows(t){const f=t.split('\n')[0],sep=f.includes('\t')?'\t':(f.split(';').length>f.split(',').length?';':',');const out=[];let r=[],c='',q=false;
+ for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"'&&!c)q=true;else if(ch===sep){r.push(c);c=''}else if(ch==='\n'){r.push(c);out.push(r);r=[];c=''}else if(ch!=='\r')c+=ch}
+ if(c||r.length){r.push(c);out.push(r)}return out}
+function load(t){const[h,...body]=rows(t.replace(/^\uFEFF/,''));const H=(h||[]).map(x=>x.toLowerCase().replace(/[^a-z]/g,''));
+ const col=(...n)=>H.findIndex(x=>n.includes(x)),n=col('whisky','name','whiskey','bottle');
+ if(n<0){$('msg').textContent='No Whisky or Name column found. Check the first row holds the headings.';return}
+ const i={s:col('smoky'),r:col('rich'),score:col('metacritic','score','rating'),cost:col('cost','price'),country:col('country'),type:col('type')};
+ const num=v=>v!==''&&isFinite(+v)?Math.min(100,Math.max(0,+v)):null;
+ const have=new Map(imported.map(x=>[key(x.name),x]));let c=0;
+ body.forEach(r=>{const name=(r[n]||'').trim().slice(0,90);if(!key(name))return;const o={name};for(const f in i){const v=i[f]<0?'':(r[i[f]]||'').trim();o[f]=f==='s'||f==='r'?num(v):v}have.set(key(name),o);c++});
+ imported=[...have.values()];const ok=store.set('dm_import',imported);build();$('msg').textContent=`Added ${c} rows.`+(ok?'':' Too large to save, so they last until you close the page.')}
+$('load').onclick=()=>load($('paste').value);
+$('file').onchange=e=>{const f=e.target.files[0];if(f)f.text().then(load)};
+$('wipe').onclick=()=>{imported=[];store.set('dm_import',imported);build();$('msg').textContent='Imported bottles removed.'};
+$('copy').onclick=()=>{const t=all.filter(o=>rate[o.k]).map(o=>`${o.name}: ${rate[o.k]>0?'liked':'disliked'}`).join('\n');navigator.clipboard.writeText(t||'No ratings yet').then(()=>$('msg').textContent='Ratings copied.').catch(()=>$('msg').textContent=t||'No ratings yet')};
+$('sort').onchange=$('q').oninput=$('budget').onchange=$('type').onchange=()=>{list();picks();draw()};
+$('src').onchange=build;
+addEventListener('resize',()=>{clamp();draw()});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true});
+document.fonts?.ready.then(draw);
+build();
+</script></body></html>

@@ -1,0 +1,67 @@
+import { expect, test } from 'vitest';
+import csv from '../../data/whiskies.csv?raw';
+import { mergeImports, parseWhiskyTable } from './csv';
+import { COLLECTIONS, fits, sortWhiskies } from './filters';
+import { quizPicks, scoreQuiz } from './quiz';
+import { CATALOGUE, region, toKey, withImports } from './whisky';
+
+test('catalogue matches the CSV export', () => {
+  const lines = csv.trim().split(/\r?\n/).slice(1);
+  const cells = (l: string) => [...l.matchAll(/("(?:[^"]|"")*"|[^,]*)(?:,|$)/g)].map((m) => m[1].replace(/^"|"$/g, '').replaceAll('""', '"'));
+  expect(CATALOGUE).toHaveLength(lines.length);
+  const byName = new Map(CATALOGUE.map((w) => [w.name, w]));
+  for (const line of lines) {
+    const [name, , rich, smoky, price, shop, estimated] = cells(line);
+    const w = byName.get(name)!;
+    expect(w, name).toBeDefined();
+    expect(w.price?.rand ?? null, name).toBe(price ? +price : null);
+    expect(w.price?.shop ?? '', name).toBe(shop);
+    expect(w.estimated, name).toBe(estimated === 'yes');
+    for (const [mine, csv] of [[w.rich, rich], [w.smoky, smoky]] as const)
+      if (csv === '' || csv === 'NaN') expect(mine, name).toBeNull();
+      else expect(Math.abs(mine! - +csv), name).toBeLessThanOrEqual(0.51);
+  }
+});
+
+test('every key is unique and derived from the name', () => {
+  expect(new Set(CATALOGUE.map((w) => w.key)).size).toBe(CATALOGUE.length);
+  for (const w of CATALOGUE) expect(toKey(w.name)).toBe(w.key);
+});
+
+test('every home page collection has bottles', () => {
+  for (const c of COLLECTIONS) expect(CATALOGUE.filter((w) => fits(w, c.filters, {})).length).toBeGreaterThan(5);
+});
+
+test('bottles without a price sort last both ways', () => {
+  expect(sortWhiskies(CATALOGUE, 'low', []).at(-1)!.price).toBeNull();
+  expect(sortWhiskies(CATALOGUE, 'high', []).at(-1)!.price).toBeNull();
+});
+
+test('quiz picks respect the budget and skip dislikes', () => {
+  const quiz = scoreQuiz([0, 0, 0, 0, 0, 0, 0]);
+  expect(quiz).toEqual({ r: 65, s: 45, budget: 0, go: 'South African' });
+  const picks = quizPicks(quiz, CATALOGUE, () => false, 8);
+  expect(picks).toHaveLength(8);
+  expect(picks.every((w) => w.price!.rand < 600)).toBe(true);
+  expect(picks.some((w) => region(w) === 'South African')).toBe(true);
+  expect(quizPicks(quiz, CATALOGUE, (w) => w.key === picks[0].key, 8)).not.toContain(picks[0]);
+});
+
+test('reads quoted CSV, semicolons and tabs, and clamps positions', () => {
+  expect(parseWhiskyTable('\uFEFFWhisky,Smoky,Rich,Cost\r\n"A ""B"", C",150,-4,$$\r\n,1,2,3\r\n')).toEqual([
+    { name: 'A "B", C', s: 100, r: 0, score: '', cost: '$$', country: '', type: '' },
+  ]);
+  expect(parseWhiskyTable('Name;Country\nFoo;Wales')![0].country).toBe('Wales');
+  expect(parseWhiskyTable('Bottle\tMeta Critic\nFoo\t8.1')![0].score).toBe('8.1');
+  expect(parseWhiskyTable('Nope,Smoky\nFoo,1')).toBeNull();
+});
+
+test('imports add new bottles and enrich known ones', () => {
+  const rows = parseWhiskyTable('Whisky,Smoky,Rich,Cost\nZzz Test,10,20,$\nThe Aberlour 12 Year Old,1,1,$$')!;
+  const all = withImports(mergeImports(rows, rows));
+  expect(all).toHaveLength(CATALOGUE.length + 1);
+  expect(all.find((w) => w.name === 'Zzz Test')).toMatchObject({ rich: 20, smoky: 10, type: 'Imported' });
+  const known = all.find((w) => w.key === 'aberlour12')!;
+  expect(known.imported!.cost).toBe('$$');
+  expect(known.price!.rand).toBe(799);
+});

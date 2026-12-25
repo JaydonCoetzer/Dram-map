@@ -1,0 +1,142 @@
+import type { Quiz } from './quiz';
+import { toKey, type Imported } from './whisky';
+
+export type ShelfItem = { stars?: number; want?: boolean; have?: boolean; note?: string };
+
+/** Everything personal: kept on this device, and in Supabase once signed in. */
+export type Personal = {
+  shelf: Record<string, ShelfItem>;
+  quiz: Quiz | null;
+  imports: Imported[];
+  /** Changes not yet confirmed by Supabase. Always empty for guests. */
+  unsaved: { shelf: string[]; profile: boolean };
+};
+
+export const emptyPersonal = (): Personal => ({
+  shelf: {},
+  quiz: null,
+  imports: [],
+  unsaved: { shelf: [], profile: false },
+});
+
+export const isEmptyItem = (i: ShelfItem | undefined) => !i || (!i.stars && !i.want && !i.have && !i.note?.trim());
+
+/** Pressing the star you already gave takes the rating away. */
+export const toggleStars = (current: number | undefined, pressed: number) =>
+  current === pressed ? undefined : pressed;
+
+/* ---------- this device ---------- */
+
+export const readLocal = <T>(key: string): T | null => {
+  try {
+    return JSON.parse(localStorage.getItem(key) ?? 'null') as T | null;
+  } catch {
+    return null;
+  }
+};
+export const writeLocal = (key: string, value: unknown) => {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+  } catch {
+    return false;
+  }
+};
+
+export const GUEST_KEY = 'wk_guest';
+export const userKey = (id: string) => `wk_user_${id}`;
+
+export function loadPersonal(key: string): Personal | null {
+  const saved = readLocal<Partial<Personal>>(key);
+  return saved && { ...emptyPersonal(), ...saved };
+}
+
+/** The first site showed these six as liked until the visitor rated something. */
+const FIRST_SITE_LIKES = [
+  'BenRiach 12',
+  'Jameson',
+  'Aberlour 12',
+  'Glenfiddich 12',
+  'Glenfiddich 15',
+  'Glenmorangie 10 Original',
+];
+
+type FirstSite = {
+  rate: Record<string, number> | null;
+  shelf: Record<string, ShelfItem> | null;
+  quiz: Quiz | null;
+  imports: Imported[] | null;
+};
+
+/** Converts what the first version of the site kept in the browser. */
+export function convertFirstSite(old: FirstSite): Personal {
+  const rate = old.rate ?? Object.fromEntries(FIRST_SITE_LIKES.map((n) => [toKey(n), 1]));
+  const shelf: Personal['shelf'] = {};
+  for (const key of new Set([...Object.keys(rate), ...Object.keys(old.shelf ?? {})])) {
+    const item = { ...old.shelf?.[key] };
+    // It kept likes apart from stars. A like without stars was shown as 4 stars.
+    item.stars ??= rate[key] === 1 ? 4 : rate[key] === -1 ? 2 : undefined;
+    if (!isEmptyItem(item)) shelf[key] = item;
+  }
+  return { ...emptyPersonal(), shelf, quiz: old.quiz, imports: old.imports ?? [] };
+}
+
+/** Loads guest data. On the first run it carries over anything saved by the first site. */
+export function loadGuest(): Personal {
+  const saved = loadPersonal(GUEST_KEY);
+  if (saved) return saved;
+  // The first site always wrote dm_big, so its absence means a new visitor.
+  const returning = readLocal('dm_big') != null;
+  const guest = returning
+    ? convertFirstSite({
+        rate: readLocal('dm_rate'),
+        shelf: readLocal('dm_shelf'),
+        quiz: readLocal('dm_quiz'),
+        imports: readLocal('dm_import'),
+      })
+    : emptyPersonal();
+  writeLocal(GUEST_KEY, guest);
+  return guest;
+}
+
+/* ---------- joining up on sign-in ---------- */
+
+/**
+ * Account data wins, except for changes this device has not managed to save yet.
+ * Guest data only fills gaps, and everything it adds is marked to be saved.
+ */
+export function mergeOnSignIn(
+  remote: Pick<Personal, 'shelf' | 'quiz' | 'imports'>,
+  cached: Personal | null,
+  guest: Personal,
+): Personal {
+  const shelf = { ...remote.shelf };
+  const unsavedShelf = new Set<string>();
+  for (const key of cached?.unsaved.shelf ?? []) {
+    const item = cached!.shelf[key];
+    if (item) shelf[key] = item;
+    else delete shelf[key];
+    unsavedShelf.add(key);
+  }
+  for (const [key, item] of Object.entries(guest.shelf)) {
+    if (isEmptyItem(item) || unsavedShelf.has(key)) continue;
+    const mine = shelf[key];
+    const joined = { ...item, ...Object.fromEntries(Object.entries(mine ?? {}).filter(([, v]) => v)) };
+    if (mine && (Object.keys(joined) as (keyof ShelfItem)[]).every((k) => (joined[k] || undefined) === (mine[k] || undefined)))
+      continue;
+    shelf[key] = joined;
+    unsavedShelf.add(key);
+  }
+  const base = cached?.unsaved.profile ? cached : remote;
+  const known = new Set(base.imports.map((i) => toKey(i.name)));
+  const extra = guest.imports.filter((i) => !known.has(toKey(i.name)));
+  return {
+    shelf,
+    quiz: base.quiz ?? guest.quiz,
+    imports: [...base.imports, ...extra],
+    unsaved: {
+      shelf: [...unsavedShelf],
+      profile: !!cached?.unsaved.profile || extra.length > 0 || (!base.quiz && !!guest.quiz),
+    },
+  };
+}

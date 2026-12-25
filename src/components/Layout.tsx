@@ -1,0 +1,128 @@
+import { BookOpen, House, MagnifyingGlass, MapTrifold, Star, type Icon } from '@phosphor-icons/react';
+import { useEffect } from 'react';
+import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
+import { useApp } from '../state/AppState';
+import { BottleDefs } from './Bottle';
+import { Logo } from './ui';
+
+const NAV: { to: string; text: string; icon: Icon }[] = [
+  { to: '/', text: 'Home', icon: House },
+  { to: '/whiskies', text: 'Browse', icon: MagnifyingGlass },
+  { to: '/map', text: 'Map', icon: MapTrifold },
+  { to: '/shelf', text: 'My shelf', icon: Star },
+  { to: '/guide', text: 'Guide', icon: BookOpen },
+];
+
+export function Layout() {
+  const { bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver } = useApp();
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const onMap = pathname === '/map';
+
+  // A "reset my password" link signs the visitor in, then they still need to choose a new one.
+  useEffect(() => {
+    if (recovering) navigate('/account');
+  }, [recovering, navigate]);
+
+  return (
+    <div className={onMap ? 'flex h-dvh flex-col' : 'flex min-h-dvh flex-col'}>
+      <BottleDefs />
+      <a
+        href="#main"
+        className="sr-only z-30 rounded-md bg-page px-4 py-3 font-bold focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+      >
+        Skip to content
+      </a>
+      <header className="on-navy sticky top-0 z-20 bg-navy pt-[env(safe-area-inset-top)] text-bone">
+        <div className="wrap flex min-h-18 items-center gap-3 py-2">
+          <Link to="/" className="mr-auto flex min-h-12 min-w-0 items-center gap-3">
+            <Logo className="h-10 w-10 flex-none" />
+            <span className="font-display text-lg leading-tight font-semibold sm:text-xl">Whisky Kompas</span>
+          </Link>
+          <nav aria-label="Main" className="hidden lg:flex">
+            {NAV.map(({ to, text }) => (
+              <NavLink
+                key={to}
+                to={to}
+                end={to === '/'}
+                className="grid min-h-12 place-items-center border-b-3 border-transparent px-4 font-semibold hover:border-navy-line aria-[current=page]:border-amber aria-[current=page]:text-amber"
+              >
+                {text}
+              </NavLink>
+            ))}
+          </nav>
+          <button
+            className="btn btn-navy px-3 sm:px-4"
+            onClick={() => setBigText(!bigText)}
+            aria-label={bigText ? 'Smaller text' : 'Bigger text'}
+          >
+            <span className="sm:hidden">{bigText ? 'A−' : 'A+'}</span>
+            <span className="hidden sm:inline">{bigText ? 'Smaller text' : 'Bigger text'}</span>
+          </button>
+          {accountsOn && authReady && (
+            <Link to="/account" className="btn btn-navy px-3 whitespace-nowrap sm:px-4">
+              {user ? 'Account' : 'Sign in'}
+            </Link>
+          )}
+        </div>
+      </header>
+
+      {carriedOver > 0 && (
+        <div role="status" className="bg-tint">
+          <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3">
+            <p>
+              We added {carriedOver} {carriedOver === 1 ? 'whisky' : 'whiskies'} you had saved on this device to your
+              account.
+            </p>
+            <button className="btn" onClick={dismissCarriedOver}>
+              OK
+            </button>
+          </div>
+        </div>
+      )}
+
+      <main id="main" tabIndex={-1} className={`flex-1 outline-none ${onMap ? 'flex min-h-0 flex-col' : ''}`}>
+        <Outlet />
+      </main>
+
+      {!onMap && (
+        <footer className="on-navy bg-navy-deep text-navy-mute">
+          <div className="wrap grid gap-6 py-10 md:grid-cols-[1fr_2fr]">
+            <div className="flex items-start gap-3">
+              <Logo className="h-9 w-9 flex-none" />
+              <div>
+                <p className="font-display text-lg font-semibold text-bone">Whisky Kompas</p>
+                <p>Find your next bottle</p>
+              </div>
+            </div>
+            <div className="max-w-prose space-y-3">
+              <p>
+                Bottle pictures are illustrations. Prices were checked in December 2026, so confirm with the shop before
+                buying.
+              </p>
+              <p>Not for sale to persons under 18. Enjoy responsibly.</p>
+            </div>
+          </div>
+        </footer>
+      )}
+
+      <nav
+        aria-label="Main"
+        className="sticky bottom-0 z-20 grid grid-cols-5 border-t border-line bg-page pb-[env(safe-area-inset-bottom)] lg:hidden"
+      >
+        {NAV.map(({ to, text, icon: I }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === '/'}
+            className="flex min-h-16 flex-col items-center justify-center gap-0.5 border-t-3 border-transparent text-[min(0.875rem,4.2vw)] font-semibold text-mute aria-[current=page]:border-copper aria-[current=page]:text-accent"
+          >
+            <I size="1.5rem" aria-hidden />
+            <span className="whitespace-nowrap">{text}</span>
+          </NavLink>
+        ))}
+      </nav>
+      <ScrollRestoration />
+    </div>
+  );
+}

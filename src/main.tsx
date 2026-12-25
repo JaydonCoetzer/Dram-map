@@ -1,0 +1,44 @@
+import { StrictMode } from 'react';
+import { createRoot } from 'react-dom/client';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { Layout } from './components/Layout';
+import { Account } from './pages/Account';
+import { Broken } from './pages/Broken';
+import { Browse } from './pages/Browse';
+import { Guide } from './pages/Guide';
+import { Home } from './pages/Home';
+import { MapPage } from './pages/Map';
+import { NotFound } from './pages/NotFound';
+import { QuizPage } from './pages/Quiz';
+import { ShelfPage } from './pages/Shelf';
+import { WhiskyPage } from './pages/WhiskyPage';
+import { AppStateProvider } from './state/AppState';
+import './styles.css';
+
+const router = createBrowserRouter([
+  {
+    element: <Layout />,
+    errorElement: <Broken />,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/whiskies', element: <Browse /> },
+      { path: '/whiskies/:key', element: <WhiskyPage /> },
+      { path: '/map', element: <MapPage /> },
+      { path: '/shelf', element: <ShelfPage /> },
+      { path: '/guide', element: <Guide /> },
+      { path: '/quiz', element: <QuizPage /> },
+      { path: '/account', element: <Account /> },
+      { path: '*', element: <NotFound /> },
+    ],
+  },
+]);
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode>
+    <AppStateProvider>
+      <RouterProvider router={router} />
+    </AppStateProvider>
+  </StrictMode>,
+);
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});

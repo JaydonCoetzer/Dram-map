@@ -1,23 +1,38 @@
 Whisky,Type,Rich,Smoky,Price ZAR,Shop,Position estimated
+"Aberargie Inaugural Release",Scotch,NaN,NaN,1790,"Whisky Brother",no
 "Aberlour 10",Scotch,74,24,,"",no
 "Aberlour 12",Scotch,77,12,799,"Norman Goodfellows",no
 "Aberlour 12 Non Chill-Filtered",Scotch,88,20,,"",no
+"Aberlour 18 Double Sherry Cask",Scotch,84,19,2895,"Whisky Brother",yes
 "Aberlour A'bunadh",Scotch,96,22,1899.9,"Johnny's",yes
+"anCnoc 12",Scotch,NaN,NaN,730,"Whisky Brother",no
 "Ardbeg 10",Scotch,16,91,769,"Wild About Whisky",no
+"Ardbeg Ardcore",Scotch,50,93,2990,"Whisky Brother",yes
 "Ardbeg Corryvreckan",Scotch,65,91,1499.9,"Johnny's",no
+"Ardbeg Scorch",Scotch,50,93,2900,"Whisky Brother",yes
+"Ardbeg Smoketrails Napa Valley",Scotch,50,93,1590,"Whisky Brother",yes
 "Ardbeg Uigeadail",Scotch,67,96,1199,"Norman Goodfellows",no
+"Ardbeg Wee Beastie 5",Scotch,50,93,690,"Whisky Brother",yes
 "Ardmore Traditional Peated",Scotch,42,68,,"",no
 "Arran 10",Scotch,32,36,,"",no
 "Arran 14",Scotch,48,43,,"",no
 "Arran Amarone Finish",Scotch,64,32,,"",no
+"Arran Barrel Reserve",Scotch,38,45,995,"Whisky Brother",yes
 "Arran Machrie Moor",Scotch,25,80,,"",no
 "Arran Sauternes Finish",Scotch,36,43,,"",no
 "Arran Single Cask",Scotch,21,36,,"",no
 "Auchentoshan 12",Scotch,42,12,619.99,"Whisky Emporium",no
+"Auchentoshan American Oak",Scotch,39,20,560,"Whisky Brother",yes
 "Auchentoshan Classic",Scotch,10,9,,"",no
 "Auchentoshan Three Wood",Scotch,64,39,899.99,"Decanter Liquor",no
+"Auchroisk 30 Signatory",Scotch,NaN,NaN,5500,"Whisky Brother",no
+"Bain's 21 Double Cask",South African,76,12,3790,"Whisky Brother",yes
+"Bain's 23 Pinotage Cask",South African,82,12,4390,"Whisky Brother",yes
 "Bain's Cape Mountain",South African,44,10,259,"Norman Goodfellows",yes
+"Balblair 12 WhiskyBrother Exclusive",Scotch,NaN,NaN,980,"Whisky Brother",no
+"Balblair 18",Scotch,NaN,NaN,3250,"Whisky Brother",no
 "Balvenie 12 DoubleWood",Scotch,49,25,1349.99,"Mothercity Liquor",no
+"Balvenie 14 Caribbean Cask",Scotch,56,44,2195,"Whisky Brother",yes
 "Balvenie 15 Single Barrel",Scotch,65,20,,"",no
 "Balvenie 15 Single Cask",Scotch,86,56,,"",no
 "Balvenie 17 Peated Cask",Scotch,21,57,,"",no
@@ -25,16 +40,29 @@ Whisky,Type,Rich,Smoky,Price ZAR,Shop,Position estimated
 "Balvenie Caribbean Cask",Scotch,69,30,,"",no
 "Balvenie Peated",Scotch,50,71,,"",no
 "Bell's",Blend,34,32,209,"Norman Goodfellows",yes
+"Ben Nevis 10 Signatory",Scotch,NaN,NaN,1690,"Whisky Brother",no
 "BenRiach 12",Scotch,72,30,499,"Norman Goodfellows",yes
 "BenRiach 16",Scotch,50,70,,"",no
 "BenRiach 30",Scotch,95,27,,"",no
 "BenRiach Heart of Speyside",Scotch,26,39,,"",no
+"Benromach 2014 Single Cask",Scotch,54,71,1990,"Whisky Brother",yes
+"Benromach 21",Scotch,54,71,4390,"Whisky Brother",yes
 "Benromach Peat Smoke",Scotch,54,71,,"",no
 "Black Bottle",Blend,29,73,,"",no
+"Boplaas 13 Year Christmas Cask",South African,76,14,1150,"Whisky Brother",yes
+"Boplaas 15 Year Bourbon Cask",South African,58,16,1350,"Whisky Brother",yes
+"Boplaas 6 Year Tawny Port Finish",South African,62,14,630,"Whisky Brother",yes
+"Boplaas 8 Year Muscadel Cask",South African,64,12,995,"Whisky Brother",yes
+"Boplaas 8 Year Port Finish",South African,68,14,1050,"Whisky Brother",yes
+"Boplaas 8 Year Rum Cask",South African,56,12,995,"Whisky Brother",yes
+"Boplaas Single Grain",South African,44,12,381,"Wine of the Month",yes
+"Boplaas Single Grain Brandy Cask Finish",South African,52,14,399.99,"Mothercity Liquor",yes
 "Bowmore 12",Scotch,39,78,779.99,"Whisky Twins",no
 "Bowmore 18",Scotch,66,85,,"",no
 "Bowmore Darkest",Scotch,87,73,,"",no
 "Brora 30",Scotch,53,79,,"",no
+"Bruichladdich 18 Tears of the Queen",Scotch,34,59,5490,"Whisky Brother",yes
+"Bruichladdich Classic Laddie",Scotch,34,59,1595,"Whisky Brother",yes
 "Bruichladdich Cuvee A Lafite",Scotch,40,41,,"",no
 "Bruichladdich Cuvee C Margaux",Scotch,36,67,,"",no
 "Bruichladdich Cuvee E d'Yquem",Scotch,74,62,,"",no
@@ -45,45 +73,89 @@ Whisky,Type,Rich,Smoky,Price ZAR,Shop,Position estimated
 "Buffalo Trace",American,60,20,349.9,"Johnny's",yes
 "Bulleit Bourbon",American,54,28,329,"Norman Goodfellows",yes
 "Bunnahabhain 12",Scotch,65,73,949,"Norman Goodfellows",no
-"Bunnahabhain 18",Scotch,77,77,,"",no
+"Bunnahabhain 18",Scotch,77,77,3390,"Whisky Brother",no
+"Bunnahabhain 25",Scotch,71,75,7900,"Whisky Brother",yes
 "Bushmills 10",Irish,40,8,539,"Norman Goodfellows",yes
+"Bushmills 12",Irish,43,8,840,"Whisky Brother",yes
+"Bushmills 14",Irish,43,8,1180,"Whisky Brother",yes
+"Bushmills 16",Irish,43,8,1650,"Whisky Brother",yes
+"Bushmills 21",Irish,43,8,4400,"Whisky Brother",yes
 "Bushmills Black Bush",Irish,64,9,439,"Norman Goodfellows",yes
 "Bushmills Original",Irish,26,8,329,"Norman Goodfellows",yes
 "Caol Ila 12",Scotch,34,86,1049.99,"Woodstock Liquors",no
 "Chivas Regal 12",Blend,50,16,349,"Norman Goodfellows",yes
 "Cragganmore 12",Scotch,53,52,,"",no
 "Dalmore 12",Scotch,93,48,1099,"Norman Goodfellows",no
+"Dalmore 15",Scotch,93,48,2250,"Whisky Brother",yes
+"Dalmore 18",Scotch,93,48,5500,"Whisky Brother",yes
 "Dalwhinnie 15",Scotch,17,35,1500,"Picardi Rebel",no
-"Deanston 12",Scotch,36,36,,"",no
+"Deanston 12",Scotch,36,36,990,"Whisky Brother",no
+"Deanston 14 Maggie's Collection",Scotch,36,36,2390,"Whisky Brother",yes
+"Drayman's Highveld Single Malt",South African,48,18,500,"Drayman's",yes
+"Drayman's Protea Smoked",South African,42,58,365,"Drayman's",yes
+"Dunville's 12 Exclusive",Irish,NaN,NaN,1950,"Whisky Brother",no
+"Dunville's 12 PX Finish",Irish,NaN,NaN,1950,"Whisky Brother",no
+"Dunville's 1808",Irish,NaN,NaN,510,"Whisky Brother",no
+"Dunville's Three Crowns",Irish,NaN,NaN,875,"Whisky Brother",no
+"Dunville's Three Crowns Peated",Irish,NaN,NaN,875,"Whisky Brother",no
+"Edradour 10",Scotch,NaN,NaN,1390,"Whisky Brother",no
+"Elector 12 Blended Irish",Irish,NaN,NaN,1290,"Whisky Brother",no
 "Famous Grouse",Blend,40,26,249,"Norman Goodfellows",yes
 "Gentleman Jack",American,42,20,369,"The Drink Shop",yes
+"Glen Garioch 2012 Single and Single",Scotch,NaN,NaN,1995,"Whisky Brother",no
 "Glen Grant",Scotch,12,10,,"",no
+"Glen Grant 12",Scotch,23,10,850,"Whisky Brother",yes
 "Glen Grant Arboralis",Scotch,34,10,499,"Norman Goodfellows",yes
+"Glen Ord 14",Scotch,NaN,NaN,2595,"Whisky Brother",no
 "Glen Rothes 1978",Scotch,92,31,,"",no
 "Glen Rothes 1988",Scotch,75,35,,"",no
+"Glen Scotia 10",Scotch,NaN,NaN,995,"Whisky Brother",no
+"Glen Scotia 12",Scotch,NaN,NaN,1000,"Whisky Brother",no
+"Glen Scotia 12 The Wolf",Scotch,NaN,NaN,2400,"Whisky Brother",no
+"Glen Scotia 14 The Dragon",Scotch,NaN,NaN,2195,"Whisky Brother",no
+"Glen Scotia 15",Scotch,NaN,NaN,1895,"Whisky Brother",no
+"Glen Scotia 8 Port Finish",Scotch,NaN,NaN,1850,"Whisky Brother",no
+"Glen Scotia Double Cask PX Finish",Scotch,NaN,NaN,830,"Whisky Brother",no
+"Glen Scotia Double Cask Rum Finish",Scotch,NaN,NaN,850,"Whisky Brother",no
+"Glen Scotia Malts Festival 2026",Scotch,NaN,NaN,1450,"Whisky Brother",no
+"GlenAllachie 15",Scotch,NaN,NaN,1550,"Whisky Brother",no
+"GlenAllachie 2017 Single Cask",Scotch,NaN,NaN,1890,"Whisky Brother",no
+"Glenbrynth Rum Cask",Scotch,NaN,NaN,565,"Whisky Brother",no
+"Glenbrynth Sherry Cask",Scotch,NaN,NaN,595,"Whisky Brother",no
+"Glendalough Pot Still",Irish,NaN,NaN,980,"Whisky Brother",no
 "GlenDronach 12",Scotch,75,24,869,"Norman Goodfellows",no
 "GlenDronach 15",Scotch,87,56,,"",no
 "GlenDronach 18",Scotch,92,45,,"",no
+"Glenfarclas 10",Scotch,83,34,950,"Whisky Brother",yes
+"Glenfarclas 105 Cask Strength 1L",Scotch,83,34,1590,"Whisky Brother",yes
 "Glenfarclas 12",Scotch,78,34,999.99,"Whisky Twins",no
 "Glenfarclas 17",Scotch,88,35,,"",no
 "Glenfiddich 12",Scotch,43,17,599,"Bar Keeper",no
 "Glenfiddich 15",Scotch,75,17,949,"Norman Goodfellows",no
+"Glenfiddich 16 Aston Martin",Scotch,71,29,1295,"Whisky Brother",yes
 "Glenfiddich 18",Scotch,54,40,1749.9,"Johnny's",no
 "Glenfiddich 21",Scotch,85,34,3699.9,"Johnny's",no
 "Glenfiddich 30",Scotch,95,36,,"",no
 "Glengoyne 10",Scotch,48,27,749.99,"Whisky Twins",no
+"Glengoyne 15",Scotch,73,23,1690,"Whisky Brother",yes
 "Glengoyne 17",Scotch,82,22,,"",no
 "Glengoyne 21",Scotch,88,20,,"",no
+"Glengoyne Legacy Chapter Two",Scotch,73,23,1520,"Whisky Brother",yes
+"Glengoyne White Oak",Scotch,73,23,1050,"Whisky Brother",yes
 "Glenkinchie 12",Scotch,9,23,,"",no
 "Glenlivet 12",Scotch,36,19,579,"Norman Goodfellows",no
+"Glenlivet 12 Provence Edition",Scotch,65,19,795,"Whisky Brother",yes
 "Glenlivet 15",Scotch,65,13,899,"Norman Goodfellows",no
 "Glenlivet 18",Scotch,69,27,1749.99,"Liquor.co.za",no
 "Glenlivet 21",Scotch,85,19,3619,"Norman Goodfellows",no
+"Glenlivet 21 Sample Room",Scotch,65,19,4700,"Whisky Brother",yes
 "Glenlivet 25",Scotch,92,25,7919,"Norman Goodfellows",no
 "Glenlivet Founders Reserve",Scotch,46,12,449.9,"Johnny's",yes
 "Glenlivet Nadurra",Scotch,62,17,,"",no
 "Glenmorangie 10 Original",Scotch,32,20,579.99,"Solly Kramers Parkhurst",no
+"Glenmorangie 12",Scotch,57,35,640,"Whisky Brother",yes
 "Glenmorangie 15",Scotch,55,36,,"",no
+"Glenmorangie 15 Cadboll Estate",Scotch,57,35,995,"Whisky Brother",yes
 "Glenmorangie 18",Scotch,72,50,1849.9,"Johnny's",no
 "Glenmorangie 25",Scotch,78,40,13999,"Norman Goodfellows",no
 "Glenmorangie Lasanta",Scotch,71,30,849.9,"Johnny's",no
@@ -92,80 +164,180 @@ Whisky,Type,Rich,Smoky,Price ZAR,Shop,Position estimated
 "Glenmorangie Signet",Scotch,59,48,2999,"Norman Goodfellows",no
 "Glenmorangie Triple Cask Reserve",Scotch,48,16,479,"Norman Goodfellows",yes
 "Green Spot",Irish,54,10,999.9,"Johnny's",yes
+"Helden 3 Year Single Malt 500ml",South African,40,20,749.99,"Mothercity Liquor",yes
+"Helden Cherrywood Malt Spirit 500ml",South African,42,48,499.99,"Mothercity Liquor",yes
+"Helden Hickory Malt Spirit 500ml",South African,40,55,499.99,"Mothercity Liquor",yes
 "Hibiki 17",Japanese,65,65,,"",no
 "Hibiki 21",Japanese,89,58,,"",no
 "Hibiki Harmony",Japanese,64,18,1599.99,"Whisky Emporium",yes
 "Highland Park 12",Scotch,56,66,849.99,"Woodstock Liquors",no
-"Highland Park 15",Scotch,53,42,,"",no
+"Highland Park 12 WhiskyBrother Exclusive",Scotch,68,60,950,"Whisky Brother",yes
+"Highland Park 15",Scotch,53,42,1750,"Whisky Brother",no
+"Highland Park 15 Viking Heart",Scotch,68,60,2450,"Whisky Brother",yes
 "Highland Park 18",Scotch,72,66,2299.99,"Woodstock Liquors",no
 "Highland Park 25",Scotch,72,61,,"",no
 "Highland Park 30",Scotch,86,68,26999.99,"Decanter Liquor",no
+"Hinch 5 Double Wood",Irish,NaN,NaN,800,"Whisky Brother",no
+"Hinch Peated Single Malt",Irish,NaN,NaN,815,"Whisky Brother",no
+"Hinch Peated Small Batch",Irish,NaN,NaN,815,"Whisky Brother",no
+"Hinch Single Malt",Irish,NaN,NaN,815,"Whisky Brother",no
+"Hinch Small Batch Bourbon Cask",Irish,NaN,NaN,730,"Whisky Brother",no
+"Holyrood 2021 Duncan Taylor",Scotch,NaN,NaN,1590,"Whisky Brother",no
+"Iconic Speyside 13 Octave",Scotch,NaN,NaN,2250,"Whisky Brother",no
+"Inchmurrin 12",Scotch,NaN,NaN,870,"Whisky Brother",no
+"Isle of Raasay Dun Cana",Scotch,NaN,NaN,1690,"Whisky Brother",no
+"Isle of Raasay The Chinkapin",Scotch,NaN,NaN,1790,"Whisky Brother",no
 "Jack Daniel's",American,52,30,299,"Norman Goodfellows",yes
+"Jack Daniel's Single Barrel",American,52,30,710,"Whisky Brother",yes
 "Jameson",Irish,34,8,338.99,"Solly Kramers Parkhurst",yes
+"Jameson 18",Irish,45,9,2350,"Whisky Brother",yes
 "Jameson Select Reserve",Irish,56,10,478.99,"Solly Kramers Parkhurst",yes
 "Jim Beam",American,44,24,269.99,"Solly Kramers Parkhurst",yes
+"Jim Beam White Label",American,44,24,320,"Whisky Brother",yes
 "Johnnie Walker Black",Blend,27,61,,"",no
 "Johnnie Walker Black Label",Blend,60,60,359.9,"Johnny's",yes
 "Johnnie Walker Double Black",Blend,62,70,469.9,"Johnny's",yes
 "Johnnie Walker Red Label",Blend,34,48,239.99,"Liquor City",yes
+"Jura 10",Scotch,97,57,740,"Whisky Brother",yes
+"Jura Journey",Scotch,97,57,670,"Whisky Brother",yes
 "Jura Superstition",Scotch,97,57,,"",no
 "Kakubin",Japanese,19,19,,"",no
+"Kamiki Blended Malt",Japanese,NaN,NaN,1200,"Whisky Brother",no
+"Kamiki Intense Wood",Japanese,NaN,NaN,1320,"Whisky Brother",no
+"Kamiki Sakura Wood",Japanese,NaN,NaN,1320,"Whisky Brother",no
+"Kentucky Owl The Wiseman",American,NaN,NaN,880,"Whisky Brother",no
 "Kilchoman Peated",Scotch,21,90,,"",no
 "Lagavulin 12",Scotch,63,96,,"",no
 "Lagavulin 16",Scotch,78,86,1709,"The Drink Shop",no
 "Lagavulin Distillers Edition",Scotch,71,86,,"",no
 "Laphroaig 10",Scotch,26,93,759.99,"Solly Kramers Parkhurst",no
 "Laphroaig 10 Cask Strength",Scotch,29,96,,"",no
+"Laphroaig 10 Signatory Un-chillfiltered",Scotch,46,88,1690,"Whisky Brother",yes
 "Laphroaig 15",Scotch,80,91,,"",no
 "Laphroaig 18",Scotch,31,83,,"",no
 "Laphroaig 25",Scotch,40,74,,"",no
+"Laphroaig Oak Select",Scotch,46,88,695,"Whisky Brother",yes
 "Laphroaig Quarter Cask",Scotch,37,94,879.99,"Solly Kramers Parkhurst",no
 "Laphroaig Triplewood",Scotch,81,84,,"",no
 "Ledaig 10",Scotch,7,62,949.99,"Whisky Twins",no
+"Linkwood 2011 Berry Bros",Scotch,NaN,NaN,1895,"Whisky Brother",no
+"Loch Lomond 12 Louis Oosthuizen",Scotch,NaN,NaN,995,"Whisky Brother",no
+"Loch Lomond 14",Scotch,NaN,NaN,1350,"Whisky Brother",no
+"Loch Lomond 18",Scotch,NaN,NaN,1890,"Whisky Brother",no
+"Loch Lomond 2011 Limousin Oak",Scotch,NaN,NaN,1470,"Whisky Brother",no
+"Loch Lomond Buitenverwachting 7 Red Cask",Scotch,NaN,NaN,825,"Whisky Brother",no
+"Loch Lomond Buitenverwachting 7 White Cask",Scotch,NaN,NaN,825,"Whisky Brother",no
+"Loch Lomond Inchmoan 12",Scotch,NaN,NaN,870,"Whisky Brother",no
+"Loch Lomond Oloroso Sherry Cask",Scotch,NaN,NaN,595,"Whisky Brother",no
+"Loch Lomond Open 2022",Scotch,NaN,NaN,970,"Whisky Brother",no
+"Loch Lomond Open 2023",Scotch,NaN,NaN,1050,"Whisky Brother",no
+"Loch Lomond Original",Scotch,NaN,NaN,495,"Whisky Brother",no
+"Loch Lomond Original Triple Oak",Scotch,NaN,NaN,495,"Whisky Brother",no
+"Loch Lomond Steam and Fire",Scotch,NaN,NaN,890,"Whisky Brother",no
 "Macallan 10 Fine Oak",Scotch,22,30,,"",no
 "Macallan 12",Scotch,81,30,1349.9,"Johnny's",no
 "Macallan 15",Scotch,53,48,2599.9,"Johnny's",no
+"Macallan 15 Double Cask",Scotch,68,34,2900,"Whisky Brother",yes
 "Macallan 17 Fine Oak",Scotch,29,36,,"",no
 "Macallan 1700",Scotch,56,29,,"",no
 "Macallan 18",Scotch,89,23,5399.9,"Johnny's",no
+"Macallan 18 Double Cask 2026",Scotch,68,34,6490,"Whisky Brother",yes
 "Macallan 21",Scotch,69,45,,"",no
 "Macallan 25",Scotch,93,41,,"",no
 "Macallan 30",Scotch,96,48,78999.9,"Johnny's",no
 "Macallan Cask Strength",Scotch,96,12,,"",no
+"Macallan Harmony Jing Edition",Scotch,68,34,4150,"Whisky Brother",yes
+"Macallan Rare Cask 2023",Scotch,68,34,5950,"Whisky Brother",yes
 "Maker's Mark",American,64,12,409.99,"Solly Kramers Parkhurst",yes
+"McConnell's 5",Irish,NaN,NaN,640,"Whisky Brother",no
+"Metanoia Klein Karoo Rye",South African,36,20,949.99,"Mothercity Liquor",yes
+"Metanoia Klein Karoo Single Malt",South African,46,20,949.99,"Mothercity Liquor",yes
 "Monkey Shoulder",Blend,56,16,399.9,"Johnny's",yes
+"Oban 12 Heart of the Harbour",Scotch,51,37,2895,"Whisky Brother",yes
 "Oban 14",Scotch,48,44,1499,"Mothercity Liquor",no
 "Oban 18",Scotch,55,30,,"",no
 "Octomore",Scotch,6,96,,"",no
 "Octomore 3.152",Scotch,14,99,,"",no
 "Old Pulteney 12",Scotch,44,19,605,"The Drink Shop",no
+"Old Pulteney 15",Scotch,44,19,1790,"Whisky Brother",yes
+"Old Pulteney 18",Scotch,44,19,2990,"Whisky Brother",yes
 "Pig's Nose",Blend,66,5,,"",no
 "Port Charlotte",Scotch,14,87,,"",no
+"Port Charlotte 10",Scotch,14,87,1890,"Whisky Brother",yes
 "Port Ellen 31",Scotch,68,88,,"",no
+"Red Spot 15",Irish,NaN,NaN,2120,"Whisky Brother",no
 "Redbreast 12",Irish,80,11,1299,"Norman Goodfellows",yes
+"Redbreast 12 Cask Strength",Irish,80,11,2390,"Whisky Brother",yes
+"Redbreast 18",Irish,80,11,4350,"Whisky Brother",yes
+"Redbreast 21",Irish,80,11,5750,"Whisky Brother",yes
+"Redbreast Lustau",Irish,80,11,1890,"Whisky Brother",yes
+"Redbreast PX Edition",Irish,80,11,1780,"Whisky Brother",yes
+"Reminisce by Darling Brew",South African,NaN,NaN,3799.99,"Mothercity Liquor",no
+"Sailor's Home Caravelle 10",Irish,NaN,NaN,980,"Whisky Brother",no
+"Sailor's Home Horizon 10",Irish,NaN,NaN,980,"Whisky Brother",no
+"Sailor's Home Journey",Irish,NaN,NaN,590,"Whisky Brother",no
+"Sailor's Home Stormchaser",Irish,NaN,NaN,830,"Whisky Brother",no
 "Scapa 16",Scotch,34,17,,"",no
 "Scotch Blue 12",Blend,31,23,,"",no
 "Singleton 12",Scotch,58,55,519,"Norman Goodfellows",no
 "Singleton 15",Scotch,67,53,,"",no
 "Singleton 18",Scotch,83,71,,"",no
 "Singleton 35",Scotch,92,61,,"",no
-"Smokehead",Scotch,37,72,,"",no
+"Singleton of Dufftown 15",Scotch,75,60,1030,"Whisky Brother",yes
+"Smokehead",Scotch,37,72,695,"Whisky Brother",no
+"Smokehead 15",Scotch,37,72,1395,"Whisky Brother",yes
+"Smokehead High Voltage",Scotch,37,72,1295,"Whisky Brother",yes
+"Smokehead Rum Rebel",Scotch,37,72,1190,"Whisky Brother",yes
+"Smokehead Sherry Cask Blast",Scotch,37,72,995,"Whisky Brother",yes
+"Speyburn 10",Scotch,NaN,NaN,595,"Whisky Brother",no
+"Speyburn 18",Scotch,NaN,NaN,2795,"Whisky Brother",no
+"Speyburn Bourbon Cask",Scotch,NaN,NaN,495,"Whisky Brother",no
 "Springbank 10",Scotch,48,45,,"",no
+"Springbank 10 Palo Cortado Cask",Scotch,48,45,7750,"Whisky Brother",yes
+"Stateless Bourbon",American,NaN,NaN,320,"Whisky Brother",no
 "Suntory Toki",Japanese,28,12,449.99,"Whisky Emporium",yes
 "Talisker 10",Scotch,45,83,999.9,"Johnny's",no
 "Talisker 18",Scotch,76,84,,"",no
 "Talisker 25",Scotch,84,82,9499.9,"Johnny's",no
 "Talisker Distillers Edition",Scotch,60,79,,"",no
+"Tamdhu 12",Scotch,NaN,NaN,1190,"Whisky Brother",no
+"Tamdhu 15",Scotch,NaN,NaN,2320,"Whisky Brother",no
+"Tamdhu 18",Scotch,NaN,NaN,4250,"Whisky Brother",no
+"Tamdhu Batch Strength",Scotch,NaN,NaN,1850,"Whisky Brother",no
+"Tamdhu Cigar Malt",Scotch,NaN,NaN,5175,"Whisky Brother",no
 "Tamnavulin Sherry Cask",Scotch,68,14,449.99,"Whisky Emporium",yes
+"Templeton 6 Rye",American,NaN,NaN,490,"Whisky Brother",no
+"The Irishman 12",Irish,NaN,NaN,1730,"Whisky Brother",no
+"The Irishman Caribbean Cask",Irish,NaN,NaN,930,"Whisky Brother",no
+"The Irishman Single Malt",Irish,NaN,NaN,930,"Whisky Brother",no
+"The Irishman The Harvest",Irish,NaN,NaN,655,"Whisky Brother",no
+"Thomas H. Handy Sazerac 2023",American,NaN,NaN,9900,"Whisky Brother",no
+"Three Ships 10 PX Cask",South African,80,34,9995,"Whisky Brother",yes
 "Three Ships 10 Single Malt",South African,56,38,419.99,"Liquor.co.za",yes
+"Three Ships 11 Shiraz Finish",South African,66,28,1195,"Whisky Brother",yes
+"Three Ships 11 WhiskyBrother Exclusive",South African,58,32,1600,"Whisky Brother",yes
+"Three Ships 13 Cape Ruby Finish",South African,70,30,1390,"Whisky Brother",yes
+"Three Ships 21 Millennium (out of stock)",South African,72,36,3999.99,"Mothercity Liquor",yes
 "Three Ships 5",South African,36,40,230,"Dry Dock Liquor",yes
+"Three Ships 8 Agave Cask",South African,42,28,980,"Whisky Brother",yes
+"Three Ships 9 WhiskyBrother Exclusive",South African,54,32,1500,"Whisky Brother",yes
 "Three Ships Bourbon Cask",South African,48,24,229.99,"Liquor.co.za",yes
 "Three Ships Select",South African,28,36,209.99,"Whisky Emporium",yes
 "Tobermory 10",Scotch,6,40,,"",no
-"Tomatin 12",Scotch,69,10,,"",no
+"Tomatin 12",Scotch,69,10,1020,"Whisky Brother",no
+"Tomatin 14",Scotch,69,10,1720,"Whisky Brother",yes
+"Tomatin 18",Scotch,69,10,3100,"Whisky Brother",yes
+"Tomatin Legacy",Scotch,69,10,720,"Whisky Brother",yes
+"Toor Original Grain",South African,30,10,369.99,"Mothercity Liquor",yes
 "Tullamore D.E.W.",Irish,30,9,299,"Norman Goodfellows",yes
+"Tullamore DEW 12",Irish,30,9,595,"Whisky Brother",yes
+"Tullamore DEW Rum Cask",Irish,30,9,420,"Whisky Brother",yes
 "Wild Turkey 101",American,74,28,439.99,"Woodstock Liquors",yes
 "Woodford Reserve",American,70,20,479,"Norman Goodfellows",yes
+"Woodford Reserve Malt",American,70,20,580,"Whisky Brother",yes
+"Woodford Reserve Rye",American,70,20,580,"Whisky Brother",yes
+"Writers' Tears Copper Pot Distiller's Edition",Irish,NaN,NaN,760,"Whisky Brother",no
+"Writers' Tears Double Oak",Irish,NaN,NaN,940,"Whisky Brother",no
 "Yamazaki 12",Japanese,73,43,,"",no
 "Yamazaki 18",Japanese,91,52,,"",no
 "Yoichi 10",Japanese,26,75,,"",no

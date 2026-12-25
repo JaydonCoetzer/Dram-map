@@ -39,7 +39,7 @@ export function Layout() {
         <div className="wrap flex min-h-18 items-center gap-3 py-2">
           <Link to="/" className="mr-auto flex min-h-12 min-w-0 items-center gap-3">
             <Logo className="h-10 w-10 flex-none max-[359px]:hidden" />
-            <span className="font-display text-lg leading-tight font-semibold sm:text-xl">Whisky Kompas</span>
+            <span className="font-display text-lg leading-tight font-semibold max-[359px]:text-base sm:text-xl">Whisky Kompas</span>
           </Link>
           <nav aria-label="Main" className="hidden lg:flex">
             {NAV.map(({ to, text }) => (

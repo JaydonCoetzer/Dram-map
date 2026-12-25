@@ -75,31 +75,37 @@ textarea,.full{width:100%}
 .logo{width:42px;height:42px;border:0;border-radius:0}.brand{min-width:0}.brand h1{white-space:nowrap}.brand p{margin:0;font-size:.76rem;color:#eca24a;white-space:nowrap}
 #hello{background:var(--bar);color:var(--barink);border-radius:16px;padding:16px;margin-bottom:12px}#hello h2{font-size:1.35rem}#hello p{margin:6px 0 12px}#hello button{background:transparent;color:var(--barink);border-color:#8a90a0}#hello button:first-child{background:#eca24a;border-color:#eca24a;color:#141b2d;font-weight:600}
 @media(max-width:420px){header h1{font-size:1.1rem}header{gap:8px;padding-left:12px;padding-right:12px}#size{padding:6px 9px;font-size:.76rem}}
+.hero{background:var(--bar);color:var(--barink);border-radius:16px;padding:22px 18px;margin-bottom:12px;background-image:radial-gradient(120% 90% at 100% 0,#33281f,transparent 70%)}.hero h2{font-size:1.7rem}.hero p{margin:8px 0 14px}.hero button{background:transparent;color:var(--barink);border-color:#8a90a0}.hero button:first-child{background:#eca24a;border-color:#eca24a;color:#141b2d;font-weight:600}
+.tiles{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr))}.tiles button{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:4px;text-align:left;padding:12px}.tiles b{line-height:1.2}.tiles small{color:var(--mute);font-size:.8rem}.tiles em{font-style:normal;font-size:.8rem;color:var(--acc);font-weight:600;margin-top:auto}.tiles u{width:26px;height:6px;border-radius:4px;background:var(--c)}
+.stars{margin:8px 0;flex-wrap:nowrap;gap:4px}.stars button{flex:1;padding:0;font-size:1.6rem;color:var(--line)}.stars button.lit,.stars button[aria-pressed=true]{color:var(--acc);background:var(--tint);border-color:var(--acc)}
+.answers{display:grid;gap:10px;margin-top:18px}.answers button{justify-content:flex-start;min-height:60px;text-align:left;font-size:1.1rem}
+#vGuide>details{margin-top:8px}
 </style>
 </head><body>
 <div id="app">
 <header><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#eca24a" stroke-width="3"/><path d="M33 15 27.5 27.5 20.5 20.5Z" fill="#eca24a"/><path d="M15 33 20.5 20.5 27.5 27.5Z" fill="#f6f1e8"/></svg><div class="brand"><h1>Whisky Kompas</h1><p>Find your next bottle</p></div><span id="count"></span><button id="size" aria-pressed="false">Bigger text</button></header>
 <div id="tools"><div class="search"><i class="ph ph-magnifying-glass"></i><input id="q" type="search" placeholder="Search a whisky" aria-label="Search a whisky"></div><button id="fbtn"></button></div>
 <main id="main">
-<section id="vList"><div id="hello" hidden><h2>What would you like to drink next?</h2><p>Tap <b>Like</b> on whiskies you enjoy, and we point you to similar ones with South African prices.</p><div class="row"><button data-view="Map">See the map</button><button data-view="Picks">Suggest for me</button><button data-hide>Hide this</button></div></div><div class="head"><span class="mute" id="n"></span><select id="sort" aria-label="Sort by"></select></div><div id="list"></div></section>
+<section id="vHome"><div id="home"></div></section>
+<section id="vList" hidden><div class="head"><span class="mute" id="n"></span><select id="sort" aria-label="Sort by"></select></div><div id="list"></div></section>
 <section id="vMap" hidden>
 <div class="mapbar"><select id="by" aria-label="Colour dots by"><option value="region">Colour by region</option><option value="price">Colour by price</option><option value="smoke">Colour by smoke level</option><option value="mine">Colour by my ratings</option></select><select id="src" aria-label="Which chart" hidden><option value="0">Both charts</option><option value="1">Chart 1</option><option value="2">Chart 2</option></select><button id="taste"><i class="ph ph-crosshair"></i>My taste</button></div>
 <div class="legend" id="legend"></div>
-<div id="wrap"><canvas id="c" aria-label="Flavour map. The Directory tab lists the same bottles."></canvas><div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole map">All</button></div><div id="peek" hidden></div></div><p class="hint">Tap a dot to see the bottle. Tap a colour to hide it. Hollow dot: position is estimated.</p></section>
+<div id="wrap"><canvas id="c" aria-label="Flavour map. The Browse tab lists the same bottles."></canvas><div id="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Show whole map">All</button></div><div id="peek" hidden></div></div><p class="hint">Tap a dot to see the bottle. Tap a colour to hide it. Hollow dot: position is estimated.</p></section>
 <section id="vPicks" hidden><div id="picks"></div></section>
-<section id="vGuide" hidden><div id="guide"></div></section>
-<section id="vAdd" hidden>
+<section id="vGuide" hidden><div id="guide"></div><details><summary>Add more whiskies</summary><div>
 <p><b>Grow the directory.</b> Export a table from <a href="https://whiskyanalysis.com/index.php/database/">WhiskyAnalysis</a>, save it as CSV and load it here.</p>
 <input type="file" id="file" class="full" accept=".csv,.tsv,.txt" aria-label="Choose CSV file">
 <p class="mute">Or paste rows, header first. Needs a Whisky or Name column. Optional: Smoky and Rich (0 to 100), Meta Critic, Cost, Country, Type.</p>
 <textarea id="paste" rows="5" aria-label="Paste CSV rows"></textarea>
 <div class="row"><button id="load">Add pasted rows</button><button id="wipe">Remove imported</button><button id="copy">Copy my ratings</button></div>
-<p id="msg" role="status"></p><p class="mute">Ratings and imports save in this browser only.</p></section>
+<p id="msg" role="status"></p><p class="mute">Ratings and imports save in this browser only.</p></div></details></section>
 </main>
 <nav id="tabs"></nav>
 </div>
 <div id="sheet" class="panel" role="dialog" aria-modal="true" aria-label="Whisky details"><div id="card"></div></div>
 <div id="filters" class="panel" role="dialog" aria-modal="true" aria-label="Filters"><div id="fbody"></div></div>
+<div id="quiz" class="panel" role="dialog" aria-modal="true" aria-label="Taste quiz"><div id="qbody"></div></div>
 <script>
 
 const A=`Ardbeg 10,82,60;Octomore 3.152,127,57;Ardbeg Uigeadail,290,62;Lagavulin 16,510,68;Ardbeg Corryvreckan,460,73;Laphroaig 10,149,69;Laphroaig Quarter Cask,205,79;Port Charlotte,133,97;Caol Ila 12,242,96;Laphroaig 15,477,98;Bruichladdich Peat,212,120;Talisker 10,283,122;Port Ellen 31,414,113;Bowmore 18,400,128;Bowmore 12,362,136;Talisker 18,453,137;Talisker 25,496,147;Laphroaig 18,166,139;Arran Machrie Moor,187,157;Brora 30,332,161;Highland Park 12,376,163;Yoichi 12,408,164;Yoichi 15,497,175;Yoichi 10,188,181;Laphroaig 25,267,190;Highland Park 18,505,188;Singleton 18,492,203;BenRiach 16,317,208;Highland Park 30,511,221;Highland Park 25,464,232;Bruichladdich Cuvee C Margaux,241,226;Bruichladdich Laddie Classic,101,240;Hibiki 17,396,236;Bruichladdich Cuvee E d'Yquem,447,253;Singleton 35,543,259;Hibiki 21,527,273;Balvenie 17 Peated Cask,165,279;Oban 14,310,269;Cragganmore 12,391,269;Singleton 12,360,287;GlenDronach 15,512,285;Singleton 15,406,298;Yamazaki 18,535,302;Glenmorangie Nectar D'Or,296,307;Glenmorangie 18,434,314;Dalwhinnie 15,191,322;Macallan 15,336,327;Glenmorangie Signet,363,328;Macallan 30,560,324;Macallan 12,469,332;Balvenie 21 Portwood,202,339;Macallan 21,417,343;GlenDronach 18,542,343;Arran Sauternes Finish,245,351;Arran 14,308,353;Glenmorangie Lasanta,416,355;Yamazaki 12,442,352;Bruichladdich Cuvee A Lafite,267,364;Glenmorangie 25,464,367;Macallan 25,545,361;BenRiach Heart of Speyside,189,375;Balvenie 12 DoubleWood,437,378;Macallan 18,538,375;Arran Single Cask,164,387;Arran 10,223,387;Glenmorangie 15,345,390;Glen Rothes 1988,451,393;Glenfiddich 30,555,388;Glenkinchie 12,124,405;Bruichladdich Rocks,246,402;Glenfiddich 18,428,405;Glenfiddich 21,506,401;Glenmorangie Quinta Ruban,286,416;Arran Amarone Finish,394,411;Glen Rothes 1978,543,414;Glenlivet 12,228,429;Glenmorangie 10 Original,309,428;Macallan 1700,349,427;Glenfiddich 15,466,428;Glengoyne 10,243,445;BenRiach 30,559,438;Scotch Blue 12,217,459;GlenDronach 12,417,454;Aberlour 10,444,455;Glenlivet 25,541,450;Glengoyne 17,486,461;Glenfiddich 12,243,468;Kakubin,155,477;Balvenie 15 Single Barrel,398,475;Glengoyne 21,520,474;Glenlivet 21,504,480;Glenlivet 18,477,494;Auchentoshan 12,276,518;Glen Grant,117,528;Glenlivet 15,450,533`;
@@ -535,6 +541,8 @@ const dist=(a,b)=>Math.hypot(a.r-b.r,a.s-b.s);
 const match=(a,b)=>Math.max(0,Math.round(100-dist(a,b)*1.4));
 const notes=o=>info.find(x=>o.name.replace(/^The /,'').toLowerCase().startsWith(x[0].toLowerCase()));
 const serve=o=>o.s>66?'Neat, then add a few drops of water to open up the smoke.':o.type==='Blend'||o.type==='American'||o.r<40?'Good over ice or in a highball with soda and lemon.':'Neat in a tulip glass, a splash of water if it feels sharp.';
+view='Home';let quiz=store.get('dm_quiz',null),shelf=store.get('dm_shelf',{});
+const stars=k=>shelf[k]?.stars??(rate[k]===1?4:0),save=()=>{store.set('dm_shelf',shelf);store.set('dm_rate',rate)};
 const REG=[['Speyside','#e8962e'],['Highlands and Lowlands','#8faa2c'],['Islay and Islands','#22a3c4'],['Irish','#27a35a'],['American','#e04f66'],['South African','#4a76ee'],['Japanese','#a566dc'],['Blends and other','#8b919e']];
 const PB=[['Under R600','#27a35a',p=>p<600],['R600 to R1,200','#4a76ee',p=>p>=600&&p<1200],['R1,200 to R2,500','#e8962e',p=>p>=1200&&p<2500],['R2,500 and up','#e04f66',p=>p>=2500],['No price','#8b919e',p=>p==null]];
 const SM=[['Gentle','#e8b52e'],['Some smoke','#e0702f'],['Smoky','#7a5cd0']];
@@ -552,12 +560,14 @@ const age=o=>{const m=o.name.match(/\b([3-9]|[1-4]\d)\b(?!\.)/);return m&&!/No\.
 const ageBand=o=>{const a=age(o);return a==null?'No age shown':a<=10?'10 years or less':a<=15?'11 to 15 years':'16 years and up'};
 const shops=o=>[price[o.k]?.s,...(chains[o.k]||[]).map(c=>c.s)].filter(Boolean);
 const mine=o=>rate[o.k]===1?'Liked':rate[o.k]===-1?'Not for me':'Not rated';
+const TASTE=[['Sweet',/sweet|honey|toffee|caramel/i],['Fruity',/fruit|apple|citrus|orange|berr|pear|plum/i],['Vanilla',/vanilla/i],['Spicy',/spic|pepper|cinnamon|ginger/i],['Nutty or chocolate',/nut|almond|chocolate|cocoa/i],['Smoky',/smok|peat/i]];
 const FG=[['price','Price',()=>PB.map(x=>x[0]),o=>PB.find(x=>x[2](cost(o)))[0]],
  ['region','Region or country',()=>REG.map(x=>x[0]),region],
  ['smoke','Smoke',()=>SM.map(x=>x[0]),smoke],
  ['body','Body',()=>['Light','Medium','Rich'],body],
  ['age','Age',()=>['No age shown','10 years or less','11 to 15 years','16 years and up'],ageBand],
  ['shop','Shop',()=>[...new Set(all.flatMap(shops))].sort(),shops],
+ ['taste','Tastes like (from brand notes)',()=>TASTE.map(x=>x[0]),o=>{const n=notes(o);return n?TASTE.filter(x=>x[1].test(n[4])).map(x=>x[0]):[]}],
  ['mine','My ratings',()=>RT.map(x=>x[0]),mine]];
 const F=Object.fromEntries(FG.map(g=>[g[0],new Set()])),off=new Set();
 const fits=o=>FG.every(([k,,,get])=>!F[k].size||[].concat(get(o)).some(v=>F[k].has(v)));
@@ -579,22 +589,60 @@ function list(){
 }
 function detail(){
  const o=all.find(x=>x.k===sel);$('sheet').classList.toggle('open',!!o);if(!o)return;
- const p=price[o.k],n=notes(o),c=chains[o.k]||[],q=encodeURIComponent(o.name),e=o.extra;
+ const p=price[o.k],n=notes(o),c=chains[o.k]||[],q=encodeURIComponent(o.name),e=o.extra,m=shelf[o.k]||{},st=stars(o.k);
  const near=placed(o)?all.filter(x=>x!==o&&placed(x)&&fits(x)).sort((a,b)=>dist(o,a)-dist(o,b)).slice(0,8):[];
- $('card').innerHTML=`<div class="row bar"><button data-close><i class="ph ph-arrow-left"></i>Back</button><div class="row"><button data-rate="1" aria-pressed="${rate[o.k]===1}"><i class="ph ph-thumbs-up"></i>Like</button><button data-rate="-1" aria-pressed="${rate[o.k]===-1}"><i class="ph ph-thumbs-down"></i>Not for me</button></div></div>
+ $('card').innerHTML=`<div class="row bar"><button data-close><i class="ph ph-arrow-left"></i>Back</button></div>
  <h2>${esc(o.name)}</h2><div class="tag" style="--c:${colour(o,'region')[1]}"><u></u>${region(o)}, ${words(o).toLowerCase()}${o.est?' (position estimated)':''}</div>
  <div class="price"><div class="mute">${p?'Price found':'No SA price found yet'}</div>${p?`<strong>${rand(p.p)}</strong><div>${p.s}${p.note?', '+p.note:''}</div>`:''}${c.length?`<ul>${c.map(x=>`<li>${x.s}: ${rand(x.p)}${x.note?' ('+x.note+')':''}</li>`).join('')}</ul>`:''}
  <div class="row"><a class="btn" href="https://www.takealot.com/all?qsearch=${q}">Takealot</a><a class="btn" href="https://www.makro.co.za/search?q=${q}">Makro</a><a class="btn" href="https://www.checkers.co.za/search?q=${q}">Checkers</a></div><div class="mute" style="margin-top:8px">Checked Dec 2026. Confirm price and stock before buying.</div></div>
+ <div class="price"><b>Your rating</b><div class="row stars">${[1,2,3,4,5].map(i=>`<button data-star="${i}" aria-label="${i} out of 5 stars" aria-pressed="${st===i}" class="${i<=st?'lit':''}">★</button>`).join('')}</div>
+ <div class="row"><button data-mark="want" aria-pressed="${!!m.want}">Want to try</button><button data-mark="have" aria-pressed="${!!m.have}">On my shelf</button></div>
+ <label class="mute" for="note">My note</label><textarea id="note" rows="2" class="full">${esc(m.note||'')}</textarea></div>
  <h3>Tasting and serving</h3><ul>${n?`<li>${n[4]}</li>`:''}<li>${serve(o)}</li>${e?`<li>${esc([e.score&&'Meta Critic '+e.score,e.cost&&'Cost '+e.cost,e.country,e.type].filter(Boolean).join(', '))}</li>`:''}</ul>
  ${n?`<h3>History</h3><ul>${n[1]?`<li>Dates from ${n[1]}, ${n[2]}.</li>`:''}<li>${n[3]}</li></ul><div class="mute">Notes describe the brand or distillery, not this exact bottling.</div>`:''}
  ${near.length?`<h3>Most similar${nf()?' within your filters':''}</h3>`+wrap(near.map(x=>item(x,match(o,x)+'%',(price[x.k]?rand(cost(x))+', ':'')+words(x).toLowerCase())).join('')):''}`;
+ $('note').oninput=ev=>{(shelf[o.k]??={}).note=ev.target.value;store.set('dm_shelf',shelf)};
 }
 function picks(){
- const L=liked(),Dis=all.filter(o=>placed(o)&&rate[o.k]===-1);
- if(!L.length){$('picks').innerHTML='<p>Open a whisky you enjoy and press Like. Suggestions appear here.</p>';return}
- const c=shown().filter(o=>placed(o)&&!rate[o.k]&&price[o.k]).map(o=>{const n=L.reduce((a,b)=>dist(o,b)<dist(o,a)?b:a);return{o,n,v:match(o,n)-(Dis.some(d=>dist(o,d)<12)?20:0)}}).sort((a,b)=>b.v-a.v||cost(a.o)-cost(b.o)).slice(0,18);
- $('picks').innerHTML=`<p class="mute">Based on ${L.length} bottles you like.</p>`+(wrap(c.map(x=>item(x.o,rand(cost(x.o)),`${x.v}% match with ${esc(x.n.name)}`)).join(''))||'<p>Nothing fits these filters.</p>');
+ const L=anchors(),Dis=all.filter(o=>placed(o)&&rate[o.k]===-1);
+ const row=(title,f,empty)=>{const l=all.filter(f);return `<h3>${title} (${l.length})</h3>`+(wrap(l.map(o=>item(o,null,stars(o.k)?'★'.repeat(stars(o.k))+(shelf[o.k]?.note?', '+esc(shelf[o.k].note.slice(0,40)):''):'')).join(''))||`<p class="mute">${empty}</p>`)};
+ const c=shown().filter(o=>placed(o)&&!rate[o.k]&&price[o.k]).map(o=>{const n=L.reduce((a,b)=>dist(o,b)<dist(o,a)?b:a,L[0]||o);return{o,n,v:match(o,n)-(Dis.some(d=>dist(o,d)<12)?20:0)}}).sort((a,b)=>b.v-a.v||cost(a.o)-cost(b.o)).slice(0,9);
+ $('picks').innerHTML=profile()+(L.length?'<h3>Suggested for you</h3>'+(wrap(c.map(x=>item(x.o,rand(cost(x.o)),`${x.v}% match with ${esc(x.n.name||'your quiz taste')}`)).join(''))||'<p>Nothing fits these filters.</p>'):'')
+ +row('Want to try',o=>shelf[o.k]?.want,'Open a whisky and press Want to try.')+row('On my shelf',o=>shelf[o.k]?.have,'Open a whisky and press On my shelf.')+row('Rated by me',o=>stars(o.k),'Give a whisky stars to see it here.');
 }
+/* home */
+const TOP=[['Under R600','Good bottles, friendly price',{price:['Under R600']}],['Proudly South African','Local distilleries',{region:['South African']}],['Gentle and easy','No smoke, good to start with',{smoke:['Gentle'],body:['Light','Medium']}],['For smoke lovers','Braai smoke in a glass',{smoke:['Smoky']}],['Sweet and fruity','Toffee, honey, orchard fruit',{taste:['Sweet','Fruity']}],['Special occasion','R1,200 to R2,500',{price:['R1,200 to R2,500']}]];
+const inTop=f=>all.filter(o=>FG.every(([k,,,get])=>!f[k]||[].concat(get(o)).some(v=>f[k].includes(v))));
+function home(){
+ const day=all.filter(o=>price[o.k]&&notes(o)&&cost(o)<1500),d=day[Math.floor(Date.now()/864e5)%day.length],seen=store.get('dm_seen',[]).map(k=>all.find(o=>o.k===k)).filter(Boolean);
+ $('home').innerHTML=`<div class="hero"><h2>Find your next favourite whisky</h2><p>${all.length} bottles, ${all.filter(o=>price[o.k]).length} with South African prices.</p><div class="row"><button data-quiz>${quiz?'Redo the taste quiz':'Take the taste quiz'}</button><button data-view="Map">See the map</button></div></div>
+ ${quiz?profile():''}
+ ${d?`<h3>Whisky of the day</h3>${wrap(item(d,null,esc(notes(d)[4])))}`:''}
+ <h3>Top lists</h3><div class="tiles">${TOP.map(([t,s,f],i)=>`<button data-top="${i}"><b>${t}</b><small>${s}</small><em>${inTop(f).length} bottles</em></button>`).join('')}</div>
+ <h3>Browse by region</h3><div class="tiles small">${REG.map(([t,c])=>`<button data-reg="${t}" style="--c:${c}"><u></u><b>${t}</b><em>${all.filter(o=>region(o)===t).length} bottles</em></button>`).join('')}</div>
+ ${seen.length?'<h3>You looked at</h3>'+wrap(seen.map(o=>item(o)).join('')):''}`;
+}
+/* taste quiz */
+const QS=[['How well do you know whisky?',['I am new to it','I have favourites','I know it well']],
+ ['Which chocolate would you pick?',['Dark chocolate','Milk chocolate','Rather fruit or citrus']],
+ ['Smoke from a braai. In your glass?',['Yes, lots','A little','No thanks']],
+ ['Toffee, vanilla, dried fruit?',['Love it','Some is nice','I like it dry']],
+ ['How do you usually drink it?',['Neat or with water','Over ice','With a mixer']],
+ ['What do you spend on a bottle?',['Under R600','R600 to R1,200','R1,200 to R2,500','No limit']],
+ ['What would you like to explore?',['South African','Scotch','Irish','American','Surprise me']]];
+let ans=[];
+function score(a){let r=[75,52,28][a[1]]+[10,0,-10][a[3]]+[5,0,-8][a[4]],s=[80,45,10][a[2]];if(a[0]===0){s=Math.min(s,45);r=Math.min(r,65)}return{r,s,budget:a[5],go:QS[6][1][a[6]]}}
+const taste=q=>q.s>60?['Smoke lover','You enjoy bold, smoky pours.']:q.r>65?['Rich and sweet','Dried fruit, toffee and sherry casks suit you.']:q.r<45?['Light and fresh','Crisp, fruity and easy whiskies suit you.']:['Smooth all rounder','Balanced, mellow whiskies suit you.'];
+function quizPicks(n){const max=[600,1200,2500,1e9][quiz.budget],min=[0,0,600,0][quiz.budget];
+ const sc=o=>dist(o,quiz)-((quiz.go==='Scotch'?['Speyside','Highlands and Lowlands','Islay and Islands'].includes(region(o)):region(o)===quiz.go)?12:0);
+ return all.filter(o=>placed(o)&&price[o.k]&&cost(o)<max&&cost(o)>=min&&rate[o.k]!==-1).sort((a,b)=>sc(a)-sc(b)).slice(0,n)}
+const anchors=()=>[...liked(),...(quiz?[{r:quiz.r,s:quiz.s}]:[])];
+function profile(){if(!quiz)return `<div class="price"><b>Tell us your taste</b><p>Seven quick questions, no whisky knowledge needed.</p><button data-quiz>Take the taste quiz</button></div>`;
+ const[t,d]=taste(quiz);return `<div class="price"><div class="mute">Your taste</div><strong>${t}</strong><div>${d}</div></div><h3>Your quiz matches</h3>`+wrap(quizPicks(4).map(o=>item(o)).join(''))}
+function quizView(){const i=ans.length,[t,opts]=QS[i];
+ $('qbody').innerHTML=`<div class="row bar"><button data-qback>${i?'Back':'Close'}</button><span class="mute">Question ${i+1} of ${QS.length}</span></div><h2>${t}</h2><div class="answers">${opts.map((o,n)=>`<button data-a="${n}">${o}</button>`).join('')}</div>`}
+const quizOpen=on=>{$('quiz').classList.toggle('open',on);if(on){ans=[];quizView();$('quiz').scrollTop=0}};
+function answer(n){ans.push(n);if(ans.length<QS.length)return quizView();quiz=score(ans);store.set('dm_quiz',quiz);quizOpen(false);view='Home';render();$('main').scrollTop=0}
 function filters(){
  $('fbody').innerHTML=`<div class="row bar"><h2>Filters</h2><button data-fclose >Close</button></div>`+FG.map(([k,t,opts])=>`<h3>${t}</h3><div class="row">${opts().map(v=>`<button data-f="${k}" data-v="${esc(v)}" aria-pressed="${F[k].has(v)}">${esc(v)}</button>`).join('')}</div>`).join('')+`<div class="foot"><button data-clear>Clear all</button><button class="go" data-fclose>Show ${shown().length} bottles</button></div>`;
 }
@@ -638,16 +686,15 @@ cv.onpointerup=e=>{const[x,y]=at(e);pts.delete(e.pointerId);if(moved<8&&!pts.siz
 cv.onpointercancel=e=>pts.delete(e.pointerId);
 cv.addEventListener('wheel',e=>{e.preventDefault();zoomAt(e.deltaY<0?1.2:1/1.2,...at(e))},{passive:false});
 $('zi').onclick=()=>zoomAt(1.6);$('zo').onclick=()=>zoomAt(1/1.6);$('zr').onclick=()=>{z=1;ox=oy=0;shut();draw()};
-$('taste').onclick=()=>{const L=liked();if(!L.length)return;const r=L.reduce((t,o)=>t+o.r,0)/L.length,s=L.reduce((t,o)=>t+o.s,0)/L.length;z=1;ox=oy=0;const[x,y]=pos({r,s});z=2.6;ox=W/2-x*z;oy=H/2-y*z;clamp();shut();draw()};
+$('taste').onclick=()=>{const L=anchors();if(!L.length)return quizOpen(true);const r=L.reduce((t,o)=>t+o.r,0)/L.length,s=L.reduce((t,o)=>t+o.s,0)/L.length;z=1;ox=oy=0;const[x,y]=pos({r,s});z=2.6;ox=W/2-x*z;oy=H/2-y*z;clamp();shut();draw()};
 /* views */
-const V=[['List','Directory','list-magnifying-glass'],['Map','Map','map-trifold'],['Picks','For you','star'],['Guide','Guide','book-open'],['Add','Add','plus-circle']];
+const V=[['Home','Home','house'],['List','Browse','list-magnifying-glass'],['Map','Map','map-trifold'],['Picks','My shelf','star'],['Guide','Guide','book-open']];
 function render(){
  $('tabs').innerHTML=V.map(([v,t,ic])=>`<button data-view="${v}" aria-pressed="${view===v}"><i class="ph ph-${ic}"></i>${t}</button>`).join('');
- V.forEach(([v])=>$('v'+v).hidden=view!==v);$('tools').hidden=view==='Guide'||view==='Add';$('main').className=view==='Map'?'map':'';
+ V.forEach(([v])=>$('v'+v).hidden=view!==v);$('tools').hidden=view==='Guide'||view==='Picks';$('main').className=view==='Map'?'map':'';
  $('count').textContent=`${all.length} whiskies`;
  $('fbtn').innerHTML=`<i class="ph ph-sliders-horizontal"></i>Filters${nf()?`<b>${nf()}</b>`:''}`;
- $('hello').hidden=!store.get('dm_hello',true);
- list();picks();detail();legend();peek();draw();
+ home();list();picks();detail();legend();peek();draw();
 }
 $('sort').innerHTML=Object.entries(SORTS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
 $('guide').innerHTML=GUIDE.map(([t,b],i)=>`<details${i?'':' open'}><summary>${t}</summary><div>${b}</div></details>`).join('');
@@ -655,18 +702,23 @@ const fpanel=open=>{$('filters').classList.toggle('open',open);if(open)filters()
 $('fbtn').onclick=()=>fpanel(true);
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.view){view=d.view;shut();render();$('main').scrollTop=0}
- else if(d.k){sel=d.k;detail();$('sheet').scrollTop=0}
- else if('close'in d){sel=null;detail();draw()}
- else if('hide'in d){store.set('dm_hello',false);$('hello').hidden=true}
+ else if(d.k){sel=d.k;store.set('dm_seen',[sel,...store.get('dm_seen',[]).filter(x=>x!==sel)].slice(0,4));detail();$('sheet').scrollTop=0}
+ else if('close'in d){sel=null;render()}
+ else if('quiz'in d){quizOpen(true)}
+ else if(d.a){answer(+d.a)}
+ else if('qback'in d){if(ans.length){ans.pop();quizView()}else quizOpen(false)}
+ else if(d.top||d.reg){Object.values(F).forEach(s=>s.clear());$('q').value='';const f=d.reg?{region:[d.reg]}:TOP[+d.top][2];for(const k in f)f[k].forEach(v=>F[k].add(v));view='List';shut();render();$('main').scrollTop=0}
+ else if(d.star){const v=+d.star,m=shelf[sel]??={};if(stars(sel)===v){delete m.stars;delete rate[sel]}else{m.stars=v;if(v>=4)rate[sel]=1;else if(v<=2)rate[sel]=-1;else delete rate[sel]}save();const t=$('sheet').scrollTop;detail();$('sheet').scrollTop=t}
+ else if(d.mark){const m=shelf[sel]??={};m[d.mark]=!m[d.mark];save();const t=$('sheet').scrollTop;detail();$('sheet').scrollTop=t}
  else if('pclose'in d){shut();draw()}
  else if('fclose'in d){fpanel(false)}
  else if('clear'in d){Object.values(F).forEach(s=>s.clear());render();filters()}
  else if(d.f){const s=F[d.f],t=$('filters').scrollTop;s.has(d.v)?s.delete(d.v):s.add(d.v);shut();render();filters();$('filters').scrollTop=t}
  else if(d.leg){off.has(d.leg)?off.delete(d.leg):off.add(d.leg);shut();legend();draw()}
- else if(d.rate){const v=+d.rate;if(rate[sel]===v)delete rate[sel];else rate[sel]=v;store.set('dm_rate',rate);render()}});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sel){sel=null;detail()}else fpanel(false)});
+});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sel){sel=null;render()}else{fpanel(false);quizOpen(false)}});
 $('sort').onchange=list;
-$('q').oninput=()=>{shut();list();picks();draw()};
+$('q').oninput=()=>{shut();if(view==='Home'){view='List';render()}list();picks();draw()};
 $('by').onchange=()=>{off.clear();legend();draw()};
 $('src').onchange=()=>{shut();build()};
 addEventListener('resize',()=>{clamp();draw()});

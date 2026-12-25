@@ -5,7 +5,7 @@ import { linkError, supabase } from '../lib/supabase';
 import { useApp } from '../state/AppState';
 
 const MIN_PASSWORD = 8;
-const returnTo = () => `${window.location.origin}/account`;
+const returnTo = () => `${window.location.origin}${import.meta.env.BASE_URL}account`;
 
 /** Turns Supabase's error codes into something a person can act on. */
 function explain(error: { code?: string; message: string; status?: number }) {

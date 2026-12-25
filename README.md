@@ -27,6 +27,16 @@ Row level security means each member can only read and change their own rows.
 
 ## Put it online
 
+### GitHub Pages
+
+1. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+2. Merge to `main`. `.github/workflows/pages.yml` tests, builds and publishes the site after every change to `main`.
+3. The address is `https://<your GitHub name>.github.io/<repository>/`.
+
+For accounts, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under **Settings > Secrets and variables > Actions > Variables**, then run the workflow again. In Supabase, include the repository part in both addresses: `https://<your GitHub name>.github.io/<repository>/account`.
+
+### Other hosts
+
 Any static host works. Build command `npm run build`, output folder `dist`. Every address must fall back to `index.html`: `vercel.json` and `public/_redirects` do this for Vercel and Netlify.
 
 On a phone, open the site and choose Add to Home Screen. It works offline after the first visit.

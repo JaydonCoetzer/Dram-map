@@ -1,6 +1,6 @@
 {
- "name": "Dram map",
- "short_name": "Dram map",
+ "name": "Whisky Kompas",
+ "short_name": "Whisky Kompas",
  "description": "Whisky directory and flavour map with South African prices",
  "start_url": "./",
  "scope": "./",

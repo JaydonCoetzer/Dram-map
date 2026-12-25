@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Dram map</title>
+<title>Whisky Kompas</title>
 <meta name="claude:search" content="A whisky directory with South African prices, shops, tasting notes, distillery history, match percentages between bottles, a flavour map and a beginner guide. Like or dislike bottles to get suggestions, or import a CSV to add more.">
 <meta name="theme-color" content="#141b2d"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -72,13 +72,16 @@ textarea,.full{width:100%}
 @media(max-width:420px){nav button{font-size:.76rem;min-width:0}}
 @media(max-height:700px){.hint{display:none}header{padding-top:6px;padding-bottom:6px}#tools{padding-top:6px;padding-bottom:6px}.legend button{min-height:42px}}
 @media(max-width:380px){#tools i{display:none}.search input{padding-left:12px}#tools .search+button{padding:8px 10px}}
+.logo{width:42px;height:42px;border:0;border-radius:0}.brand{min-width:0}.brand h1{white-space:nowrap}.brand p{margin:0;font-size:.76rem;color:#eca24a;white-space:nowrap}
+#hello{background:var(--bar);color:var(--barink);border-radius:16px;padding:16px;margin-bottom:12px}#hello h2{font-size:1.35rem}#hello p{margin:6px 0 12px}#hello button{background:transparent;color:var(--barink);border-color:#8a90a0}#hello button:first-child{background:#eca24a;border-color:#eca24a;color:#141b2d;font-weight:600}
+@media(max-width:420px){header h1{font-size:1.1rem}header{gap:8px;padding-left:12px;padding-right:12px}#size{padding:6px 9px;font-size:.76rem}}
 </style>
 </head><body>
 <div id="app">
-<header><span class="logo" aria-hidden="true">D</span><h1>Dram map</h1><span id="count"></span><button id="size" aria-pressed="false">Bigger text</button></header>
+<header><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="#eca24a" stroke-width="3"/><path d="M33 15 27.5 27.5 20.5 20.5Z" fill="#eca24a"/><path d="M15 33 20.5 20.5 27.5 27.5Z" fill="#f6f1e8"/></svg><div class="brand"><h1>Whisky Kompas</h1><p>Find your next bottle</p></div><span id="count"></span><button id="size" aria-pressed="false">Bigger text</button></header>
 <div id="tools"><div class="search"><i class="ph ph-magnifying-glass"></i><input id="q" type="search" placeholder="Search a whisky" aria-label="Search a whisky"></div><button id="fbtn"></button></div>
 <main id="main">
-<section id="vList"><div class="head"><span class="mute" id="n"></span><select id="sort" aria-label="Sort by"></select></div><div id="list"></div></section>
+<section id="vList"><div id="hello" hidden><h2>What would you like to drink next?</h2><p>Tap <b>Like</b> on whiskies you enjoy, and we point you to similar ones with South African prices.</p><div class="row"><button data-view="Map">See the map</button><button data-view="Picks">Suggest for me</button><button data-hide>Hide this</button></div></div><div class="head"><span class="mute" id="n"></span><select id="sort" aria-label="Sort by"></select></div><div id="list"></div></section>
 <section id="vMap" hidden>
 <div class="mapbar"><select id="by" aria-label="Colour dots by"><option value="region">Colour by region</option><option value="price">Colour by price</option><option value="smoke">Colour by smoke level</option><option value="mine">Colour by my ratings</option></select><select id="src" aria-label="Which chart" hidden><option value="0">Both charts</option><option value="1">Chart 1</option><option value="2">Chart 2</option></select><button id="taste"><i class="ph ph-crosshair"></i>My taste</button></div>
 <div class="legend" id="legend"></div>
@@ -643,6 +646,7 @@ function render(){
  V.forEach(([v])=>$('v'+v).hidden=view!==v);$('tools').hidden=view==='Guide'||view==='Add';$('main').className=view==='Map'?'map':'';
  $('count').textContent=`${all.length} whiskies`;
  $('fbtn').innerHTML=`<i class="ph ph-sliders-horizontal"></i>Filters${nf()?`<b>${nf()}</b>`:''}`;
+ $('hello').hidden=!store.get('dm_hello',true);
  list();picks();detail();legend();peek();draw();
 }
 $('sort').innerHTML=Object.entries(SORTS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
@@ -653,6 +657,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.view){view=d.view;shut();render();$('main').scrollTop=0}
  else if(d.k){sel=d.k;detail();$('sheet').scrollTop=0}
  else if('close'in d){sel=null;detail();draw()}
+ else if('hide'in d){store.set('dm_hello',false);$('hello').hidden=true}
  else if('pclose'in d){shut();draw()}
  else if('fclose'in d){fpanel(false)}
  else if('clear'in d){Object.values(F).forEach(s=>s.clear());render();filters()}

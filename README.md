@@ -1,4 +1,4 @@
-# Dram map
+# Whisky Kompas
 
 Whisky directory and flavour map with South African prices.
 

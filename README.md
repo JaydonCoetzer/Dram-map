@@ -14,3 +14,7 @@ Directory with budget and style filters, flavour map, match %, suggestions from 
 - Prices are a December 2026 snapshot, mostly from buywhisky.co.za, plus some Makro, Checkers and Takealot listings.
 - Tasting notes and history are general brand notes, not independently checked.
 - Personal use.
+
+## Website
+
+Static site, no build step. Host the repository root on any static host (Vercel, Netlify, GitHub Pages). On a phone, open the link and choose Add to Home Screen. Works offline after the first visit.

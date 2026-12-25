@@ -1,0 +1,126 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/besley';
+@import '@fontsource-variable/libre-franklin';
+
+:root {
+  color-scheme: light;
+  --page: #ffffff;
+  --band: #f1f3f6;
+  --ink: #141b2d;
+  --mute: #4c566b;
+  --line: #c9d0dc;
+  --accent: #93460c;
+  --tint: #fbecdb;
+  --good: #1c6a40;
+  --bad: #a42a3b;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #121727;
+    --band: #1a2135;
+    --ink: #f3f0ea;
+    --mute: #b7bfce;
+    --line: #434d66;
+    --accent: #f0ab58;
+    --tint: #3a2c1e;
+    --good: #74d39c;
+    --bad: #ff9aa7;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-band: var(--band);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-tint: var(--tint);
+  --color-good: var(--good);
+  --color-bad: var(--bad);
+}
+@theme {
+  --color-navy: #141b2d;
+  --color-navy-deep: #0c111f;
+  --color-navy-line: #47516b;
+  --color-navy-mute: #c3cad8;
+  --color-bone: #f6f1e8;
+  --color-amber: #eca24a;
+  --color-copper: #a34d0d;
+  --color-copper-dark: #843c07;
+  --font-sans: 'Libre Franklin Variable', system-ui, sans-serif;
+  --font-display: 'Besley Variable', 'Clarendon', Georgia, serif;
+}
+
+@layer base {
+  /* Every size on the site is in rem, so these two lines scale all of it. */
+  html {
+    font-size: 112.5%;
+    scroll-padding-top: 6rem;
+  }
+  html.big {
+    font-size: 135%;
+  }
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-balance;
+  }
+  h1,
+  h2 {
+    letter-spacing: -0.015em;
+  }
+  button,
+  summary,
+  label,
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--color-amber);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 border-line bg-page px-5 py-2 text-center font-semibold text-ink transition-colors duration-150 hover:border-ink disabled:opacity-55;
+  }
+  .btn-main {
+    @apply border-copper bg-copper text-white hover:border-copper-dark hover:bg-copper-dark;
+  }
+  .btn-navy {
+    @apply border-navy-line bg-transparent text-bone hover:border-bone;
+  }
+  .btn-on {
+    @apply border-copper bg-tint text-ink hover:border-copper;
+  }
+  .field {
+    @apply min-h-12 w-full rounded-md border-2 border-line bg-page px-4 py-2 text-ink placeholder:text-mute hover:border-mute;
+  }
+  .link {
+    @apply font-semibold text-accent underline decoration-2 underline-offset-4 hover:decoration-4;
+  }
+  .rail {
+    @apply -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6;
+    scrollbar-color: var(--line) transparent;
+  }
+}

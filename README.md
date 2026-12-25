@@ -1,20 +1,69 @@
 # Whisky Kompas
 
-Whisky directory and flavour map with South African prices.
+Whisky guide and flavour map with South African prices. React, Tailwind and Supabase.
 
-## Run
-Open `index.html` in a browser. No build step. Fonts load from Google Fonts.
+344 whiskies, price and region filters, star ratings, notes, a want-to-try list, a taste quiz, match %, a flavour map, a beginner guide and CSV import. The whole site works without an account. Signing in keeps ratings on every device.
 
-## Features
-Directory with budget and style filters, flavour map, match %, suggestions from likes, beginner guide, CSV import.
+## Run it
+
+```
+npm install
+npm run dev
+```
+
+`npm test` runs the tests. `npm run build` type-checks and writes the site to `dist`.
+
+## Turn on accounts (Supabase)
+
+Until this is done the site runs in guest mode and hides the Sign in button.
+
+1. Create a project at supabase.com.
+2. Open **SQL Editor**, paste `supabase/migrations/20261225000000_ratings_and_profiles.sql` and run it.
+3. Open **Project Settings > API Keys**. Copy `.env.example` to `.env.local` and fill in the project URL and the publishable key. Set the same two variables on your host, then deploy again. Never use the secret key here.
+4. Open **Authentication > URL Configuration**. Set the Site URL to your web address, and add `https://your-address/account` and `http://localhost:5173/account` to the Redirect URLs.
+5. Open **Authentication > Emails** and connect your own email sender (SMTP). Supabase's built-in one is for testing and only sends a few messages an hour.
+
+Row level security means each member can only read and change their own rows.
+
+## Put it online
+
+### GitHub Pages
+
+1. In the repository, open **Settings > Pages** and set **Source** to **GitHub Actions**.
+2. Merge to `main`. `.github/workflows/pages.yml` tests, builds and publishes the site after every change to `main`.
+3. The address is `https://<your GitHub name>.github.io/<repository>/`.
+
+For accounts, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under **Settings > Secrets and variables > Actions > Variables**, then run the workflow again. In Supabase, include the repository part in both addresses: `https://<your GitHub name>.github.io/<repository>/account`.
+
+### Other hosts
+
+Any static host works. Build command `npm run build`, output folder `dist`. Every address must fall back to `index.html`: `vercel.json` and `public/_redirects` do this for Vercel and Netlify.
+
+On a phone, open the site and choose Add to Home Screen. It works offline after the first visit.
+
+## Where things are
+
+- `src/data/whiskies.json`: every whisky with its price, shop and map position. Edit prices here.
+- `src/data/distilleries.json`: tasting notes and history by brand.
+- `src/lib`: filters, matching, quiz and CSV rules.
+- `src/state`: ratings, saving and syncing.
+- `src/pages`, `src/components`: what you see.
+- `data/whiskies.csv`: reference export. A test checks that the site still matches it, so update both together.
+
+## Pictures
+
+Pictures are found by file name, so adding one needs no code:
+
+- `src/assets/bottles/<whisky key>.webp`: a photo of that exact bottle with the background removed. The key is the last part of the whisky's web address.
+- `src/assets/emblems/<start of the key>.webp`: a square crop of the brand's emblem, used on the map and on drawn bottles.
+
+Whiskies without a photo get a drawing, and brands without an emblem show initials on the map.
+
+The current pictures come from Open Food Facts contributors under CC BY-SA 3.0. `src/data/image-credits.json` lists the source barcode of each one, the Picture credits page shows them, and a test fails if a picture has no credit. Only add pictures you have permission to use: photos on Google Images and shop sites usually belong to someone. Brand names and emblems are trademarks of their owners and are used only to identify the whisky.
 
 ## Data and limits
-- `data/whiskies.csv` is an export for reference. The page holds its own copy of the data, so edit `index.html` to change it.
-- Map positions transcribed by eye from two third party flavour charts. Extra bottles are estimates.
+
+- Map positions were transcribed by eye from two third party flavour charts. Extra bottles are estimates.
 - Prices are a December 2026 snapshot, mostly from buywhisky.co.za, plus some Makro, Checkers and Takealot listings.
 - Tasting notes and history are general brand notes, not independently checked.
 - Personal use.
-
-## Website
-
-Static site, no build step. Host the repository root on any static host (Vercel, Netlify, GitHub Pages). On a phone, open the link and choose Add to Home Screen. Works offline after the first visit.

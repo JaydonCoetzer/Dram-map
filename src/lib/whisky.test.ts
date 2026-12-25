@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import csv from '../../data/whiskies.csv?raw';
+import credits from '../data/image-credits.json';
 import { mergeImports, parseWhiskyTable } from './csv';
 import { COLLECTIONS, fits, sortWhiskies } from './filters';
 import { quizPicks, scoreQuiz } from './quiz';
@@ -64,4 +65,15 @@ test('imports add new bottles and enrich known ones', () => {
   const known = all.find((w) => w.key === 'aberlour12')!;
   expect(known.imported!.cost).toBe('$$');
   expect(known.price!.rand).toBe(799);
+});
+
+test('every picture belongs to a whisky and has a credit', () => {
+  const names = (files: Record<string, unknown>) =>
+    Object.keys(files).map((p) => p.replace(/^.*\/|\.\w+$/g, '')).sort();
+  const bottles = names(import.meta.glob('../assets/bottles/*'));
+  const emblems = names(import.meta.glob('../assets/emblems/*'));
+  expect(bottles).toEqual(Object.keys(credits.bottles).sort());
+  expect(emblems).toEqual(Object.keys(credits.emblems).sort());
+  for (const b of bottles) expect(CATALOGUE.some((w) => w.key === b), b).toBe(true);
+  for (const e of emblems) expect(CATALOGUE.some((w) => w.key.startsWith(e)), e).toBe(true);
 });

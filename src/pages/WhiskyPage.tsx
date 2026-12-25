@@ -5,6 +5,7 @@ import { Bottle } from '../components/Bottle';
 import { RatingPanel } from '../components/Rating';
 import { Grid, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
+import { bottlePhoto } from '../lib/images';
 import { distance, distillery, howToServe, isPlaced, rand } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
@@ -72,6 +73,7 @@ export function WhiskyPage() {
       <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div className="grid place-items-center self-start rounded-lg bg-band py-8 md:sticky md:top-28">
           <Bottle whisky={w} className="h-72 w-auto md:h-[26rem]" />
+          {!bottlePhoto(w) && <p className="mt-4 text-sm text-mute">Drawing. We have no photo of this bottle yet.</p>}
         </div>
 
         <div className="min-w-0 space-y-9">

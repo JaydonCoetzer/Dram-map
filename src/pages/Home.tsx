@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
 import { Rail, SearchBox } from '../components/ui';
 import { COLLECTIONS, fits, type Filters } from '../lib/filters';
+import { bottlePhoto } from '../lib/images';
 import { quizPicks, tasteName } from '../lib/quiz';
 import {
   brand,
@@ -19,9 +20,9 @@ import { useApp } from '../state/AppState';
 
 const WEEK = 6048e5;
 
-/** Eight everyday bottles, evenly spread from the lightest to the richest, one per brand. */
+/** Eight everyday bottles we have photos of, evenly spread from the lightest to the richest, one per brand. */
 function shelfLine(all: Whisky[]) {
-  const pool = all.filter(isPlaced).filter((w) => w.price && w.price.rand < 1300 && distillery(w));
+  const pool = all.filter(isPlaced).filter((w) => w.price && w.price.rand < 2000 && bottlePhoto(w));
   const out: Placed[] = [];
   for (let i = 0; i < 8; i++) {
     const target = 14 + i * 10.5;
@@ -80,7 +81,7 @@ export function Home() {
 
   const line = useMemo(() => shelfLine(all), [all]);
   const pick = useMemo(() => {
-    const pool = all.filter((w) => w.price && w.price.rand < 1500 && distillery(w));
+    const pool = all.filter((w) => w.price && w.price.rand < 1500 && distillery(w) && bottlePhoto(w));
     return pool[Math.floor(Date.now() / WEEK) % pool.length];
   }, [all]);
   const collection = COLLECTIONS[tab];
@@ -94,6 +95,7 @@ export function Home() {
         .filter((w) => w.price)
         .sort(
           (a, b) =>
+            +!!bottlePhoto(b) - +!!bottlePhoto(a) ||
             +!!distillery(b) - +!!distillery(a) ||
             nearest(a, anchors) - nearest(b, anchors) ||
             a.price!.rand - b.price!.rand,
@@ -206,7 +208,7 @@ export function Home() {
         <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
           {REGIONS.map((r) => {
             const list = all.filter((w) => region(w) === r.name);
-            const face = list.find((w) => w.price) ?? list[0];
+            const face = list.find(bottlePhoto) ?? list.find((w) => w.price) ?? list[0];
             return (
               <li key={r.name}>
                 <button

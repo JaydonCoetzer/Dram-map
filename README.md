@@ -40,6 +40,17 @@ On a phone, open the site and choose Add to Home Screen. It works offline after 
 - `src/pages`, `src/components`: what you see.
 - `data/whiskies.csv`: reference export. A test checks that the site still matches it, so update both together.
 
+## Pictures
+
+Pictures are found by file name, so adding one needs no code:
+
+- `src/assets/bottles/<whisky key>.webp`: a photo of that exact bottle with the background removed. The key is the last part of the whisky's web address.
+- `src/assets/emblems/<start of the key>.webp`: a square crop of the brand's emblem, used on the map and on drawn bottles.
+
+Whiskies without a photo get a drawing, and brands without an emblem show initials on the map.
+
+The current pictures come from Open Food Facts contributors under CC BY-SA 3.0. `src/data/image-credits.json` lists the source barcode of each one, the Picture credits page shows them, and a test fails if a picture has no credit. Only add pictures you have permission to use: photos on Google Images and shop sites usually belong to someone. Brand names and emblems are trademarks of their owners and are used only to identify the whisky.
+
 ## Data and limits
 
 - Map positions were transcribed by eye from two third party flavour charts. Extra bottles are estimates.

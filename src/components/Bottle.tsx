@@ -1,3 +1,4 @@
+import { bottlePhoto, brandEmblem } from '../lib/images';
 import { age, brand, distillery, region, REGIONS, type Whisky } from '../lib/whisky';
 
 const SHAPES = [
@@ -25,6 +26,12 @@ export function BottleDefs() {
             <path d={d} />
           </clipPath>
         ))}
+        <clipPath id="bottle-emblem-small">
+          <circle cx="30" cy="104" r="13.2" />
+        </clipPath>
+        <clipPath id="bottle-emblem-large">
+          <circle cx="30" cy="111" r="17.2" />
+        </clipPath>
         <linearGradient id="bottle-round">
           <stop offset="0" stopColor="#1a0d04" stopOpacity=".5" />
           <stop offset=".16" stopColor="#fff" stopOpacity=".38" />
@@ -48,8 +55,16 @@ export function BottleDefs() {
   );
 }
 
-/** Drawn bottle: shape by brand, darker whisky when richer, cap in the region's colour. */
+/** The real bottle where we have a photo of it, otherwise a drawing. */
 export function Bottle({ whisky, className = '' }: { whisky: Whisky; className?: string }) {
+  const photo = bottlePhoto(whisky);
+  if (!photo) return <DrawnBottle whisky={whisky} className={className} />;
+  return <img src={photo} alt="" loading="lazy" className={`max-w-full object-contain object-bottom ${className}`} />;
+}
+
+/** Drawn bottle, with the brand's own emblem on the label where we have it. Shape by brand, darker whisky when richer, cap in the region's colour. */
+function DrawnBottle({ whisky, className }: { whisky: Whisky; className: string }) {
+  const emblem = brandEmblem(whisky);
   const name = brand(whisky.name);
   const h = hash(name);
   const shape = h % SHAPES.length;
@@ -87,7 +102,16 @@ export function Bottle({ whisky, className = '' }: { whisky: Whisky; className?:
         <rect x={x} y="89" width={w} height="1" fill={label.rule} />
         <rect x={x} y="132" width={w} height="1" fill={label.rule} />
       </g>
-      {words[1] ? (
+      {emblem ? (
+        <image
+          href={emblem}
+          x={years ? 16.5 : 12.5}
+          y={years ? 90.5 : 93.5}
+          width={years ? 27 : 35}
+          height={years ? 27 : 35}
+          clipPath={`url(#bottle-emblem-${years ? 'small' : 'large'})`}
+        />
+      ) : words[1] ? (
         <>
           {text(words[0], years ? 100 : 108, 8.5)}
           {text(words[1], years ? 109.5 : 119, 8.5)}
@@ -95,7 +119,7 @@ export function Bottle({ whisky, className = '' }: { whisky: Whisky; className?:
       ) : (
         text(words[0], years ? 105 : 113.5, 9)
       )}
-      {years != null && text(String(years), 127, 15)}
+      {years != null && (emblem ? text(String(years), 129.5, 12) : text(String(years), 127, 15))}
       <rect x={x} y="86" width={w} height="50" fill="url(#bottle-label)" />
       <rect x="21.5" y="3" width="17" height="24" rx="2" fill={cap} />
       <rect x="21.5" y="3" width="17" height="24" rx="2" fill="url(#bottle-round)" />

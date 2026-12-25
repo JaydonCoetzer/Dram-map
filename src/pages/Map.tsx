@@ -5,6 +5,7 @@ import { Bottle } from '../components/Bottle';
 import { FilterDialog } from '../components/Filters';
 import { SearchBox } from '../components/ui';
 import { countFilters, RATING_GROUPS, ratingGroup, type Shelf } from '../lib/filters';
+import { brandEmblem } from '../lib/images';
 import {
   badge,
   isPlaced,
@@ -38,6 +39,22 @@ const SHORT: Record<string, string> = {
   'Blends and other': 'Blends, other',
 };
 
+/** Emblems are fetched once and shared by every visit to the map. */
+const emblemImages = new Map<string, HTMLImageElement>();
+function emblemImage(w: Whisky, onLoad: () => void) {
+  const url = brandEmblem(w);
+  if (!url) return null;
+  let img = emblemImages.get(url);
+  if (!img) {
+    img = new Image();
+    img.src = url;
+    emblemImages.set(url, img);
+  }
+  if (img.complete) return img.naturalWidth ? img : null;
+  img.addEventListener('load', onLoad, { once: true });
+  return null;
+}
+
 const PAD = 34;
 const MAX_ZOOM = 14;
 type View = { z: number; x: number; y: number };
@@ -50,7 +67,8 @@ const toScreen = (p: Point, v: View, s: Size): [number, number] => [
 const clamp = (v: View, s: Size): View => ({
   z: v.z,
   x: Math.min(0, Math.max(s.w - s.w * v.z, v.x)),
-  y: Math.min(0, Math.max(s.h - s.h * v.z, v.y)),
+  // Zoomed in, the bottom edge may rise, so bottles there can clear the details panel.
+  y: Math.min(0, Math.max(s.h - s.h * v.z - (v.z > 1.5 ? s.h * 0.6 : 0), v.y)),
 });
 const zoomAt = (v: View, s: Size, factor: number, x = s.w / 2, y = s.h / 2): View => {
   const z = Math.min(MAX_ZOOM, Math.max(1, v.z * factor));
@@ -75,6 +93,7 @@ export function MapPage() {
   const [view, setView] = useState<View>({ z: 1, x: 0, y: 0 });
   const [darkMode, setDarkMode] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches);
   const [fontsReady, setFontsReady] = useState(false);
+  const [emblemsLoaded, setEmblemsLoaded] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
 
@@ -143,7 +162,11 @@ export function MapPage() {
     g.lineTo(size.w, my);
     g.stroke();
 
-    const R = rem * 0.86;
+    let current = true;
+    const redraw = () => current && setEmblemsLoaded((n) => n + 1);
+    // Emblems grow as you zoom in, so there is more to see.
+    const R = rem * Math.min(1.6, 1 + view.z * 0.12);
+    g.imageSmoothingQuality = 'high';
     const placed: { w: Placed; x: number; y: number; more: number }[] = [];
     for (const w of drawn) {
       const [x, y] = toScreen(w, view, size);
@@ -178,19 +201,29 @@ export function MapPage() {
         g.strokeStyle = ink;
         g.stroke();
       }
-      g.fillStyle = '#141b2d';
-      g.font = `700 ${r * (text.length > 2 ? 0.78 : 0.95)}px ${sans}`;
-      g.fillText(text, x, y + 1);
+      const emblem = emblemImage(w, redraw);
+      if (emblem) {
+        g.save();
+        g.beginPath();
+        g.arc(x, y, r - 2.5, 0, 7);
+        g.clip();
+        g.drawImage(emblem, x - r + 2, y - r + 2, 2 * r - 4, 2 * r - 4);
+        g.restore();
+      } else {
+        g.fillStyle = '#141b2d';
+        g.font = `700 ${r * (text.length > 2 ? 0.7 : 0.9)}px ${sans}`;
+        g.fillText(text, x, y + 1);
+      }
       if (more) {
         g.beginPath();
-        g.arc(x + r * 0.85, y - r * 0.85, r * 0.62, 0, 7);
+        g.arc(x + r * 0.85, y - r * 0.85, rem * 0.5, 0, 7);
         g.fillStyle = '#141b2d';
         g.fill();
         g.lineWidth = 1.5;
         g.strokeStyle = '#fdfbf7';
         g.stroke();
         g.fillStyle = '#fdfbf7';
-        g.font = `700 ${r * 0.66}px ${sans}`;
+        g.font = `700 ${rem * 0.55}px ${sans}`;
         g.fillText('+' + Math.min(more, 99), x + r * 0.85, y - r * 0.82);
       }
     }
@@ -218,7 +251,7 @@ export function MapPage() {
     }
 
     // The corner names describe the whole map, so they go once zoomed into part of it.
-    if (view.z > 1.5) return;
+    if (view.z <= 1.5) {
     g.font = `700 ${rem * 0.85}px ${sans}`;
     const edge = rem * 0.9;
     g.textAlign = 'left';
@@ -228,7 +261,11 @@ export function MapPage() {
     // The zoom buttons sit in the top right corner.
     outlined('Smoky and rich', size.w - 5 * rem, edge, mute, 5);
     outlined('Gentle and rich', size.w - 10, size.h - edge, mute, 5);
-  }, [drawn, near, view, size, by, groups, get, shelf, liked, bigText, darkMode, fontsReady]);
+    }
+    return () => {
+      current = false;
+    };
+  }, [emblemsLoaded, drawn, near, view, size, by, groups, get, shelf, liked, bigText, darkMode, fontsReady]);
 
   /* ---------- fingers, mouse and wheel ---------- */
   const pointers = useRef(new Map<number, [number, number]>());

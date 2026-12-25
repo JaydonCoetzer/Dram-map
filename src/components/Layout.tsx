@@ -97,8 +97,16 @@ export function Layout() {
             </div>
             <div className="max-w-prose space-y-3">
               <p>
-                Bottle pictures are illustrations. Prices were checked in December 2026, so confirm with the shop before
-                buying.
+                Prices were checked in December 2026, so confirm with the shop before buying. Bottles we have no photo of
+                are drawn.
+              </p>
+              <p>
+                <Link
+                  to="/credits"
+                  className="inline-block py-2 font-semibold text-bone underline underline-offset-4 hover:decoration-2"
+                >
+                  Picture credits
+                </Link>
               </p>
               <p>Not for sale to persons under 18. Enjoy responsibly.</p>
             </div>

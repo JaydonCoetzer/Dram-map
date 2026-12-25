@@ -15,9 +15,10 @@ const NAV: { to: string; text: string; icon: Icon }[] = [
 
 export function Layout() {
   const { bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver } = useApp();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const onMap = pathname === '/map';
+  const fullMap = onMap && new URLSearchParams(search).has('full');
 
   // A "reset my password" link signs the visitor in, then they still need to choose a new one.
   useEffect(() => {
@@ -33,10 +34,11 @@ export function Layout() {
       >
         Skip to content
       </a>
+      {!fullMap && (
       <header className="on-navy sticky top-0 z-20 bg-navy pt-[env(safe-area-inset-top)] text-bone">
         <div className="wrap flex min-h-18 items-center gap-3 py-2">
           <Link to="/" className="mr-auto flex min-h-12 min-w-0 items-center gap-3">
-            <Logo className="h-10 w-10 flex-none" />
+            <Logo className="h-10 w-10 flex-none max-[359px]:hidden" />
             <span className="font-display text-lg leading-tight font-semibold sm:text-xl">Whisky Kompas</span>
           </Link>
           <nav aria-label="Main" className="hidden lg:flex">
@@ -66,6 +68,7 @@ export function Layout() {
           )}
         </div>
       </header>
+      )}
 
       {carriedOver > 0 && (
         <div role="status" className="bg-tint">
@@ -114,6 +117,7 @@ export function Layout() {
         </footer>
       )}
 
+      {!fullMap && (
       <nav
         aria-label="Main"
         className="sticky bottom-0 z-20 grid grid-cols-5 border-t border-line bg-page pb-[env(safe-area-inset-bottom)] lg:hidden"
@@ -130,6 +134,7 @@ export function Layout() {
           </NavLink>
         ))}
       </nav>
+      )}
       <ScrollRestoration />
     </div>
   );

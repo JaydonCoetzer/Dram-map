@@ -1,6 +1,6 @@
-import { Crosshair, SlidersHorizontal } from '@phosphor-icons/react';
+import { ArrowsIn, ArrowsOut, Crosshair, SlidersHorizontal } from '@phosphor-icons/react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
 import { FilterDialog } from '../components/Filters';
 import { SearchBox } from '../components/ui';
@@ -83,7 +83,10 @@ const centreOn = (p: Point, z: number, s: Size, down = 0.5): View => {
 export function MapPage() {
   const { shown, byKey, shelf, anchors, query, setQuery, filters, startSearch, liked, bigText } = useApp();
   const navigate = useNavigate();
-  const [params] = useSearchParams();
+  const { state } = useLocation();
+  const [params, setParams] = useSearchParams();
+  // Kept in the address, so the phone's Back button leaves full screen instead of the map.
+  const full = params.has('full');
   const focus = byKey.get(params.get('bottle') ?? '');
   const [by, setBy] = useState<ColourBy>('region');
   const [hidden, setHidden] = useState<Set<string>>(new Set());
@@ -126,14 +129,40 @@ export function MapPage() {
     };
   }, []);
 
+  const enterFull = () => {
+    setParams((p) => (p.set('full', '1'), p), { state: { entered: true } });
+    // Also hides the browser's own bars where that is allowed. iPhones do not, and the map still fills the page.
+    document.documentElement.requestFullscreen?.().catch(() => {});
+  };
+  const leaveFull = () => {
+    if (state?.entered) navigate(-1);
+    else setParams((p) => (p.delete('full'), p), { replace: true });
+  };
+  useEffect(() => {
+    if (!full) return;
+    const onChange = () => !document.fullscreenElement && leaveFull();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !document.fullscreenElement && leaveFull();
+    document.addEventListener('fullscreenchange', onChange);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('fullscreenchange', onChange);
+      document.removeEventListener('keydown', onKey);
+      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+    };
+  }, [full]);
+
   const centred = useRef(false);
+  const lastSize = useRef<Size | null>(null);
   useEffect(() => {
     if (!size.w) return;
+    const was = lastSize.current ?? size;
+    lastSize.current = size;
     if (focus && isPlaced(focus) && !centred.current) {
       centred.current = true;
       // High enough to clear the panel with its details.
       setView(centreOn(focus, 3.2, size, 0.28));
-    } else setView((v) => clamp(v, size));
+      // Keep the same part of the map in view when its size changes.
+    } else setView((v) => clamp({ z: v.z, x: (v.x * size.w) / was.w, y: (v.y * size.h) / was.h }, size));
   }, [size, focus]);
 
   /* ---------- drawing ---------- */
@@ -333,8 +362,15 @@ export function MapPage() {
   const zoomButton = 'btn h-13 w-13 p-0 text-xl';
 
   return (
-    <div className="wrap flex min-h-0 flex-1 flex-col gap-2.5 py-3">
+    <div
+      className={
+        full
+          ? 'flex min-h-0 flex-1 flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]'
+          : 'wrap flex min-h-0 flex-1 flex-col gap-2.5 py-3'
+      }
+    >
       <h1 className="sr-only">Flavour map</h1>
+      {!full && (
       <div className="grid gap-2 md:grid-cols-[1fr_auto]">
         <div className="flex gap-2">
           <SearchBox
@@ -373,7 +409,9 @@ export function MapPage() {
           </button>
         </div>
       </div>
+      )}
 
+      {!full && (
       <div className="-mx-4 flex flex-none gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Show or hide groups">
         {groups.map((c) => {
           const on = !hidden.has(c.name);
@@ -402,8 +440,12 @@ export function MapPage() {
           );
         })}
       </div>
+      )}
 
-      <div ref={box} className="relative min-h-56 flex-1 overflow-hidden rounded-lg border-2 border-line bg-page">
+      <div
+        ref={box}
+        className={`relative min-h-56 flex-1 overflow-hidden bg-page ${full ? '' : 'rounded-lg border-2 border-line'}`}
+      >
         <canvas
           ref={canvas}
           role="img"
@@ -419,6 +461,15 @@ export function MapPage() {
           onPointerCancel={(e) => pointers.current.delete(e.pointerId)}
         />
         <div className="absolute top-2 right-2 flex flex-col gap-2">
+          <button
+            className="btn h-13 w-13 flex-col gap-0 p-0 text-sm leading-none"
+            aria-label={full ? 'Exit full screen' : 'Full screen'}
+            title={full ? 'Exit full screen' : 'Full screen'}
+            onClick={full ? leaveFull : enterFull}
+          >
+            {full ? <ArrowsIn size="1.4em" aria-hidden /> : <ArrowsOut size="1.4em" aria-hidden />}
+            {full ? 'Exit' : 'Full'}
+          </button>
           <button className={zoomButton} aria-label="Zoom in" onClick={() => setView((v) => zoomAt(v, size, 1.6))}>
             +
           </button>
@@ -480,9 +531,11 @@ export function MapPage() {
           </section>
         )}
       </div>
+      {!full && (
       <p className="flex-none text-center text-sm text-mute [@media(max-height:700px)]:hidden">
         Tap a badge to see the bottles. Zoom in to separate them. Dashed ring: position is estimated.
       </p>
+      )}
       <FilterDialog
         open={open}
         onClose={() => {

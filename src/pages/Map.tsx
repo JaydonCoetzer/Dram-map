@@ -1,14 +1,16 @@
-import { ArrowsIn, ArrowsOut, Crosshair, SlidersHorizontal } from '@phosphor-icons/react';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowsIn, ArrowsOut, Crosshair, SlidersHorizontal, X } from '@phosphor-icons/react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
 import { FilterDialog } from '../components/Filters';
-import { SearchBox } from '../components/ui';
-import { countFilters, RATING_GROUPS, ratingGroup, type Shelf } from '../lib/filters';
+import { MapSearch } from '../components/MapSearch';
+import { countFilters, fits, matchesSearch, RATING_GROUPS, ratingGroup, type Shelf } from '../lib/filters';
 import { brandEmblem } from '../lib/images';
 import {
   badge,
+  distance,
   isPlaced,
+  matchPercent,
   PRICE_BANDS,
   priceBand,
   rand,
@@ -56,44 +58,99 @@ function emblemImage(w: Whisky, onLoad: () => void) {
 }
 
 const PAD = 34;
+/** From this width the panel sits beside the bottles instead of under them, and the zoom buttons run down the side. */
+const WIDE = 700;
+/** A map this short has no room for both the zoom buttons and the panel. Pinching still zooms. */
+const isShort = (s: Size) => s.h < 28 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+/** On narrow screens the zoom buttons sit in a row above the bottles. */
+const topPad = (s: { w: number }) => (s.w < WIDE ? 84 : PAD);
 const MAX_ZOOM = 14;
 type View = { z: number; x: number; y: number };
 type Size = { w: number; h: number };
 
 const toScreen = (p: Point, v: View, s: Size): [number, number] => [
   (PAD + (p.rich / 100) * (s.w - 2 * PAD)) * v.z + v.x,
-  (PAD + (1 - p.smoky / 100) * (s.h - 2 * PAD)) * v.z + v.y,
+  (topPad(s) + (1 - p.smoky / 100) * (s.h - topPad(s) - PAD)) * v.z + v.y,
 ];
+// The edges may move inwards, so bottles there can clear the buttons and the details panel.
 const clamp = (v: View, s: Size): View => ({
   z: v.z,
-  x: Math.min(0, Math.max(s.w - s.w * v.z, v.x)),
-  // Zoomed in, the bottom edge may rise, so bottles there can clear the details panel.
-  y: Math.min(0, Math.max(s.h - s.h * v.z - (v.z > 1.5 ? s.h * 0.6 : 0), v.y)),
+  x: Math.min(s.w * 0.5, Math.max(s.w * (0.75 - v.z), v.x)),
+  y: Math.min(s.h * 0.4, Math.max(s.h * (0.4 - v.z), v.y)),
 });
+const WHOLE: View = { z: 1, x: 0, y: 0 };
 const zoomAt = (v: View, s: Size, factor: number, x = s.w / 2, y = s.h / 2): View => {
-  const z = Math.min(MAX_ZOOM, Math.max(1, v.z * factor));
-  return clamp({ z, x: x - ((x - v.x) * z) / v.z, y: y - ((y - v.y) * z) / v.z }, s);
+  const z = Math.min(MAX_ZOOM, v.z * factor);
+  return z <= 1 ? WHOLE : clamp({ z, x: x - ((x - v.x) * z) / v.z, y: y - ((y - v.y) * z) / v.z }, s);
 };
-/** `down` is where the point lands, as a share of the height. */
-const centreOn = (p: Point, z: number, s: Size, down = 0.5): View => {
-  const [x, y] = toScreen(p, { z: 1, x: 0, y: 0 }, s);
-  return clamp({ z, x: s.w / 2 - x * z, y: s.h * down - y * z }, s);
+type Area = { left: number; top: number; right: number; bottom: number };
+/** Zooms so that all these points fit in the free part of the map. */
+const frame = (points: Point[], s: Size, free: Area, most: number): View => {
+  const at = points.map((p) => toScreen(p, WHOLE, s));
+  const xs = at.map((p) => p[0]);
+  const ys = at.map((p) => p[1]);
+  const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const z = Math.min(
+    most,
+    Math.max(60, free.right - free.left - 110) / Math.max(1, right - left),
+    Math.max(50, free.bottom - free.top - 110) / Math.max(1, bottom - top),
+  );
+  return clamp(
+    {
+      z: Math.max(0.5, z),
+      x: (free.left + free.right) / 2 - ((left + right) / 2) * Math.max(0.5, z),
+      y: (free.top + free.bottom) / 2 - ((top + bottom) / 2) * Math.max(0.5, z),
+    },
+    s,
+  );
 };
+const NEIGHBOURS = 8;
+
+const NONE: Placed[] = [];
+/** Bottles that taste almost the same share a spot. Nudges them apart, so each neighbour can be seen and tapped. */
+function spreadOut(list: Placed[], fixed: Placed | null, v: View, s: Size, r: number) {
+  const at = list.map((w) => ({ w, p: toScreen(w, v, s) }));
+  for (let round = 0; round < 40; round++) {
+    let moved = false;
+    for (let i = 0; i < at.length; i++)
+      for (let j = i + 1; j < at.length; j++) {
+        const [a, b] = [at[i], at[j]];
+        const gap = r * (a.w === fixed ? 3.2 : 2.5);
+        let [dx, dy] = [b.p[0] - a.p[0], b.p[1] - a.p[1]];
+        let d = Math.hypot(dx, dy);
+        if (d >= gap) continue;
+        moved = true;
+        // On exactly the same spot, each one leaves in its own direction.
+        if (d < 0.5) [dx, dy, d] = [Math.cos(j * 2.4), Math.sin(j * 2.4), 1];
+        const push = (gap - Math.min(d, gap)) / d;
+        const share = a.w === fixed ? 1 : 0.5;
+        b.p = [b.p[0] + dx * push * share, b.p[1] + dy * push * share];
+        if (share < 1) a.p = [a.p[0] - dx * push * share, a.p[1] - dy * push * share];
+      }
+    if (!moved) break;
+  }
+  return new Map(at.map(({ w, p }) => [w.key, p]));
+}
+type Spot = { w: Placed; x: number; y: number; all: Placed[] };
 
 export function MapPage() {
-  const { shown, byKey, shelf, anchors, query, setQuery, filters, startSearch, liked, bigText } = useApp();
+  const { all, byKey, shelf, anchors, filters, startSearch, liked, disliked, bigText } = useApp();
   const navigate = useNavigate();
   const { state } = useLocation();
   const [params, setParams] = useSearchParams();
   // Kept in the address, so the phone's Back button leaves full screen instead of the map.
   const full = params.has('full');
-  const focus = byKey.get(params.get('bottle') ?? '');
+  // The chosen bottle is in the address too, so coming back from its page finds the map as it was.
+  const asked = byKey.get(params.get('bottle') ?? '');
+  const focus = asked && isPlaced(asked) ? asked : null;
+  const [find, setFind] = useState(focus?.name ?? '');
+  const [taste, setTaste] = useState(false);
   const [by, setBy] = useState<ColourBy>('region');
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState(false);
-  const [near, setNear] = useState<Whisky[]>(focus ? [focus] : []);
+  const [near, setNear] = useState<Placed[]>([]);
   const [size, setSize] = useState<Size>({ w: 0, h: 0 });
-  const [view, setView] = useState<View>({ z: 1, x: 0, y: 0 });
+  const [view, setView] = useState<View>(WHOLE);
   const [fontsReady, setFontsReady] = useState(false);
   const [emblemsLoaded, setEmblemsLoaded] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -102,26 +159,55 @@ export function MapPage() {
   const { groups, get } = COLOURS[by];
   const points = useMemo(
     () =>
-      shown
+      all
         .filter(isPlaced)
-        .filter((w) => !hidden.has(get(w, shelf) ?? ''))
+        .filter((w) => fits(w, filters, shelf) && !hidden.has(get(w, shelf) ?? ''))
         // Badges drawn first keep their place, so favourites and bottles with a price win.
         .sort((a, b) => +liked(b) - +liked(a) || +!!b.price - +!!a.price),
-    [shown, hidden, get, shelf, liked],
+    [all, filters, hidden, get, shelf, liked],
   );
-  // A bottle opened from its own page always shows, whatever the filters say.
-  const drawn = useMemo<Placed[]>(
-    () => (focus && isPlaced(focus) ? [focus, ...points.filter((w) => w.key !== focus.key)] : points),
-    [points, focus],
+  /** Search looks through every bottle, whatever the filters say. Names come before flavours and regions. */
+  const matches = useMemo(() => {
+    const q = find.trim().toLowerCase();
+    if (q.length < 2) return [];
+    const rank = (w: Whisky) => {
+      const name = w.name.toLowerCase();
+      return name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : 3;
+    };
+    return all
+      .filter((w) => matchesSearch(w, q))
+      .sort((a, b) => rank(a) - rank(b) || +isPlaced(b) - +isPlaced(a) || a.name.localeCompare(b.name));
+  }, [all, find]);
+  /** What the map is looking around: one bottle, or the middle of the visitor's own taste. */
+  const middle = useMemo<Point | null>(() => {
+    if (focus) return focus;
+    if (!taste || !anchors.length) return null;
+    const mean = (k: 'rich' | 'smoky') => anchors.reduce((t, a) => t + a[k], 0) / anchors.length;
+    return { rich: mean('rich'), smoky: mean('smoky') };
+  }, [focus, taste, anchors]);
+  const neighbours = useMemo(
+    () =>
+      middle
+        ? points
+            .filter((w) => w.key !== focus?.key && !disliked(w))
+            .sort((a, b) => distance(a, middle) - distance(b, middle))
+            .slice(0, NEIGHBOURS)
+        : NONE,
+    [middle, points, focus, disliked],
   );
+  const hits = useMemo(() => (middle ? NONE : matches.filter(isPlaced)), [middle, matches]);
+  /** These stand out, and the rest of the map fades behind them. */
+  const lit = useMemo(() => (middle ? [...(focus ? [focus] : []), ...neighbours] : hits), [middle, focus, neighbours, hits]);
+  const drawn = useMemo<Placed[]>(() => {
+    const keys = new Set(lit.map((w) => w.key));
+    return [...lit, ...points.filter((w) => !keys.has(w.key))];
+  }, [points, lit]);
 
   useEffect(() => {
     const watch = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
     watch.observe(box.current!);
     void document.fonts.ready.then(() => setFontsReady(true));
-    return () => {
-      watch.disconnect();
-    };
+    return () => watch.disconnect();
   }, []);
 
   const enterFull = () => {
@@ -135,7 +221,12 @@ export function MapPage() {
   };
   useEffect(() => {
     if (!full) return;
-    const onChange = () => !document.fullscreenElement && leaveFull();
+    // Coming back from a bottle's page, the browser may still be closing its own full screen. That is not a wish to leave.
+    let native = false;
+    const onChange = () => {
+      if (document.fullscreenElement) native = true;
+      else if (native) leaveFull();
+    };
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !document.fullscreenElement && leaveFull();
     document.addEventListener('fullscreenchange', onChange);
     document.addEventListener('keydown', onKey);
@@ -146,19 +237,146 @@ export function MapPage() {
     };
   }, [full]);
 
-  const centred = useRef(false);
+  /* ---------- moving the view ---------- */
+  const panel = useRef<HTMLElement>(null);
+  const moving = useRef(0);
+  /** Where the map was last sent. Forgotten once the visitor moves it, and worked out again if the size changes. */
+  const goal = useRef<((s: Size) => View) | null>(null);
+  const stop = () => cancelAnimationFrame(moving.current);
+  const letGo = () => {
+    stop();
+    goal.current = null;
+  };
+  useEffect(() => stop, []);
+  /** Glides there, so it is clear which way the map moved. */
+  const glide = useCallback((to: View) => {
+    stop();
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return setView(to);
+    let from: View | null = null;
+    const start = performance.now();
+    const step = (now: number) => {
+      const t = Math.min(1, Math.max(0, now - start) / 380);
+      const k = 1 - (1 - t) ** 4;
+      setView((v) => {
+        from ??= v;
+        return {
+          z: from.z + (to.z - from.z) * k,
+          x: from.x + (to.x - from.x) * k,
+          y: from.y + (to.y - from.y) * k,
+        };
+      });
+      if (t < 1) moving.current = requestAnimationFrame(step);
+    };
+    moving.current = requestAnimationFrame(step);
+  }, []);
+
+  const wide = size.w >= WIDE;
+  /** The part of the map that the panel and the buttons leave free. */
+  const freeArea = (s: Size): Area => {
+    const p = panel.current;
+    const beside = s.w >= WIDE;
+    return {
+      left: beside && p ? p.offsetLeft + p.offsetWidth : 0,
+      top: beside || (p && isShort(s)) ? 0 : 56,
+      right: s.w - (beside ? 70 : 0),
+      bottom: !beside && p ? p.offsetTop : s.h,
+    };
+  };
+
   const lastSize = useRef<Size | null>(null);
-  useEffect(() => {
-    if (!size.w) return;
-    const was = lastSize.current ?? size;
+  const lastGroup = useRef<Placed[]>(NONE);
+  useLayoutEffect(() => {
+    if (!size.w || !size.h) return;
+    const was = lastSize.current;
+    const resized = was !== size;
     lastSize.current = size;
-    if (focus && isPlaced(focus) && !centred.current) {
-      centred.current = true;
-      // High enough to clear the panel with its details.
-      setView(centreOn(focus, 3.2, size, 0.28));
+    // A new bottle, or new filters around the same one.
+    const isNew = lastGroup.current !== lit;
+    lastGroup.current = lit;
+    if (middle && isNew) goal.current = (s) => frame([middle, ...neighbours], s, freeArea(s), 7);
+    if (goal.current && (isNew || resized)) {
+      const to = goal.current(size);
+      if (was && !resized) glide(to);
+      else {
+        stop();
+        setView(to);
+      }
+    } else if (was && resized) {
       // Keep the same part of the map in view when its size changes.
-    } else setView((v) => clamp({ z: v.z, x: (v.x * size.w) / was.w, y: (v.y * size.h) / was.h }, size));
-  }, [size, focus]);
+      setView((v) => clamp({ z: v.z, x: (v.x * size.w) / was.w, y: (v.y * size.h) / was.h }, size));
+    }
+  }, [size, middle, neighbours, lit, glide]);
+
+  // Leaving full screen goes back a step in the browser, where an older bottle may be waiting. Keep the current one.
+  const inFull = useRef<{ bottle: string | null } | null>(null);
+  const bottle = params.get('bottle');
+  useLayoutEffect(() => {
+    if (full) {
+      inFull.current = { bottle };
+      return;
+    }
+    const last = inFull.current;
+    inFull.current = null;
+    if (!last || last.bottle === bottle) return;
+    setParams(
+      (p) => {
+        if (last.bottle) p.set('bottle', last.bottle);
+        else p.delete('bottle');
+        return p;
+      },
+      { replace: true, preventScrollReset: true },
+    );
+  }, [full, bottle, setParams]);
+
+  /** Looks around one bottle, or around nothing. */
+  const choose = (w: Whisky | null) => {
+    setNear([]);
+    setTaste(false);
+    if (w) setFind(w.name);
+    setParams(
+      (p) => {
+        if (w) p.set('bottle', w.key);
+        else p.delete('bottle');
+        return p;
+      },
+      { replace: true, state, preventScrollReset: true },
+    );
+  };
+  // Screen readers and Tab carry on from the panel, whose contents have just changed.
+  const heading = useRef<HTMLHeadingElement>(null);
+  const firstFocus = useRef(focus);
+  useEffect(() => {
+    if (focus && focus !== firstFocus.current) heading.current?.focus({ preventScroll: true });
+    firstFocus.current = null;
+  }, [focus]);
+  const showMatches = () => {
+    choose(null);
+    const found = matches.filter(isPlaced);
+    if (!found.length) return;
+    goal.current = (s) =>
+      frame(
+        found,
+        s,
+        { left: 0, top: topPad(s) - PAD, right: s.w - (s.w < WIDE ? 0 : 60), bottom: s.h },
+        5,
+      );
+    glide(goal.current(size));
+  };
+  const showEverything = () => {
+    choose(null);
+    setFind('');
+    goal.current = () => WHOLE;
+    glide(goal.current(size));
+  };
+  /** The buttons zoom in on the chosen bottle when there is one. */
+  const zoomBy = (factor: number) => {
+    letGo();
+    setView((v) => {
+      const [x, y] = middle ? toScreen(middle, v, size) : [size.w / 2, size.h / 2];
+      const seen = x > 0 && y > 0 && x < size.w && y < size.h;
+      return seen ? zoomAt(v, size, factor, x, y) : zoomAt(v, size, factor);
+    });
+  };
 
   /* ---------- drawing ---------- */
   useEffect(() => {
@@ -189,25 +407,52 @@ export function MapPage() {
     let current = true;
     const redraw = () => current && setEmblemsLoaded((n) => n + 1);
     // Emblems grow as you zoom in, so there is more to see.
-    const R = rem * Math.min(1.6, 1 + view.z * 0.12);
+    const R = rem * Math.min(middle && !wide ? 1.15 : 1.6, 1 + view.z * 0.12);
     g.imageSmoothingQuality = 'high';
-    const placed: { w: Placed; x: number; y: number; more: number }[] = [];
+    const placed: Spot[] = [];
+    const spread = middle ? spreadOut(lit, focus, view, size, R) : null;
     for (const w of drawn) {
-      const [x, y] = toScreen(w, view, size);
+      const [x, y] = spread?.get(w.key) ?? toScreen(w, view, size);
       if (x < -R || y < -R || x > size.w + R || y > size.h + R) continue;
-      const over = placed.find((p) => Math.hypot(p.x - x, p.y - y) < R * 1.85);
-      if (over) over.more++;
-      else placed.push({ w, x, y, more: 0 });
+      const own = spread?.has(w.key);
+      const over = !own && placed.find((p) => Math.hypot(p.x - x, p.y - y) < R * 1.85);
+      if (over) {
+        // Around a chosen bottle, tapping a neighbour always means that neighbour.
+        if (!spread?.has(over.w.key)) over.all.push(w);
+      }
+      else placed.push({ w, x, y, all: [w] });
     }
+    spots.current = placed;
 
     g.textAlign = 'center';
     g.textBaseline = 'middle';
     const nearKeys = new Set(near.map((w) => w.key));
-    for (const { w, x, y, more } of [...placed].reverse()) {
+    const litKeys = new Set(lit.map((w) => w.key));
+    if (middle && !focus) {
+      // The visitor's own taste is a place, not a bottle.
+      const [x, y] = toScreen(middle, view, size);
+      g.beginPath();
+      g.arc(x, y, R * 2.1, 0, 7);
+      g.fillStyle = '#cba35755';
+      g.fill();
+      g.lineWidth = 2;
+      g.strokeStyle = '#79570f';
+      g.stroke();
+    }
+    for (const { w, x, y, all: here } of [...placed].reverse()) {
+      const more = here.length - 1;
+      const chosen = w === focus;
+      g.globalAlpha = lit.length && !litKeys.has(w.key) ? 0.28 : 1;
       const name = get(w, shelf);
       const colour = (groups.find((c) => c.name === name) ?? groups[groups.length - 1]).colour;
       const on = nearKeys.has(w.key);
-      const r = on ? R + 4 : R;
+      const r = chosen ? R * 1.45 : on ? R + 4 : R;
+      if (chosen) {
+        g.beginPath();
+        g.arc(x, y, r + rem * 0.5, 0, 7);
+        g.fillStyle = '#cba357';
+        g.fill();
+      }
       const text = badge(w);
       g.beginPath();
       g.arc(x, y, r, 0, 7);
@@ -251,6 +496,7 @@ export function MapPage() {
         g.fillText('+' + Math.min(more, 99), x + r * 0.85, y - r * 0.82);
       }
     }
+    g.globalAlpha = 1;
 
     // Full names once zoomed in, skipping any that would run into another.
     const outlined = (text: string, x: number, y: number, colour: string, width: number) => {
@@ -261,37 +507,64 @@ export function MapPage() {
       g.fillStyle = colour;
       g.fillText(text, x, y);
     };
-    if (view.z >= 3) {
-      g.font = `600 ${rem * 0.8}px ${sans}`;
+    // Bottles that stand out are always named, unless there are too many to read.
+    const nameLit = lit.length <= 24;
+    if (view.z >= 3 || nameLit) {
       const boxes: number[][] = [];
+      const star = focus && placed.find((p) => p.w === focus);
+      const starSize = R * 1.45 + rem * 0.5;
+      // Names stay clear of the panel too.
+      const from = wide && panel.current ? panel.current.offsetLeft + panel.current.offsetWidth : 0;
+      if (star) boxes.push([star.x - starSize, star.y - starSize, star.x + starSize, star.y + starSize - 4]);
+      // Names stay off the other badges that stand out.
+      if (middle)
+        for (const p of placed)
+          if (p !== star && litKeys.has(p.w.key)) boxes.push([p.x - R + 3, p.y - R + 3, p.x + R - 3, p.y + R - 3]);
       for (const { w, x, y } of placed) {
+        if (lit.length ? !(nameLit && litKeys.has(w.key)) : view.z < 3) continue;
+        const chosen = w === focus;
+        g.font = `${chosen ? 700 : 600} ${rem * (chosen ? 0.95 : 0.8)}px ${sans}`;
         const half = g.measureText(w.name).width / 2;
-        const ty = y + R + rem * 0.72;
-        const b = [x - half, ty - rem * 0.5, x + half, ty + rem * 0.5];
-        if (boxes.some((a) => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1])) continue;
-        boxes.push(b);
-        outlined(w.name, x, ty, ink, 4);
+        const off = (chosen ? starSize : R) + rem * 0.72;
+        // Below the badge if it fits, else above or beside it.
+        const spots: [number, number][] = [
+          [x, y + off],
+          [x, y - off],
+          [x + R + half + 5, y],
+          [x - R - half - 5, y],
+        ];
+        for (const [sx, sy] of spots) {
+          const tx = Math.max(from + half + 6, Math.min(size.w - half - 6, sx));
+          const b = [tx - half, sy - rem * 0.5, tx + half, sy + rem * 0.5];
+          if (!chosen && (b[1] < 0 || x < from)) continue;
+          if (!chosen && boxes.some((a) => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1])) continue;
+          boxes.push(b);
+          outlined(w.name, tx, sy, ink, 4);
+          break;
+        }
       }
     }
 
     // The corner names describe the whole map, so they go once zoomed into part of it.
-    if (view.z <= 1.5) {
+    if (view.z <= 1.5 && !lit.length) {
     g.font = `700 ${rem * 0.85}px ${sans}`;
     const edge = rem * 0.9;
     g.textAlign = 'left';
-    outlined('Smoky and light', 10, edge, mute, 5);
+    const topEdge = wide ? edge : 4.4 * rem;
+    outlined('Smoky and light', 10, topEdge, mute, 5);
     outlined('Gentle and light', 10, size.h - edge, mute, 5);
     g.textAlign = 'right';
     // The zoom buttons sit in the top right corner.
-    outlined('Smoky and rich', size.w - 5 * rem, edge, mute, 5);
+    outlined('Smoky and rich', size.w - (wide ? 4.4 * rem : 10), topEdge, mute, 5);
     outlined('Gentle and rich', size.w - 10, size.h - edge, mute, 5);
     }
     return () => {
       current = false;
     };
-  }, [emblemsLoaded, drawn, near, view, size, by, groups, get, shelf, liked, bigText, fontsReady]);
+  }, [emblemsLoaded, drawn, lit, middle, focus, near, view, size, wide, by, groups, get, shelf, liked, bigText, fontsReady]);
 
   /* ---------- fingers, mouse and wheel ---------- */
+  const spots = useRef<Spot[]>([]);
   const pointers = useRef(new Map<number, [number, number]>());
   const moved = useRef(0);
   const at = (e: { clientX: number; clientY: number }): [number, number] => {
@@ -320,22 +593,20 @@ export function MapPage() {
     if (!pointers.current.delete(e.pointerId)) return;
     if (moved.current >= 8 || pointers.current.size) return;
     const [x, y] = at(e);
-    setNear(
-      drawn
-        .map((w) => {
-          const [px, py] = toScreen(w, view, size);
-          return { w, d: Math.hypot(px - x, py - y) };
-        })
-        .filter((p) => p.d < 30)
-        .sort((a, b) => a.d - b.d)
-        .slice(0, 5)
-        .map((p) => p.w),
-    );
+    const reach = parseFloat(getComputedStyle(document.documentElement).fontSize) * 1.9;
+    const [hit] = spots.current
+      .map((p) => ({ all: p.all, d: Math.hypot(p.x - x, p.y - y) }))
+      .filter((p) => p.d < reach)
+      .sort((a, b) => a.d - b.d);
+    if (!hit) setNear([]);
+    else if (hit.all.length === 1) choose(hit.all[0]);
+    else setNear(hit.all);
   };
   // React adds wheel listeners as passive, which cannot stop the page from scrolling.
   const onWheel = useCallback(
     (e: WheelEvent) => {
       e.preventDefault();
+      letGo();
       const [x, y] = at(e);
       setView((v) => zoomAt(v, size, e.deltaY < 0 ? 1.2 : 1 / 1.2, x, y));
     },
@@ -349,65 +620,79 @@ export function MapPage() {
 
   const showTaste = () => {
     if (!anchors.length) return navigate('/quiz');
-    const mean = (k: 'rich' | 'smoky') => anchors.reduce((t, a) => t + a[k], 0) / anchors.length;
-    setNear([]);
-    setView(centreOn({ rich: mean('rich'), smoky: mean('smoky') }, 2.6, size));
+    choose(null);
+    setFind('');
+    setTaste(true);
   };
   const active = countFilters(filters);
   const zoomButton = 'btn h-13 w-13 p-0 text-xl';
+
+  const chip = 'flex min-h-12 flex-none items-center gap-2 rounded-md border px-3 font-semibold whitespace-nowrap';
+  const several = near.length > 0;
 
   return (
     <div
       className={
         full
-          ? 'flex min-h-0 flex-1 flex-col pt-[env(safe-area-inset-top)] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]'
-          : 'wrap flex min-h-0 flex-1 flex-col gap-2.5 py-3'
+          ? 'flex min-h-0 flex-1 flex-col gap-2 pt-[max(0.5rem,env(safe-area-inset-top))] pr-[env(safe-area-inset-right)] pb-[env(safe-area-inset-bottom)] pl-[env(safe-area-inset-left)]'
+          : 'wrap flex min-h-0 flex-1 flex-col gap-2 py-2.5'
       }
     >
       <h1 className="sr-only">Flavour map</h1>
-      {!full && (
-      <div className="grid gap-2 md:grid-cols-[1fr_auto]">
-        <div className="flex gap-2">
-          <SearchBox
-            id="map-search"
-            placeholder="Search"
-            value={query}
-            onChange={(q) => {
-              setNear([]);
-              setQuery(q);
-            }}
-          />
-          <button className="btn px-4" onClick={() => setOpen(true)}>
-            <SlidersHorizontal size="1.3em" aria-hidden />
-            Filters{active ? ` (${active})` : ''}
-          </button>
-        </div>
-        <div className="flex gap-2">
-          <select
-            aria-label="Colour the badges by"
-            className="field min-w-0 flex-1 px-3 md:w-60"
-            value={by}
-            onChange={(e) => {
-              setBy(e.target.value as ColourBy);
-              setHidden(new Set());
-            }}
-          >
-            {Object.entries(COLOURS).map(([k, c]) => (
-              <option key={k} value={k}>
-                {c.title}
-              </option>
-            ))}
-          </select>
-          <button className="btn px-4 whitespace-nowrap" onClick={showTaste}>
-            <Crosshair size="1.3em" aria-hidden />
-            My taste
-          </button>
-        </div>
+      <div className={`flex flex-none gap-2 ${full ? 'px-2' : ''}`}>
+        <MapSearch
+          value={find}
+          matches={matches}
+          onPick={choose}
+          onShowAll={showMatches}
+          onChange={(q) => {
+            setFind(q);
+            setNear([]);
+            if (!q && middle) choose(null);
+          }}
+        />
+        <button
+          className="btn px-3 whitespace-nowrap sm:px-4"
+          aria-label={full ? 'Exit full screen' : 'Full screen'}
+          onClick={full ? leaveFull : enterFull}
+        >
+          {full ? <ArrowsIn size="1.3em" aria-hidden /> : <ArrowsOut size="1.3em" aria-hidden />}
+          <span className="max-[359px]:hidden">{full ? 'Exit' : 'Full'}</span>
+          <span className="-ml-1 max-sm:hidden">{full ? 'full screen' : 'screen'}</span>
+        </button>
       </div>
-      )}
 
-      {!full && (
-      <div className="-mx-4 flex flex-none gap-2 overflow-x-auto px-4 pb-1" role="group" aria-label="Show or hide groups">
+      <div
+        className={`flex flex-none gap-2 overflow-x-auto pb-1 ${full ? 'px-2' : '-mx-4 px-4'}`}
+        role="group"
+        aria-label="Map choices"
+      >
+        <button className={`${chip} border-ink hover:bg-tint`} onClick={() => setOpen(true)}>
+          <SlidersHorizontal size="1.3em" aria-hidden />
+          Filters{active ? ` (${active})` : ''}
+        </button>
+        <button
+          className={`${chip} border-ink hover:bg-tint ${taste && middle && !focus ? 'bg-tint' : ''}`}
+          onClick={showTaste}
+        >
+          <Crosshair size="1.3em" aria-hidden />
+          My taste
+        </button>
+        <select
+          aria-label="Colour the badges by"
+          className="field w-auto flex-none px-3 font-semibold"
+          value={by}
+          onChange={(e) => {
+            setBy(e.target.value as ColourBy);
+            setHidden(new Set());
+          }}
+        >
+          {Object.entries(COLOURS).map(([k, c]) => (
+            <option key={k} value={k}>
+              {c.title}
+            </option>
+          ))}
+        </select>
         {groups.map((c) => {
           const on = !hidden.has(c.name);
           return (
@@ -424,7 +709,7 @@ export function MapPage() {
                   return next;
                 });
               }}
-              className={`flex min-h-11 flex-none items-center gap-2 rounded-md border-2 px-3 text-sm font-semibold whitespace-nowrap ${on ? 'border-line' : 'border-dashed border-line text-mute line-through'}`}
+              className={`${chip} border-line ${on ? '' : 'border-dashed text-mute line-through'}`}
             >
               <span
                 className="h-4 w-4 rounded-full border-3"
@@ -435,11 +720,10 @@ export function MapPage() {
           );
         })}
       </div>
-      )}
 
       <div
         ref={box}
-        className={`relative min-h-56 flex-1 overflow-hidden bg-page ${full ? '' : 'rounded-lg border border-line'}`}
+        className={`relative min-h-80 flex-1 overflow-hidden bg-page ${full ? 'border-t border-line' : 'rounded-lg border border-line'}`}
       >
         <canvas
           ref={canvas}
@@ -447,6 +731,7 @@ export function MapPage() {
           aria-label="Flavour map. The Browse page lists the same bottles."
           className="absolute inset-0 h-full w-full cursor-grab touch-none active:cursor-grabbing"
           onPointerDown={(e) => {
+            letGo();
             e.currentTarget.setPointerCapture(e.pointerId);
             if (!pointers.current.size) moved.current = 0;
             pointers.current.set(e.pointerId, at(e));
@@ -455,33 +740,23 @@ export function MapPage() {
           onPointerUp={onUp}
           onPointerCancel={(e) => pointers.current.delete(e.pointerId)}
         />
-        <div className="absolute top-2 right-2 flex flex-col gap-2">
-          <button
-            className="btn h-13 w-13 flex-col gap-0 p-0 text-sm leading-none"
-            aria-label={full ? 'Exit full screen' : 'Full screen'}
-            title={full ? 'Exit full screen' : 'Full screen'}
-            onClick={full ? leaveFull : enterFull}
-          >
-            {full ? <ArrowsIn size="1.4em" aria-hidden /> : <ArrowsOut size="1.4em" aria-hidden />}
-            {full ? 'Exit' : 'Full'}
-          </button>
-          <button className={zoomButton} aria-label="Zoom in" onClick={() => setView((v) => zoomAt(v, size, 1.6))}>
+        {(wide || !isShort(size) || !(several || middle)) && (
+        <div className={`absolute top-2 right-2 flex gap-2 ${wide ? 'flex-col' : ''}`}>
+          <button className={zoomButton} aria-label="Zoom in" onClick={() => zoomBy(1.6)}>
             +
           </button>
-          <button className={zoomButton} aria-label="Zoom out" onClick={() => setView((v) => zoomAt(v, size, 1 / 1.6))}>
+          <button className={zoomButton} aria-label="Zoom out" onClick={() => zoomBy(1 / 1.6)}>
             −
           </button>
           <button
             className="btn h-13 w-13 p-0"
             aria-label="Show the whole map"
-            onClick={() => {
-              setNear([]);
-              setView({ z: 1, x: 0, y: 0 });
-            }}
+            onClick={showEverything}
           >
             All
           </button>
         </div>
+        )}
         {!drawn.length && (
           <div className="absolute inset-x-4 top-1/3 mx-auto max-w-sm rounded-lg border border-line bg-page p-5 text-center">
             <p className="font-bold">No bottles to show here</p>
@@ -496,30 +771,71 @@ export function MapPage() {
             </button>
           </div>
         )}
-        {near.length > 0 && (
+        {(several || middle) && (
           <section
-            aria-label="Bottles at this spot"
-            className="absolute inset-x-2 bottom-2 max-h-[62%] overflow-auto rounded-lg border border-line bg-page p-2 sm:right-auto sm:w-96"
+            ref={panel}
+            aria-label={several ? 'Bottles at this spot' : 'Closest in taste'}
+            className={`absolute rounded-lg border border-line bg-page ${wide ? 'top-2 bottom-2 left-2 w-88 overflow-auto' : `inset-x-2 bottom-2 ${several ? 'max-h-[62%] overflow-auto' : ''}`}`}
           >
-            <div className="flex items-center justify-between pl-3">
-              <p className="font-bold">{near.length > 1 ? 'Bottles at this spot' : 'Tap for details'}</p>
-              <button className="btn min-h-11" onClick={() => setNear([])}>
-                Close
+            <div className={`flex items-center gap-3 p-2 ${several ? 'sticky top-0 bg-page' : ''}`}>
+              {!several && focus && wide && <Bottle whisky={focus} className="h-16 w-10 flex-none" />}
+              <div className={`min-w-0 flex-1 ${several || !focus || !wide ? 'pl-2' : ''}`}>
+                <h2 ref={heading} tabIndex={-1} className="font-sans text-lg leading-tight font-semibold outline-none">
+                  {several ? `${near.length} bottles here` : (focus?.name ?? 'Your taste')}
+                </h2>
+                <p className="text-sm text-mute">
+                  {several
+                    ? 'Tap one to see what is near it.'
+                    : focus
+                      ? `${styleWords(focus)}${focus.price ? `. ${rand(focus.price.rand)}` : wide ? '. No price yet' : ''}`
+                      : 'The middle of what you like.'}
+                </p>
+              </div>
+              {!several && focus && (
+                <Link to={`/whiskies/${focus.key}`} className="btn btn-main px-3" aria-label={`Details of ${focus.name}`}>
+                  Details
+                </Link>
+              )}
+              <button
+                className="btn w-12 flex-none px-0"
+                aria-label="Close"
+                onClick={() => {
+                  if (several) return setNear([]);
+                  choose(null);
+                  setFind('');
+                }}
+              >
+                <X size="1.2em" weight="bold" aria-hidden />
               </button>
             </div>
-            <ul className="mt-1 divide-y divide-line">
-              {near.map((w) => (
-                <li key={w.key}>
-                  <Link to={`/whiskies/${w.key}`} className="group flex items-center gap-3 rounded-md p-2 hover:bg-tint">
-                    <Bottle whisky={w} className="h-18 w-auto flex-none" />
+            {!several && (
+              <h3 className="border-t border-line px-4 pt-1.5 font-sans text-sm font-semibold">
+                Closest in taste{active || hidden.size ? ', with your filters' : ''}
+              </h3>
+            )}
+            {!several && !neighbours.length && (
+              <p className="px-4 pt-1 pb-3">No other bottles fit your filters.</p>
+            )}
+            {/* A list beside the map on wide screens. On phones it runs sideways, so the map stays in view. */}
+            <ul className={several || wide ? 'divide-y divide-line px-2 pb-2' : 'flex gap-2 overflow-x-auto px-2 pt-1 pb-2'}>
+              {(several ? near : neighbours).map((w) => (
+                <li key={w.key} className={several || wide ? '' : 'flex-none whitespace-nowrap'}>
+                  <button
+                    onClick={() => choose(w)}
+                    className={`group w-full rounded-md p-2 text-left hover:bg-tint ${several || wide ? 'flex items-center gap-3' : 'block bg-band'}`}
+                  >
+                    {(several || wide) && <Bottle whisky={w} className="h-14 w-9 flex-none" />}
                     <span className="min-w-0 flex-1">
-                      <span className="block leading-tight font-bold group-hover:underline">{w.name}</span>
-                      <span className="block text-sm text-mute">
-                        {region(w)}. {styleWords(w)}
-                      </span>
+                      <span className="block leading-tight font-semibold group-hover:underline">{w.name}</span>
+                      {(several || wide) && <span className="block text-sm text-mute">{region(w)}</span>}
                     </span>
-                    <span className="font-semibold">{w.price ? rand(w.price.rand) : 'No price'}</span>
-                  </Link>
+                    <span className={`flex-none text-sm ${several || wide ? 'text-right' : 'flex gap-3 pt-1'}`}>
+                      {!several && middle && (
+                        <span className="block font-semibold text-good">{matchPercent(w, middle)}% match</span>
+                      )}
+                      {w.price ? rand(w.price.rand) : several || wide ? 'No price yet' : ''}
+                    </span>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -527,12 +843,13 @@ export function MapPage() {
         )}
       </div>
       {!full && (
-      <p className="flex-none text-center text-sm text-mute [@media(max-height:700px)]:hidden">
-        Tap a badge to see the bottles. Zoom in to separate them. Dashed ring: position is estimated.
-      </p>
+        <p className="flex-none text-center text-sm text-mute [@media(max-height:760px)]:hidden">
+          Bottles close together taste alike. Tap one to see its neighbours. Dashed ring: position is estimated.
+        </p>
       )}
       <FilterDialog
         open={open}
+        count={points.length}
         onClose={() => {
           setNear([]);
           setOpen(false);

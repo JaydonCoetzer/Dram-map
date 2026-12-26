@@ -36,6 +36,8 @@
 @theme {
   --color-gold: #cba357;
   --color-coal: #13140d;
+  /* The dark side of the welcome photo. */
+  --color-moss: #14190b;
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
   /* One weight only. Its figures dip below the line, so prices use the reading font. */
   --font-display: 'Belleza', 'Archivo Variable', serif;
@@ -82,6 +84,9 @@
   :focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
   }
   .on-gold :focus-visible {
     outline-color: var(--color-coal);

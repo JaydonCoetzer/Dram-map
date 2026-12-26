@@ -1,6 +1,14 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import barley from '../assets/photos/barley.webp';
+import bog from '../assets/photos/bog.webp';
+import casks from '../assets/photos/casks.webp';
+import coast from '../assets/photos/coast.webp';
+import glass from '../assets/photos/glass.webp';
+import still from '../assets/photos/still.webp';
+import tasting from '../assets/photos/tasting.webp';
 import { Bottle } from '../components/Bottle';
+import { PhotoBanner, Pour } from '../components/Photos';
 import { mergeImports, parseWhiskyTable } from '../lib/csv';
 import { ratingGroup } from '../lib/filters';
 import { useApp } from '../state/AppState';
@@ -46,11 +54,35 @@ const list = (...items: [string, string][]) => (
   </dl>
 );
 
+const MADE = [
+  [barley, 'Ripe barley in a field', 'Grow', 'Barley is soaked until it sprouts, then dried. Drying it over peat gives a smoky whisky.'],
+  [still, 'A copper pot still', 'Distil', 'It is mashed with hot water, fermented with yeast, then heated in stills to draw off the alcohol.'],
+  [casks, 'Oak casks stacked on wooden racks', 'Age', 'Years in oak casks give whisky its colour and much of its flavour.'],
+  [glass, 'A glass of whisky on a bar', 'Bottle', 'Most whisky gets a little water before bottling. Then it is ready to pour.'],
+] as const;
+
+const wide = 'mb-5 w-full rounded-lg bg-tile object-cover';
+
 const TOPICS: { id: string; title: string; body: ReactNode }[] = [
   {
     id: 'start',
     title: 'Start here',
     body: 'Whisky is grain, water and yeast, distilled and aged in oak. Scotch must age at least 3 years. An age on the label is the youngest whisky in the bottle. Older is not automatically better.',
+  },
+  {
+    id: 'made',
+    title: 'How whisky is made',
+    body: (
+      <ol className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,max(10rem,40%)),1fr))] gap-x-4 gap-y-7">
+        {MADE.map(([src, alt, title, text]) => (
+          <li key={title}>
+            <img src={src} alt={alt} loading="lazy" width="640" height="640" className="aspect-square h-auto sm:aspect-3/2 w-full rounded-lg bg-tile object-cover" />
+            <h3 className="mt-3 text-2xl">{title}</h3>
+            <p className="mt-1 text-base leading-snug">{text}</p>
+          </li>
+        ))}
+      </ol>
+    ),
   },
   {
     id: 'types',
@@ -72,6 +104,8 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
     id: 'regions',
     title: 'Scotch regions',
     body: (
+      <>
+      <img src={coast} alt="Cliffs and sea on the coast of Scotland" loading="lazy" width="900" height="483" className={`aspect-2/1 h-auto ${wide}`} />
       <Examples
         items={[
           ['Speyside', 'Fruity and sweet.', 'aberlour12'],
@@ -82,12 +116,21 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
           ['Islands', 'Coastal, often with some smoke.', 'talisker10'],
         ]}
       />
+      </>
     ),
   },
   {
     id: 'peat',
     title: 'Peat and smoke',
-    body: 'Peat is old compacted plant matter. Burning it to dry malted barley gives smoke flavour. Not every Scotch is smoky: most are not. Higher on the map means smokier.',
+    body: (
+      <>
+        <img src={bog} alt="A peat bog at sunrise" loading="lazy" width="1100" height="557" className={`aspect-2/1 h-auto ${wide}`} />
+        <p>
+          Peat is old, compacted plant matter dug from bogs. Burning it to dry malted barley gives a smoky flavour. Most
+          Scotch is not smoky. On our map, higher means smokier.
+        </p>
+      </>
+    ),
   },
   {
     id: 'casks',
@@ -120,9 +163,11 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
     id: 'tasting',
     title: 'How to taste',
     body: (
-      <>
+      <div className="grid grid-cols-1 items-start gap-6 sm:grid-cols-[13rem_minmax(0,1fr)] sm:gap-8">
+      <Pour className="max-w-60" />
+      <div>
       <ol className="list-decimal space-y-2 pl-6">
-        <li>Pour about 25ml into a tulip glass.</li>
+        <li>Pour about 25ml. A tulip-shaped glass gathers the smell, but any glass will do.</li>
         <li>Look, then smell with your mouth slightly open.</li>
         <li>Take a small sip and hold it.</li>
         <li>Add a few drops of water and try again.</li>
@@ -135,7 +180,8 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
         </Link>{' '}
         gives you the words.
       </p>
-      </>
+      </div>
+      </div>
     ),
   },
   {
@@ -147,9 +193,12 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
 
 export function Guide() {
   return (
-    <div className="wrap grid grid-cols-1 gap-x-16 py-8 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-12">
-      <title>A short guide to whisky | Potstill</title>
-      <h1 className="text-5xl lg:col-span-2">A short guide to whisky</h1>
+    <>
+    <title>A short guide to whisky | Potstill</title>
+    <PhotoBanner src={tasting} alt="Three small glasses of whisky set out for a tasting" title="A short guide to whisky">
+      How it's made, what the label means and how to taste it, in plain words.
+    </PhotoBanner>
+    <div className="wrap grid grid-cols-1 gap-x-16 py-6 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-10">
       <nav aria-label="In this guide" className="mt-5 lg:sticky lg:top-28 lg:self-start">
         <ul className="flex flex-wrap gap-x-5 lg:block">
           {[...TOPICS, { id: 'add', title: 'Add more whiskies' }].map((t) => (
@@ -171,6 +220,7 @@ export function Guide() {
         <AddWhiskies />
       </div>
     </div>
+    </>
   );
 }
 

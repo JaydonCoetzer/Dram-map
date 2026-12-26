@@ -33,6 +33,8 @@ export type Whisky = {
   smoky: number | null;
   /** True when the map position is a judgement, not read from a chart. */
   estimated: boolean;
+  /** Set where the name alone does not say it. See region(). */
+  region?: string;
   /** Raw [rich, smoky] positions as read from the two source charts. */
   charts?: { a: number[] | null; b: number[] | null };
   price: Price | null;
@@ -81,6 +83,7 @@ export const REGIONS = [
   { name: 'American', colour: '#e04f66' },
   { name: 'South African', colour: '#4a76ee' },
   { name: 'Japanese', colour: '#a566dc' },
+  { name: 'Rest of the world', colour: '#b9783f' },
   { name: 'Blends and other', colour: '#8b919e' },
 ] as const;
 
@@ -92,7 +95,9 @@ const HIGHLANDS =
   /^(ancnoc|ardmore|auchentoshan|balblair|ben nevis|brora|clynelish|dalmore|dalwhinnie|deanston|edradour|glen garioch|glen ord|glen scotia|glengoyne|glenkinchie|glenmorangie|highland|holyrood|loch lomond|inchmurrin|oban|old pulteney|rosebank|springbank|tomatin|littlemill|glenlochy|aberfeldy|glendronach)/i;
 
 export function region(w: Whisky): string {
+  if (w.region) return w.region;
   if (['Irish', 'American', 'South African', 'Japanese'].includes(w.type)) return w.type;
+  if (['Taiwanese', 'Indian', 'Israeli', 'Welsh', 'English'].includes(w.type)) return 'Rest of the world';
   const name = bareName(w.name);
   if (SPEYSIDE.test(name)) return 'Speyside';
   if (ISLANDS.test(name)) return 'Islay and Islands';
@@ -124,8 +129,8 @@ export const styleWords = (w: Whisky) =>
   isPlaced(w) ? `${smokeLevel(w)}, ${bodyLevel(w)!.toLowerCase()}` : 'Not placed';
 
 export function age(w: Whisky): number | null {
-  const m = w.name.match(/\b([3-9]|[1-4]\d)\b(?!\.)/);
-  return m && !/No\.|#/.test(w.name) ? +m[1] : null;
+  const m = w.name.replace(/(No\.? ?|#)\d+/g, '').match(/\b([3-9]|[1-4]\d)\b(?!\.)/);
+  return m ? +m[1] : null;
 }
 export const AGE_BANDS = ['No age shown', '10 years or less', '11 to 15 years', '16 years and up'];
 export function ageBand(w: Whisky) {

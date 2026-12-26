@@ -38,6 +38,7 @@ const COLOURS: Record<
 const SHORT: Record<string, string> = {
   'Highlands and Lowlands': 'Highlands',
   'Islay and Islands': 'Islay, Islands',
+  'Rest of the world': 'World',
   'Blends and other': 'Blends, other',
 };
 

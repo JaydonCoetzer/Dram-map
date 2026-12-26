@@ -16,7 +16,8 @@ const ABOUT: Record<RegionName, string> = {
   American: 'Bourbon and its neighbours. Sweet, with vanilla from new oak casks.',
   'South African': 'Made close to home, where warm weather ages whisky faster.',
   Japanese: 'Careful, balanced whisky, inspired by Scotch.',
-  'Blends and other': 'Blended whiskies, and bottles from everywhere else.',
+  'Rest of the world': 'Single malts from Taiwan, India, Israel and Wales.',
+  'Blends and other': 'Whiskies mixed from several distilleries, and a few that keep theirs secret.',
 };
 
 export function Browse() {

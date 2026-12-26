@@ -25,7 +25,7 @@ export function Credits() {
       <h1 className="text-5xl">Picture credits</h1>
       <div className="mt-4 max-w-prose space-y-3 text-lg">
         <p>
-          Most bottle photos and label details come from{' '}
+          The first group of bottle photos and label details below comes from{' '}
           <a className="link" href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">
             Open Food Facts
           </a>{' '}
@@ -56,7 +56,7 @@ export function Credits() {
             <a className="link" href={url} target="_blank" rel="noreferrer">
               {shop}
             </a>{' '}
-            or the brands, and are not covered by the licence above.
+            or the brands, and are not covered by the licence above. The matching emblems on the map were cut from them.
           </p>
           <ul className="mt-3 gap-x-8 sm:columns-2">
             {bottles.map((key) => (

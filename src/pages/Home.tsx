@@ -305,7 +305,7 @@ export function Home() {
 
       <section className="wrap py-14 lg:py-20">
         <h2 className="text-4xl sm:text-5xl">Browse by region</h2>
-        <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {REGIONS.map((r) => {
             const list = all.filter((w) => region(w) === r.name);
             const face = list.find(bottlePhoto) ?? list.find((w) => w.price) ?? list[0];

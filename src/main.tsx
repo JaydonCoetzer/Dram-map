@@ -13,6 +13,7 @@ import { Home } from './pages/Home';
 import { MapPage } from './pages/Map';
 import { NotFound } from './pages/NotFound';
 import { QuizPage } from './pages/Quiz';
+import { RatePage } from './pages/Rate';
 import { ShelfPage } from './pages/Shelf';
 import { WhiskyPage } from './pages/WhiskyPage';
 import { AppStateProvider } from './state/AppState';
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
       { path: '/compare', element: <Compare /> },
       { path: '/map', element: <MapPage /> },
       { path: '/flavours', element: <Flavours /> },
+      { path: '/rate', element: <RatePage /> },
       { path: '/shelf', element: <ShelfPage /> },
       { path: '/guide', element: <Guide /> },
       { path: '/quiz', element: <QuizPage /> },

@@ -2,7 +2,7 @@
 
 Whisky guide and flavour map with South African prices. React, Tailwind and Supabase.
 
-530 whiskies, price and region filters, star ratings, notes, a want-to-try list, a taste quiz, match %, side by side comparison, a flavour map, a beginner guide and CSV import. The whole site works without an account. Signing in keeps ratings on every device.
+671 whiskies, price and region filters, star ratings that turn into a personal match %, badges, notes, a want-to-try list, a taste quiz, match %, side by side comparison, a flavour map, a beginner guide and CSV import. The whole site works without an account. Signing in keeps ratings on every device.
 
 ## Run it
 
@@ -18,7 +18,7 @@ npm run dev
 Until this is done the site runs in guest mode and hides the Sign in button.
 
 1. Create a project at supabase.com.
-2. Open **SQL Editor**, paste `supabase/migrations/20261225000000_ratings_and_profiles.sql` and run it.
+2. Open **SQL Editor**, paste `supabase/migrations/20261225000000_ratings_and_profiles.sql` and run it. Then do the same with `20261226000000_tastes.sql`.
 3. Open **Project Settings > API Keys**. Copy `.env.example` to `.env.local` and fill in the project URL and the publishable key. Set the same two variables on your host, then deploy again. Never use the secret key here.
 4. Open **Authentication > URL Configuration**. Set the Site URL to your web address, and add `https://your-address/account` and `http://localhost:5173/account` to the Redirect URLs.
 5. Open **Authentication > Emails** and connect your own email sender (SMTP). Supabase's built-in one is for testing and only sends a few messages an hour.
@@ -77,6 +77,10 @@ Pages you have visited still open without internet.
 
 `scripts/whiskybrother.py` reads Whisky Brother's public product list. Run its steps in order: `download`, `merge`, `photos`, `emblems`. It adds whiskies that are in stock, updates that shop's prices, and fills in notes and photos for bottles we already list. When the shop names a bottle differently, add the pair to `SAME` at the top of the script. A hand-written entry in `details.json` is kept if it has `"by": "hand"`.
 
+`scripts/normangoodfellows.py` does the same for Norman Goodfellows, a shop with more everyday brands. Run it after `whiskybrother.py`: `download`, `merge`, `photos`, then `emblems` from `whiskybrother.py`. `scripts/ngf-names.txt` pairs its names with ours by hand. New names are printed, not added, so nothing is matched by guesswork.
+
+Other shops were left out on purpose. The terms of Pick n Pay, Liquor City, Mothercity Liquor and Guzzle (TOPS) do not allow collecting or reusing their prices or photos, Checkers and Makro block automated visits, and WhiskyShop is behind an age check. Ask a shop for permission or a price list before adding it.
+
 Map positions for new bottles are estimates, worked out from the brand's other bottles, the shop's style tag and the tasting notes. They are marked as estimates on the site.
 
 ## Pictures
@@ -93,6 +97,6 @@ Some pictures come from Open Food Facts contributors under CC BY-SA 3.0, and mos
 ## Data and limits
 
 - Map positions were transcribed by eye from two third party flavour charts. Extra bottles are estimates.
-- Prices are a December 2026 snapshot, from buywhisky.co.za and whiskybrother.com, plus some Makro, Checkers and Takealot listings.
+- Prices are a December 2026 snapshot, from buywhisky.co.za, whiskybrother.com and ngf.co.za, plus some Makro, Checkers and Takealot listings.
 - Tasting notes and history are general brand notes, not independently checked.
 - Personal use.

@@ -55,6 +55,7 @@ const bareName = (name: string) => name.replace(/^The /, '');
 /** Bottles that were once listed twice. Old links and ratings lead to the one that stayed. */
 export const MERGED: Record<string, string> = {
   johnniewalkerblack: 'johnniewalkerblacklabel',
+  jimbeamwhitelabel: 'jimbeam',
   bruichladdichclassicladdie: 'bruichladdichladdieclassic',
 };
 

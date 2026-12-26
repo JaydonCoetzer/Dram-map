@@ -1,5 +1,18 @@
 [
  {
+  "key": "1792smallbatch",
+  "name": "1792 Small Batch",
+  "type": "American",
+  "rich": 52.0,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 559,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "aberargieinauguralrelease",
   "name": "Aberargie Inaugural Release",
   "type": "Scotch",
@@ -44,15 +57,14 @@
    ]
   },
   "price": {
+   "shop": "Makro",
    "rand": 799,
-   "shop": "Norman Goodfellows",
-   "note": "Double Cask"
+   "note": "special listed to 31 Dec 2026"
   },
   "chains": [
    {
-    "shop": "Makro",
     "rand": 799,
-    "note": "special listed to 31 Dec 2026"
+    "shop": "Norman Goodfellows"
    },
    {
     "rand": 995,
@@ -76,6 +88,20 @@
   },
   "price": null,
   "chains": []
+ },
+ {
+  "key": "aberlour16",
+  "name": "Aberlour 16",
+  "type": "Scotch",
+  "rich": 87.1,
+  "smoky": 21.3,
+  "estimated": true,
+  "price": {
+   "rand": 1499,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "aberlour18doublesherrycask",
@@ -110,6 +136,10 @@
   },
   "chains": [
    {
+    "rand": 2049,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 2060,
     "shop": "Whisky Brother"
    }
@@ -123,10 +153,15 @@
   "smoky": 92,
   "estimated": true,
   "price": {
-   "rand": 495,
-   "shop": "Whisky Brother"
+   "rand": 385,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 495,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -137,10 +172,15 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 495,
-   "shop": "Whisky Brother"
+   "rand": 385,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 495,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -219,7 +259,12 @@
    "rand": 730,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 779,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "ardbeg10",
@@ -250,6 +295,48 @@
   ]
  },
  {
+  "key": "ardbeg13anthology",
+  "name": "Ardbeg 13 Anthology",
+  "type": "Scotch",
+  "rich": 52.3,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 2699,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "ardbeg14theunicornstale",
+  "name": "Ardbeg 14 The Unicorn's Tale",
+  "type": "Scotch",
+  "rich": 55.5,
+  "smoky": 87.4,
+  "estimated": true,
+  "price": {
+   "rand": 2699,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "ardbeg15thebeithirstale",
+  "name": "Ardbeg 15 The Beithir's Tale",
+  "type": "Scotch",
+  "rich": 52.3,
+  "smoky": 85.6,
+  "estimated": true,
+  "price": {
+   "rand": 2399,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "ardbeg25",
   "name": "Ardbeg 25",
   "type": "Scotch",
@@ -257,10 +344,15 @@
   "smoky": 81.6,
   "estimated": true,
   "price": {
-   "rand": 22690,
-   "shop": "Whisky Brother"
+   "rand": 21449,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 22690,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -271,10 +363,15 @@
   "smoky": 82.0,
   "estimated": true,
   "price": {
-   "rand": 890,
-   "shop": "Whisky Brother"
+   "rand": 789,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 890,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -311,7 +408,26 @@
    "rand": 1499.9,
    "shop": "Johnny's"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1529,
+    "shop": "Norman Goodfellows"
+   }
+  ]
+ },
+ {
+  "key": "ardbegdolce",
+  "name": "Ardbeg Dolce",
+  "type": "Scotch",
+  "rich": 76.5,
+  "smoky": 92,
+  "estimated": true,
+  "price": {
+   "rand": 1999,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "ardbegguaranteed30",
@@ -323,6 +439,20 @@
   "price": {
    "rand": 39000,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "ardbegheavyvapours",
+  "name": "Ardbeg Heavy Vapours",
+  "type": "Scotch",
+  "rich": 68.3,
+  "smoky": 92,
+  "estimated": true,
+  "price": {
+   "rand": 2699,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
   "region": "Islay and Islands"
@@ -352,6 +482,34 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "ardbegsmokiverse",
+  "name": "Ardbeg Smokiverse",
+  "type": "Scotch",
+  "rich": 55.5,
+  "smoky": 92,
+  "estimated": true,
+  "price": {
+   "rand": 2499,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "ardbegspectacular",
+  "name": "Ardbeg Spectacular",
+  "type": "Scotch",
+  "rich": 66.9,
+  "smoky": 92,
+  "estimated": true,
+  "price": {
+   "rand": 2799,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "ardbeguigeadail",
@@ -392,7 +550,12 @@
    "rand": 690,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 699,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "ardmoretraditionalpeated",
@@ -670,7 +833,12 @@
    "rand": 619.99,
    "shop": "Whisky Emporium"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 639,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "auchentoshanamericanoak",
@@ -680,10 +848,15 @@
   "smoky": 19.923109941585952,
   "estimated": true,
   "price": {
-   "rand": 560,
-   "shop": "Whisky Brother"
+   "rand": 549,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 560,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "auchentoshanclassic",
@@ -722,6 +895,10 @@
   },
   "chains": [
    {
+    "rand": 969,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 995,
     "shop": "Whisky Brother"
    }
@@ -750,6 +927,20 @@
   "price": {
    "rand": 2290,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "aultmore18",
+  "name": "Aultmore 18",
+  "type": "Scotch",
+  "rich": 41.0,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 2799,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
   "region": "Speyside"
@@ -820,6 +1011,20 @@
   "chains": []
  },
  {
+  "key": "balblair12",
+  "name": "Balblair 12",
+  "type": "Scotch",
+  "rich": 44.2,
+  "smoky": 12.6,
+  "estimated": true,
+  "price": {
+   "rand": 989,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "balblair12whiskybrotherexclusive",
   "name": "Balblair 12 WhiskyBrother Exclusive",
   "type": "Scotch",
@@ -833,6 +1038,20 @@
   "chains": []
  },
  {
+  "key": "balblair15",
+  "name": "Balblair 15",
+  "type": "Scotch",
+  "rich": 57.0,
+  "smoky": 19.8,
+  "estimated": true,
+  "price": {
+   "rand": 1899,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "balblair18",
   "name": "Balblair 18",
   "type": "Scotch",
@@ -843,7 +1062,12 @@
    "rand": 3250,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 3349,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "balblair25",
@@ -881,10 +1105,15 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 360,
-   "shop": "Whisky Brother"
+   "rand": 309,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 360,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -895,11 +1124,30 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 280,
-   "shop": "Whisky Brother"
+   "rand": 209,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 280,
+    "shop": "Whisky Brother"
+   }
+  ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "ballechin9sherrybutt",
+  "name": "Ballechin 9 Sherry Butt",
+  "type": "Scotch",
+  "rich": 60.0,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 1699,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
-  "region": "Blends and other"
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "balvenie12doublewood",
@@ -924,6 +1172,10 @@
   },
   "chains": [
    {
+    "rand": 1449,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 1550,
     "shop": "Whisky Brother"
    }
@@ -937,10 +1189,15 @@
   "smoky": 43.56345695996332,
   "estimated": true,
   "price": {
-   "rand": 2195,
-   "shop": "Whisky Brother"
+   "rand": 1949,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2195,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "balvenie15singlebarrel",
@@ -1014,7 +1271,12 @@
    "rand": 5250,
    "shop": "Picardi Rebel"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 5899,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "balveniecaribbeancask",
@@ -1101,15 +1363,29 @@
   "smoky": 30,
   "estimated": true,
   "price": {
-   "rand": 499,
-   "shop": "Norman Goodfellows"
+   "shop": "Makro",
+   "rand": 499
   },
   "chains": [
    {
-    "shop": "Makro",
-    "rand": 499
+    "rand": 499,
+    "shop": "Norman Goodfellows"
    }
   ]
+ },
+ {
+  "key": "benriach12thesmokytwelve",
+  "name": "BenRiach 12 The Smoky Twelve",
+  "type": "Scotch",
+  "rich": 58.1,
+  "smoky": 27.4,
+  "estimated": true,
+  "price": {
+   "rand": 749,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "benriach16",
@@ -1189,6 +1465,20 @@
   },
   "price": null,
   "chains": []
+ },
+ {
+  "key": "benriachsmokeseason",
+  "name": "BenRiach Smoke Season",
+  "type": "Scotch",
+  "rich": 54.6,
+  "smoky": 69.4,
+  "estimated": true,
+  "price": {
+   "rand": 899,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "benrinnes16firsteditions",
@@ -1279,6 +1569,20 @@
   "region": "Blends and other"
  },
  {
+  "key": "blackwhite",
+  "name": "Black & White",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 189,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "blackbottle",
   "name": "Black Bottle",
   "type": "Blend",
@@ -1292,7 +1596,10 @@
     72.89812067260138
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 349,
+   "shop": "Norman Goodfellows"
+  },
   "chains": []
  },
  {
@@ -1308,6 +1615,45 @@
   },
   "chains": [],
   "region": "Blends and other"
+ },
+ {
+  "key": "blantonsgoldedition",
+  "name": "Blanton's Gold Edition",
+  "type": "American",
+  "rich": 55.2,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1699,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "blantonsoriginal",
+  "name": "Blanton's Original",
+  "type": "American",
+  "rich": 48.8,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1189,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "bluespot7",
+  "name": "Blue Spot 7",
+  "type": "Irish",
+  "rich": 47.4,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1499,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
  },
  {
   "key": "boplaas13yearchristmascask",
@@ -1346,7 +1692,12 @@
    "rand": 630,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 689,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "boplaas8yearmuscadelcask",
@@ -1462,6 +1813,10 @@
    "shop": "Whisky Twins"
   },
   "chains": [
+   {
+    "rand": 795,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 820,
     "shop": "Whisky Brother"
@@ -1605,6 +1960,10 @@
    {
     "rand": 1595,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1599,
+    "shop": "Norman Goodfellows"
    }
   ]
  },
@@ -1673,7 +2032,12 @@
    "rand": 349.9,
    "shop": "Johnny's"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 369,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "bulleitbourbon",
@@ -1754,10 +2118,15 @@
   "smoky": 41.4,
   "estimated": true,
   "price": {
-   "rand": 940,
-   "shop": "Whisky Brother"
+   "rand": 779,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 940,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -1799,10 +2168,15 @@
   "smoky": 8.333333333333334,
   "estimated": true,
   "price": {
-   "rand": 1180,
-   "shop": "Whisky Brother"
+   "rand": 889,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1180,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "bushmills16",
@@ -1812,10 +2186,15 @@
   "smoky": 8.333333333333334,
   "estimated": true,
   "price": {
-   "rand": 1650,
-   "shop": "Whisky Brother"
+   "rand": 1449,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1650,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "bushmills21",
@@ -1825,8 +2204,26 @@
   "smoky": 8.333333333333334,
   "estimated": true,
   "price": {
-   "rand": 4400,
-   "shop": "Whisky Brother"
+   "rand": 3849,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 4400,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "bushmills25",
+  "name": "Bushmills 25",
+  "type": "Irish",
+  "rich": 69.8,
+  "smoky": 21.2,
+  "estimated": true,
+  "price": {
+   "rand": 19499,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -1893,6 +2290,10 @@
   },
   "chains": [
    {
+    "rand": 1099,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 1150,
     "shop": "Whisky Brother"
    }
@@ -1912,6 +2313,20 @@
   "chains": []
  },
  {
+  "key": "chivasregal15xv",
+  "name": "Chivas Regal 15 XV",
+  "type": "Blend",
+  "rich": 48.8,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 749,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "chivasregal18",
   "name": "Chivas Regal 18",
   "type": "Blend",
@@ -1919,10 +2334,15 @@
   "smoky": 25.8,
   "estimated": true,
   "price": {
-   "rand": 1695,
-   "shop": "Whisky Brother"
+   "rand": 1299,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1695,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -1933,10 +2353,15 @@
   "smoky": 14.0,
   "estimated": true,
   "price": {
-   "rand": 3495,
-   "shop": "Whisky Brother"
+   "rand": 3299,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 3495,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -1952,6 +2377,34 @@
   },
   "chains": [],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "compassboxartistblend",
+  "name": "Compass Box Artist Blend",
+  "type": "Blend",
+  "rich": 31.0,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 749,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxbrleroyale",
+  "name": "Compass Box Brûlée Royale",
+  "type": "Blend",
+  "rich": 45.6,
+  "smoky": 39.4,
+  "estimated": true,
+  "price": {
+   "rand": 2549,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "compassboxcelestial",
@@ -1977,6 +2430,20 @@
   "price": {
    "rand": 17000,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxcrimsoncasks",
+  "name": "Compass Box Crimson Casks",
+  "type": "Blend",
+  "rich": 76.2,
+  "smoky": 17.6,
+  "estimated": true,
+  "price": {
+   "rand": 1299,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
   "region": "Blends and other"
@@ -2024,6 +2491,20 @@
   "region": "Blends and other"
  },
  {
+  "key": "compassboxhedonism",
+  "name": "Compass Box Hedonism",
+  "type": "Blend",
+  "rich": 55.2,
+  "smoky": 12.2,
+  "estimated": true,
+  "price": {
+   "rand": 1949,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "compassboxlastvattedmalt",
   "name": "Compass Box Last Vatted Malt",
   "type": "Blend",
@@ -2059,8 +2540,69 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 1090,
-   "shop": "Whisky Brother"
+   "rand": 1059,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 1090,
+    "shop": "Whisky Brother"
+   }
+  ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxorchardhouse",
+  "name": "Compass Box Orchard House",
+  "type": "Blend",
+  "rich": 44.2,
+  "smoky": 32.2,
+  "estimated": true,
+  "price": {
+   "rand": 949,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxpeatmonster",
+  "name": "Compass Box Peat Monster",
+  "type": "Blend",
+  "rich": 42.4,
+  "smoky": 71.8,
+  "estimated": true,
+  "price": {
+   "rand": 1059,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxspicetree",
+  "name": "Compass Box Spice Tree",
+  "type": "Blend",
+  "rich": 48.8,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1219,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxthespaniard",
+  "name": "Compass Box The Spaniard",
+  "type": "Blend",
+  "rich": 37.8,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 1049,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
   "region": "Blends and other"
@@ -2107,6 +2649,20 @@
   "region": "Speyside"
  },
  {
+  "key": "crabbiesyardhead",
+  "name": "Crabbie's Yardhead",
+  "type": "Scotch",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 355,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "cragganmore12",
   "name": "Cragganmore 12",
   "type": "Scotch",
@@ -2125,6 +2681,34 @@
   },
   "price": null,
   "chains": []
+ },
+ {
+  "key": "craigellachie13",
+  "name": "Craigellachie 13",
+  "type": "Scotch",
+  "rich": 57.0,
+  "smoky": 43.0,
+  "estimated": true,
+  "price": {
+   "rand": 1269,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "craigellachie17",
+  "name": "Craigellachie 17",
+  "type": "Scotch",
+  "rich": 53.8,
+  "smoky": 50.2,
+  "estimated": true,
+  "price": {
+   "rand": 3099,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "craigellachie27exceptionalcaskseries",
@@ -2187,10 +2771,15 @@
   "smoky": 47.87339268051434,
   "estimated": true,
   "price": {
-   "rand": 2250,
-   "shop": "Whisky Brother"
+   "rand": 1899,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2250,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "dalmore18",
@@ -2200,10 +2789,43 @@
   "smoky": 47.87339268051434,
   "estimated": true,
   "price": {
-   "rand": 5500,
-   "shop": "Whisky Brother"
+   "rand": 4399,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 5500,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "dalmore25",
+  "name": "Dalmore 25",
+  "type": "Scotch",
+  "rich": 92,
+  "smoky": 37.8,
+  "estimated": true,
+  "price": {
+   "rand": 36999,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dalmorecigarmaltreserve",
+  "name": "Dalmore Cigar Malt Reserve",
+  "type": "Scotch",
+  "rich": 91.6,
+  "smoky": 30.1,
+  "estimated": true,
+  "price": {
+   "rand": 2329,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "dalwhinnie15",
@@ -2227,6 +2849,10 @@
    "shop": "Picardi Rebel"
   },
   "chains": [
+   {
+    "rand": 1649,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 1720,
     "shop": "Whisky Brother"
@@ -2281,6 +2907,20 @@
   "region": "Highlands and Lowlands"
  },
  {
+  "key": "dewars15",
+  "name": "Dewar's 15",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 749,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "draymanshighveldsinglemalt",
   "name": "Drayman's Highveld Single Malt",
   "type": "South African",
@@ -2307,6 +2947,32 @@
   "chains": []
  },
  {
+  "key": "dublinink",
+  "name": "Dublin Ink",
+  "type": "Irish",
+  "rich": 47.4,
+  "smoky": 10.4,
+  "estimated": true,
+  "price": {
+   "rand": 449,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "dunvilles10pxfinish",
+  "name": "Dunville's 10 PX Finish",
+  "type": "Irish",
+  "rich": 66.6,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1449,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "dunvilles12exclusive",
   "name": "Dunville's 12 Exclusive",
   "type": "Irish",
@@ -2327,10 +2993,15 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 1950,
-   "shop": "Whisky Brother"
+   "rand": 1869,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1950,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "dunvilles1808",
@@ -2340,8 +3011,26 @@
   "smoky": 32.2,
   "estimated": true,
   "price": {
-   "rand": 510,
-   "shop": "Whisky Brother"
+   "rand": 499,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 510,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "dunvilles21palocortado",
+  "name": "Dunville's 21 Palo Cortado",
+  "type": "Irish",
+  "rich": 57.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 5219,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -2366,10 +3055,15 @@
   "smoky": 52.0,
   "estimated": true,
   "price": {
-   "rand": 875,
-   "shop": "Whisky Brother"
+   "rand": 849,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 875,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "edradour10",
@@ -2392,10 +3086,15 @@
   "smoky": 17.6,
   "estimated": true,
   "price": {
-   "rand": 1290,
-   "shop": "Whisky Brother"
+   "rand": 1199,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1290,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "famousgrouse",
@@ -2411,6 +3110,112 @@
   "chains": []
  },
  {
+  "key": "famousgrousesmokyblack",
+  "name": "Famous Grouse Smoky Black",
+  "type": "Blend",
+  "rich": 58.4,
+  "smoky": 64.6,
+  "estimated": true,
+  "price": {
+   "rand": 349,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "fercullen20olorosocask",
+  "name": "Fercullen 20 Oloroso Cask",
+  "type": "Irish",
+  "rich": 57.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 4799,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "fercullen21bourboncask",
+  "name": "Fercullen 21 Bourbon Cask",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 4899,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "fercullenfalls",
+  "name": "Fercullen Falls",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 659,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "fewbourbon",
+  "name": "FEW Bourbon",
+  "type": "American",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1549,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "fewrye",
+  "name": "FEW Rye",
+  "type": "American",
+  "rich": 52.0,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1669,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "finvarathekingsgambit",
+  "name": "Finvara The King's Gambit",
+  "type": "Irish",
+  "rich": 55.2,
+  "smoky": 19.4,
+  "estimated": true,
+  "price": {
+   "rand": 499,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "firstwatch",
+  "name": "Firstwatch",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 209,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "foxesbow",
   "name": "Foxes Bow",
   "type": "Irish",
@@ -2420,6 +3225,19 @@
   "price": {
    "rand": 495,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "gelstonsblendedwhiskey",
+  "name": "Gelston's Blended Whiskey",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 17.6,
+  "estimated": true,
+  "price": {
+   "rand": 319,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -2438,6 +3256,10 @@
    {
     "rand": 380,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 399,
+    "shop": "Norman Goodfellows"
    }
   ]
  },
@@ -2506,10 +3328,15 @@
   "smoky": 9.90566037735849,
   "estimated": true,
   "price": {
-   "rand": 850,
-   "shop": "Whisky Brother"
+   "rand": 819,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 850,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "glengrantarboralis",
@@ -2546,10 +3373,15 @@
   "smoky": 17.6,
   "estimated": true,
   "price": {
-   "rand": 2595,
-   "shop": "Whisky Brother"
+   "rand": 2359,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2595,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "glenrothes1978",
@@ -2593,10 +3425,15 @@
   "smoky": 21.8,
   "estimated": true,
   "price": {
-   "rand": 995,
-   "shop": "Whisky Brother"
+   "rand": 969,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 995,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "glenscotia12",
@@ -2609,7 +3446,12 @@
    "rand": 1000,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1015,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "glenscotia12thewolf",
@@ -2645,10 +3487,15 @@
   "smoky": 21.6,
   "estimated": true,
   "price": {
-   "rand": 1895,
-   "shop": "Whisky Brother"
+   "rand": 1779,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1895,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "glenscotia18",
@@ -2660,6 +3507,25 @@
   "price": {
    "rand": 2690,
    "shop": "Whisky Brother"
+  },
+  "chains": [
+   {
+    "rand": 2919,
+    "shop": "Norman Goodfellows"
+   }
+  ],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenscotia25",
+  "name": "Glen Scotia 25",
+  "type": "Scotch",
+  "rich": 45.6,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 12319,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
   "region": "Highlands and Lowlands"
@@ -2676,6 +3542,20 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "glenscotiacampbeltownfestival2023",
+  "name": "Glen Scotia Campbeltown Festival 2023",
+  "type": "Scotch",
+  "rich": 69.8,
+  "smoky": 17.6,
+  "estimated": true,
+  "price": {
+   "rand": 1429,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "glenscotiadoublecaskpxfinish",
@@ -2698,11 +3578,16 @@
   "smoky": 19.8,
   "estimated": true,
   "price": {
-   "rand": 850,
-   "shop": "Whisky Brother",
-   "note": "sold out when we checked"
+   "rand": 889,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 850,
+    "shop": "Whisky Brother",
+    "note": "sold out when we checked"
+   }
+  ]
  },
  {
   "key": "glenscotiamaltsfestival2026",
@@ -2725,10 +3610,15 @@
   "smoky": 25.4,
   "estimated": true,
   "price": {
-   "rand": 2150,
-   "shop": "Whisky Brother"
+   "rand": 2099,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 2150,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -2760,6 +3650,20 @@
   "region": "Speyside"
  },
  {
+  "key": "glenallachie12",
+  "name": "GlenAllachie 12",
+  "type": "Scotch",
+  "rich": 74.8,
+  "smoky": 19.8,
+  "estimated": true,
+  "price": {
+   "rand": 989,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "glenallachie15",
   "name": "GlenAllachie 15",
   "type": "Scotch",
@@ -2767,11 +3671,16 @@
   "smoky": 19.8,
   "estimated": true,
   "price": {
-   "rand": 1550,
-   "shop": "Whisky Brother",
-   "note": "sold out when we checked"
+   "rand": 1499,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1550,
+    "shop": "Whisky Brother",
+    "note": "sold out when we checked"
+   }
+  ]
  },
  {
   "key": "glenallachie2017singlecask",
@@ -2794,8 +3703,27 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 1020,
-   "shop": "Whisky Brother"
+   "rand": 959,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 1020,
+    "shop": "Whisky Brother"
+   }
+  ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "glenbrynth3",
+  "name": "Glenbrynth 3",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 249,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
   "region": "Blends and other"
@@ -2836,10 +3764,15 @@
   "smoky": 10.4,
   "estimated": true,
   "price": {
-   "rand": 565,
-   "shop": "Whisky Brother"
+   "rand": 559,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 565,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "glenbrynthsherrycask",
@@ -3057,6 +3990,10 @@
     "shop": "Bar Keeper"
    },
    {
+    "rand": 599,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 695,
     "shop": "Whisky Brother"
    }
@@ -3135,6 +4072,10 @@
   },
   "chains": [
    {
+    "rand": 1799,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 1995,
     "shop": "Whisky Brother"
    }
@@ -3160,10 +4101,56 @@
   },
   "chains": [
    {
+    "rand": 3999,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 4450,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "glenfiddich23grandcru",
+  "name": "Glenfiddich 23 Grand Cru",
+  "type": "Scotch",
+  "rich": 34.3,
+  "smoky": 10.2,
+  "estimated": true,
+  "price": {
+   "rand": 6499,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddich26grandecouronne",
+  "name": "Glenfiddich 26 Grande Couronne",
+  "type": "Scotch",
+  "rich": 53.5,
+  "smoky": 22.8,
+  "estimated": true,
+  "price": {
+   "rand": 13999,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddich29grandyozakura",
+  "name": "Glenfiddich 29 Grand Yozakura",
+  "type": "Scotch",
+  "rich": 43.9,
+  "smoky": 19.2,
+  "estimated": true,
+  "price": {
+   "rand": 34999,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenfiddich30",
@@ -3207,7 +4194,12 @@
    "rand": 25500,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 29999,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -3221,7 +4213,12 @@
    "rand": 39500,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 39999,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -3259,7 +4256,12 @@
    "rand": 749.99,
    "shop": "Whisky Twins"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 829,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "glengoyne12",
@@ -3269,10 +4271,15 @@
   "smoky": 21.1,
   "estimated": true,
   "price": {
-   "rand": 1050,
-   "shop": "Whisky Brother"
+   "rand": 989,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1050,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -3283,11 +4290,16 @@
   "smoky": 23.094544911632422,
   "estimated": true,
   "price": {
-   "rand": 1690,
-   "shop": "Whisky Brother",
-   "note": "sold out when we checked"
+   "rand": 1629,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1690,
+    "shop": "Whisky Brother",
+    "note": "sold out when we checked"
+   }
+  ]
  },
  {
   "key": "glengoyne16mizunaraoak",
@@ -3358,10 +4370,15 @@
   "smoky": 23.094544911632422,
   "estimated": true,
   "price": {
-   "rand": 1050,
-   "shop": "Whisky Brother"
+   "rand": 1039,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1050,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "glenkinchie12",
@@ -3401,13 +4418,13 @@
    ]
   },
   "price": {
-   "rand": 579,
-   "shop": "Norman Goodfellows"
+   "shop": "Makro",
+   "rand": 579
   },
   "chains": [
    {
-    "shop": "Makro",
-    "rand": 579
+    "rand": 579,
+    "shop": "Norman Goodfellows"
    },
    {
     "rand": 720,
@@ -3430,7 +4447,12 @@
    "rand": 795,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 799,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "glenlivet15",
@@ -3450,13 +4472,13 @@
    ]
   },
   "price": {
-   "rand": 899,
-   "shop": "Norman Goodfellows"
+   "shop": "Makro",
+   "rand": 899
   },
   "chains": [
    {
-    "shop": "Makro",
-    "rand": 899
+    "rand": 899,
+    "shop": "Norman Goodfellows"
    },
    {
     "rand": 1195,
@@ -3486,6 +4508,10 @@
    "shop": "Liquor.co.za"
   },
   "chains": [
+   {
+    "rand": 1799,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 2450,
     "shop": "Whisky Brother"
@@ -3592,10 +4618,28 @@
     "note": "October price"
    },
    {
+    "rand": 479,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 650,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "glenlivetfusioncask",
+  "name": "Glenlivet Fusion Cask",
+  "type": "Scotch",
+  "rich": 56.2,
+  "smoky": 13.4,
+  "estimated": true,
+  "price": {
+   "rand": 999,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenlivetnadurra",
@@ -3665,10 +4709,29 @@
   "smoky": 35.02563624034987,
   "estimated": true,
   "price": {
-   "rand": 640,
-   "shop": "Whisky Brother"
+   "rand": 599,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 640,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "glenmorangie12palocortado",
+  "name": "Glenmorangie 12 Palo Cortado",
+  "type": "Scotch",
+  "rich": 90.4,
+  "smoky": 35.7,
+  "estimated": true,
+  "price": {
+   "rand": 949,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "glenmorangie15",
@@ -3698,7 +4761,12 @@
    "rand": 995,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 999,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "glenmorangie18",
@@ -3718,7 +4786,12 @@
    "rand": 1849.9,
    "shop": "Johnny's"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2149,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "glenmorangie18theinfinita",
@@ -3728,10 +4801,15 @@
   "smoky": 35.6,
   "estimated": true,
   "price": {
-   "rand": 2150,
-   "shop": "Whisky Brother"
+   "rand": 1899,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 2150,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -3755,6 +4833,20 @@
   "chains": []
  },
  {
+  "key": "glenmorangie25thealtus",
+  "name": "Glenmorangie 25 The Altus",
+  "type": "Scotch",
+  "rich": 45.5,
+  "smoky": 29.8,
+  "estimated": true,
+  "price": {
+   "rand": 13999,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "glenmorangieataleoficecream",
   "name": "Glenmorangie A Tale of Ice Cream",
   "type": "Scotch",
@@ -3762,10 +4854,15 @@
   "smoky": 19.9,
   "estimated": true,
   "price": {
-   "rand": 1795,
-   "shop": "Whisky Brother"
+   "rand": 1699,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1795,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -3776,10 +4873,15 @@
   "smoky": 34.7,
   "estimated": true,
   "price": {
-   "rand": 1695,
-   "shop": "Whisky Brother"
+   "rand": 1099,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1695,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -3805,6 +4907,10 @@
    "note": "15 Year Old"
   },
   "chains": [
+   {
+    "rand": 899,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 995,
     "shop": "Whisky Brother"
@@ -3909,6 +5015,48 @@
   "region": "Speyside"
  },
  {
+  "key": "grantstriplewood",
+  "name": "Grant's Triple Wood",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 229,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "grantstriplewood12",
+  "name": "Grant's Triple Wood 12",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 339,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "greatkingstglasgowblend",
+  "name": "Great King St. Glasgow Blend",
+  "type": "Blend",
+  "rich": 60.2,
+  "smoky": 66.4,
+  "estimated": true,
+  "price": {
+   "rand": 735,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "greenspot",
   "name": "Green Spot",
   "type": "Irish",
@@ -3919,7 +5067,12 @@
    "rand": 999.9,
    "shop": "Johnny's"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1139,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "hakushu18scotchmaltwhiskysociety",
@@ -3959,6 +5112,20 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "harrier",
+  "name": "Harrier",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 209,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "hazelburn21",
@@ -4072,6 +5239,10 @@
    {
     "rand": 1950,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 2249,
+    "shop": "Norman Goodfellows"
    }
   ]
  },
@@ -4111,6 +5282,10 @@
    "shop": "Woodstock Liquors"
   },
   "chains": [
+   {
+    "rand": 889,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 950,
     "shop": "Whisky Brother"
@@ -4159,10 +5334,15 @@
    ]
   },
   "price": {
-   "rand": 1750,
-   "shop": "Whisky Brother"
+   "rand": 1399,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1750,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "highlandpark15vikingheart",
@@ -4202,8 +5382,26 @@
    {
     "rand": 2600,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 2899,
+    "shop": "Norman Goodfellows"
    }
   ]
+ },
+ {
+  "key": "highlandpark21",
+  "name": "Highland Park 21",
+  "type": "Scotch",
+  "rich": 72.8,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 6799,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "highlandpark25",
@@ -4243,7 +5441,12 @@
    "rand": 26999.99,
    "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 43999,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "hinch5doublewood",
@@ -4253,10 +5456,15 @@
   "smoky": 14.0,
   "estimated": true,
   "price": {
-   "rand": 800,
-   "shop": "Whisky Brother"
+   "rand": 799,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 800,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "hinchpeatedsinglemalt",
@@ -4282,7 +5490,12 @@
    "rand": 815,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 849,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "hinchsinglemalt",
@@ -4292,10 +5505,15 @@
   "smoky": 10.4,
   "estimated": true,
   "price": {
-   "rand": 815,
-   "shop": "Whisky Brother"
+   "rand": 799,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 815,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "hinchsmallbatchbourboncask",
@@ -4308,7 +5526,12 @@
    "rand": 730,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 759,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "holyrood2021duncantaylor",
@@ -4357,10 +5580,29 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 870,
-   "shop": "Whisky Brother"
+   "rand": 819,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 870,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "inchmurrin18",
+  "name": "Inchmurrin 18",
+  "type": "Scotch",
+  "rich": 47.4,
+  "smoky": 19.8,
+  "estimated": true,
+  "price": {
+   "rand": 1879,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "isleofraasayduncana",
@@ -4431,6 +5673,20 @@
   "region": "Islay and Islands"
  },
  {
+  "key": "jbrare",
+  "name": "J&B Rare",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 199,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "jackdaniels",
   "name": "Jack Daniel's",
   "type": "American",
@@ -4456,10 +5712,15 @@
   "smoky": 30,
   "estimated": true,
   "price": {
-   "rand": 710,
-   "shop": "Whisky Brother"
+   "rand": 649,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 710,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "jameson",
@@ -4473,6 +5734,10 @@
    "shop": "Solly Kramers Parkhurst"
   },
   "chains": [
+   {
+    "rand": 349,
+    "shop": "Norman Goodfellows"
+   },
    {
     "shop": "Checkers",
     "rand": 349.99,
@@ -4488,10 +5753,15 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 2350,
-   "shop": "Whisky Brother"
+   "rand": 1999,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2350,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "jamesonselectreserve",
@@ -4506,6 +5776,10 @@
   },
   "chains": [
    {
+    "rand": 479,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "shop": "Makro",
     "rand": 489
    },
@@ -4514,6 +5788,32 @@
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "jamesonsinglepotstill",
+  "name": "Jameson Single Pot Still",
+  "type": "Irish",
+  "rich": 66.6,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 899,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "jamesontripletriple",
+  "name": "Jameson Triple Triple",
+  "type": "Irish",
+  "rich": 66.6,
+  "smoky": 21.2,
+  "estimated": true,
+  "price": {
+   "rand": 399,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
  },
  {
   "key": "jamesontripletriplechestnutedition",
@@ -4541,23 +5841,42 @@
   },
   "chains": [
    {
+    "rand": 279,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 320,
     "shop": "Whisky Brother"
    }
   ]
  },
  {
-  "key": "jimbeamwhitelabel",
-  "name": "Jim Beam White Label",
-  "type": "American",
-  "rich": 44,
-  "smoky": 24,
+  "key": "johnwalkersonskinggeorgev",
+  "name": "John Walker & Sons King George V",
+  "type": "Blend",
+  "rich": 68.0,
+  "smoky": 53.8,
   "estimated": true,
   "price": {
-   "rand": 320,
-   "shop": "Whisky Brother"
+   "rand": 12499,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalker18",
+  "name": "Johnnie Walker 18",
+  "type": "Blend",
+  "rich": 26.9,
+  "smoky": 57.7,
+  "estimated": true,
+  "price": {
+   "rand": 1589,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "johnniewalkerblacklabel",
@@ -4571,6 +5890,10 @@
    "shop": "Johnny's"
   },
   "chains": [
+   {
+    "rand": 369,
+    "shop": "Norman Goodfellows"
+   },
    {
     "shop": "Makro",
     "rand": 399
@@ -4603,6 +5926,62 @@
   "region": "Blends and other"
  },
  {
+  "key": "johnniewalkerblonde",
+  "name": "Johnnie Walker Blonde",
+  "type": "Blend",
+  "rich": 23.7,
+  "smoky": 32.4,
+  "estimated": true,
+  "price": {
+   "rand": 299,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerbluelabel",
+  "name": "Johnnie Walker Blue Label",
+  "type": "Blend",
+  "rich": 33.3,
+  "smoky": 63.5,
+  "estimated": true,
+  "price": {
+   "rand": 2699,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerbluelabelelusiveumami",
+  "name": "Johnnie Walker Blue Label Elusive Umami",
+  "type": "Blend",
+  "rich": 36.5,
+  "smoky": 64.9,
+  "estimated": true,
+  "price": {
+   "rand": 4999,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerbluelabelicechalet",
+  "name": "Johnnie Walker Blue Label Ice Chalet",
+  "type": "Blend",
+  "rich": 20.5,
+  "smoky": 67.5,
+  "estimated": true,
+  "price": {
+   "rand": 5399,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "johnniewalkerdoubleblack",
   "name": "Johnnie Walker Double Black",
   "type": "Blend",
@@ -4613,7 +5992,40 @@
    "rand": 469.9,
    "shop": "Johnny's"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 509,
+    "shop": "Norman Goodfellows"
+   }
+  ]
+ },
+ {
+  "key": "johnniewalkergoldlabelreserve",
+  "name": "Johnnie Walker Gold Label Reserve",
+  "type": "Blend",
+  "rich": 23.7,
+  "smoky": 34.2,
+  "estimated": true,
+  "price": {
+   "rand": 729,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkergreenlabel",
+  "name": "Johnnie Walker Green Label",
+  "type": "Blend",
+  "rich": 26.9,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 1029,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "johnniewalkerredlabel",
@@ -4626,7 +6038,12 @@
    "rand": 239.99,
    "shop": "Liquor City"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 269,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "jura10",
@@ -4636,10 +6053,29 @@
   "smoky": 56.676557863501486,
   "estimated": true,
   "price": {
-   "rand": 740,
-   "shop": "Whisky Brother"
+   "rand": 689,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 740,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "jura12",
+  "name": "Jura 12",
+  "type": "Scotch",
+  "rich": 92,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 799,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "jurajourney",
@@ -4649,10 +6085,29 @@
   "smoky": 56.676557863501486,
   "estimated": true,
   "price": {
-   "rand": 670,
-   "shop": "Whisky Brother"
+   "rand": 569,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 670,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "jurasevenwood",
+  "name": "Jura Seven Wood",
+  "type": "Scotch",
+  "rich": 92,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 949,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "jurasuperstition",
@@ -4696,10 +6151,15 @@
   "smoky": 14.0,
   "estimated": true,
   "price": {
-   "rand": 1200,
-   "shop": "Whisky Brother"
+   "rand": 1199,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1200,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "kamikiintensewood",
@@ -4709,10 +6169,15 @@
   "smoky": 14.0,
   "estimated": true,
   "price": {
-   "rand": 1320,
-   "shop": "Whisky Brother"
+   "rand": 1309,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1320,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "kamikisakurawood",
@@ -4722,10 +6187,15 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 1320,
-   "shop": "Whisky Brother"
+   "rand": 1309,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1320,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "kavalanconcertmaster",
@@ -4735,10 +6205,15 @@
   "smoky": 12.2,
   "estimated": true,
   "price": {
-   "rand": 1300,
-   "shop": "Whisky Brother"
+   "rand": 1299,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1300,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "kavalandistilleryselect",
@@ -4751,7 +6226,12 @@
    "rand": 880,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 899,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "kavalanln",
@@ -4764,7 +6244,12 @@
    "rand": 1490,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1499,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "kavalansolistamontillado",
@@ -4855,7 +6340,12 @@
    "rand": 1490,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1499,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "kavalantriplesherrycaskyearofthehorseglasspack",
@@ -4878,8 +6368,26 @@
   "smoky": 19.4,
   "estimated": true,
   "price": {
-   "rand": 880,
-   "shop": "Whisky Brother"
+   "rand": 819,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 880,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "kilbeggan",
+  "name": "Kilbeggan",
+  "type": "Irish",
+  "rich": 26.4,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 339,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -4901,6 +6409,89 @@
   "chains": []
  },
  {
+  "key": "kilkerran12",
+  "name": "Kilkerran 12",
+  "type": "Scotch",
+  "rich": 53.8,
+  "smoky": 92,
+  "estimated": true,
+  "price": {
+   "rand": 1179,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "kilkerranheavilypeatedbatch13",
+  "name": "Kilkerran Heavily Peated Batch 13",
+  "type": "Scotch",
+  "rich": 55.0,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 1159,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "killowen5rumandraisin",
+  "name": "Killowen 5 Rum and Raisin",
+  "type": "Irish",
+  "rich": 57.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1499,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "kingrobertii",
+  "name": "King Robert II",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 239,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "kingsbarnsbalcomie",
+  "name": "Kingsbarns Balcomie",
+  "type": "Scotch",
+  "rich": 66.6,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1269,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "kingsbarnsdoocot",
+  "name": "Kingsbarns Doocot",
+  "type": "Scotch",
+  "rich": 45.6,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 1269,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "knobcreek",
   "name": "Knob Creek",
   "type": "American",
@@ -4908,10 +6499,15 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 750,
-   "shop": "Whisky Brother"
+   "rand": 729,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 750,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "lagavulin12",
@@ -4927,7 +6523,10 @@
     96.0435212660732
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 1889,
+   "shop": "Norman Goodfellows"
+  },
   "chains": []
  },
  {
@@ -4955,6 +6554,10 @@
    {
     "shop": "Makro",
     "rand": 1799
+   },
+   {
+    "rand": 1869,
+    "shop": "Norman Goodfellows"
    }
   ]
  },
@@ -5025,6 +6628,10 @@
    "shop": "Solly Kramers Parkhurst"
   },
   "chains": [
+   {
+    "rand": 819,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 910,
     "shop": "Whisky Brother"
@@ -5151,10 +6758,15 @@
   "smoky": 87.77326764085625,
   "estimated": true,
   "price": {
-   "rand": 695,
-   "shop": "Whisky Brother"
+   "rand": 619,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 695,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "laphroaigquartercask",
@@ -5178,6 +6790,10 @@
    "shop": "Solly Kramers Parkhurst"
   },
   "chains": [
+   {
+    "rand": 919,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 1050,
     "shop": "Whisky Brother"
@@ -5282,6 +6898,20 @@
   "region": "Highlands and Lowlands"
  },
  {
+  "key": "lochlomond12",
+  "name": "Loch Lomond 12",
+  "type": "Scotch",
+  "rich": 9,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 849,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "lochlomond12louisoosthuizen",
   "name": "Loch Lomond 12 Louis Oosthuizen",
   "type": "Scotch",
@@ -5289,10 +6919,15 @@
   "smoky": 37.6,
   "estimated": true,
   "price": {
-   "rand": 995,
-   "shop": "Whisky Brother"
+   "rand": 939,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 995,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "lochlomond14",
@@ -5318,7 +6953,12 @@
    "rand": 1890,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2089,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "lochlomond2011limousinoak",
@@ -5355,10 +6995,15 @@
   "smoky": 25.2,
   "estimated": true,
   "price": {
-   "rand": 825,
-   "shop": "Whisky Brother"
+   "rand": 799,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 825,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "lochlomondbuitenverwachting7whitecask",
@@ -5368,10 +7013,15 @@
   "smoky": 16.2,
   "estimated": true,
   "price": {
-   "rand": 825,
-   "shop": "Whisky Brother"
+   "rand": 799,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 825,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "lochlomondcooperscollection",
@@ -5384,7 +7034,12 @@
    "rand": 895,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1089,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -5409,10 +7064,15 @@
   "smoky": 91.8,
   "estimated": true,
   "price": {
-   "rand": 870,
-   "shop": "Whisky Brother"
+   "rand": 819,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 870,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "lochlomondolorososherrycask",
@@ -5422,10 +7082,15 @@
   "smoky": 43.0,
   "estimated": true,
   "price": {
-   "rand": 595,
-   "shop": "Whisky Brother"
+   "rand": 585,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 595,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "lochlomondopen2022",
@@ -5435,10 +7100,15 @@
   "smoky": 13.0,
   "estimated": true,
   "price": {
-   "rand": 970,
-   "shop": "Whisky Brother"
+   "rand": 899,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 970,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "lochlomondopen2023",
@@ -5448,10 +7118,15 @@
   "smoky": 37.6,
   "estimated": true,
   "price": {
-   "rand": 1050,
-   "shop": "Whisky Brother"
+   "rand": 969,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1050,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "lochlomondoriginal",
@@ -5477,7 +7152,12 @@
    "rand": 495,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 525,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "lochlomondpeatedgrainstorm",
@@ -5487,11 +7167,30 @@
   "smoky": 55.6,
   "estimated": true,
   "price": {
-   "rand": 450,
-   "shop": "Whisky Brother"
+   "rand": 439,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 450,
+    "shop": "Whisky Brother"
+   }
+  ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "lochlomondpeatedriojafinish",
+  "name": "Loch Lomond Peated Rioja Finish",
+  "type": "Scotch",
+  "rich": 48.8,
+  "smoky": 48.4,
+  "estimated": true,
+  "price": {
+   "rand": 585,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
-  "region": "Blends and other"
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "lochlomondsinglegrain",
@@ -5501,10 +7200,15 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 550,
-   "shop": "Whisky Brother"
+   "rand": 479,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 550,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -5521,6 +7225,20 @@
   "chains": []
  },
  {
+  "key": "lochlomondtheopenspecialedition2026",
+  "name": "Loch Lomond The Open Special Edition 2026",
+  "type": "Scotch",
+  "rich": 48.8,
+  "smoky": 43.0,
+  "estimated": true,
+  "price": {
+   "rand": 909,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "lochlomondunpeatedgrainstorm",
   "name": "Loch Lomond Unpeated Grainstorm",
   "type": "Blend",
@@ -5528,10 +7246,15 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 450,
-   "shop": "Whisky Brother"
+   "rand": 439,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 450,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -5572,6 +7295,20 @@
   "price": {
    "rand": 1295,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "longrow21",
+  "name": "Longrow 21",
+  "type": "Scotch",
+  "rich": 55.0,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 6999,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
   "region": "Highlands and Lowlands"
@@ -5618,6 +7355,20 @@
   "chains": []
  },
  {
+  "key": "macallan12doublecask",
+  "name": "Macallan 12 Double Cask",
+  "type": "Scotch",
+  "rich": 73.0,
+  "smoky": 26.9,
+  "estimated": true,
+  "price": {
+   "rand": 1449,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "macallan15",
   "name": "Macallan 15",
   "type": "Scotch",
@@ -5646,10 +7397,15 @@
   "smoky": 34.18098090812384,
   "estimated": true,
   "price": {
-   "rand": 2900,
-   "shop": "Whisky Brother"
+   "rand": 2799,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2900,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "macallan17fineoak",
@@ -5723,6 +7479,20 @@
   "chains": []
  },
  {
+  "key": "macallan18sherryoak",
+  "name": "Macallan 18 Sherry Oak",
+  "type": "Scotch",
+  "rich": 73.4,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 6899,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "macallan21",
   "name": "Macallan 21",
   "type": "Scotch",
@@ -5778,6 +7548,20 @@
   "chains": []
  },
  {
+  "key": "macallan30doublecask",
+  "name": "Macallan 30 Double Cask",
+  "type": "Scotch",
+  "rich": 73.4,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 86999,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "macallananightonearth",
   "name": "Macallan A Night on Earth",
   "type": "Scotch",
@@ -5809,6 +7593,48 @@
   "chains": []
  },
  {
+  "key": "macallanclassiccut2021",
+  "name": "Macallan Classic Cut 2021",
+  "type": "Scotch",
+  "rich": 68.4,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 2559,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanclassiccut2022",
+  "name": "Macallan Classic Cut 2022",
+  "type": "Scotch",
+  "rich": 68.4,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 2549,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanharmonycollectionambermeadow",
+  "name": "Macallan Harmony Collection Amber Meadow",
+  "type": "Scotch",
+  "rich": 60.6,
+  "smoky": 24.8,
+  "estimated": true,
+  "price": {
+   "rand": 3799,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "macallanharmonyjingedition",
   "name": "Macallan Harmony Jing Edition",
   "type": "Scotch",
@@ -5816,10 +7642,15 @@
   "smoky": 34.18098090812384,
   "estimated": true,
   "price": {
-   "rand": 4150,
-   "shop": "Whisky Brother"
+   "rand": 3999,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 4150,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "macallanrarecask2023",
@@ -5829,10 +7660,15 @@
   "smoky": 34.18098090812384,
   "estimated": true,
   "price": {
-   "rand": 5950,
-   "shop": "Whisky Brother"
+   "rand": 5669,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 5950,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "macleansnose",
@@ -5867,6 +7703,10 @@
    {
     "rand": 495,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 499,
+    "shop": "Norman Goodfellows"
    }
   ]
  },
@@ -5878,10 +7718,15 @@
   "smoky": 17.6,
   "estimated": true,
   "price": {
-   "rand": 795,
-   "shop": "Whisky Brother"
+   "rand": 759,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 795,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "mannochmore12jameseadie",
@@ -5898,6 +7743,19 @@
   "region": "Speyside"
  },
  {
+  "key": "mansasafricanwhisky",
+  "name": "Mansas African Whisky",
+  "type": "South African",
+  "rich": 55.2,
+  "smoky": 43.0,
+  "estimated": true,
+  "price": {
+   "rand": 439,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "mcconnells5",
   "name": "McConnell's 5",
   "type": "Irish",
@@ -5905,8 +7763,26 @@
   "smoky": 19.4,
   "estimated": true,
   "price": {
-   "rand": 640,
-   "shop": "Whisky Brother"
+   "rand": 635,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 640,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "mcconnells5sherrycask",
+  "name": "McConnell's 5 Sherry Cask",
+  "type": "Irish",
+  "rich": 57.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 769,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -5967,7 +7843,12 @@
    "rand": 949.99,
    "shop": "Mothercity Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1399,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "milkhoneyapexdeadsea",
@@ -5980,6 +7861,24 @@
    "rand": 1890,
    "shop": "Whisky Brother"
   },
+  "chains": [
+   {
+    "rand": 1999,
+    "shop": "Norman Goodfellows"
+   }
+  ]
+ },
+ {
+  "key": "milkhoneyapexpomegranate",
+  "name": "Milk & Honey Apex Pomegranate",
+  "type": "Israeli",
+  "rich": 52.0,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1849,
+   "shop": "Norman Goodfellows"
+  },
   "chains": []
  },
  {
@@ -5990,10 +7889,15 @@
   "smoky": 17.6,
   "estimated": true,
   "price": {
-   "rand": 1750,
-   "shop": "Whisky Brother"
+   "rand": 1699,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1750,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "milkhoneyclassic",
@@ -6006,7 +7910,12 @@
    "rand": 895,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 899,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "milkhoneyelementspeated",
@@ -6019,7 +7928,12 @@
    "rand": 890,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1099,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "milkhoneyelementspeatedsherrycask",
@@ -6055,10 +7969,15 @@
   "smoky": 23.0,
   "estimated": true,
   "price": {
-   "rand": 1190,
-   "shop": "Whisky Brother"
+   "rand": 1159,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1190,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "milkhoneystoutbeercask",
@@ -6085,6 +8004,10 @@
    "shop": "Johnny's"
   },
   "chains": [
+   {
+    "rand": 415,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 495,
     "shop": "Whisky Brother"
@@ -6118,6 +8041,19 @@
   },
   "chains": [],
   "region": "Speyside"
+ },
+ {
+  "key": "nikkafromthebarrel",
+  "name": "Nikka from the Barrel",
+  "type": "Japanese",
+  "rich": 48.8,
+  "smoky": 17.6,
+  "estimated": true,
+  "price": {
+   "rand": 1069,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
  },
  {
   "key": "nikkaninedecades",
@@ -6166,7 +8102,12 @@
    "rand": 1499,
    "shop": "Mothercity Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1539,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "oban18",
@@ -6241,6 +8182,10 @@
    {
     "rand": 745,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 769,
+    "shop": "Norman Goodfellows"
    }
   ]
  },
@@ -6255,7 +8200,12 @@
    "rand": 1790,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1869,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "oldpulteney18",
@@ -6268,7 +8218,12 @@
    "rand": 2990,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 3169,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "oldpulteney2006singlecaskwhiskybrotherexclusive",
@@ -6294,6 +8249,19 @@
   "price": {
    "rand": 20000,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "paddy",
+  "name": "Paddy",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 249,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -6337,6 +8305,19 @@
   "chains": []
  },
  {
+  "key": "peakyblinder",
+  "name": "Peaky Blinder",
+  "type": "Irish",
+  "rich": 58.4,
+  "smoky": 50.2,
+  "estimated": true,
+  "price": {
+   "rand": 345,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "penderynlegend",
   "name": "Penderyn Legend",
   "type": "Welsh",
@@ -6357,10 +8338,15 @@
   "smoky": 12.2,
   "estimated": true,
   "price": {
-   "rand": 890,
-   "shop": "Whisky Brother"
+   "rand": 879,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 890,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "penderynpeated",
@@ -6373,7 +8359,12 @@
    "rand": 820,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 879,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "penderynportwood",
@@ -6383,10 +8374,15 @@
   "smoky": 19.4,
   "estimated": true,
   "price": {
-   "rand": 1450,
-   "shop": "Whisky Brother"
+   "rand": 1399,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1450,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "penderynsherrywood",
@@ -6396,10 +8392,15 @@
   "smoky": 12.2,
   "estimated": true,
   "price": {
-   "rand": 995,
-   "shop": "Whisky Brother"
+   "rand": 979,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 995,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "pigsnose",
@@ -6483,6 +8484,19 @@
   "region": "Islay and Islands"
  },
  {
+  "key": "propernotwelve",
+  "name": "Proper No. Twelve",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 449,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "redspot15",
   "name": "Red Spot 15",
   "type": "Irish",
@@ -6490,10 +8504,15 @@
   "smoky": 24.8,
   "estimated": true,
   "price": {
-   "rand": 2120,
-   "shop": "Whisky Brother"
+   "rand": 2029,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2120,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "redbreast12",
@@ -6534,10 +8553,15 @@
   "smoky": 10.4,
   "estimated": true,
   "price": {
-   "rand": 2830,
-   "shop": "Whisky Brother"
+   "rand": 2369,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2830,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "redbreast18",
@@ -6547,10 +8571,15 @@
   "smoky": 11,
   "estimated": true,
   "price": {
-   "rand": 4350,
-   "shop": "Whisky Brother"
+   "rand": 3499,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 4350,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "redbreast21",
@@ -6560,10 +8589,15 @@
   "smoky": 11,
   "estimated": true,
   "price": {
-   "rand": 5750,
-   "shop": "Whisky Brother"
+   "rand": 4479,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 5750,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "redbreast27",
@@ -6573,10 +8607,15 @@
   "smoky": 19.4,
   "estimated": true,
   "price": {
-   "rand": 12295,
-   "shop": "Whisky Brother"
+   "rand": 9519,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 12295,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "redbreastlustau",
@@ -6589,7 +8628,12 @@
    "rand": 1890,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1899,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "redbreastpxedition",
@@ -6599,10 +8643,15 @@
   "smoky": 11,
   "estimated": true,
   "price": {
-   "rand": 1780,
-   "shop": "Whisky Brother"
+   "rand": 1749,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1780,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "reminiscebydarlingbrew",
@@ -6618,6 +8667,34 @@
   "chains": []
  },
  {
+  "key": "rhinowhisky",
+  "name": "Rhino Whisky",
+  "type": "Scotch",
+  "rich": 32.4,
+  "smoky": 10.6,
+  "estimated": true,
+  "price": {
+   "rand": 619,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "rockisland",
+  "name": "Rock Island",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 64.6,
+  "estimated": true,
+  "price": {
+   "rand": 649,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "roeco",
   "name": "Roe & Co",
   "type": "Irish",
@@ -6625,10 +8702,15 @@
   "smoky": 12.2,
   "estimated": true,
   "price": {
-   "rand": 590,
-   "shop": "Whisky Brother"
+   "rand": 519,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 590,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "rosebank212014release",
@@ -6697,7 +8779,12 @@
    "rand": 980,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1019,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "sailorshomehaven",
@@ -6710,7 +8797,12 @@
    "rand": 745,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 769,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "sailorshomehorizon10",
@@ -6723,7 +8815,12 @@
    "rand": 980,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1019,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "sailorshomejourney",
@@ -6736,7 +8833,12 @@
    "rand": 590,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 619,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "sailorshomestormchaser",
@@ -6748,6 +8850,24 @@
   "price": {
    "rand": 830,
    "shop": "Whisky Brother"
+  },
+  "chains": [
+   {
+    "rand": 869,
+    "shop": "Norman Goodfellows"
+   }
+  ]
+ },
+ {
+  "key": "sazeracrye",
+  "name": "Sazerac Rye",
+  "type": "American",
+  "rich": 48.8,
+  "smoky": 17.6,
+  "estimated": true,
+  "price": {
+   "rand": 659,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -6810,6 +8930,61 @@
    "b": null
   },
   "price": null,
+  "chains": []
+ },
+ {
+  "key": "scottishleader12",
+  "name": "Scottish Leader 12",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 409,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "scottishleaderoriginal",
+  "name": "Scottish Leader Original",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 295,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "scottishleadersupreme",
+  "name": "Scottish Leader Supreme",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 299,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "sextonsinglemalt",
+  "name": "Sexton Single Malt",
+  "type": "Irish",
+  "rich": 63.4,
+  "smoky": 19.4,
+  "estimated": true,
+  "price": {
+   "rand": 699,
+   "shop": "Norman Goodfellows"
+  },
   "chains": []
  },
  {
@@ -6899,10 +9074,15 @@
   "smoky": 60.04716981132076,
   "estimated": true,
   "price": {
-   "rand": 1030,
-   "shop": "Whisky Brother"
+   "rand": 999,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1030,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "skibbereeneaglesinglecask",
@@ -6935,7 +9115,12 @@
    "rand": 695,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 849,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "smokehead15",
@@ -6948,7 +9133,12 @@
    "rand": 1395,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1759,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "smokeheadhighvoltage",
@@ -6958,10 +9148,15 @@
   "smoky": 72.20573689416419,
   "estimated": true,
   "price": {
-   "rand": 1295,
-   "shop": "Whisky Brother"
+   "rand": 1229,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1295,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "smokeheadrumrebel",
@@ -6974,7 +9169,12 @@
    "rand": 1190,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1439,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "smokeheadsherrycaskblast",
@@ -6997,8 +9197,27 @@
   "smoky": 79.7,
   "estimated": true,
   "price": {
-   "rand": 995,
-   "shop": "Whisky Brother"
+   "rand": 969,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 995,
+    "shop": "Whisky Brother"
+   }
+  ],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "smokeheadtwistedstout",
+  "name": "Smokehead Twisted Stout",
+  "type": "Scotch",
+  "rich": 58.9,
+  "smoky": 86.9,
+  "estimated": true,
+  "price": {
+   "rand": 979,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
   "region": "Islay and Islands"
@@ -7014,7 +9233,26 @@
    "rand": 595,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 599,
+    "shop": "Norman Goodfellows"
+   }
+  ]
+ },
+ {
+  "key": "speyburn15",
+  "name": "Speyburn 15",
+  "type": "Scotch",
+  "rich": 63.4,
+  "smoky": 21.6,
+  "estimated": true,
+  "price": {
+   "rand": 1569,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "speyburn18",
@@ -7024,10 +9262,15 @@
   "smoky": 29.8,
   "estimated": true,
   "price": {
-   "rand": 2795,
-   "shop": "Whisky Brother"
+   "rand": 2749,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2795,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "speyburnbourboncask",
@@ -7037,10 +9280,15 @@
   "smoky": 14.2,
   "estimated": true,
   "price": {
-   "rand": 495,
-   "shop": "Whisky Brother"
+   "rand": 479,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 495,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "springbank10",
@@ -7194,7 +9442,12 @@
    "rand": 449.99,
    "shop": "Whisky Emporium"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 519,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "talisker10",
@@ -7218,6 +9471,10 @@
    "shop": "Johnny's"
   },
   "chains": [
+   {
+    "rand": 1099,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 1110,
     "shop": "Whisky Brother"
@@ -7287,10 +9544,15 @@
   "smoky": 21.8,
   "estimated": true,
   "price": {
-   "rand": 1190,
-   "shop": "Whisky Brother"
+   "rand": 1149,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1190,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "tamdhu15",
@@ -7313,10 +9575,15 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 4250,
-   "shop": "Whisky Brother"
+   "rand": 3879,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 4250,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "tamdhu21",
@@ -7354,10 +9621,15 @@
   "smoky": 23.4,
   "estimated": true,
   "price": {
-   "rand": 1850,
-   "shop": "Whisky Brother"
+   "rand": 1729,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1850,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "tamdhucigarmalt",
@@ -7380,10 +9652,15 @@
   "smoky": 18.2,
   "estimated": true,
   "price": {
-   "rand": 1390,
-   "shop": "Whisky Brother"
+   "rand": 1309,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1390,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -7394,8 +9671,27 @@
   "smoky": 23.6,
   "estimated": true,
   "price": {
-   "rand": 1390,
-   "shop": "Whisky Brother"
+   "rand": 1309,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 1390,
+    "shop": "Whisky Brother"
+   }
+  ],
+  "region": "Speyside"
+ },
+ {
+  "key": "tamdhudistinctionedition3",
+  "name": "Tamdhu Distinction Edition 3",
+  "type": "Scotch",
+  "rich": 75.8,
+  "smoky": 20.0,
+  "estimated": true,
+  "price": {
+   "rand": 1309,
+   "shop": "Norman Goodfellows"
   },
   "chains": [],
   "region": "Speyside"
@@ -7408,10 +9704,15 @@
   "smoky": 14.6,
   "estimated": true,
   "price": {
-   "rand": 560,
-   "shop": "Whisky Brother"
+   "rand": 469,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 560,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -7427,10 +9728,53 @@
   },
   "chains": [
    {
+    "rand": 469,
+    "shop": "Norman Goodfellows"
+   },
+   {
     "rand": 495,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "teelingsinglegrain",
+  "name": "Teeling Single Grain",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 899,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "teelingsinglemalt",
+  "name": "Teeling Single Malt",
+  "type": "Irish",
+  "rich": 53.8,
+  "smoky": 10.4,
+  "estimated": true,
+  "price": {
+   "rand": 1099,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "teelingsmallbatch",
+  "name": "Teeling Small Batch",
+  "type": "Irish",
+  "rich": 48.8,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 599,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
  },
  {
   "key": "templeton6rye",
@@ -7460,6 +9804,20 @@
   "region": "Speyside"
  },
  {
+  "key": "gladstoneaxeblackaxe",
+  "name": "The Gladstone Axe Black Axe",
+  "type": "Blend",
+  "rich": 55.0,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 359,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "inventer10",
   "name": "The Inventer 10",
   "type": "South African",
@@ -7480,8 +9838,26 @@
   "smoky": 12.2,
   "estimated": true,
   "price": {
-   "rand": 1730,
-   "shop": "Whisky Brother"
+   "rand": 1699,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 1730,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "irishman17",
+  "name": "The Irishman 17",
+  "type": "Irish",
+  "rich": 57.0,
+  "smoky": 21.2,
+  "estimated": true,
+  "price": {
+   "rand": 2799,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -7493,8 +9869,26 @@
   "smoky": 19.4,
   "estimated": true,
   "price": {
-   "rand": 930,
-   "shop": "Whisky Brother"
+   "rand": 929,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 930,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "irishmancaskstrength",
+  "name": "The Irishman Cask Strength",
+  "type": "Irish",
+  "rich": 45.6,
+  "smoky": 12.2,
+  "estimated": true,
+  "price": {
+   "rand": 2169,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -7509,7 +9903,12 @@
    "rand": 930,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 959,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "irishmantheharvest",
@@ -7519,8 +9918,52 @@
   "smoky": 24.8,
   "estimated": true,
   "price": {
-   "rand": 655,
-   "shop": "Whisky Brother"
+   "rand": 629,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 655,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "legendarydarksilkie",
+  "name": "The Legendary Dark Silkie",
+  "type": "Irish",
+  "rich": 60.2,
+  "smoky": 53.8,
+  "estimated": true,
+  "price": {
+   "rand": 589,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "legendarysilkie",
+  "name": "The Legendary Silkie",
+  "type": "Irish",
+  "rich": 45.6,
+  "smoky": 12.2,
+  "estimated": true,
+  "price": {
+   "rand": 589,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "pogues",
+  "name": "The Pogues",
+  "type": "Irish",
+  "rich": 63.4,
+  "smoky": 19.4,
+  "estimated": true,
+  "price": {
+   "rand": 355,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -7574,7 +10017,12 @@
    "rand": 419.99,
    "shop": "Liquor.co.za"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 459,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "threeships11shirazfinish",
@@ -7640,6 +10088,24 @@
    "rand": 230,
    "shop": "Dry Dock Liquor"
   },
+  "chains": [
+   {
+    "rand": 259,
+    "shop": "Norman Goodfellows"
+   }
+  ]
+ },
+ {
+  "key": "threeships6cheninblancfinish",
+  "name": "Three Ships 6 Chenin Blanc Finish",
+  "type": "South African",
+  "rich": 32.8,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 699,
+   "shop": "Norman Goodfellows"
+  },
   "chains": []
  },
  {
@@ -7679,6 +10145,24 @@
    "rand": 229.99,
    "shop": "Liquor.co.za"
   },
+  "chains": [
+   {
+    "rand": 259,
+    "shop": "Norman Goodfellows"
+   }
+  ]
+ },
+ {
+  "key": "threeshipsmashtun",
+  "name": "Three Ships Mash Tun",
+  "type": "South African",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 159,
+   "shop": "Norman Goodfellows"
+  },
   "chains": []
  },
  {
@@ -7696,6 +10180,10 @@
    {
     "rand": 209.99,
     "shop": "Whisky Emporium"
+   },
+   {
+    "rand": 225,
+    "shop": "Norman Goodfellows"
    }
   ]
  },
@@ -7707,10 +10195,15 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 690,
-   "shop": "Whisky Brother"
+   "rand": 649,
+   "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 690,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -7799,10 +10292,15 @@
   "smoky": 10.187932739861523,
   "estimated": true,
   "price": {
-   "rand": 3100,
-   "shop": "Whisky Brother"
+   "rand": 3059,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 3100,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "tomatin2010singlecaskwhiskybrotherexclusive",
@@ -7840,10 +10338,15 @@
   "smoky": 10.187932739861523,
   "estimated": true,
   "price": {
-   "rand": 720,
-   "shop": "Whisky Brother"
+   "rand": 699,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 720,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "toororiginalgrain",
@@ -7866,13 +10369,13 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 299,
-   "shop": "Norman Goodfellows"
+   "shop": "Makro",
+   "rand": 299
   },
   "chains": [
    {
-    "shop": "Makro",
-    "rand": 299
+    "rand": 299,
+    "shop": "Norman Goodfellows"
    }
   ]
  },
@@ -7884,10 +10387,15 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 595,
-   "shop": "Whisky Brother"
+   "rand": 549,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 595,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "tullamoredewrumcask",
@@ -7897,10 +10405,226 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 420,
-   "shop": "Whisky Brother"
+   "rand": 389,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 420,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "tullibardine225sauternesfinish",
+  "name": "Tullibardine 225 Sauternes Finish",
+  "type": "Scotch",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 849,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "twostacksblenderscutcaskstrength",
+  "name": "Two Stacks Blender's Cut Cask Strength",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1349,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
+ },
+ {
+  "key": "twostacksdoublebarrelsinglegrain",
+  "name": "Two Stacks Double Barrel Single Grain",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 779,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "twostacksdoublebarrelsinglemalt",
+  "name": "Two Stacks Double Barrel Single Malt",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 949,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "twostacksfirstcut",
+  "name": "Two Stacks First Cut",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 779,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "twostackssmokemirrors",
+  "name": "Two Stacks Smoke & Mirrors",
+  "type": "Irish",
+  "rich": 55.0,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 1349,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "umiki",
+  "name": "Umiki",
+  "type": "Japanese",
+  "rich": 48.8,
+  "smoky": 12.2,
+  "estimated": true,
+  "price": {
+   "rand": 1059,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "vat69",
+  "name": "Vat 69",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 175,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "waterfordbiodynamicluna11",
+  "name": "Waterford Biodynamic Luna 1.1",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1999,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "waterfordcooladine11",
+  "name": "Waterford Cooladine 1.1",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1599,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "waterfordcuveargot",
+  "name": "Waterford Cuvée Argot",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1299,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "waterfordknockroe11",
+  "name": "Waterford Knockroe 1.1",
+  "type": "Irish",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1599,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "waterfordpeatedballybannon11",
+  "name": "Waterford Peated Ballybannon 1.1",
+  "type": "Irish",
+  "rich": 55.0,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 1919,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "waterfordpeatedfenniscourt11",
+  "name": "Waterford Peated Fenniscourt 1.1",
+  "type": "Irish",
+  "rich": 55.0,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 1919,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "whaletalewhisky",
+  "name": "WhaleTale Whisky",
+  "type": "South African",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 759,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "whitehorse",
+  "name": "White Horse",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 199,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "wildturkey101",
@@ -7926,7 +10650,12 @@
    "rand": 360,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 369,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "williamlarueweller2018",
@@ -7940,6 +10669,48 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "williamlawsons",
+  "name": "William Lawson's",
+  "type": "Blend",
+  "rich": 52.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 259,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "wolfburnlangskip",
+  "name": "Wolfburn Langskip",
+  "type": "Scotch",
+  "rich": 54.8,
+  "smoky": 16.0,
+  "estimated": true,
+  "price": {
+   "rand": 1065,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "wolfburnnorthland",
+  "name": "Wolfburn Northland",
+  "type": "Scotch",
+  "rich": 42.0,
+  "smoky": 26.2,
+  "estimated": true,
+  "price": {
+   "rand": 799,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "woodfordreserve",
@@ -7971,10 +10742,15 @@
   "smoky": 20,
   "estimated": true,
   "price": {
-   "rand": 580,
-   "shop": "Whisky Brother"
+   "rand": 479,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 580,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "woodfordreserverye",
@@ -7984,10 +10760,15 @@
   "smoky": 20,
   "estimated": true,
   "price": {
-   "rand": 580,
-   "shop": "Whisky Brother"
+   "rand": 479,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 580,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "writerstearscopperpotdistillersedition",
@@ -7997,10 +10778,15 @@
   "smoky": 14.0,
   "estimated": true,
   "price": {
-   "rand": 760,
-   "shop": "Whisky Brother"
+   "rand": 699,
+   "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 760,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "writerstearsdoubleoak",
@@ -8010,8 +10796,26 @@
   "smoky": 10.4,
   "estimated": true,
   "price": {
-   "rand": 940,
-   "shop": "Whisky Brother"
+   "rand": 879,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 940,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "writerstearsredhead",
+  "name": "Writers' Tears Red Head",
+  "type": "Irish",
+  "rich": 57.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 789,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -8072,6 +10876,19 @@
   "price": {
    "rand": 96000,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "yellowspot12",
+  "name": "Yellow Spot 12",
+  "type": "Irish",
+  "rich": 57.0,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1429,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },

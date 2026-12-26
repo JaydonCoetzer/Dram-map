@@ -41,8 +41,9 @@ export function WhiskyCard({
   extra?: string;
   className?: string;
 }) {
-  const { shelf, updateItem, canEdit } = useApp();
+  const { shelf, updateItem, canEdit, matchFor } = useApp();
   const item = shelf[whisky.key];
+  const mine = matchTo || extra || item?.stars ? null : matchFor(whisky);
   const placed = whisky.rich != null;
   return (
     <div className={`relative flex ${className}`}>
@@ -71,6 +72,7 @@ export function WhiskyCard({
             {matchPercent(whisky as Whisky & Point, matchTo)}% match
           </span>
         )}
+        {mine != null && <span className="mt-1 text-sm font-semibold text-good">{mine}% match for you</span>}
         {extra && <span className="mt-1 text-sm text-pretty text-good">{extra}</span>}
         <span className={`mt-auto pt-2 ${whisky.price ? 'text-lg font-semibold' : 'text-mute'}`}>
           {whisky.price ? rand(whisky.price.rand) : 'No price yet'}

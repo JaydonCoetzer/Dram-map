@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { BadgeShelf } from '../components/Badges';
+import { TasteProfile } from '../components/TasteProfile';
 import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, WhiskyCard } from '../components/ui';
@@ -67,7 +69,7 @@ function starters(all: Whisky[]) {
 }
 
 export function ShelfPage() {
-  const { all, shown, shelf, quiz, likedWhiskies, disliked, filters, query, startSearch } = useApp();
+  const { all, shown, shelf, matchFor, quiz, likedWhiskies, disliked, filters, query, startSearch } = useApp();
   const tastesLike = [
     ...likedWhiskies.map((w) => ({ rich: w.rich, smoky: w.smoky, name: w.name })),
     ...(quiz ? [{ ...quizPoint(quiz), name: 'your quiz taste' }] : []),
@@ -76,11 +78,12 @@ export function ShelfPage() {
   const suggestions = tastesLike.length
     ? shown
         .filter(isPlaced)
-        .filter((w) => w.price && !shelf[w.key]?.stars)
+        .filter((w) => w.price && !soldOut(w) && !shelf[w.key]?.stars)
         .map((w) => {
           const near = tastesLike.reduce((a, b) => (distance(w, b) < distance(w, a) ? b : a));
-          const score = matchPercent(w, near) - (avoid.some((d) => distance(w, d) < 12) ? 20 : 0);
-          return { w, near, score };
+          const mine = matchFor(w);
+          const score = mine ?? matchPercent(w, near) - (avoid.some((d) => distance(w, d) < 12) ? 20 : 0);
+          return { w, score, text: mine == null ? `${score}% match with ${near.name}` : `${score}% match for you` };
         })
         .sort((a, b) => b.score - a.score || a.w.price!.rand - b.w.price!.rand)
         .slice(0, 8)
@@ -107,6 +110,8 @@ export function ShelfPage() {
         )}
       </div>
       <SaveStatus />
+
+      <TasteProfile />
 
       <section className="mb-10 rounded-lg bg-band p-6 sm:p-8">
         {quiz ? (
@@ -158,8 +163,8 @@ export function ShelfPage() {
           <div className="mt-5">
             {suggestions.length ? (
               <Grid>
-                {suggestions.map(({ w, near, score }) => (
-                  <WhiskyCard key={w.key} whisky={w} extra={`${score}% match with ${near.name}`} />
+                {suggestions.map(({ w, text }) => (
+                  <WhiskyCard key={w.key} whisky={w} extra={text} />
                 ))}
               </Grid>
             ) : (
@@ -192,6 +197,7 @@ export function ShelfPage() {
           <Section title="Rated by me" list={rated} empty="Open a whisky and tap a star to see it here." notes />
         </>
       )}
+      <BadgeShelf />
     </div>
   );
 }

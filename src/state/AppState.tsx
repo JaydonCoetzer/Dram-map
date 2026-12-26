@@ -14,6 +14,7 @@ import { quizPoint } from '../lib/quiz';
 import { setTextSize } from '../lib/textSize';
 import { readLocal, toggleStars, writeLocal, type ShelfItem } from '../lib/shelf';
 import { remote, supabase } from '../lib/supabase';
+import { badgesOf, matchFor as match, ratedOf } from '../lib/taste';
 import { isPlaced, withImports, type Point, type Whisky } from '../lib/whisky';
 import { PersonalStore } from './personalStore';
 
@@ -82,6 +83,12 @@ function useAppState() {
     [likedWhiskies, quiz, byKey],
   );
 
+  /* ---------- what the ratings add up to ---------- */
+  const rated = useMemo(() => ratedOf(shelf, byKey), [shelf, byKey]);
+  /** How well a whisky suits this person, or null until enough are rated. */
+  const matchFor = useCallback((w: Whisky) => match(w, rated), [rated]);
+  const badges = useMemo(() => badgesOf(shelf, byKey, !!quiz), [shelf, byKey, quiz]);
+
   const rate = useCallback((key: string, stars: number) => {
     const now = store.get().personal.shelf[key]?.stars;
     return store.updateItem(key, { stars: toggleStars(now, stars) });
@@ -130,6 +137,15 @@ function useAppState() {
   }, [bigText]);
 
   const [seenKeys, setSeenKeys] = useState(() => readLocal<string[]>('dm_seen') ?? []);
+  /** Bottles this person said they have not had, so we do not ask again. */
+  const [notHad, setNotHad] = useState(() => readLocal<string[]>('dm_nothad') ?? []);
+  const markNotHad = useCallback((key: string, yes: boolean) => {
+    setNotHad((s) => {
+      const next = [...s.filter((k) => k !== key), ...(yes ? [key] : [])];
+      writeLocal('dm_nothad', next);
+      return next;
+    });
+  }, []);
   const markSeen = useCallback((key: string) => {
     setSeenKeys((s) => {
       const next = [key, ...s.filter((k) => k !== key)].slice(0, 4);
@@ -159,6 +175,9 @@ function useAppState() {
     disliked,
     likedWhiskies,
     anchors,
+    rated,
+    matchFor,
+    badges,
     rate,
     updateItem,
     setQuiz: (q: typeof quiz) => store.updateProfile({ quiz: q }),
@@ -176,6 +195,8 @@ function useAppState() {
     bigText,
     setBigText,
     seenKeys,
+    notHad,
+    markNotHad,
     markSeen,
   };
 }

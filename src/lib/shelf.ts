@@ -1,7 +1,7 @@
 import type { Quiz } from './quiz';
 import { MERGED, toKey, type Imported } from './whisky';
 
-export type ShelfItem = { stars?: number; want?: boolean; have?: boolean; note?: string };
+export type ShelfItem = { stars?: number; want?: boolean; have?: boolean; note?: string; /** Flavour wheel slugs. */ tastes?: string[] };
 
 /** Everything personal: kept on this device, and in Supabase once signed in. */
 export type Personal = {
@@ -19,7 +19,7 @@ export const emptyPersonal = (): Personal => ({
   unsaved: { shelf: [], profile: false },
 });
 
-export const isEmptyItem = (i: ShelfItem | undefined) => !i || (!i.stars && !i.want && !i.have && !i.note?.trim());
+export const isEmptyItem = (i: ShelfItem | undefined) => !i || (!i.stars && !i.want && !i.have && !i.note?.trim() && !i.tastes?.length);
 
 /** Pressing the star you already gave takes the rating away. */
 export const toggleStars = (current: number | undefined, pressed: number) =>

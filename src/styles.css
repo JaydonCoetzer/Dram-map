@@ -12,6 +12,7 @@
   --tint: #fde6dc;
   --good: #1c6a40;
   --bad: #a42a3b;
+  --wheel-gap: var(--page);
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -143,4 +144,22 @@
 }
 .set-down {
   animation: set-down 320ms var(--ease-out) backwards;
+}
+
+.wheel-part {
+  outline: none;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out);
+}
+.wheel-part > path {
+  transition: fill 200ms ease;
+}
+.wheel-part:focus-visible > path:first-child {
+  stroke: var(--accent);
+  stroke-width: 9;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wheel-part:hover > path:first-child {
+    filter: brightness(1.18);
+  }
 }

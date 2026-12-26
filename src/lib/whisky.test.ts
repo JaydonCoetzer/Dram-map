@@ -3,8 +3,9 @@ import csv from '../../data/whiskies.csv?raw';
 import credits from '../data/image-credits.json';
 import { mergeImports, parseWhiskyTable } from './csv';
 import { COLLECTIONS, fits, sortWhiskies } from './filters';
+import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
 import { quizPicks, scoreQuiz } from './quiz';
-import { CATALOGUE, region, toKey, withImports } from './whisky';
+import { CATALOGUE, distillery, region, toKey, withImports } from './whisky';
 
 test('catalogue matches the CSV export', () => {
   const lines = csv.trim().split(/\r?\n/).slice(1);
@@ -76,4 +77,26 @@ test('every picture belongs to a whisky and has a credit', () => {
   expect(emblems).toEqual(Object.keys(credits.emblems).sort());
   for (const b of bottles) expect(CATALOGUE.some((w) => w.key === b), b).toBe(true);
   for (const e of emblems) expect(CATALOGUE.some((w) => w.key.startsWith(e)), e).toBe(true);
+});
+
+test('flavour wheel: unique names, every type has a bottle, every tasting note has a flavour', () => {
+  const names = [...FAMILIES, ...TYPES.map((t) => t.type)].map((x) => slug(x.name));
+  expect(new Set(names).size).toBe(names.length);
+  for (const { type } of TYPES)
+    expect(CATALOGUE.some((w) => flavoursOf(w).some((t) => t.type === type)), type.name).toBe(true);
+  for (const w of CATALOGUE) if (distillery(w)) expect(flavoursOf(w).length, w.name).toBeGreaterThan(0);
+  const flavours = (name: string) => flavoursOf(CATALOGUE.find((w) => w.name.startsWith(name))!).map((t) => t.type.name);
+  expect(flavours('Laphroaig')).toEqual(['Smoky', 'Medicinal']);
+  expect(flavours("Maker's Mark")).toEqual(['Sweet']);
+});
+
+test('flavour picks add up, and a type and its family replace each other', () => {
+  const pick = (...ids: string[]) => ids.reduce(togglePick, [] as ReturnType<typeof togglePick>);
+  const ids = (p: ReturnType<typeof pick>) => p.map((x) => x.id);
+  expect(ids(pick('sweet', 'smoky'))).toEqual(['sweet', 'smoky']);
+  expect(ids(pick('sweet', 'dried-fruit', 'fruity'))).toEqual(['fruity']);
+  expect(ids(pick('fruity', 'sweet', 'dried-fruit'))).toEqual(['sweet', 'dried-fruit']);
+  expect(ids(pick('sweet', 'sweet', 'nonsense'))).toEqual([]);
+  const highlandPark = CATALOGUE.find((w) => w.name.startsWith('Highland Park'))!;
+  expect(ids(matched(highlandPark, pick('sweet', 'smoky', 'vanilla')))).toEqual(['sweet', 'smoky']);
 });

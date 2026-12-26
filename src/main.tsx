@@ -6,6 +6,7 @@ import { Account } from './pages/Account';
 import { Broken } from './pages/Broken';
 import { Browse } from './pages/Browse';
 import { Credits } from './pages/Credits';
+import { Flavours } from './pages/Flavours';
 import { Guide } from './pages/Guide';
 import { Home } from './pages/Home';
 import { MapPage } from './pages/Map';
@@ -25,6 +26,7 @@ const router = createBrowserRouter([
       { path: '/whiskies', element: <Browse /> },
       { path: '/whiskies/:key', element: <WhiskyPage /> },
       { path: '/map', element: <MapPage /> },
+      { path: '/flavours', element: <Flavours /> },
       { path: '/shelf', element: <ShelfPage /> },
       { path: '/guide', element: <Guide /> },
       { path: '/quiz', element: <QuizPage /> },

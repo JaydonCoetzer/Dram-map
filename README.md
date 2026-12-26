@@ -57,6 +57,10 @@ On a phone, open the site and choose Add to Home Screen. It works offline after 
 - **Lettering**: Archivo. Wide and extra bold for headings, normal width for reading.
 - **Pieces**: `src/components/Compass.tsx` holds the logo, the compass on the home page and the small dials.
 
+## Flavour wheel
+
+`src/lib/flavours.ts` holds the wheel's families, types and example words, and the rules that find each type in the tasting notes in `src/data/distilleries.json`. The notes are per brand, so every bottle of a brand gets the same flavours. Brands without notes do not appear in the wheel's results.
+
 ## Pictures
 
 Pictures are found by file name, so adding one needs no code:

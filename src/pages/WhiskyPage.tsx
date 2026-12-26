@@ -6,6 +6,7 @@ import { BearingRing, FlavourDial, flavourWords } from '../components/Compass';
 import { RatingPanel } from '../components/Rating';
 import { Grid, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
+import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
 import { distance, distillery, howToServe, isPlaced, rand } from '../lib/whisky';
 import { useApp } from '../state/AppState';
@@ -129,6 +130,20 @@ export function WhiskyPage() {
               </div>
             ) : (
               <p className="mt-3 text-mute">We have not placed this one on the flavour map yet.</p>
+            )}
+            {flavoursOf(w).length > 0 && (
+              <>
+                <h3 className="mt-6 text-lg font-extrabold">On the flavour wheel</h3>
+                <ul className="mt-2 flex flex-wrap gap-2.5">
+                  {flavoursOf(w).map(({ type }) => (
+                    <li key={type.name}>
+                      <Link to={`/flavours?taste=${slug(type.name)}`} className="btn px-4">
+                        {type.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </>
             )}
             <h3 className="mt-6 text-lg font-extrabold">How to serve it</h3>
             <p className="mt-1 max-w-prose">{howToServe(w)}</p>

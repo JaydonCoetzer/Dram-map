@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react';
+import { Link } from 'react-router-dom';
 import { mergeImports, parseWhiskyTable } from '../lib/csv';
 import { ratingGroup } from '../lib/filters';
 import { useApp } from '../state/AppState';
@@ -63,6 +64,7 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
     id: 'tasting',
     title: 'How to taste',
     body: (
+      <>
       <ol className="list-decimal space-y-2 pl-6">
         <li>Pour about 25ml into a tulip glass.</li>
         <li>Look, then smell with your mouth slightly open.</li>
@@ -70,6 +72,14 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
         <li>Add a few drops of water and try again.</li>
         <li>Note how long the flavour lasts.</li>
       </ol>
+      <p className="mt-4">
+        Hard to put a name to it? The{' '}
+        <Link to="/flavours" className="link">
+          flavour wheel
+        </Link>{' '}
+        gives you the words.
+      </p>
+      </>
     ),
   },
   {

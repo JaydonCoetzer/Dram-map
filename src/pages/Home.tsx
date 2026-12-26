@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
 import { BearingRing, DIRECTIONS, PickDirection, type Direction } from '../components/Compass';
+import { FlavourWheel } from '../components/FlavourWheel';
 import { Rail, SearchBox } from '../components/ui';
 import { COLLECTIONS, fits, type Filters } from '../lib/filters';
 import { bottlePhoto, brandEmblem } from '../lib/images';
@@ -222,7 +223,25 @@ export function Home() {
         </section>
       )}
 
-      <section className="wrap border-t border-line py-14 lg:py-20">
+      <section className="bg-band py-14 [--wheel-gap:var(--band)] lg:py-20">
+        <div className="wrap grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-3xl font-extrabold sm:text-4xl">Honey, bonfire or fruit cake?</h2>
+            <p className="mt-3 max-w-prose text-lg text-mute">
+              Tap a flavour you enjoy on the wheel, and we'll show you whiskies known for it.
+            </p>
+            <Link to="/flavours" className="btn btn-main mt-6">
+              Open the flavour wheel
+            </Link>
+          </div>
+          <FlavourWheel
+            onPick={(taste) => navigate(`/flavours?taste=${taste}`)}
+            className="mx-auto w-full max-w-md"
+          />
+        </div>
+      </section>
+
+      <section className="wrap py-14 lg:py-20">
         <h2 className="text-3xl font-extrabold sm:text-4xl">Browse by region</h2>
         <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-4">
           {REGIONS.map((r) => {

@@ -160,6 +160,17 @@ export const LISTS = [
   { id: 'own', name: 'I own it', has: (i: ShelfItem) => !!i.have, empty: 'Own a bottle? Open it and tap I own it.' },
 ] as const;
 
+export const LIST_SORTS = [
+  { key: 'new', title: 'Last saved' },
+  { key: 'stars', title: 'My stars: high to low' },
+  { key: 'name', title: 'Name: A to Z' },
+  { key: 'low', title: 'Price: low to high' },
+  { key: 'high', title: 'Price: high to low' },
+  { key: 'smoky', title: 'Smokiest first' },
+  { key: 'gentle', title: 'Gentlest first' },
+] as const;
+export type ListSort = (typeof LIST_SORTS)[number]['key'];
+
 /** Every saved whisky, the last one added first. */
 export const savedWhiskies = <W>(shelf: Record<string, ShelfItem>, byKey: Map<string, W>): W[] =>
   Object.keys(shelf)

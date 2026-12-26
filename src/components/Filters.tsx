@@ -1,24 +1,34 @@
 import { X } from '@phosphor-icons/react';
 import { useEffect, useRef } from 'react';
-import { countFilters, FILTER_GROUPS, optionCounts, type FilterKey } from '../lib/filters';
+import { countFilters, FILTER_GROUPS, optionCounts, type FilterKey, type Filters } from '../lib/filters';
+import type { Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
 /** The groups most people start with stay open. The rest open with a tap. */
 const OPEN = new Set(['price', 'region', 'smoke']);
 
-function Groups() {
-  const { all, filters, shelf, toggleFilter } = useApp();
+/** Filters for one list of bottles only, apart from the ones Browse and the map share. */
+export type OwnFilters = { all: Whisky[]; filters: Filters; toggle: (key: FilterKey, value: string) => void; clear: () => void };
+
+function Groups({ own }: { own?: OwnFilters }) {
+  const app = useApp();
+  const { shelf } = app;
+  const { all, filters } = own ?? app;
+  const toggleFilter = own?.toggle ?? app.toggleFilter;
   return (
     <div className="divide-y divide-line border-y border-line">
       {FILTER_GROUPS.map((g) => {
         const counts = optionCounts(g, all, filters, shelf);
         const chosen = filters[g.key] ?? [];
+        // A short list only offers what is in it. Its own buttons already sort by rating.
+        const options = own ? g.options(all).filter((v) => counts[v] || chosen.includes(v)) : g.options(all);
+        if (own && (g.key === 'mine' || !options.length)) return null;
         return (
           <details key={g.key} open={OPEN.has(g.key) || chosen.length > 0}>
             <summary className="min-h-12 py-3 text-lg font-bold">{g.title}</summary>
             <div className="pb-3">
               {g.key === 'taste' && <p className="pb-1 text-sm text-mute">From the distillery's general notes.</p>}
-              {g.options(all).map((value) => {
+              {options.map((value) => {
                 const on = chosen.includes(value);
                 const n = counts[value] ?? 0;
                 return (
@@ -46,7 +56,7 @@ function Groups() {
 }
 
 /** The filters slide over the page, on every size of screen. */
-export function FilterDialog({ open, onClose, count }: { open: boolean; onClose: () => void; count?: number }) {
+export function FilterDialog({ open, onClose, count, own }: { open: boolean; onClose: () => void; count?: number; own?: OwnFilters }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { shown, startSearch, query } = useApp();
   const found = count ?? shown.length;
@@ -70,10 +80,10 @@ export function FilterDialog({ open, onClose, count }: { open: boolean; onClose:
             </button>
           </div>
           <div className="min-h-0 flex-1 overflow-y-auto px-4 py-2">
-            <Groups />
+            <Groups own={own} />
           </div>
           <div className="flex gap-3 border-t border-line px-4 py-3">
-            <button className="btn" onClick={() => startSearch({ query })}>
+            <button className="btn" onClick={() => (own ? own.clear() : startSearch({ query }))}>
               Clear all
             </button>
             <button className="btn btn-main flex-1" onClick={onClose}>
@@ -87,8 +97,12 @@ export function FilterDialog({ open, onClose, count }: { open: boolean; onClose:
 }
 
 /** What is switched on right now, each with its own remove button. */
-export function ActiveFilters() {
-  const { filters, query, toggleFilter, setQuery, startSearch } = useApp();
+export function ActiveFilters({ own }: { own?: OwnFilters }) {
+  const app = useApp();
+  const { setQuery, startSearch } = app;
+  const filters = own?.filters ?? app.filters;
+  const query = own ? '' : app.query;
+  const toggleFilter = own?.toggle ?? app.toggleFilter;
   const chips = Object.entries(filters).flatMap(([key, values]) => values.map((v) => [key as FilterKey, v] as const));
   if (!countFilters(filters) && !query.trim()) return null;
   const chip = (text: string, remove: () => void) => (
@@ -106,7 +120,7 @@ export function ActiveFilters() {
     <div className="flex flex-wrap items-center gap-2">
       {query.trim() && chip(`“${query.trim()}”`, () => setQuery(''))}
       {chips.map(([key, v]) => chip(v, () => toggleFilter(key, v)))}
-      <button className="link min-h-11 px-2" onClick={() => startSearch()}>
+      <button className="link min-h-11 px-2" onClick={() => (own ? own.clear() : startSearch())}>
         Clear all
       </button>
     </div>

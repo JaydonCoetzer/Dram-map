@@ -64,8 +64,12 @@ const FLAVOURS: (Option & { types: string[]; word: string })[] = [
   { id: 'floral', label: 'Apples and flowers', types: ['Floral'], word: 'apple and floral notes' },
   { id: 'spice', label: 'Pepper and cinnamon', types: ['Spice'], word: 'spice' },
   { id: 'nutty', label: 'Nuts and chocolate', types: ['Cereal'], word: 'nutty, malty side' },
-  { id: 'sea', label: 'Sea salt and seaweed', types: ['Medicinal'], word: 'seaside character' },
+  { id: 'sea', label: 'Sea salt and seaweed', types: ['Coastal'], word: 'seaside character' },
 ];
+
+/** The wheel's types behind the flavours someone chose in the quiz. */
+export const quizFlavours = (quiz: Quiz | null) =>
+  FLAVOURS.filter((f) => quiz?.answers?.flavours?.includes(f.id)).flatMap((f) => f.types);
 
 export const QUESTIONS: Question[] = [
   {

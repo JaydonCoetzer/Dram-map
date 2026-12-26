@@ -1,4 +1,4 @@
-import { FAMILIES, flavoursOf, slug, TYPES } from './flavours';
+import { FAMILIES, flavoursOf, slug, typeId, TYPES } from './flavours';
 import type { ShelfItem } from './shelf';
 import { brand, CATALOGUE, distance, isLiqueur, isPlaced, region, smokeLevel, soldOut, type Placed, type Whisky } from './whisky';
 
@@ -18,7 +18,7 @@ export function flavourSlugs(w: Whisky) {
 export const ratedOf = (shelf: Record<string, ShelfItem>, byKey: Map<string, Whisky>): Rated[] =>
   Object.entries(shelf).flatMap(([key, i]) => {
     const w = byKey.get(key);
-    return w && i.stars ? [{ w, stars: i.stars, tastes: i.tastes?.length ? i.tastes : flavourSlugs(w) }] : [];
+    return w && i.stars ? [{ w, stars: i.stars, tastes: i.tastes?.length ? i.tastes.map(typeId) : flavourSlugs(w) }] : [];
   });
 
 /** 0 to 1: how alike two whiskies are. Place on the map counts most, then shared flavours, then where it is from. */

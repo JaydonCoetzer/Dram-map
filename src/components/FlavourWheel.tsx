@@ -1,13 +1,33 @@
 import type { KeyboardEvent } from 'react';
-import { FAMILIES, slug, TYPES, type Flavour } from '../lib/flavours';
+import { FAMILIES, slug, TYPES, wordsOf, type Flavour } from '../lib/flavours';
 
-const HUB = 74;
-const FAMILY = 180;
-const TYPE = 292;
-const WORD = 425;
-const INK = '#232522';
+const HUB = 62;
+const FAMILY = 190;
+const TYPE = 298;
+const WORD = 440;
+const INK = '#141614';
+const LIGHT = '#fffefa';
 /** How far a picked slice slides out. */
 const POP = 12;
+
+const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+/** `part` of the first colour, the rest of the second. */
+const mix = (a: string, b: string, part: number) =>
+  '#' + rgb(a).map((v, i) => Math.round(v * part + rgb(b)[i] * (1 - part)).toString(16).padStart(2, '0')).join('');
+const light = (hex: string) => {
+  const [r, g, b] = rgb(hex).map((v) => (v / 255 <= 0.04 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4));
+  return r * 0.2126 + g * 0.7152 + b * 0.0722;
+};
+const contrast = (a: string, b: string) => (Math.max(light(a), light(b)) + 0.05) / (Math.min(light(a), light(b)) + 0.05);
+/** Whichever of the two text colours stands out more on this slice. */
+const textOn = (hex: string) => (contrast(LIGHT, hex) >= contrast(INK, hex) ? LIGHT : INK);
+/** Middle tones suit neither text colour, so they move a little away from the one they get. */
+function readable(hex: string) {
+  const text = textOn(hex);
+  let out = hex;
+  while (contrast(text, out) < 4.6) out = mix(out, text === LIGHT ? INK : LIGHT, 0.97);
+  return out;
+}
 
 /** 0 degrees is straight up, clockwise. */
 const at = (r: number, deg: number) => {
@@ -18,11 +38,11 @@ const wedge = (r1: number, r2: number, from: number, to: number) =>
   `M${at(r1, from)}L${at(r2, from)}A${r2} ${r2} 0 0 1 ${at(r2, to)}L${at(r1, to)}A${r1} ${r1} 0 0 0 ${at(r1, from)}Z`;
 
 /** Text that follows the ring, turned over in the lower half so it is never upside down. */
-function RingText({ r, deg, size, children }: { r: number; deg: number; size: number; children: string }) {
+function RingText({ r, deg, size, fill, children }: { r: number; deg: number; size: number; fill: string; children: string }) {
   const low = Math.cos((deg * Math.PI) / 180) < -0.01;
   const lines = children.split(' ');
   // The longest words get a little smaller, so they stay inside their slice.
-  const fit = Math.min(size, 200 / Math.max(...lines.map((l) => l.length)));
+  const fit = Math.min(size, 206 / Math.max(...lines.map((l) => l.length)));
   return (
     <text
       transform={`translate(${at(r, deg)}) rotate(${low ? deg + 180 : deg})`}
@@ -30,7 +50,7 @@ function RingText({ r, deg, size, children }: { r: number; deg: number; size: nu
       dominantBaseline="central"
       fontSize={fit}
       fontWeight="700"
-      fill="#fff"
+      fill={fill}
     >
       {lines.map((l, i) => (
         <tspan key={l} x="0" y={(i - (lines.length - 1) / 2) * fit * 1.05}>
@@ -43,38 +63,39 @@ function RingText({ r, deg, size, children }: { r: number; deg: number; size: nu
 
 /**
  * The flavour wheel. Every slice is a button that adds or removes that flavour.
- * The outer ring of flavour words only fits on large screens, so `words` turns it on.
+ * The outer words take taps too, but not the Tab key: there are over 80, and the page lists them as buttons once a type is picked.
  */
 export function FlavourWheel({
   picks = [],
+  liked = [],
   onPick,
-  words = false,
   className = '',
 }: {
   picks?: Flavour[];
-  onPick: (slug: string) => void;
-  words?: boolean;
+  /** Types that get a gold edge, because this person enjoys them. */
+  liked?: Flavour[];
+  onPick: (id: string) => void;
   className?: string;
 }) {
-  const edge = (words ? WORD : TYPE) + POP + 4;
-  const has = (name: string) => picks.some((p) => p.id === slug(name));
-  const press = (name: string, label: string) => ({
+  const edge = WORD + POP + 6;
+  const picked = (id: string) => picks.some((p) => p.id === id);
+  const press = (id: string, label: string) => ({
     role: 'button',
     tabIndex: 0,
     'aria-label': label,
-    'aria-pressed': has(name),
-    onClick: () => onPick(slug(name)),
+    'aria-pressed': picked(id),
+    onClick: () => onPick(id),
     onKeyDown: (e: KeyboardEvent) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();
-      onPick(slug(name));
+      onPick(id);
     },
   });
-  const lit = (family: string, type?: string) =>
-    !picks.length ||
-    picks.some((p) => p.family.name === family && (!type || p.types.some((t) => t.name === type)));
-  // Slices that are not picked turn grey, not pale, so their names stay readable.
-  const tone = (colour: string, on: boolean) => (on ? colour : `color-mix(in srgb, ${colour} 12%, #625f4f)`);
+  /** Lit when it is picked, is inside something picked, or holds something picked. */
+  const lit = (id: string, inside: string[] = []) =>
+    !picks.length || picks.some((p) => p.id === id || inside.includes(p.id) || p.inside.includes(id));
+  // Slices that are not picked fade to a pale tint of their own colour, with dark text.
+  const tone = (colour: string, on: boolean) => readable(on ? colour : mix(colour, '#efeade', 0.24));
   const pop = (on: boolean, deg: number) => ({ transform: on ? `translate(${at(POP, deg).replace(' ', 'px, ')}px)` : 'none' });
   const pointed = picks.at(-1)?.angle ?? 45;
 
@@ -85,74 +106,83 @@ export function FlavourWheel({
       role="group"
       aria-label="Flavour wheel"
     >
-      <g className="stroke-(--wheel-gap)" strokeWidth="3" strokeLinejoin="round">
-        {FAMILIES.map((f, i) => (
-          <g
-            key={f.name}
-            {...press(f.name, `${f.name} flavours`)}
-            className="wheel-part"
-            style={pop(has(f.name), i * 60)}
-          >
-            <path d={wedge(HUB, FAMILY, i * 60 - 30, i * 60 + 30)} fill={tone(f.colour, lit(f.name))} />
-            <g stroke="none">
-              <RingText r={(HUB + FAMILY) / 2 + 4} deg={i * 60} size={30}>
-                {f.name}
-              </RingText>
-            </g>
-          </g>
-        ))}
-        {TYPES.map(({ family, type, angle }, i) => {
-          const step = 30 / type.words.length;
-          const colour = tone(family.colour, lit(family.name, type.name));
-          const out = has(family.name) ? pop(true, Math.round(angle / 60) * 60) : pop(has(type.name), angle + 15);
+      <g className="stroke-(--wheel-gap)" strokeWidth="2.5" strokeLinejoin="round">
+        {FAMILIES.map((f, i) => {
+          const id = slug(f.name);
+          const fill = tone(f.colour, lit(id));
           return (
-            <g key={type.name} {...press(type.name, type.name)} className="wheel-part" style={out}>
-              <path
-                d={wedge(FAMILY, TYPE, angle, angle + 30)}
-                fill={`color-mix(in srgb, ${colour}, ${i % 2 ? '#fff 9%' : '#000 20%'})`}
-              />
+            <g key={id} {...press(id, `${f.name} flavours`)} className="wheel-part" style={pop(picked(id), i * 60)}>
+              <path d={wedge(HUB, FAMILY, i * 60 - 30, i * 60 + 30)} fill={fill} />
               <g stroke="none">
-                <RingText r={(FAMILY + TYPE) / 2 + 10} deg={angle + 15} size={27}>
-                  {type.name}
+                <RingText r={(HUB + FAMILY) / 2 + 6} deg={i * 60} size={34} fill={textOn(fill)}>
+                  {f.name}
                 </RingText>
               </g>
-              {words &&
-                type.words.map((word, k) => {
-                  const deg = angle + step * (k + 0.5);
-                  const left = Math.sin((deg * Math.PI) / 180) < 0;
-                  return (
-                    <g key={word}>
-                      <path
-                        d={wedge(TYPE, WORD, angle + step * k, angle + step * (k + 1))}
-                        fill={`color-mix(in srgb, ${colour} ${k % 2 ? 22 : 34}%, #fff)`}
-                      />
-                      <text
-                        transform={`translate(${at(TYPE + 11, deg)}) rotate(${left ? deg + 90 : deg - 90})`}
-                        textAnchor={left ? 'end' : 'start'}
-                        dominantBaseline="central"
-                        fontSize="16"
-                        fontWeight="600"
-                        fill={INK}
-                        stroke="none"
-                      >
-                        {word[0].toUpperCase() + word.slice(1)}
-                      </text>
-                    </g>
-                  );
-                })}
+            </g>
+          );
+        })}
+        {TYPES.map(({ family, type, angle }) => {
+          const id = slug(type.name);
+          const top = slug(family.name);
+          const step = 30 / type.words.length;
+          const fill = tone(type.colour, lit(id, [top]));
+          const out = picked(top) ? pop(true, Math.round(angle / 60) * 60) : pop(picked(id), angle + 15);
+          return (
+            <g key={id} style={out} className="wheel-group">
+              <g {...press(id, type.name)} className="wheel-part">
+                <path d={wedge(FAMILY, TYPE, angle, angle + 30)} fill={fill} />
+                <g stroke="none">
+                  <RingText r={(FAMILY + TYPE) / 2 + 6} deg={angle + 15} size={29} fill={textOn(fill)}>
+                    {type.name}
+                  </RingText>
+                </g>
+              </g>
+              {wordsOf(type).map((f, k) => {
+                const left = Math.sin((f.angle * Math.PI) / 180) < 0;
+                const on = lit(f.id, f.inside);
+                // Dark to light around each type, so neighbours never share a shade.
+                const shade = (k / (type.words.length - 1)) * 0.68 - 0.24;
+                const colour = tone(mix(shade < 0 ? '#17191a' : '#fbf6ea', type.colour, Math.abs(shade)), on);
+                return (
+                  <g
+                    key={f.id}
+                    aria-hidden="true"
+                    data-word={f.id}
+                    className="wheel-part"
+                    onClick={() => onPick(f.id)}
+                    style={pop(picked(f.id), f.angle)}
+                  >
+                    <path d={wedge(TYPE, WORD, angle + step * k, angle + step * (k + 1))} fill={colour} />
+                    <text
+                      transform={`translate(${at((TYPE + WORD) / 2, f.angle)}) rotate(${left ? f.angle + 90 : f.angle - 90})`}
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fontSize="17.5"
+                      fontWeight="600"
+                      fill={textOn(colour)}
+                      stroke="none"
+                    >
+                      {f.name}
+                    </text>
+                  </g>
+                );
+              })}
+              {liked.some((l) => l.id === id) && (
+                <path d={wedge(WORD + 3, WORD + 12, angle + 0.4, angle + 29.6)} fill="var(--color-gold)" stroke="none" />
+              )}
             </g>
           );
         })}
       </g>
       {/* The same drop-shaped needle as the compass. It points to your latest pick. */}
-      <circle r={HUB - 8} fill="var(--color-coal)" />
+      <circle r={HUB - 7} fill="var(--color-coal)" />
       <g
         className="transition-transform duration-500 ease-turn"
         style={{ transform: `rotate(${pointed}deg)` }}
         aria-hidden="true"
       >
-        <path d="M0-58C5-34 17-20 17 2a17 17 0 0 1-34 0C-17-20-5-34 0-58Z" fill="var(--color-gold)" />
-        <circle r="6" cy="2" fill="var(--color-coal)" />
+        <path d="M0-49C4-29 15-17 15 2a15 15 0 0 1-30 0C-15-17-4-29 0-49Z" fill="var(--color-gold)" />
+        <circle r="5" cy="2" fill="var(--color-coal)" />
       </g>
     </svg>
   );

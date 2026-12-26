@@ -218,7 +218,7 @@ export function Home() {
           <div>
             <h2 className="text-4xl sm:text-5xl">Honey, bonfire or fruit cake?</h2>
             <p className="mt-3 max-w-prose text-lg text-mute">
-              Tap a flavour you enjoy on the wheel, and we'll show you whiskies known for it.
+              Tap a flavour you enjoy, from a whole family to a single word, and we'll show you whiskies that have it.
             </p>
             <Link to="/flavours" className="btn btn-main mt-6">
               Open the flavour wheel
@@ -226,7 +226,7 @@ export function Home() {
           </div>
           <FlavourWheel
             onPick={(taste) => navigate(`/flavours?taste=${taste}`)}
-            className="mx-auto w-full max-w-md"
+            className="mx-auto w-full max-w-xl max-sm:-mx-4 max-sm:w-[calc(100%+2rem)] max-sm:max-w-none"
           />
         </div>
       </section>

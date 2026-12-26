@@ -127,7 +127,7 @@ test('flavour wheel: unique names, every type has a bottle, every tasting note h
     expect(CATALOGUE.some((w) => flavoursOf(w).some((t) => t.type === type)), type.name).toBe(true);
   for (const w of CATALOGUE) if (distillery(w)) expect(flavoursOf(w).length, w.name).toBeGreaterThan(0);
   const flavours = (name: string) => flavoursOf(CATALOGUE.find((w) => w.name.startsWith(name))!).map((t) => t.type.name);
-  expect(flavours('Laphroaig')).toEqual(['Smoky', 'Medicinal']);
+  expect(flavours('Laphroaig')).toEqual(['Smoky', 'Coastal']);
   expect(flavours("Maker's Mark")).toContain('Sweet');
 });
 

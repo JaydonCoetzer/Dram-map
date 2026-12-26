@@ -1,7 +1,7 @@
 import { Check, Heart, Star } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { slug, TYPES } from '../lib/flavours';
+import { slug, typeId, TYPES } from '../lib/flavours';
 import { isEmptyItem } from '../lib/shelf';
 import { ENOUGH } from '../lib/taste';
 import type { Whisky } from '../lib/whisky';
@@ -79,7 +79,7 @@ export function NewBadge() {
 /** "Which flavours did you taste?" Shown once there is a rating, because it teaches the match. */
 function Tasted({ whisky }: { whisky: Whisky }) {
   const { shelf, updateItem } = useApp();
-  const picked = shelf[whisky.key]?.tastes ?? [];
+  const picked = (shelf[whisky.key]?.tastes ?? []).map(typeId);
   const toggle = (id: string) => {
     const next = picked.includes(id) ? picked.filter((p) => p !== id) : [...picked, id];
     updateItem(whisky.key, { tastes: next.length ? next : undefined });

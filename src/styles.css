@@ -211,6 +211,9 @@
   animation: set-down 320ms var(--ease-out) backwards;
 }
 
+.wheel-group {
+  transition: transform 200ms var(--ease-out);
+}
 .wheel-part {
   outline: none;
   cursor: pointer;

@@ -1,14 +1,16 @@
-import { Heart } from '@phosphor-icons/react';
-import { useMemo, useState } from 'react';
+import { Heart, SlidersHorizontal } from '@phosphor-icons/react';
+import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { matchesSearch } from '../lib/filters';
-import { LISTS, savedWhiskies } from '../lib/shelf';
+import { countFilters, fits, flipFilter, matchesSearch, sortWhiskies, type FilterKey } from '../lib/filters';
+import { LIST_SORTS, LISTS, savedWhiskies, type ListSort } from '../lib/shelf';
 import { rand, type Whisky } from '../lib/whisky';
-import { useApp } from '../state/AppState';
+import { useApp, type ListView } from '../state/AppState';
 import { Bottle } from './Bottle';
+import { ActiveFilters, FilterDialog } from './Filters';
 import { SearchBox, StarRow } from './ui';
 
-const FIRST = 24;
+/** How many show before "See full list". */
+const FIRST = 5;
 
 /** One saved bottle as a row, so many fit on a screen and are easy to scan. */
 function Row({ whisky }: { whisky: Whisky }) {
@@ -51,24 +53,38 @@ function Row({ whisky }: { whisky: Whisky }) {
   );
 }
 
-/** Everything someone saved, with a button for each kind and a search of its own. */
+/** Everything someone saved. A handful at first, with its own search, filters and order. */
 export function MyList() {
-  const { shelf, byKey } = useApp();
+  const { shelf, byKey, listView, setListView } = useApp();
+  const { filters, query, full } = listView;
+  const change = (next: Partial<ListView>) => setListView((v) => ({ ...v, ...next }));
   const [params, setParams] = useSearchParams();
-  const [query, setQuery] = useState('');
-  const [everything, setEverything] = useState(false);
+  const [open, setOpen] = useState(false);
+  const top = useRef<HTMLElement>(null);
   const saved = useMemo(() => savedWhiskies(shelf, byKey), [shelf, byKey]);
   const current = LISTS.find((l) => l.id === params.get('list')) ?? LISTS[0];
+  const sort = listView.sort ?? (current.id === 'liked' || current.id === 'rated' ? 'stars' : 'new');
   const q = query.trim().toLowerCase();
   const inList = saved.filter((w) => current.has(shelf[w.key]));
-  const byStars = current.id === 'liked' || current.id === 'rated';
-  const list = inList
-    .filter((w) => !q || matchesSearch(w, q) || shelf[w.key].note?.toLowerCase().includes(q))
-    .sort((a, b) => (byStars ? shelf[b.key].stars! - shelf[a.key].stars! : 0));
-  const visible = everything || q ? list : list.slice(0, FIRST);
+  const searched = inList.filter((w) => !q || matchesSearch(w, q) || shelf[w.key].note?.toLowerCase().includes(q));
+  const narrowed = searched.filter((w) => fits(w, filters, shelf));
+  const list =
+    sort === 'new'
+      ? narrowed
+      : sort === 'stars'
+        ? [...narrowed].sort((a, b) => (shelf[b.key].stars ?? 0) - (shelf[a.key].stars ?? 0))
+        : sortWhiskies(narrowed, sort, []);
+  const visible = full ? list : list.slice(0, FIRST);
+  const own = {
+    all: searched,
+    filters,
+    toggle: (key: FilterKey, value: string) => setListView((v) => ({ ...v, filters: flipFilter(v.filters, key, value) })),
+    clear: () => change({ filters: {} }),
+  };
+  const active = countFilters(filters);
 
   return (
-    <section aria-label="Saved whiskies" className="mt-5">
+    <section ref={top} aria-label="Saved whiskies" className="mt-5 scroll-mt-32">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a list">
         {LISTS.map((l) => (
           <button
@@ -76,7 +92,7 @@ export function MyList() {
             aria-pressed={l === current}
             className={`btn px-4 ${l === current ? 'btn-on' : ''}`}
             onClick={() => {
-              setEverything(false);
+              change({ full: false });
               setParams(l.id === 'all' ? {} : { list: l.id }, { replace: true, preventScrollReset: true });
             }}
           >
@@ -84,9 +100,34 @@ export function MyList() {
           </button>
         ))}
       </div>
-      {(saved.length > 5 || q) && (
-        <div className="mt-4 max-w-xl">
-          <SearchBox id="my-search" value={query} onChange={setQuery} placeholder="Find one of yours" />
+      {(saved.length > 1 || q || active > 0) && (
+        <div className="mt-4 flex flex-wrap gap-2.5">
+          {(saved.length > FIRST || q) && (
+            <div className="w-full md:w-auto md:max-w-md md:flex-1">
+              <SearchBox id="my-search" value={query} onChange={(v) => change({ query: v })} placeholder="Find one of yours" />
+            </div>
+          )}
+          <button className="btn" onClick={() => setOpen(true)}>
+            <SlidersHorizontal size="1.3em" aria-hidden />
+            Filters{active ? ` (${active})` : ''}
+          </button>
+          <select
+            aria-label="Sort my list by"
+            className="field w-auto min-w-40 flex-1 md:max-w-64"
+            value={sort}
+            onChange={(e) => change({ sort: e.target.value as ListSort })}
+          >
+            {LIST_SORTS.map((o) => (
+              <option key={o.key} value={o.key}>
+                {o.title}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+      {active > 0 && (
+        <div className="mt-3">
+          <ActiveFilters own={own} />
         </div>
       )}
       <p role="status" className="sr-only">
@@ -97,6 +138,21 @@ export function MyList() {
           {visible.map((w) => (
             <Row key={w.key} whisky={w} />
           ))}
+          {/* Fills the last place of the grid on wide screens. */}
+          {list.length > FIRST && (
+            <li className="flex">
+              <button
+                className="btn w-full md:min-h-28 md:rounded-lg"
+                aria-expanded={full}
+                onClick={() => {
+                  change({ full: !full });
+                  if (full) top.current?.scrollIntoView();
+                }}
+              >
+                {full ? 'Show fewer' : `See full list (${list.length})`}
+              </button>
+            </li>
+          )}
         </ul>
       ) : (
         <div className="mt-5 rounded-lg bg-band px-6 py-8">
@@ -110,7 +166,13 @@ export function MyList() {
             )}
           </p>
           {inList.length ? (
-            <button className="btn mt-4" onClick={() => (setQuery(''), setParams({}, { replace: true, preventScrollReset: true }))}>
+            <button
+              className="btn mt-4"
+              onClick={() => {
+                change({ query: '', filters: {} });
+                setParams({}, { replace: true, preventScrollReset: true });
+              }}
+            >
               Show everything I saved
             </button>
           ) : (
@@ -120,11 +182,7 @@ export function MyList() {
           )}
         </div>
       )}
-      {visible.length < list.length && (
-        <button className="btn mt-6 px-8" onClick={() => setEverything(true)}>
-          Show all {list.length}
-        </button>
-      )}
+      <FilterDialog open={open} onClose={() => setOpen(false)} count={list.length} own={own} />
     </section>
   );
 }

@@ -9,16 +9,19 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
-import { fits, matchesSearch, type FilterKey, type Filters, type SortKey } from '../lib/filters';
+import { fits, flipFilter, matchesSearch, type FilterKey, type Filters, type SortKey } from '../lib/filters';
 import { quizPoint } from '../lib/quiz';
 import { setTextSize } from '../lib/textSize';
-import { readLocal, toggleStars, writeLocal, type ShelfItem } from '../lib/shelf';
+import { readLocal, toggleStars, writeLocal, type ListSort, type ShelfItem } from '../lib/shelf';
 import { remote, supabase } from '../lib/supabase';
 import { badgesOf, matchFor as match, ratedOf } from '../lib/taste';
 import { isPlaced, withImports, type Point, type Whisky } from '../lib/whisky';
 import { PersonalStore } from './personalStore';
 
 const store = new PersonalStore(remote);
+
+/** `sort` is null until the visitor picks one. */
+export type ListView = { filters: Filters; sort: ListSort | null; query: string; full: boolean };
 
 export const PAGE_SIZE = 24;
 
@@ -100,6 +103,8 @@ function useAppState() {
   const [query, setQueryState] = useState('');
   const [sort, setSortState] = useState<SortKey>('name');
   const [limit, setLimit] = useState(PAGE_SIZE);
+  /** How My list is shown. Kept here, so coming back from a bottle finds it the same. */
+  const [listView, setListView] = useState<ListView>({ filters: {}, sort: null, query: '', full: false });
 
   const setQuery = useCallback((q: string) => {
     setQueryState(q);
@@ -111,12 +116,7 @@ function useAppState() {
   }, []);
   const toggleFilter = useCallback((key: FilterKey, value: string) => {
     setLimit(PAGE_SIZE);
-    setFilters((f) => {
-      const now = f[key] ?? [];
-      const next = now.includes(value) ? now.filter((v) => v !== value) : [...now, value];
-      const { [key]: _, ...rest } = f;
-      return next.length ? { ...rest, [key]: next } : rest;
-    });
+    setFilters((f) => flipFilter(f, key, value));
   }, []);
   /** Starts a fresh search, dropping whatever was set before. */
   const startSearch = useCallback((next: { filters?: Filters; query?: string } = {}) => {
@@ -199,6 +199,8 @@ function useAppState() {
     setSort,
     setLimit,
     toggleFilter,
+    listView,
+    setListView,
     startSearch,
     bigText,
     setBigText,

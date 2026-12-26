@@ -56,6 +56,14 @@ export const FILTER_GROUPS: Group[] = [
   { key: 'mine', title: 'My ratings', options: () => RATING_GROUPS.map((r) => r.name), get: ratingGroup },
 ];
 
+/** Switches one option on or off. */
+export function flipFilter(filters: Filters, key: FilterKey, value: string): Filters {
+  const now = filters[key] ?? [];
+  const next = now.includes(value) ? now.filter((v) => v !== value) : [...now, value];
+  const { [key]: _, ...rest } = filters;
+  return next.length ? { ...rest, [key]: next } : rest;
+}
+
 const hits = (value: string | string[] | null, wanted: string[]) =>
   value != null && (Array.isArray(value) ? value.some((v) => wanted.includes(v)) : wanted.includes(value));
 

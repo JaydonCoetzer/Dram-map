@@ -66,7 +66,7 @@ export function Flavours() {
   return (
     <div className="wrap py-6 lg:py-10">
       <title>Flavour wheel | Whisky Kompas</title>
-      <h1 className="text-4xl font-extrabold sm:text-5xl">Flavour wheel</h1>
+      <h1 className="text-5xl sm:text-6xl">Flavour wheel</h1>
       <p className="mt-2 max-w-prose text-lg text-mute">Tap the flavours you enjoy. Pick as many as you like.</p>
       <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-12">
         <FlavourWheel picks={picks} onPick={pick} className="mx-auto w-full max-w-md lg:hidden" />
@@ -78,7 +78,7 @@ export function Flavours() {
                 {full.length ? `See ${count(full.length)}` : 'See the closest matches'}
               </button>
               <div className="mt-6 flex items-center justify-between gap-4">
-                <h2 className="text-xl font-extrabold">Your flavours</h2>
+                <h2 className="text-xl">Your flavours</h2>
                 <button className="link min-h-12" onClick={() => update([], budget)}>
                   Clear all
                 </button>
@@ -99,7 +99,7 @@ export function Flavours() {
             </>
           ) : (
             <div className="rounded-lg bg-band p-6">
-              <h2 className="text-xl font-extrabold">How it works</h2>
+              <h2 className="text-xl">How it works</h2>
               <p className="mt-2 text-lg">
                 Tap a big slice, like Peaty, for the whole family. Tap a smaller one, like Smoky, to be more exact. We
                 find the whiskies that match.
@@ -132,7 +132,7 @@ export function Flavours() {
             ref={results}
             tabIndex={-1}
             aria-live="polite"
-            className="scroll-mt-28 text-2xl font-extrabold outline-none sm:text-3xl"
+            className="scroll-mt-28 text-3xl outline-none sm:text-3xl"
           >
             {full.length
               ? `${count(full.length)} with ${picks.map((p) => p.name.toLowerCase()).join(' and ')} flavours`

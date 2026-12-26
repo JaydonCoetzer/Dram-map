@@ -26,10 +26,10 @@ export function BearingRing({ className = '' }: { className?: string }) {
 export function Logo({ className = '' }: { className?: string }) {
   return (
     <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <circle cx="24" cy="24" r="21" fill="none" stroke="var(--color-foam)" strokeWidth="3" />
+      <circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" strokeWidth="3" />
       <g transform="rotate(45 24 24)">
-        <path d="M24 5.5C27 14 32 19 32 26a8 8 0 0 1-16 0C16 19 21 14 24 5.5Z" fill="var(--color-flare)" />
-        <circle cx="24" cy="26" r="2.8" fill="var(--color-sea)" />
+        <path d="M24 5.5C27 14 32 19 32 26a8 8 0 0 1-16 0C16 19 21 14 24 5.5Z" fill="var(--drop, var(--color-gold))" />
+        <circle cx="24" cy="26" r="2.8" fill="var(--drop-eye, var(--color-coal))" />
       </g>
     </svg>
   );
@@ -101,23 +101,23 @@ export function PickDirection({ value, onChange }: { value: Direction; onChange:
   };
   return (
     <div role="group" aria-label="Pick a flavour" className="relative mx-auto aspect-square w-full max-w-72 sm:max-w-80">
-      <BearingRing className="absolute inset-6 text-sea-line" />
+      <BearingRing className="absolute inset-6 text-mute" />
       <svg
         viewBox="0 0 200 200"
         className="absolute inset-6 transition-transform duration-500 ease-turn"
         style={{ transform: `rotate(${angle}deg)` }}
         aria-hidden="true"
       >
-        <path d="M100 172 90 104h20Z" fill="var(--color-sea-line)" />
-        <path d="M100 30C106 62 118 78 118 100a18 18 0 0 1-36 0C82 78 94 62 100 30Z" fill="var(--color-flare)" />
-        <circle cx="100" cy="100" r="6" fill="var(--color-sea)" />
+        <path d="M100 172 90 104h20Z" fill="var(--line)" />
+        <path d="M100 30C106 62 118 78 118 100a18 18 0 0 1-36 0C82 78 94 62 100 30Z" fill="var(--color-gold)" />
+        <circle cx="100" cy="100" r="6" fill="var(--color-coal)" />
       </svg>
       {DIRECTIONS.map((d) => (
         <button
           key={d.name}
           aria-pressed={d === value}
           onClick={() => turn(d)}
-          className={`btn absolute w-[30%] min-w-fit px-2 ${d.place} ${d === value ? 'border-foam bg-foam text-sea' : 'border-sea-line bg-sea text-foam hover:border-foam'}`}
+          className={`btn absolute w-[30%] min-w-fit px-2 ${d.place} ${d === value ? 'btn-main' : ''}`}
         >
           {d.name}
         </button>

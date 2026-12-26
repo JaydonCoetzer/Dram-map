@@ -53,8 +53,9 @@ On a phone, open the site and choose Add to Home Screen. It works offline after 
 ## Brand
 
 - **Idea**: a flavour compass. Smoky is up, gentle is down, light is left and rich is right, the same as on the map. The needle is a drop of whisky.
-- **Colours** (`src/styles.css`): sea teal `#0d3b44`, needle red `#c03a12`, flare `#ff9d76` for the needle and links on teal, pale sea `#e4eff0`, ink `#0a2a31`.
-- **Lettering**: Archivo. Wide and extra bold for headings, normal width for reading.
+- **Look**: a calm, elegant shop. Cream pages, stone tiles behind the bottles, black buttons, thin lines, and a rounded arch behind titles and bottles.
+- **Colours** (`src/styles.css`): cream `#fcf7f0`, stone `#dbd7c8`, black `#13140d`, gold `#cba357`. Gold is too pale for text on cream, so words use the darker `#79570f`. Dark mode has its own set.
+- **Lettering**: Belleza for headings (one weight, so size does the work) and Archivo for reading and prices. Both are free to use.
 - **Pieces**: `src/components/Compass.tsx` holds the logo, the compass on the home page and the small dials.
 
 ## Flavour wheel

@@ -216,7 +216,7 @@ export function MapPage() {
       const text = badge(w);
       g.beginPath();
       g.arc(x, y, r, 0, 7);
-      g.fillStyle = on ? '#ffd9c7' : '#fcfefe';
+      g.fillStyle = on ? '#f3dfae' : '#fffdfa';
       g.fill();
       g.lineWidth = 3.5;
       g.strokeStyle = colour;
@@ -239,19 +239,19 @@ export function MapPage() {
         g.drawImage(emblem, x - r + 2, y - r + 2, 2 * r - 4, 2 * r - 4);
         g.restore();
       } else {
-        g.fillStyle = '#0a2a31';
+        g.fillStyle = '#13140d';
         g.font = `700 ${r * (text.length > 2 ? 0.7 : 0.9)}px ${sans}`;
         g.fillText(text, x, y + 1);
       }
       if (more) {
         g.beginPath();
         g.arc(x + r * 0.85, y - r * 0.85, rem * 0.5, 0, 7);
-        g.fillStyle = '#0a2a31';
+        g.fillStyle = '#13140d';
         g.fill();
         g.lineWidth = 1.5;
-        g.strokeStyle = '#fcfefe';
+        g.strokeStyle = '#fffdfa';
         g.stroke();
-        g.fillStyle = '#fcfefe';
+        g.fillStyle = '#fffdfa';
         g.font = `700 ${rem * 0.55}px ${sans}`;
         g.fillText('+' + Math.min(more, 99), x + r * 0.85, y - r * 0.82);
       }
@@ -444,7 +444,7 @@ export function MapPage() {
 
       <div
         ref={box}
-        className={`relative min-h-56 flex-1 overflow-hidden bg-page ${full ? '' : 'rounded-lg border-2 border-line'}`}
+        className={`relative min-h-56 flex-1 overflow-hidden bg-page ${full ? '' : 'rounded-lg border border-line'}`}
       >
         <canvas
           ref={canvas}
@@ -488,7 +488,7 @@ export function MapPage() {
           </button>
         </div>
         {!drawn.length && (
-          <div className="absolute inset-x-4 top-1/3 mx-auto max-w-sm rounded-lg border-2 border-line bg-page p-5 text-center">
+          <div className="absolute inset-x-4 top-1/3 mx-auto max-w-sm rounded-lg border border-line bg-page p-5 text-center">
             <p className="font-bold">No bottles to show here</p>
             <button
               className="btn btn-main mt-3"
@@ -504,7 +504,7 @@ export function MapPage() {
         {near.length > 0 && (
           <section
             aria-label="Bottles at this spot"
-            className="absolute inset-x-2 bottom-2 max-h-[62%] overflow-auto rounded-lg border-2 border-line bg-page p-2 sm:right-auto sm:w-96"
+            className="absolute inset-x-2 bottom-2 max-h-[62%] overflow-auto rounded-lg border border-line bg-page p-2 sm:right-auto sm:w-96"
           >
             <div className="flex items-center justify-between pl-3">
               <p className="font-bold">{near.length > 1 ? 'Bottles at this spot' : 'Tap for details'}</p>
@@ -523,7 +523,7 @@ export function MapPage() {
                         {region(w)}. {styleWords(w)}
                       </span>
                     </span>
-                    <span className="font-display font-extrabold">{w.price ? rand(w.price.rand) : 'No price'}</span>
+                    <span className="font-semibold">{w.price ? rand(w.price.rand) : 'No price'}</span>
                   </Link>
                 </li>
               ))}

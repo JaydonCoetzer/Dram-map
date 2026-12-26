@@ -15,7 +15,7 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
 
   return (
     <section aria-labelledby="rating-title" className="rounded-lg bg-band p-5 sm:p-7">
-      <h2 id="rating-title" className="text-2xl font-extrabold">
+      <h2 id="rating-title" className="text-3xl">
         Your rating
       </h2>
       <fieldset disabled={!canEdit}>

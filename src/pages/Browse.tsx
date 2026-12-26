@@ -1,58 +1,78 @@
 import { SlidersHorizontal } from '@phosphor-icons/react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ActiveFilters, FilterDialog, FilterSidebar } from '../components/Filters';
+import { ActiveFilters, FilterDialog } from '../components/Filters';
 import { Grid, SearchBox, WhiskyCard } from '../components/ui';
 import { countFilters, SORTS, sortWhiskies, type SortKey } from '../lib/filters';
+import { REGIONS } from '../lib/whisky';
 import { PAGE_SIZE, useApp } from '../state/AppState';
+
+type RegionName = (typeof REGIONS)[number]['name'];
+const ABOUT: Record<RegionName, string> = {
+  Speyside: 'Scotch from around the River Spey. Mostly fruity and sweet.',
+  'Highlands and Lowlands': 'Scotch from the mainland. The Highlands range widely, and the Lowlands are light and soft.',
+  'Islay and Islands': 'Scotch from the coast and islands. Often smoky, sometimes salty.',
+  Irish: 'Often smooth and easy to drink, with little smoke.',
+  American: 'Bourbon and its neighbours. Sweet, with vanilla from new oak casks.',
+  'South African': 'Made close to home, where warm weather ages whisky faster.',
+  Japanese: 'Careful, balanced whisky, inspired by Scotch.',
+  'Blends and other': 'Blended whiskies, and bottles from everywhere else.',
+};
 
 export function Browse() {
   const { shown, query, setQuery, sort, setSort, anchors, filters, limit, setLimit, startSearch } = useApp();
   const [open, setOpen] = useState(false);
   const sorted = useMemo(() => sortWhiskies(shown, sort, anchors), [shown, sort, anchors]);
   const active = countFilters(filters);
+  const only = filters.region?.length === 1 ? (filters.region[0] as RegionName) : null;
   return (
-    <div className="wrap py-8 lg:py-12">
-      <h1 className="text-4xl font-extrabold wrap-anywhere">Browse whiskies</h1>
-      <div className="mt-6 grid gap-x-12 lg:grid-cols-[17rem_1fr]">
-        <FilterSidebar />
-        <div className="min-w-0">
-          <div className="grid gap-3 sm:grid-cols-[1fr_auto]">
+    <div className="relative overflow-x-clip">
+      <div aria-hidden="true" className="arch absolute top-6 left-1/2 h-140 w-[min(34rem,94vw)] -translate-x-1/2" />
+      <div className="wrap relative pt-20 pb-14 lg:pt-28 lg:pb-20">
+        <header className="mx-auto max-w-xl text-center">
+          <h1 className="text-5xl wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskies'}</h1>
+          <p className="mx-auto mt-4 max-w-[26rem] text-lg">
+            {only ? ABOUT[only] : 'Search by name, flavour or region, or use the filters to narrow it down.'}
+          </p>
+          <div className="mx-auto mt-6 max-w-md">
             <SearchBox id="search" value={query} onChange={setQuery} />
-            <div className="flex gap-3">
-              <button className="btn flex-1 px-4 lg:hidden" onClick={() => setOpen(true)}>
-                <SlidersHorizontal size="1.3em" aria-hidden />
-                Filters{active ? ` (${active})` : ''}
-              </button>
-              <select
-                aria-label="Sort by"
-                className="field min-w-0 flex-1 px-3 sm:w-56"
-                value={sort}
-                onChange={(e) => setSort(e.target.value as SortKey)}
-              >
-                {SORTS.map((s) => (
-                  <option key={s.key} value={s.key}>
-                    {s.title}
-                  </option>
-                ))}
-              </select>
-            </div>
           </div>
-          <div className="mt-4 mb-6 space-y-2">
-            <p role="status" className="text-lg font-semibold">
-              {shown.length} {shown.length === 1 ? 'bottle' : 'bottles'}
+        </header>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-6">
+          <div className="flex items-center gap-5 max-sm:w-full max-sm:justify-between">
+            <button className="btn btn-main px-8" onClick={() => setOpen(true)}>
+              <SlidersHorizontal size="1.3em" aria-hidden />
+              Filters{active ? ` (${active})` : ''}
+            </button>
+            <p role="status" className="text-lg">
+              <span className="font-semibold text-accent">{shown.length}</span> {shown.length === 1 ? 'bottle' : 'bottles'}
             </p>
-            <ActiveFilters />
-            {sort === 'match' && !anchors.length && (
-              <p className="rounded-md bg-tint px-4 py-3">
-                We don't know your taste yet.{' '}
-                <Link to="/quiz" className="link">
-                  Take the taste quiz
-                </Link>{' '}
-                or give a few whiskies 4 or 5 stars.
-              </p>
-            )}
           </div>
+          <select
+            aria-label="Sort by"
+            className="field px-3 sm:w-60"
+            value={sort}
+            onChange={(e) => setSort(e.target.value as SortKey)}
+          >
+            {SORTS.map((s) => (
+              <option key={s.key} value={s.key}>
+                {s.title}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="mt-4 mb-6 space-y-2">
+          <ActiveFilters />
+          {sort === 'match' && !anchors.length && (
+            <p className="rounded-md bg-tint px-4 py-3">
+              We don't know your taste yet.{' '}
+              <Link to="/quiz" className="link">
+                Take the taste quiz
+              </Link>{' '}
+              or give a few whiskies 4 or 5 stars.
+            </p>
+          )}
+        </div>
           {sorted.length ? (
             <Grid>
               {sorted.slice(0, limit).map((w) => (
@@ -61,7 +81,7 @@ export function Browse() {
             </Grid>
           ) : (
             <div className="rounded-lg bg-band px-6 py-12 text-center">
-              <p className="font-display text-2xl font-extrabold">Nothing matches</p>
+              <p className="font-display text-4xl">Nothing matches</p>
               <p className="mt-2 text-mute">Try a shorter name, or remove a filter.</p>
               <button className="btn btn-main mt-5" onClick={() => startSearch()}>
                 Show all whiskies
@@ -78,7 +98,6 @@ export function Browse() {
               </button>
             </div>
           )}
-        </div>
       </div>
       <FilterDialog open={open} onClose={() => setOpen(false)} />
     </div>

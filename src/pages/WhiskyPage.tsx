@@ -2,7 +2,7 @@ import { ArrowLeft } from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
-import { BearingRing, FlavourDial, flavourWords } from '../components/Compass';
+import { FlavourDial, flavourWords } from '../components/Compass';
 import { RatingPanel } from '../components/Rating';
 import { Grid, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
@@ -54,12 +54,13 @@ export function WhiskyPage() {
       </button>
 
       <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
-        <div className="grid place-items-center self-start overflow-hidden rounded-lg bg-band py-8 md:sticky md:top-28">
-          <div className="relative grid place-items-center">
-            <BearingRing className="absolute w-80 max-w-none text-line md:w-[25rem]" />
-            <Bottle whisky={w} className="relative h-72 w-auto md:h-[26rem]" />
+        <div className="self-start md:sticky md:top-28">
+          <div className="grid place-items-end justify-center overflow-hidden rounded-lg bg-tile pt-10">
+            <div className="arch grid h-84 w-[min(16rem,70vw)] place-items-end justify-center pt-8 pb-7 md:h-[30rem] md:w-80">
+              <Bottle whisky={w} className="h-68 w-auto md:h-[25rem]" />
+            </div>
           </div>
-          {!bottlePhoto(w) && <p className="mt-4 text-sm text-mute">Drawing. We have no photo of this bottle yet.</p>}
+          {!bottlePhoto(w) && <p className="mt-3 text-center text-sm text-mute">Drawing. We have no photo of this bottle yet.</p>}
         </div>
 
         <div className="min-w-0 space-y-9">
@@ -67,7 +68,7 @@ export function WhiskyPage() {
             <p className="text-lg text-mute">
               <RegionName whisky={w} />
             </p>
-            <h1 className="mt-1 text-4xl leading-tight font-extrabold sm:text-5xl">{w.name}</h1>
+            <h1 className="mt-1 text-5xl leading-tight sm:text-6xl">{w.name}</h1>
             {notes && <p className="mt-4 max-w-prose text-xl leading-normal">{notes.taste}</p>}
           </header>
 
@@ -77,7 +78,7 @@ export function WhiskyPage() {
             </h2>
             {w.price && (
               <>
-                <p className="font-display text-4xl font-extrabold sm:text-5xl">{rand(w.price.rand)}</p>
+                <p className="text-4xl font-semibold sm:text-6xl">{rand(w.price.rand)}</p>
                 <p className="mt-1 text-lg">
                   at {w.price.shop}
                   {w.price.note && <span className="text-mute"> ({w.price.note})</span>}
@@ -112,14 +113,17 @@ export function WhiskyPage() {
           <RatingPanel whisky={w} />
 
           <section aria-labelledby="taste-title">
-            <h2 id="taste-title" className="text-2xl font-extrabold">
+            <h2 id="taste-title" className="text-3xl">
               How it tastes
             </h2>
             {here ? (
               <div className="mt-4 grid grid-cols-1 items-center gap-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
                 <FlavourDial whisky={w} className="w-full max-w-64" />
                 <div>
-                  <p className="font-display text-2xl leading-tight font-extrabold">{flavourWords(w)}</p>
+                  <p className="font-display text-2xl leading-tight">{flavourWords(w)}</p>
+                  <p className="mt-2 text-mute">
+                    Smoke {Math.round(here.smoky)} out of 100. Richness {Math.round(here.rich)} out of 100.
+                  </p>
                   <p className="mt-3">
                   {w.estimated && <span className="text-mute">This position is our estimate. </span>}
                   <Link to={`/map?bottle=${w.key}`} className="link">
@@ -133,7 +137,7 @@ export function WhiskyPage() {
             )}
             {flavoursOf(w).length > 0 && (
               <>
-                <h3 className="mt-6 text-lg font-extrabold">On the flavour wheel</h3>
+                <h3 className="mt-6 text-2xl">On the flavour wheel</h3>
                 <ul className="mt-2 flex flex-wrap gap-2.5">
                   {flavoursOf(w).map(({ type }) => (
                     <li key={type.name}>
@@ -145,7 +149,7 @@ export function WhiskyPage() {
                 </ul>
               </>
             )}
-            <h3 className="mt-6 text-lg font-extrabold">How to serve it</h3>
+            <h3 className="mt-6 text-2xl">How to serve it</h3>
             <p className="mt-1 max-w-prose">{howToServe(w)}</p>
             {extra && (
               <p className="mt-3 max-w-prose">
@@ -159,7 +163,7 @@ export function WhiskyPage() {
 
           {notes && (
             <section aria-labelledby="history-title">
-              <h2 id="history-title" className="text-2xl font-extrabold">
+              <h2 id="history-title" className="text-3xl">
                 History
               </h2>
               {notes.founded && (
@@ -178,7 +182,7 @@ export function WhiskyPage() {
 
       {here && (
         <section aria-labelledby="similar-title" className="mt-16 border-t border-line pt-10">
-          <h2 id="similar-title" className="text-3xl font-extrabold">
+          <h2 id="similar-title" className="text-3xl">
             Most similar
           </h2>
           {countFilters(filters) > 0 && (

@@ -10,7 +10,7 @@ function Section({ title, list, empty, notes }: { title: string; list: Whisky[];
   const { shelf } = useApp();
   return (
     <section className="border-t border-line py-9">
-      <h2 className="mb-5 text-2xl font-extrabold">
+      <h2 className="mb-5 text-3xl">
         {title} ({list.length})
       </h2>
       {list.length ? (
@@ -60,7 +60,7 @@ export function ShelfPage() {
 
   return (
     <div className="wrap py-8 lg:py-12">
-      <h1 className="text-4xl font-extrabold">My shelf</h1>
+      <h1 className="text-5xl">My shelf</h1>
       <SaveStatus />
 
       <section className="mt-3 mb-10 rounded-lg bg-band p-6 sm:p-8">
@@ -68,7 +68,7 @@ export function ShelfPage() {
           <div className="flex flex-wrap items-center justify-between gap-5">
             <div>
               <p className="text-mute">Your taste</p>
-              <h2 className="text-3xl font-extrabold">{tasteName(quiz)[0]}</h2>
+              <h2 className="text-3xl">{tasteName(quiz)[0]}</h2>
               <p className="mt-1 text-lg">{tasteName(quiz)[1]}</p>
             </div>
             <Link to="/quiz" className="btn">
@@ -78,7 +78,7 @@ export function ShelfPage() {
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-5">
             <div>
-              <h2 className="text-2xl font-extrabold">Tell us your taste</h2>
+              <h2 className="text-3xl">Tell us your taste</h2>
               <p className="mt-1 text-lg">Seven quick questions, no whisky knowledge needed.</p>
             </div>
             <Link to="/quiz" className="btn btn-main">
@@ -90,7 +90,7 @@ export function ShelfPage() {
 
       {quiz && (
         <section className="pb-9">
-          <h2 className="mb-5 text-2xl font-extrabold">Your quiz matches</h2>
+          <h2 className="mb-5 text-3xl">Your quiz matches</h2>
           <Grid>
             {quizPicks(quiz, all, disliked, 4).map((w) => (
               <WhiskyCard key={w.key} whisky={w} />
@@ -101,7 +101,7 @@ export function ShelfPage() {
 
       {tastesLike.length > 0 && (
         <section className="border-t border-line py-9">
-          <h2 className="text-2xl font-extrabold">Suggested for you</h2>
+          <h2 className="text-3xl">Suggested for you</h2>
           {narrowed && (
             <p className="mt-1">
               Only showing bottles that fit your search and filters.{' '}

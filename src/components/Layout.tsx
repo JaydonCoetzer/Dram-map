@@ -35,11 +35,11 @@ export function Layout() {
         Skip to content
       </a>
       {!fullMap && (
-      <header className="on-sea sticky top-0 z-20 bg-sea pt-[env(safe-area-inset-top)] text-foam">
+      <header className="sticky top-0 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)]">
         <div className="wrap flex min-h-18 items-center gap-3 py-2">
           <Link to="/" className="mr-auto flex min-h-12 min-w-0 items-center gap-3">
             <Logo className="h-10 w-10 flex-none max-[359px]:hidden" />
-            <span className="font-display text-lg leading-tight font-extrabold max-[359px]:text-sm sm:text-xl">Whisky Kompas</span>
+            <span className="font-display text-2xl leading-none max-[359px]:text-lg sm:text-3xl">Whisky Kompas</span>
           </Link>
           <nav aria-label="Main" className="hidden lg:flex">
             {NAV.map(({ to, text }) => (
@@ -47,14 +47,14 @@ export function Layout() {
                 key={to}
                 to={to}
                 end={to === '/'}
-                className="grid min-h-12 place-items-center border-b-3 border-transparent px-4 font-semibold hover:border-sea-line aria-[current=page]:border-flare aria-[current=page]:text-flare"
+                className="grid min-h-12 place-items-center border-b-2 border-transparent px-4 font-semibold hover:border-line aria-[current=page]:border-gold"
               >
                 {text}
               </NavLink>
             ))}
           </nav>
           <button
-            className="btn btn-sea px-3 sm:px-4"
+            className="btn px-3 sm:px-4"
             onClick={() => setBigText(!bigText)}
             aria-label={bigText ? 'Smaller text' : 'Bigger text'}
           >
@@ -62,7 +62,7 @@ export function Layout() {
             <span className="hidden sm:inline">{bigText ? 'Smaller text' : 'Bigger text'}</span>
           </button>
           {accountsOn && authReady && (
-            <Link to="/account" className="btn btn-sea px-3 whitespace-nowrap sm:px-4">
+            <Link to="/account" className="btn px-3 whitespace-nowrap sm:px-4">
               {user ? 'Account' : 'Sign in'}
             </Link>
           )}
@@ -89,13 +89,13 @@ export function Layout() {
       </main>
 
       {!onMap && (
-        <footer className="on-sea bg-sea-deep text-sea-mute">
+        <footer className="on-gold bg-gold text-coal">
           <div className="wrap grid gap-6 py-10 md:grid-cols-[1fr_2fr]">
             <div className="flex items-start gap-3">
-              <Logo className="h-9 w-9 flex-none" />
+              <Logo className="h-9 w-9 flex-none [--drop:var(--color-coal)] [--drop-eye:var(--color-gold)]" />
               <div>
-                <p className="font-display text-lg font-extrabold text-foam">Whisky Kompas</p>
-                <p>Find your next bottle</p>
+                <p className="font-display text-3xl leading-none">Whisky Kompas</p>
+                <p className="mt-1">An independent guide. We do not sell whisky.</p>
               </div>
             </div>
             <div className="max-w-prose space-y-3">
@@ -106,7 +106,7 @@ export function Layout() {
               <p>
                 <Link
                   to="/credits"
-                  className="inline-block py-2 font-semibold text-foam underline underline-offset-4 hover:decoration-2"
+                  className="inline-block py-2 font-semibold underline underline-offset-4 hover:decoration-2"
                 >
                   Picture credits
                 </Link>
@@ -127,7 +127,7 @@ export function Layout() {
             key={to}
             to={to}
             end={to === '/'}
-            className="flex min-h-16 flex-col items-center justify-center gap-0.5 border-t-3 border-transparent text-[min(0.875rem,4.2vw)] font-semibold text-mute aria-[current=page]:border-needle aria-[current=page]:text-accent"
+            className="flex min-h-16 flex-col items-center justify-center gap-0.5 border-t-3 border-transparent text-[min(0.875rem,4.2vw)] font-semibold text-mute aria-[current=page]:border-gold aria-[current=page]:text-ink"
           >
             <I size="1.5rem" aria-hidden />
             <span className="whitespace-nowrap">{text}</span>

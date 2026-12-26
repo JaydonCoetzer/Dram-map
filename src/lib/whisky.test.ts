@@ -2,7 +2,7 @@ import { expect, test } from 'vitest';
 import csv from '../../data/whiskies.csv?raw';
 import credits from '../data/image-credits.json';
 import { mergeImports, parseWhiskyTable } from './csv';
-import { COLLECTIONS, fits, sortWhiskies } from './filters';
+import { COLLECTIONS, fits, matchesSearch, sortWhiskies } from './filters';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
 import { quizPicks, scoreQuiz } from './quiz';
 import { CATALOGUE, distillery, region, toKey, withImports } from './whisky';
@@ -99,4 +99,13 @@ test('flavour picks add up, and a type and its family replace each other', () =>
   expect(ids(pick('sweet', 'sweet', 'nonsense'))).toEqual([]);
   const highlandPark = CATALOGUE.find((w) => w.name.startsWith('Highland Park'))!;
   expect(ids(matched(highlandPark, pick('sweet', 'smoky', 'vanilla')))).toEqual(['sweet', 'smoky']);
+});
+
+test('search finds names, flavours and regions, but not the middle of a word', () => {
+  const found = (q: string) => CATALOGUE.filter((w) => matchesSearch(w, q));
+  expect(found('aberlour').every((w) => w.name.includes('Aberlour'))).toBe(true);
+  expect(found('Honey').length).toBeGreaterThan(5);
+  expect(found('honey').every((w) => /honey/i.test(w.name + distillery(w)?.taste))).toBe(true);
+  expect(found('south african').length).toBe(CATALOGUE.filter((w) => region(w) === 'South African').length);
+  expect(found('oney')).toHaveLength(0);
 });

@@ -28,7 +28,7 @@ function Groups() {
                   >
                     <input
                       type="checkbox"
-                      className="h-6 w-6 flex-none accent-needle focus-visible:outline-none"
+                      className="h-6 w-6 flex-none accent-ink focus-visible:outline-none"
                       checked={on}
                       onChange={() => toggleFilter(g.key, value)}
                     />
@@ -45,14 +45,7 @@ function Groups() {
   );
 }
 
-export const FilterSidebar = () => (
-  <aside aria-label="Filters" className="hidden lg:block">
-    <h2 className="pb-3 text-xl font-extrabold">Narrow it down</h2>
-    <Groups />
-  </aside>
-);
-
-/** Full-screen filters for phones, tablets and the map. */
+/** The filters slide over the page, on every size of screen. */
 export function FilterDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { shown, startSearch, query } = useApp();
@@ -65,12 +58,12 @@ export function FilterDialog({ open, onClose }: { open: boolean; onClose: () => 
       ref={ref}
       onClose={onClose}
       aria-label="Filters"
-      className="m-0 ml-auto h-dvh max-h-none w-full max-w-md overscroll-contain bg-page text-ink backdrop:bg-sea-deep/70"
+      className="m-0 ml-auto h-dvh max-h-none w-full max-w-md overscroll-contain bg-page text-ink backdrop:bg-coal/70"
     >
       {open && (
         <div className="flex h-full flex-col">
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
-            <h2 className="text-2xl font-extrabold">Filters</h2>
+            <h2 className="text-3xl">Filters</h2>
             <button className="btn" onClick={onClose}>
               Close
             </button>

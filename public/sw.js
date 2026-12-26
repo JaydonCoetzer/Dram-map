@@ -1,6 +1,6 @@
 // Network first, so updates show straight away. The cache is only an offline fallback.
 // Requests to other sites (Supabase) are never touched, so personal data is never cached here.
-const CACHE = 'whisky-kompas-3';
+const CACHE = 'whisky-kompas-4';
 const HOME = self.registration.scope;
 self.addEventListener('install', (event) => {
   self.skipWaiting();

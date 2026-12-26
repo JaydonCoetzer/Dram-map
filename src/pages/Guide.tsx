@@ -92,7 +92,7 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
 export function Guide() {
   return (
     <div className="wrap grid gap-x-16 py-8 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-12">
-      <h1 className="text-4xl font-extrabold lg:col-span-2">A short guide to whisky</h1>
+      <h1 className="text-5xl lg:col-span-2">A short guide to whisky</h1>
       <nav aria-label="In this guide" className="mt-5 lg:sticky lg:top-28 lg:self-start">
         <ul className="flex flex-wrap gap-x-5 lg:block">
           {[...TOPICS, { id: 'add', title: 'Add more whiskies' }].map((t) => (
@@ -107,7 +107,7 @@ export function Guide() {
       <div className="mt-4 divide-y divide-line">
         {TOPICS.map((t) => (
           <section key={t.id} id={t.id} className="py-8">
-            <h2 className="mb-3 text-2xl font-extrabold">{t.title}</h2>
+            <h2 className="mb-3 text-3xl">{t.title}</h2>
             <div className="text-lg leading-relaxed">{t.body}</div>
           </section>
         ))}
@@ -149,7 +149,7 @@ function AddWhiskies() {
 
   return (
     <section id="add" className="py-8">
-      <h2 className="mb-3 text-2xl font-extrabold">Add more whiskies</h2>
+      <h2 className="mb-3 text-3xl">Add more whiskies</h2>
       <p className="text-lg">
         Export a table from{' '}
         <a className="link" href="https://whiskyanalysis.com/index.php/database/" target="_blank" rel="noreferrer">

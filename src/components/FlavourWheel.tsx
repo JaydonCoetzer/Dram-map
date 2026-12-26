@@ -5,7 +5,7 @@ const HUB = 74;
 const FAMILY = 180;
 const TYPE = 292;
 const WORD = 425;
-const INK = '#0a2a31';
+const INK = '#13140d';
 /** How far a picked slice slides out. */
 const POP = 12;
 
@@ -73,7 +73,7 @@ export function FlavourWheel({
     !picks.length ||
     picks.some((p) => p.family.name === family && (!type || p.types.some((t) => t.name === type)));
   // Slices that are not picked turn grey, not pale, so their names stay readable.
-  const tone = (colour: string, on: boolean) => (on ? colour : `color-mix(in srgb, ${colour} 14%, #56666b)`);
+  const tone = (colour: string, on: boolean) => (on ? colour : `color-mix(in srgb, ${colour} 12%, #625f4f)`);
   const pop = (on: boolean, deg: number) => ({ transform: on ? `translate(${at(POP, deg).replace(' ', 'px, ')}px)` : 'none' });
   const pointed = picks.at(-1)?.angle ?? 45;
 
@@ -144,14 +144,14 @@ export function FlavourWheel({
         })}
       </g>
       {/* The same drop-shaped needle as the logo. It points to your latest pick. */}
-      <circle r={HUB - 8} fill="var(--color-sea)" />
+      <circle r={HUB - 8} fill="var(--color-coal)" />
       <g
         className="transition-transform duration-500 ease-turn"
         style={{ transform: `rotate(${pointed}deg)` }}
         aria-hidden="true"
       >
-        <path d="M0-58C5-34 17-20 17 2a17 17 0 0 1-34 0C-17-20-5-34 0-58Z" fill="var(--color-flare)" />
-        <circle r="6" cy="2" fill="var(--color-sea)" />
+        <path d="M0-58C5-34 17-20 17 2a17 17 0 0 1-34 0C-17-20-5-34 0-58Z" fill="var(--color-gold)" />
+        <circle r="6" cy="2" fill="var(--color-coal)" />
       </g>
     </svg>
   );

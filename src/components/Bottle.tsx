@@ -8,8 +8,8 @@ const SHAPES = [
   'M23 14h14v29q17 4 17 21v86q0 6-6 6H12q-6 0-6-6V64q0-17 17-21z',
 ];
 const LABELS = [
-  { paper: '#0d3b44', ink: '#f3ede1', rule: '#ff9d76' },
-  { paper: '#f6f0e3', ink: '#0d3b44', rule: '#c03a12' },
+  { paper: '#13140d', ink: '#f8f2e7', rule: '#cba357' },
+  { paper: '#f6f0e3', ink: '#1f3a2c', rule: '#cba357' },
   { paper: '#fffdf8', ink: '#3b2413', rule: '#3b2413' },
   { paper: '#e9dcc0', ink: '#2a1d10', rule: '#7c2d12' },
 ];

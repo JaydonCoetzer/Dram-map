@@ -8,8 +8,8 @@ const SHAPES = [
   'M23 14h14v29q17 4 17 21v86q0 6-6 6H12q-6 0-6-6V64q0-17 17-21z',
 ];
 const LABELS = [
-  { paper: '#1b2338', ink: '#f3ede1', rule: '#eca24a' },
-  { paper: '#f6f0e3', ink: '#1b2338', rule: '#a34d0d' },
+  { paper: '#0d3b44', ink: '#f3ede1', rule: '#ff9d76' },
+  { paper: '#f6f0e3', ink: '#0d3b44', rule: '#c03a12' },
   { paper: '#fffdf8', ink: '#3b2413', rule: '#3b2413' },
   { paper: '#e9dcc0', ink: '#2a1d10', rule: '#7c2d12' },
 ];
@@ -82,7 +82,7 @@ function DrawnBottle({ whisky, className }: { whisky: Whisky; className: string 
       y={y}
       fontSize={size}
       textAnchor="middle"
-      fontFamily="Besley Variable, Georgia, serif"
+      fontFamily="Archivo Variable, sans-serif"
       fontWeight="650"
       fill={label.ink}
       {...(t.length * size * 0.74 > inner && { textLength: inner, lengthAdjust: 'spacingAndGlyphs' as const })}

@@ -179,7 +179,7 @@ export function MapPage() {
     const mute = css.getPropertyValue('--mute').trim();
     const page = css.getPropertyValue('--page').trim();
     const rem = parseFloat(css.fontSize);
-    const sans = '"Libre Franklin Variable", sans-serif';
+    const sans = '"Archivo Variable", sans-serif';
 
     const [mx, my] = toScreen({ rich: 50, smoky: 50 }, view, size);
     g.strokeStyle = css.getPropertyValue('--line').trim();
@@ -216,7 +216,7 @@ export function MapPage() {
       const text = badge(w);
       g.beginPath();
       g.arc(x, y, r, 0, 7);
-      g.fillStyle = on ? '#fbe3c3' : '#fdfbf7';
+      g.fillStyle = on ? '#ffd9c7' : '#fcfefe';
       g.fill();
       g.lineWidth = 3.5;
       g.strokeStyle = colour;
@@ -239,19 +239,19 @@ export function MapPage() {
         g.drawImage(emblem, x - r + 2, y - r + 2, 2 * r - 4, 2 * r - 4);
         g.restore();
       } else {
-        g.fillStyle = '#141b2d';
+        g.fillStyle = '#0a2a31';
         g.font = `700 ${r * (text.length > 2 ? 0.7 : 0.9)}px ${sans}`;
         g.fillText(text, x, y + 1);
       }
       if (more) {
         g.beginPath();
         g.arc(x + r * 0.85, y - r * 0.85, rem * 0.5, 0, 7);
-        g.fillStyle = '#141b2d';
+        g.fillStyle = '#0a2a31';
         g.fill();
         g.lineWidth = 1.5;
-        g.strokeStyle = '#fdfbf7';
+        g.strokeStyle = '#fcfefe';
         g.stroke();
-        g.fillStyle = '#fdfbf7';
+        g.fillStyle = '#fcfefe';
         g.font = `700 ${rem * 0.55}px ${sans}`;
         g.fillText('+' + Math.min(more, 99), x + r * 0.85, y - r * 0.82);
       }
@@ -523,7 +523,7 @@ export function MapPage() {
                         {region(w)}. {styleWords(w)}
                       </span>
                     </span>
-                    <span className="font-display font-semibold">{w.price ? rand(w.price.rand) : 'No price'}</span>
+                    <span className="font-display font-extrabold">{w.price ? rand(w.price.rand) : 'No price'}</span>
                   </Link>
                 </li>
               ))}

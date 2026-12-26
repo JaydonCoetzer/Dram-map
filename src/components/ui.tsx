@@ -3,16 +3,7 @@ import { Link } from 'react-router-dom';
 import { matchPercent, rand, region, REGIONS, styleWords, type Point, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { Bottle } from './Bottle';
-
-export function Logo({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <circle cx="24" cy="24" r="21" fill="none" stroke="#eca24a" strokeWidth="3" />
-      <path d="M33 15 27.5 27.5 20.5 20.5Z" fill="#eca24a" />
-      <path d="M15 33 20.5 20.5 27.5 27.5Z" fill="#f6f1e8" />
-    </svg>
-  );
-}
+import { MiniDial } from './Compass';
 
 export function StarRow({ stars, className = '' }: { stars: number; className?: string }) {
   return (
@@ -63,7 +54,12 @@ export function WhiskyCard({
       </span>
       <span className="mt-1 text-sm text-mute">
         {region(whisky)}
-        {placed && <span className="block">{styleWords(whisky)}</span>}
+        {placed && (
+          <span className="mt-1 flex items-center gap-2 text-ink">
+            <MiniDial whisky={whisky} className="h-6 w-6 flex-none" />
+            {styleWords(whisky)}
+          </span>
+        )}
       </span>
       {!!item?.stars && <StarRow stars={item.stars} className="mt-1" />}
       {matchTo && placed && (
@@ -72,7 +68,7 @@ export function WhiskyCard({
         </span>
       )}
       {extra && <span className="mt-1 text-sm text-pretty text-good">{extra}</span>}
-      <span className={`mt-auto pt-2 ${whisky.price ? 'font-display text-xl font-semibold' : 'text-mute'}`}>
+      <span className={`mt-auto pt-2 ${whisky.price ? 'font-display text-[min(1.25rem,5.4vw)] font-extrabold' : 'text-mute'}`}>
         {whisky.price ? rand(whisky.price.rand) : 'No price yet'}
       </span>
     </Link>

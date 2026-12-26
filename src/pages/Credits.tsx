@@ -22,7 +22,7 @@ export function Credits() {
   );
   return (
     <div className="wrap max-w-4xl py-8 lg:py-12">
-      <h1 className="text-4xl font-semibold">Picture credits</h1>
+      <h1 className="text-4xl font-extrabold">Picture credits</h1>
       <div className="mt-4 max-w-prose space-y-3 text-lg">
         <p>
           Bottle photos and label details come from{' '}
@@ -46,9 +46,9 @@ export function Credits() {
           Whisky Kompas is independent and is not connected to any of these brands.
         </p>
       </div>
-      <h2 className="mt-10 text-2xl font-semibold">Bottle photos</h2>
+      <h2 className="mt-10 text-2xl font-extrabold">Bottle photos</h2>
       {list(Object.entries(credits.bottles).map(([key, code]) => ({ name: byKey.get(key)?.name ?? key, code })))}
-      <h2 className="mt-10 text-2xl font-semibold">Emblems</h2>
+      <h2 className="mt-10 text-2xl font-extrabold">Emblems</h2>
       {list(emblems)}
     </div>
   );

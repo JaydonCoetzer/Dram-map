@@ -34,11 +34,11 @@ export function QuizPage() {
     return (
       <div className="wrap py-10 lg:py-14">
         <p className="text-lg text-mute">Your taste</p>
-        <h1 ref={title} tabIndex={-1} className="text-4xl font-semibold outline-none sm:text-5xl">
+        <h1 ref={title} tabIndex={-1} className="text-4xl font-extrabold outline-none sm:text-5xl">
           {name}
         </h1>
         <p className="mt-3 text-xl">{about}</p>
-        <h2 className="mt-10 mb-5 text-2xl font-semibold">Bottles to try, in your budget</h2>
+        <h2 className="mt-10 mb-5 text-2xl font-extrabold">Bottles to try, in your budget</h2>
         <Grid>
           {picks.map((w) => (
             <WhiskyCard key={w.key} whisky={w} />
@@ -76,10 +76,10 @@ export function QuizPage() {
       </div>
       <div className="mt-4 flex gap-1.5" aria-hidden="true">
         {QUESTIONS.map((_, i) => (
-          <span key={i} className={`h-2 flex-1 rounded-full ${i <= step ? 'bg-copper' : 'bg-line'}`} />
+          <span key={i} className={`h-2 flex-1 rounded-full ${i <= step ? 'bg-needle' : 'bg-line'}`} />
         ))}
       </div>
-      <h1 ref={title} tabIndex={-1} className="mt-10 text-3xl font-semibold outline-none sm:text-4xl">
+      <h1 ref={title} tabIndex={-1} className="mt-10 text-3xl font-extrabold outline-none sm:text-4xl">
         {q.title}
       </h1>
       <div className="mt-6 grid gap-3">

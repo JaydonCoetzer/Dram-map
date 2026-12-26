@@ -1,29 +1,28 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/besley';
-@import '@fontsource-variable/libre-franklin';
+@import '@fontsource-variable/archivo/wdth.css';
 
 :root {
   color-scheme: light;
-  --page: #ffffff;
-  --band: #f1f3f6;
-  --ink: #141b2d;
-  --mute: #4c566b;
-  --line: #c9d0dc;
-  --accent: #93460c;
-  --tint: #fbecdb;
+  --page: #fcfefe;
+  --band: #e4eff0;
+  --ink: #0a2a31;
+  --mute: #3f5d66;
+  --line: #b9ced2;
+  --accent: #b53410;
+  --tint: #fde6dc;
   --good: #1c6a40;
   --bad: #a42a3b;
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #121727;
-    --band: #1a2135;
-    --ink: #f3f0ea;
-    --mute: #b7bfce;
-    --line: #434d66;
-    --accent: #f0ab58;
-    --tint: #3a2c1e;
+    --page: #08242a;
+    --band: #0f323a;
+    --ink: #eef7f7;
+    --mute: #adc6cb;
+    --line: #37606a;
+    --accent: #ff9d76;
+    --tint: #47291f;
     --good: #74d39c;
     --bad: #ff9aa7;
   }
@@ -41,16 +40,22 @@
   --color-bad: var(--bad);
 }
 @theme {
-  --color-navy: #141b2d;
-  --color-navy-deep: #0c111f;
-  --color-navy-line: #47516b;
-  --color-navy-mute: #c3cad8;
-  --color-bone: #f6f1e8;
-  --color-amber: #eca24a;
-  --color-copper: #a34d0d;
-  --color-copper-dark: #843c07;
-  --font-sans: 'Libre Franklin Variable', system-ui, sans-serif;
-  --font-display: 'Besley Variable', 'Clarendon', Georgia, serif;
+  --color-sea: #0d3b44;
+  --color-sea-deep: #082a31;
+  --color-sea-line: #4b7680;
+  --color-sea-mute: #c2d8dc;
+  --color-foam: #f2f9f9;
+  --color-flare: #ff9d76;
+  --color-needle: #c03a12;
+  --color-needle-dark: #9c2c0b;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  /* The same family, drawn wide and heavy like the names painted on distillery walls. */
+  --font-display: 'Archivo Variable', system-ui, sans-serif;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-turn: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -71,8 +76,11 @@
     @apply font-display text-balance;
   }
   h1,
-  h2 {
-    letter-spacing: -0.015em;
+  h2,
+  h3,
+  .font-display {
+    font-stretch: 116%;
+    letter-spacing: -0.02em;
   }
   button,
   summary,
@@ -87,12 +95,13 @@
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
-  .on-navy :focus-visible {
-    outline-color: var(--color-amber);
+  .on-sea :focus-visible {
+    outline-color: var(--color-flare);
   }
   @media (prefers-reduced-motion: reduce) {
     * {
       transition: none !important;
+      animation: none !important;
     }
   }
 }
@@ -102,16 +111,16 @@
     @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6;
   }
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 border-line bg-page px-5 py-2 text-center font-semibold text-ink transition-colors duration-150 hover:border-ink disabled:opacity-55;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 border-line bg-page px-5 py-2 text-center font-semibold text-ink transition-[color,background-color,border-color,scale] duration-150 ease-out hover:border-ink active:scale-[0.97] disabled:opacity-55;
   }
   .btn-main {
-    @apply border-copper bg-copper text-white hover:border-copper-dark hover:bg-copper-dark;
+    @apply border-needle bg-needle text-white hover:border-needle-dark hover:bg-needle-dark;
   }
-  .btn-navy {
-    @apply border-navy-line bg-transparent text-bone hover:border-bone;
+  .btn-sea {
+    @apply border-sea-line bg-transparent text-foam hover:border-foam;
   }
   .btn-on {
-    @apply border-copper bg-tint text-ink hover:border-copper;
+    @apply border-needle bg-tint text-ink hover:border-needle;
   }
   .field {
     @apply min-h-12 w-full rounded-md border-2 border-line bg-page px-4 py-2 text-ink placeholder:text-mute hover:border-mute;
@@ -123,4 +132,15 @@
     @apply -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6;
     scrollbar-color: var(--line) transparent;
   }
+}
+
+/* Bottles are set down on the shelf one after another when the compass turns. */
+@keyframes set-down {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+.set-down {
+  animation: set-down 320ms var(--ease-out) backwards;
 }

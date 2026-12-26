@@ -13,7 +13,7 @@ export function Browse() {
   const active = countFilters(filters);
   return (
     <div className="wrap py-8 lg:py-12">
-      <h1 className="text-4xl font-semibold wrap-anywhere">Browse whiskies</h1>
+      <h1 className="text-4xl font-extrabold wrap-anywhere">Browse whiskies</h1>
       <div className="mt-6 grid gap-x-12 lg:grid-cols-[17rem_1fr]">
         <FilterSidebar />
         <div className="min-w-0">
@@ -61,7 +61,7 @@ export function Browse() {
             </Grid>
           ) : (
             <div className="rounded-lg bg-band px-6 py-12 text-center">
-              <p className="font-display text-2xl font-semibold">Nothing matches</p>
+              <p className="font-display text-2xl font-extrabold">Nothing matches</p>
               <p className="mt-2 text-mute">Try a shorter name, or remove a filter.</p>
               <button className="btn btn-main mt-5" onClick={() => startSearch()}>
                 Show all whiskies

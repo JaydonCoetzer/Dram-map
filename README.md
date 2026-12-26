@@ -50,6 +50,13 @@ On a phone, open the site and choose Add to Home Screen. It works offline after 
 - `src/pages`, `src/components`: what you see.
 - `data/whiskies.csv`: reference export. A test checks that the site still matches it, so update both together.
 
+## Brand
+
+- **Idea**: a flavour compass. Smoky is up, gentle is down, light is left and rich is right, the same as on the map. The needle is a drop of whisky.
+- **Colours** (`src/styles.css`): sea teal `#0d3b44`, needle red `#c03a12`, flare `#ff9d76` for the needle and links on teal, pale sea `#e4eff0`, ink `#0a2a31`.
+- **Lettering**: Archivo. Wide and extra bold for headings, normal width for reading.
+- **Pieces**: `src/components/Compass.tsx` holds the logo, the compass on the home page and the small dials.
+
 ## Pictures
 
 Pictures are found by file name, so adding one needs no code:

@@ -7,6 +7,7 @@ import { LIST_SORTS, LISTS, savedWhiskies, type ListSort } from '../lib/shelf';
 import { rand, type Whisky } from '../lib/whisky';
 import { useApp, type ListView } from '../state/AppState';
 import { Bottle } from './Bottle';
+import { Cabinet } from './Cabinet';
 import { ActiveFilters, FilterDialog } from './Filters';
 import { SearchBox, StarRow } from './ui';
 
@@ -87,12 +88,16 @@ export function MyList() {
 
   return (
     <section ref={top} aria-label="Saved whiskeys" className="mt-5 scroll-mt-32">
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a list">
+      <div
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
+        role="group"
+        aria-label="Choose a list"
+      >
         {LISTS.map((l) => (
           <button
             key={l.id}
             aria-pressed={l === current}
-            className={`btn px-4 ${l === current ? 'btn-on' : ''}`}
+            className={`btn flex-none px-4 ${l === current ? 'btn-on' : ''}`}
             onClick={() => {
               change({ full: false });
               setParams(l.id === 'all' ? {} : { list: l.id }, { replace: true, preventScrollReset: true });
@@ -102,6 +107,7 @@ export function MyList() {
           </button>
         ))}
       </div>
+      {list.length > 0 && <Cabinet whiskies={list} name={current.name} />}
       {(saved.length > 1 || q || active > 0) && (
         <div className="mt-4 flex flex-wrap gap-2.5">
           {(saved.length > FIRST || q) && (

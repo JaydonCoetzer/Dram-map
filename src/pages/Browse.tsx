@@ -1,4 +1,5 @@
 import { SlidersHorizontal } from '@phosphor-icons/react';
+import { mended } from '../lib/search';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ActiveFilters, FilterDialog } from '../components/Filters';
@@ -29,6 +30,7 @@ export function Browse() {
   const [open, setOpen] = useState(false);
   const sorted = useMemo(() => sortWhiskies(shown, sort, anchors, matchFor), [shown, sort, anchors, matchFor]);
   const active = countFilters(filters);
+  const fixed = mended(query);
   const only = filters.region?.length === 1 ? (filters.region[0] as RegionName) : null;
   return (
     <div className="relative overflow-x-clip">
@@ -87,6 +89,11 @@ export function Browse() {
           </select>
         </div>
         <div className="mt-4 mb-6 space-y-2">
+          {fixed && shown.length > 0 && (
+            <p>
+              Showing results for <strong>{fixed}</strong>.
+            </p>
+          )}
           <ActiveFilters />
           {sort === 'match' && !anchors.length && rated.length < ENOUGH && (
             <p className="rounded-lg bg-tint px-5 py-3">

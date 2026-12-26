@@ -5,7 +5,8 @@ import { Bottle } from '../components/Bottle';
 import { FilterDialog } from '../components/Filters';
 import { MapIntro } from '../components/MapIntro';
 import { MapSearch } from '../components/MapSearch';
-import { countFilters, fits, matchesSearch, RATING_GROUPS, ratingGroup, type Shelf } from '../lib/filters';
+import { countFilters, fits, RATING_GROUPS, ratingGroup, type Shelf } from '../lib/filters';
+import { matchesSearch, searchRank } from '../lib/search';
 import { brandEmblem } from '../lib/images';
 import {
   badge,
@@ -180,13 +181,9 @@ export function MapPage() {
   const matches = useMemo(() => {
     const q = find.trim().toLowerCase();
     if (q.length < 2) return [];
-    const rank = (w: Whisky) => {
-      const name = w.name.toLowerCase();
-      return name === q ? 0 : name.startsWith(q) ? 1 : name.includes(q) ? 2 : 3;
-    };
     return all
       .filter((w) => matchesSearch(w, q))
-      .sort((a, b) => rank(a) - rank(b) || +isPlaced(b) - +isPlaced(a) || a.name.localeCompare(b.name));
+      .sort((a, b) => searchRank(a, q) - searchRank(b, q) || +isPlaced(b) - +isPlaced(a) || fame(b) - fame(a));
   }, [all, find]);
   /** The shape of the visitor's taste. Worked out again after every rating. */
   const mine = useMemo(() => tasteMap(pullsOf(shelf, byKey, quiz)), [shelf, byKey, quiz]);

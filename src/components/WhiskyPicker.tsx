@@ -1,6 +1,7 @@
 import { Check, Plus, X } from '@phosphor-icons/react';
 import { useMemo, useState } from 'react';
-import { matchesSearch } from '../lib/filters';
+import { matchesSearch, searchRank } from '../lib/search';
+import { fame } from '../lib/taste';
 import type { Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { Bottle } from './Bottle';
@@ -43,10 +44,9 @@ export function WhiskyPicker({
   const list = useMemo(() => {
     const free = (w?: Whisky): w is Whisky => !!w && !chosen.includes(w.key) && !hide.includes(w.key);
     if (!typed) return [...new Set([...likedWhiskies.slice(0, 3).map((w) => w.key), ...KNOWN])].map((k) => byKey.get(k)).filter(free).slice(0, 6);
-    const rank = (w: Whisky) => (w.name.toLowerCase().startsWith(q) ? 0 : w.name.toLowerCase().includes(q) ? 1 : 2);
     return all
       .filter((w) => free(w) && matchesSearch(w, q))
-      .sort((a, b) => rank(a) - rank(b))
+      .sort((a, b) => searchRank(a, q) - searchRank(b, q) || fame(b) - fame(a))
       .slice(0, 6);
   }, [typed, q, all, byKey, likedWhiskies, chosen, hide]);
 

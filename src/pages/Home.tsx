@@ -8,7 +8,8 @@ import { MyListPeek } from '../components/MyList';
 import { Rail, SearchBox } from '../components/ui';
 import { COLLECTIONS, fits, type Filters } from '../lib/filters';
 import { bottlePhoto, brandEmblem } from '../lib/images';
-import { ENOUGH } from '../lib/taste';
+import { ENOUGH, oneEach, spend } from '../lib/taste';
+import { isEmptyItem } from '../lib/shelf';
 import { QUESTIONS, quizPicks, tasteName, type Question } from '../lib/quiz';
 import {
   brand,
@@ -98,7 +99,7 @@ function ownDirection(anchors: Point[]): Direction {
 }
 
 export function Home() {
-  const { all, byKey, shelf, quiz, anchors, disliked, seenKeys, startSearch } = useApp();
+  const { all, byKey, shelf, quiz, anchors, disliked, seenKeys, startSearch, rated, matchFor } = useApp();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState(0);
@@ -128,6 +129,17 @@ export function Home() {
         .slice(0, 10),
     [inCollection, anchors],
   );
+  /** Once someone has rated enough, their own picks take the place of the quiz invitation. */
+  const forYou = useMemo(() => {
+    if (quiz || rated.length < ENOUGH) return [];
+    const limit = spend(shelf, byKey);
+    return oneEach(
+      all
+        .filter((w) => isPlaced(w) && w.price && w.price.rand <= limit && !soldOut(w) && isEmptyItem(shelf[w.key]))
+        .sort((a, b) => matchFor(b)! - matchFor(a)! || a.price!.rand - b.price!.rand),
+      8,
+    );
+  }, [quiz, rated, shelf, byKey, all, matchFor]);
   const seen = seenKeys.map((k) => byKey.get(k)).filter((w): w is Whisky => !!w);
 
   const browse = (next: { filters?: Filters; query?: string }) => {
@@ -259,7 +271,7 @@ export function Home() {
         </button>
       </section>
 
-      <section className={`py-14 lg:py-20 ${quiz ? 'bg-band' : 'bg-tint'}`}>
+      <section className={`py-14 lg:py-20 ${quiz || forYou.length ? 'bg-band' : 'bg-tint'}`}>
         <div className="wrap">
           {quiz ? (
             <>
@@ -272,6 +284,20 @@ export function Home() {
                 </Link>
                 <Link to="/rate" className="btn">
                   Rate whiskies you know
+                </Link>
+              </div>
+            </>
+          ) : forYou.length ? (
+            <>
+              <h2 className="text-4xl sm:text-5xl">Picked from your ratings</h2>
+              <p className="mt-3 mb-6 text-lg text-mute">Whiskies we think you'll enjoy, at prices like the ones you know.</p>
+              <Rail whiskies={forYou} label="Picked from your ratings" />
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link to="/map?taste=1" className="btn">
+                  See my taste on the map
+                </Link>
+                <Link to="/rate" className="btn">
+                  Rate more whiskies
                 </Link>
               </div>
             </>
@@ -328,12 +354,12 @@ export function Home() {
 
       <section className="wrap py-14 lg:py-20">
         <h2 className="text-4xl sm:text-5xl">Browse by region</h2>
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-x-6 lg:grid-cols-3">
+        <ul className="-mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {REGIONS.map((r) => {
             const list = all.filter((w) => region(w) === r.name);
             const face = list.find(bottlePhoto) ?? list.find((w) => w.price) ?? list[0];
             return (
-              <li key={r.name}>
+              <li key={r.name} className="w-40 flex-none sm:w-auto">
                 <button
                   onClick={() => browse({ filters: { region: [r.name] } })}
                   className="group flex h-full w-full flex-col gap-3 rounded-lg bg-tile p-4 text-left sm:flex-row sm:items-center sm:gap-4 sm:p-3 transition-colors duration-150 hover:bg-tint"

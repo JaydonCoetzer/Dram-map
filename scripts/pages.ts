@@ -13,6 +13,9 @@ const SECTIONS: Page[] = [
   { path: 'compare', file: 'compare.html', title: 'Compare whiskies', about: 'Put two or three whiskies side by side: price, smoke, richness and tasting notes.' },
   { path: 'guide', file: 'guide.html', title: 'A short guide to whisky', about: 'Whisky types, Scotch regions, smoke, casks and how to taste, in plain words.' },
   { path: 'quiz', file: 'quiz.html', title: 'Taste quiz', about: 'Name a few whiskies you enjoy, answer ten easy questions, and get bottles picked for your taste and budget.' },
+  { path: 'rate', file: 'rate.html', title: 'Rate whiskies you know', about: 'Rate a few whiskies you have tasted and get bottles matched to your taste.' },
+  { path: 'shelf', file: 'shelf.html', title: 'My list', about: 'The whiskies you want to try, have rated or own, in one place.' },
+  { path: 'credits', file: 'credits.html', title: 'Picture credits', about: 'Where the bottle photos and brand marks on Potstill come from.' },
 ];
 
 const safe = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

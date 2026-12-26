@@ -12,7 +12,6 @@ import {
   shops,
   SMOKE_LEVELS,
   smokeLevel,
-  tasteNotes,
   tastes,
   TASTES,
   type Point,
@@ -84,14 +83,6 @@ export function optionCounts(group: Group, all: Whisky[], filters: Filters, shel
 }
 
 export const countFilters = (filters: Filters) => Object.values(filters).reduce((t, v) => t + v.length, 0);
-
-export const matchesSearch = (w: Whisky, query: string) => {
-  const q = query.trim().toLowerCase();
-  if (!q || w.name.toLowerCase().includes(q)) return true;
-  // Longer words also find flavours and places, such as "honey" or "Islay". Only from the start of a word.
-  if (q.length < 4) return false;
-  return ` ${region(w)} ${tasteNotes(w)}`.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').includes(` ${q}`);
-};
 
 export type SortKey =
   | 'name'

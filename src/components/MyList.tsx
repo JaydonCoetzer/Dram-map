@@ -1,7 +1,8 @@
 import { Heart, SlidersHorizontal } from '@phosphor-icons/react';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { countFilters, fits, flipFilter, matchesSearch, sortWhiskies, type FilterKey } from '../lib/filters';
+import { countFilters, fits, flipFilter, sortWhiskies, type FilterKey } from '../lib/filters';
+import { matchesSearch } from '../lib/search';
 import { LIST_SORTS, LISTS, savedWhiskies, type ListSort } from '../lib/shelf';
 import { rand, type Whisky } from '../lib/whisky';
 import { useApp, type ListView } from '../state/AppState';

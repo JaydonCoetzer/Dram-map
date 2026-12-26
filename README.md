@@ -39,7 +39,7 @@ For accounts, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under 
 
 Any static host works. Build command `npm run build`, output folder `dist`. Every address must fall back to `index.html`: `vercel.json` and `public/_redirects` do this for Vercel and Netlify.
 
-On a phone, open the site and choose Add to Home Screen. It works offline after the first visit.
+Pages you have visited still open without internet.
 
 ## Where things are
 
@@ -54,7 +54,7 @@ On a phone, open the site and choose Add to Home Screen. It works offline after 
 
 - **Idea**: a flavour compass. Smoky is up, gentle is down, light is left and rich is right, the same as on the map. The needle is a drop of whisky.
 - **Look**: a calm, elegant shop. Cream pages, stone tiles behind the bottles, black buttons, thin lines, and a rounded arch behind titles and bottles.
-- **Colours** (`src/styles.css`): cream `#fcf7f0`, stone `#dbd7c8`, black `#13140d`, gold `#cba357`. Gold is too pale for text on cream, so words use the darker `#79570f`. Dark mode has its own set.
+- **Colours** (`src/styles.css`): cream `#fcf7f0`, stone `#dbd7c8`, black `#13140d`, gold `#cba357`. Gold is too pale for text on cream, so words use the darker `#79570f`. The site stays cream when a phone or computer is in dark mode.
 - **Lettering**: Belleza for headings (one weight, so size does the work) and Archivo for reading and prices. Both are free to use.
 - **Pieces**: `src/components/Compass.tsx` holds the logo, the compass on the home page and the small dials.
 

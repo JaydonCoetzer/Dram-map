@@ -107,7 +107,7 @@ export function SearchBox({
   onChange,
   onSubmit,
   id,
-  placeholder = 'Try Aberlour, honey or Irish',
+  placeholder = 'Try honey or Irish',
 }: {
   value: string;
   onChange: (v: string) => void;

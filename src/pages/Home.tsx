@@ -237,7 +237,7 @@ export function Home() {
           </div>
           <div>
             <h2 className="text-xl text-mute">This week's pick</h2>
-            <p className="mt-1 font-display text-4xl leading-tight text-balance lg:text-6xl">{pick.name}</p>
+            <p className="mt-1 font-display text-4xl leading-tight text-balance wrap-anywhere lg:text-5xl xl:text-6xl">{pick.name}</p>
             <p className="mt-4 max-w-prose text-lg">
               {region(pick)}. {distillery(pick)!.taste}
             </p>

@@ -92,6 +92,7 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
 export function Guide() {
   return (
     <div className="wrap grid gap-x-16 py-8 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-12">
+      <title>A short guide to whisky | Potstill</title>
       <h1 className="text-5xl lg:col-span-2">A short guide to whisky</h1>
       <nav aria-label="In this guide" className="mt-5 lg:sticky lg:top-28 lg:self-start">
         <ul className="flex flex-wrap gap-x-5 lg:block">
@@ -150,7 +151,10 @@ function AddWhiskies() {
   return (
     <section id="add" className="py-8">
       <h2 className="mb-3 text-3xl">Add more whiskies</h2>
-      <p className="text-lg">
+      <p className="text-lg">Have your own list in a spreadsheet? You can add it to Potstill.</p>
+      <details className="mt-4 rounded-lg bg-band px-5 py-2">
+        <summary className="py-3 font-semibold">Add from a spreadsheet</summary>
+      <p>
         Export a table from{' '}
         <a className="link" href="https://whiskyanalysis.com/index.php/database/" target="_blank" rel="noreferrer">
           WhiskyAnalysis
@@ -158,7 +162,7 @@ function AddWhiskies() {
         </a>
         , save it as CSV and load it here.
       </p>
-      <fieldset disabled={!canEdit} className="mt-5 space-y-5">
+      <fieldset disabled={!canEdit} className="mt-5 mb-4 space-y-5">
         <div>
           <label htmlFor="csv" className="font-bold">
             Choose a CSV file
@@ -167,7 +171,7 @@ function AddWhiskies() {
             id="csv"
             type="file"
             accept=".csv,.tsv,.txt"
-            className="field mt-1 file:mr-4 file:rounded-md file:border-0 file:bg-tint file:px-4 file:py-1.5 file:font-semibold file:text-ink"
+            className="field mt-1 file:mr-4 file:rounded-pill file:border-0 file:bg-tint file:px-4 file:py-1.5 file:font-semibold file:text-ink"
             onChange={(e) => {
               void e.target.files?.[0]?.text().then(load);
               e.target.value = '';
@@ -204,11 +208,12 @@ function AddWhiskies() {
           >
             Remove imported
           </button>
-          <button className="btn" onClick={() => void copy()}>
-            Copy my ratings
-          </button>
         </div>
       </fieldset>
+      </details>
+      <button className="btn mt-4" onClick={() => void copy()}>
+        Copy my ratings
+      </button>
       <p role="status" className="mt-4 font-semibold whitespace-pre-line">
         {message}
       </p>

@@ -1,11 +1,13 @@
-import { expect, test } from 'vitest';
+import { describe, expect, it, test } from 'vitest';
 import csv from '../../data/whiskies.csv?raw';
 import credits from '../data/image-credits.json';
 import { mergeImports, parseWhiskyTable } from './csv';
 import { COLLECTIONS, fits, matchesSearch, sortWhiskies } from './filters';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
+import { compareWords } from './compare';
 import { quizPicks, scoreQuiz } from './quiz';
-import { CATALOGUE, distillery, region, toKey, withImports } from './whisky';
+import details from '../data/details.json';
+import { CATALOGUE, distillery, forLess, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
 
 test('catalogue matches the CSV export', () => {
   const lines = csv.trim().split(/\r?\n/).slice(1);
@@ -73,10 +75,19 @@ test('every picture belongs to a whisky and has a credit', () => {
     Object.keys(files).map((p) => p.replace(/^.*\/|\.\w+$/g, '')).sort();
   const bottles = names(import.meta.glob('../assets/bottles/*'));
   const emblems = names(import.meta.glob('../assets/emblems/*'));
-  expect(bottles).toEqual(Object.keys(credits.bottles).sort());
-  expect(emblems).toEqual(Object.keys(credits.emblems).sort());
+  expect(bottles).toEqual([...Object.keys(credits.bottles), ...Object.values(credits.shops).flatMap((s) => s.bottles)].sort());
+  expect(emblems).toEqual([...Object.keys(credits.emblems), ...Object.values(credits.shops).flatMap((s) => s.emblems)].sort());
   for (const b of bottles) expect(CATALOGUE.some((w) => w.key === b), b).toBe(true);
   for (const e of emblems) expect(CATALOGUE.some((w) => w.key.startsWith(e)), e).toBe(true);
+});
+
+test('bottle details belong to a whisky and name their source', () => {
+  for (const [key, d] of Object.entries(details)) {
+    expect(CATALOGUE.some((w) => w.key === key), key).toBe(true);
+    expect(d.source && d.url.startsWith('https://'), key).toBeTruthy();
+  }
+  // A bottle's own notes win over the brand's.
+  expect(flavoursOf(CATALOGUE.find((w) => w.key === 'sailorshomejourney')!).map((t) => t.type.name)).toContain('Sweet');
 });
 
 test('flavour wheel: unique names, every type has a bottle, every tasting note has a flavour', () => {
@@ -87,7 +98,7 @@ test('flavour wheel: unique names, every type has a bottle, every tasting note h
   for (const w of CATALOGUE) if (distillery(w)) expect(flavoursOf(w).length, w.name).toBeGreaterThan(0);
   const flavours = (name: string) => flavoursOf(CATALOGUE.find((w) => w.name.startsWith(name))!).map((t) => t.type.name);
   expect(flavours('Laphroaig')).toEqual(['Smoky', 'Medicinal']);
-  expect(flavours("Maker's Mark")).toEqual(['Sweet']);
+  expect(flavours("Maker's Mark")).toContain('Sweet');
 });
 
 test('flavour picks add up, and a type and its family replace each other', () => {
@@ -105,7 +116,40 @@ test('search finds names, flavours and regions, but not the middle of a word', (
   const found = (q: string) => CATALOGUE.filter((w) => matchesSearch(w, q));
   expect(found('aberlour').every((w) => w.name.includes('Aberlour'))).toBe(true);
   expect(found('Honey').length).toBeGreaterThan(5);
-  expect(found('honey').every((w) => /honey/i.test(w.name + distillery(w)?.taste))).toBe(true);
+  expect(found('honey').every((w) => /honey/i.test(w.name + tasteNotes(w)))).toBe(true);
   expect(found('south african').length).toBe(CATALOGUE.filter((w) => region(w) === 'South African').length);
-  expect(found('oney')).toHaveLength(0);
+  expect(found('innamon')).toHaveLength(0);
+});
+
+describe('similar for less', () => {
+  it('only offers close bottles that cost at least a fifth less and are not sold out', () => {
+    let offers = 0;
+    for (const w of CATALOGUE) {
+      for (const x of forLess(w, CATALOGUE)) {
+        offers++;
+        expect(x.key).not.toBe(w.key);
+        expect(x.price!.rand).toBeLessThanOrEqual(w.price!.rand * 0.8);
+        expect(matchPercent(x as Placed, w as Placed)).toBeGreaterThanOrEqual(90);
+        expect(soldOut(x)).toBe(false);
+      }
+    }
+    expect(offers).toBeGreaterThan(100);
+  });
+});
+
+test('a merged bottle keeps its old name and ratings', () => {
+  const kept = CATALOGUE.find((w) => w.key === toKey('Johnnie Walker Black'));
+  expect(kept?.name).toBe('Johnnie Walker Black Label');
+});
+
+test('comparing says what differs in plain words', () => {
+  const [a, b] = ['talisker10', 'jameson'].map((k) => CATALOGUE.find((w) => w.key === k)!);
+  expect(compareWords([a])).toEqual([]);
+  const words = compareWords([a, b]).join(' ');
+  expect(words).toContain('Jameson costs R');
+  expect(words).toContain('Talisker 10 is the smokier one.');
+  expect(words).toContain('They taste quite different.');
+  // Two alike and one apart: name the one that differs.
+  const three = ['talisker10', 'laphroaigoakselect', 'johnniewalkerblacklabel'].map((k) => CATALOGUE.find((w) => w.key === k)!);
+  expect(compareWords(three)).toContain('Johnnie Walker Black Label is the least smoky.');
 });

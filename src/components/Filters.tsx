@@ -59,7 +59,7 @@ export function FilterDialog({ open, onClose, count }: { open: boolean; onClose:
       ref={ref}
       onClose={onClose}
       aria-label="Filters"
-      className="m-0 ml-auto h-dvh max-h-none w-full max-w-md overscroll-contain bg-page text-ink backdrop:bg-coal/70"
+      className="m-0 ml-auto h-dvh max-h-none w-full max-w-md overscroll-contain bg-page text-ink sm:rounded-l-lg backdrop:bg-coal/70"
     >
       {open && (
         <div className="flex h-full flex-col">
@@ -96,7 +96,7 @@ export function ActiveFilters() {
       key={text}
       onClick={remove}
       aria-label={`Remove ${text}`}
-      className="inline-flex min-h-11 items-center gap-2 rounded-md bg-tint px-3 font-semibold hover:underline"
+      className="inline-flex min-h-11 items-center gap-2 rounded-pill bg-tint px-4 font-semibold hover:underline"
     >
       {text}
       <X size="1em" weight="bold" aria-hidden />

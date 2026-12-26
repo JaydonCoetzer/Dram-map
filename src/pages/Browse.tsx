@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ActiveFilters, FilterDialog } from '../components/Filters';
 import { Grid, SearchBox, WhiskyCard } from '../components/ui';
-import { countFilters, SORTS, sortWhiskies, type SortKey } from '../lib/filters';
+import { COLLECTIONS, countFilters, SORTS, sortWhiskies, type SortKey } from '../lib/filters';
 import { REGIONS } from '../lib/whisky';
 import { PAGE_SIZE, useApp } from '../state/AppState';
 
@@ -16,8 +16,11 @@ const ABOUT: Record<RegionName, string> = {
   American: 'Bourbon and its neighbours. Sweet, with vanilla from new oak casks.',
   'South African': 'Made close to home, where warm weather ages whisky faster.',
   Japanese: 'Careful, balanced whisky, inspired by Scotch.',
-  'Blends and other': 'Blended whiskies, and bottles from everywhere else.',
+  'Rest of the world': 'Single malts from Taiwan, India, Israel and Wales.',
+  'Blends and other': 'Whiskies mixed from several distilleries, and a few that keep theirs secret.',
 };
+
+const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 
 export function Browse() {
   const { shown, query, setQuery, sort, setSort, anchors, filters, limit, setLimit, startSearch } = useApp();
@@ -27,30 +30,50 @@ export function Browse() {
   const only = filters.region?.length === 1 ? (filters.region[0] as RegionName) : null;
   return (
     <div className="relative overflow-x-clip">
+      <title>{`${only ?? 'Browse whiskies'} | Potstill`}</title>
       <div aria-hidden="true" className="arch absolute top-6 left-1/2 h-140 w-[min(34rem,94vw)] -translate-x-1/2" />
-      <div className="wrap relative pt-20 pb-14 lg:pt-28 lg:pb-20">
+      <div className="wrap relative pt-8 pb-14 lg:pt-20 lg:pb-20">
         <header className="mx-auto max-w-xl text-center">
-          <h1 className="text-5xl wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskies'}</h1>
-          <p className="mx-auto mt-4 max-w-[26rem] text-lg">
+          <h1 className="text-[min(3rem,10vw)] wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskies'}</h1>
+          <p className={`mx-auto mt-4 max-w-[26rem] text-lg ${only ? '' : 'max-sm:hidden'}`}>
             {only ? ABOUT[only] : 'Search by name, flavour or region, or use the filters to narrow it down.'}
           </p>
-          <div className="mx-auto mt-6 max-w-md">
+          <div className="mx-auto mt-5 max-w-md sm:mt-6">
             <SearchBox id="search" value={query} onChange={setQuery} />
           </div>
         </header>
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-6">
-          <div className="flex items-center gap-5 max-sm:w-full max-sm:justify-between">
-            <button className="btn btn-main px-8" onClick={() => setOpen(true)}>
+        <div
+          className="-mx-4 mt-5 flex gap-2.5 sm:mt-8 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
+          role="group"
+          aria-label="Quick picks"
+        >
+          {COLLECTIONS.map((c) => {
+            const on = same(filters, c.filters);
+            return (
+              <button
+                key={c.title}
+                aria-pressed={on}
+                className={`btn flex-none px-4 ${on ? 'btn-on' : ''}`}
+                onClick={() => startSearch(on ? {} : { filters: c.filters })}
+              >
+                {c.title}
+              </button>
+            );
+          })}
+        </div>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 sm:mt-6 sm:pb-6">
+          <div className="contents sm:flex sm:items-center sm:gap-5">
+            <button className="btn btn-main sm:px-8" onClick={() => setOpen(true)}>
               <SlidersHorizontal size="1.3em" aria-hidden />
               Filters{active ? ` (${active})` : ''}
             </button>
-            <p role="status" className="text-lg">
+            <p role="status" className="text-lg max-sm:order-last max-sm:w-full">
               <span className="font-semibold text-accent">{shown.length}</span> {shown.length === 1 ? 'bottle' : 'bottles'}
             </p>
           </div>
           <select
             aria-label="Sort by"
-            className="field px-3 sm:w-60"
+            className="field max-sm:w-auto max-sm:min-w-44 max-sm:flex-1 sm:w-64"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
           >
@@ -64,7 +87,7 @@ export function Browse() {
         <div className="mt-4 mb-6 space-y-2">
           <ActiveFilters />
           {sort === 'match' && !anchors.length && (
-            <p className="rounded-md bg-tint px-4 py-3">
+            <p className="rounded-lg bg-tint px-5 py-3">
               We don't know your taste yet.{' '}
               <Link to="/quiz" className="link">
                 Take the taste quiz

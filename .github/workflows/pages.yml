@@ -32,6 +32,7 @@ jobs:
         uses: actions/configure-pages@v5
       - run: npm run build -- --base="$BASE_PATH/"
         env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_PUBLISHABLE_KEY: ${{ vars.VITE_SUPABASE_PUBLISHABLE_KEY }}

@@ -39,6 +39,7 @@ function explain(error: { code?: string; message: string; status?: number }) {
 
 const Shell = ({ title, children }: { title: string; children: ReactNode }) => (
   <div className="mx-auto w-full max-w-xl px-4 py-10 sm:px-6 lg:py-16">
+    <title>{`${title} | Potstill`}</title>
     <h1 className="text-5xl">{title}</h1>
     {children}
   </div>

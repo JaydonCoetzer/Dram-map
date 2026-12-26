@@ -1,4 +1,4 @@
-import { ArrowRight, X } from '@phosphor-icons/react';
+import { ArrowRight, MagnifyingGlass, X } from '@phosphor-icons/react';
 import { useState, type KeyboardEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { isPlaced, rand, region, type Whisky } from '../lib/whisky';
@@ -77,6 +77,7 @@ export function MapSearch({
       <label htmlFor="map-search" className="sr-only">
         Find a bottle on the map
       </label>
+      <MagnifyingGlass size="1.3rem" className="search-icon" aria-hidden />
       <input
         id="map-search"
         type="text"
@@ -89,7 +90,7 @@ export function MapSearch({
         aria-controls="map-matches"
         aria-autocomplete="list"
         aria-activedescendant={showing && active >= 0 ? `map-match-${active}` : undefined}
-        className="field pr-12"
+        className="field search pr-12 text-base"
         placeholder="Find a bottle"
         value={value}
         onFocus={() => setOpen(true)}
@@ -104,7 +105,7 @@ export function MapSearch({
         <button
           type="button"
           aria-label="Clear search"
-          className="absolute top-0 right-0 grid h-12 w-12 place-items-center rounded-md"
+          className="search-clear"
           onClick={() => {
             onChange('');
             close();
@@ -117,7 +118,7 @@ export function MapSearch({
         // Pressing the list must not take focus from the search box, or the list would close before the tap lands.
         <div
           onMouseDown={(e) => e.preventDefault()}
-          className="absolute inset-x-0 top-full z-10 mt-1 max-h-[min(26rem,52dvh)] overflow-auto overscroll-contain rounded-md border border-ink bg-page"
+          className="absolute inset-x-0 top-full z-10 mt-1 max-h-[min(26rem,52dvh)] overflow-auto overscroll-contain rounded-lg border border-line bg-page shadow-[0_12px_32px_#13140d29]"
         >
           {onMap > 1 && (
             <button

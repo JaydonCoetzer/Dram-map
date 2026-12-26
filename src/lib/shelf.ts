@@ -1,5 +1,5 @@
 import type { Quiz } from './quiz';
-import { toKey, type Imported } from './whisky';
+import { MERGED, toKey, type Imported } from './whisky';
 
 export type ShelfItem = { stars?: number; want?: boolean; have?: boolean; note?: string };
 
@@ -48,7 +48,15 @@ export const userKey = (id: string) => `wk_user_${id}`;
 
 export function loadPersonal(key: string): Personal | null {
   const saved = readLocal<Partial<Personal>>(key);
-  return saved && { ...emptyPersonal(), ...saved };
+  if (!saved) return null;
+  const personal = { ...emptyPersonal(), ...saved };
+  const shelf = { ...personal.shelf };
+  for (const [old, now] of Object.entries(MERGED)) {
+    if (!shelf[old]) continue;
+    shelf[now] = { ...shelf[old], ...shelf[now] };
+    delete shelf[old];
+  }
+  return { ...personal, shelf };
 }
 
 /** The first site showed these six as liked until the visitor rated something. */

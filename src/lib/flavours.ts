@@ -1,4 +1,4 @@
-import { distillery, type Whisky } from './whisky';
+import { tasteNotes, type Whisky } from './whisky';
 
 /**
  * The flavour wheel, clockwise from the top left. Each family has two types, and each type takes 30 degrees.
@@ -92,7 +92,7 @@ export const TYPES: { family: Family; type: FlavourType; angle: number }[] = FAM
 
 export const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 
-export const hasFlavour = (w: Whisky, type: FlavourType) => type.notes.test(distillery(w)?.taste ?? '');
+export const hasFlavour = (w: Whisky, type: FlavourType) => type.notes.test(tasteNotes(w));
 
 /** A family or a type, by its slug. A family stands for either of its types. */
 export function flavour(id: string) {

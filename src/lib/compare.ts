@@ -20,14 +20,16 @@ export function compareWords(list: Whisky[]): string[] {
 
   const placed = list.filter(isPlaced);
   if (placed.length === list.length) {
-    for (const [key, more, most, same] of [
-      ['smoky', 'smokier', 'smokiest', 'They are about equally smoky.'],
-      ['rich', 'richer', 'richest', 'They are about equally rich.'],
+    for (const [key, more, most, least, same] of [
+      ['smoky', 'smokier', 'smokiest', 'least smoky', 'They are about equally smoky.'],
+      ['rich', 'richer', 'richest', 'lightest', 'They are about equally rich.'],
     ] as const) {
-      const [top, next] = [...placed].sort((a, b) => b[key] - a[key]);
-      const spread = top[key] - Math.min(...placed.map((w) => w[key]));
-      if (top[key] - next[key] >= GAP) out.push(`${top.name} is the ${two ? more : most}${two ? ' one' : ''}.`);
-      else if (spread < GAP) out.push(same);
+      const order = [...placed].sort((a, b) => b[key] - a[key]);
+      const [top, next] = order;
+      const [low, last] = [order.at(-2)!, order.at(-1)!];
+      if (top[key] - next[key] >= GAP) out.push(`${top.name} is the ${two ? `${more} one` : most}.`);
+      else if (low[key] - last[key] >= GAP) out.push(`${last.name} is the ${least}.`);
+      else if (top[key] - last[key] < GAP) out.push(same);
     }
     if (two) {
       const match = matchPercent(placed[0], placed[1]);

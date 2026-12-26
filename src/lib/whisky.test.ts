@@ -149,4 +149,7 @@ test('comparing says what differs in plain words', () => {
   expect(words).toContain('Jameson costs R');
   expect(words).toContain('Talisker 10 is the smokier one.');
   expect(words).toContain('They taste quite different.');
+  // Two alike and one apart: name the one that differs.
+  const three = ['talisker10', 'laphroaigoakselect', 'johnniewalkerblacklabel'].map((k) => CATALOGUE.find((w) => w.key === k)!);
+  expect(compareWords(three)).toContain('Johnnie Walker Black Label is the least smoky.');
 });

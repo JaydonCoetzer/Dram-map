@@ -50,7 +50,7 @@ export function tasteStory(rated: Rated[], quiz: Quiz | null): TasteStory | null
       const [a, b] = words;
       const word = a.f.word![0].toUpperCase() + a.f.word!.slice(1);
       says.push(
-        `${word} comes up in ${a.n} of the ${loved.length} whiskies you like${b ? `, and ${b.f.word} in ${b.n}` : ''}.`,
+        `${word} comes up in ${a.n} of the ${loved.length} whiskeys you like${b ? `, and ${b.f.word} in ${b.n}` : ''}.`,
       );
     }
     says.push(`Your highest rated: ${listed(loved.slice(0, 3).map((r) => r.w.name))}.`);

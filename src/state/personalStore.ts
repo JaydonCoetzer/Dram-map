@@ -32,7 +32,7 @@ export type Sync =
 export type Snapshot = {
   personal: Personal;
   sync: Sync;
-  /** How many whiskies were carried from this device into the account at sign-in. */
+  /** How many whiskeys were carried from this device into the account at sign-in. */
   carriedOver: number;
 };
 

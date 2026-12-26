@@ -70,7 +70,7 @@ export function ShelfPage() {
   const narrowed = countFilters(filters) > 0 || !!query.trim();
 
   return (
-    <div className="wrap py-8 lg:py-12">
+    <div className="wrap py-8 lg:py-8">
       <title>My list | Potstill</title>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-5xl">My list</h1>
@@ -86,7 +86,7 @@ export function ShelfPage() {
       <SaveStatus />
 
       {empty ? (
-        <section className="mt-2 pb-9">
+        <section className="mt-2 pb-7">
           <h2 className="text-3xl">Start your list</h2>
           <p className="mt-2 mb-6 max-w-prose text-lg">
             Tap the heart on a bottle you'd like to try. Open a bottle to give it stars, write a note or mark it as one
@@ -98,7 +98,7 @@ export function ShelfPage() {
             ))}
           </Grid>
           <Link to="/whiskies" className="btn mt-8">
-            Browse whiskies
+            Browse whiskeys
           </Link>
         </section>
       ) : (
@@ -106,7 +106,7 @@ export function ShelfPage() {
       )}
 
       {tastesLike.length > 0 && (
-        <section id="matches" className="mt-9 scroll-mt-16 border-t border-line py-9">
+        <section id="matches" className="mt-7 scroll-mt-16 border-t border-line py-7">
           <h2 className="text-3xl">Suggested for you</h2>
           <p className="mt-1 text-mute">Up to {rand(limit)}, going by what you like and own.</p>
           {narrowed && (
@@ -155,7 +155,7 @@ export function ShelfPage() {
       </section>
 
       {quiz && (
-        <section className="pb-9">
+        <section className="pb-7">
           <h2 className="mb-5 text-3xl">Your quiz matches</h2>
           <Grid>
             {quizPicks(quiz, all, disliked, 4).map((w) => (

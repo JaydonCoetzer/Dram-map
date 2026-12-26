@@ -11,7 +11,7 @@ export type Question = { id: keyof Answers; title: string; help?: string } & (
 
 export type Answers = {
   know?: string;
-  /** Keys of up to three whiskies they enjoy. */
+  /** Keys of up to three whiskeys they enjoy. */
   loves?: string[];
   /** The one they found interesting. */
   wild?: string[];
@@ -85,7 +85,7 @@ export const QUESTIONS: Question[] = [
   {
     id: 'loves',
     kind: 'whisky',
-    title: 'Name three whiskies you enjoy',
+    title: 'Name three whiskeys you enjoy',
     help: 'One or two is fine too. We look for bottles that taste close to them.',
     most: 3,
     skip: "I can't think of any",
@@ -173,7 +173,7 @@ export const QUESTIONS: Question[] = [
  */
 export type Quiz = { r: number; s: number; budget: number; go?: string; wide?: boolean; answers?: Answers };
 
-/** Within this distance on the flavour map, two whiskies taste close. */
+/** Within this distance on the flavour map, two whiskeys taste close. */
 const NEAR = 14;
 
 const mean = (n: number[]) => n.reduce((a, b) => a + b, 0) / n.length;
@@ -201,14 +201,14 @@ export const quizPoint = (q: Quiz): Point => ({ rich: q.r, smoky: q.s });
 
 export const tasteName = (q: Quiz): [string, string] =>
   q.wide && q.answers?.smoke !== 'none'
-    ? ['Open minded', 'You enjoy both smoky and gentle whiskies.']
+    ? ['Open minded', 'You enjoy both smoky and gentle whiskeys.']
     : q.s > 60
       ? ['Smoke lover', 'You enjoy bold, smoky pours.']
       : q.r > 62
         ? ['Rich and sweet', 'Dried fruit, toffee and sherry casks suit you.']
         : q.r < 42
-          ? ['Light and fresh', 'Crisp, fruity and easy whiskies suit you.']
-          : ['Smooth all rounder', 'Balanced, mellow whiskies suit you.'];
+          ? ['Light and fresh', 'Crisp, fruity and easy whiskeys suit you.']
+          : ['Smooth all rounder', 'Balanced, mellow whiskeys suit you.'];
 
 /** The one style the first quiz asked about, in today's terms. */
 const OLD_STYLES: Record<string, string[]> = {
@@ -257,7 +257,7 @@ export function quizMatches(quiz: Quiz, all: Whisky[], disliked: (w: Whisky) => 
   const nearestLove = (w: Placed) =>
     loves.length ? loves.reduce((x, y) => (distance(w, y) < distance(w, x) ? y : x)) : null;
 
-  /** Lower is better. A person can love two very different whiskies, so the nearest one counts, not their average. */
+  /** Lower is better. A person can love two very different whiskeys, so the nearest one counts, not their average. */
   const taste = (w: Placed) => {
     const love = nearestLove(w);
     const said = distance(w, quizPoint(quiz));

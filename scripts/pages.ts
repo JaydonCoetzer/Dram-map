@@ -7,14 +7,14 @@ type Page = { path: string; file: string; title: string; about: string };
 
 const SECTIONS: Page[] = [
   // whiskies/ is also a folder, so its page is that folder's index.
-  { path: 'whiskies', file: 'whiskies/index.html', title: 'Browse whiskies', about: 'Every whisky in the guide, with South African prices, tasting notes and filters for smoke, taste and budget.' },
-  { path: 'flavours', file: 'flavours.html', title: 'Flavour wheel', about: 'Tap the flavours you enjoy and see which whiskies have them.' },
+  { path: 'whiskies', file: 'whiskies/index.html', title: 'Browse whiskeys', about: 'Every whisky in the guide, with South African prices, tasting notes and filters for smoke, taste and budget.' },
+  { path: 'flavours', file: 'flavours.html', title: 'Flavour wheel', about: 'Tap the flavours you enjoy and see which whiskeys have them.' },
   { path: 'map', file: 'map.html', title: 'Flavour map', about: 'Every bottle on one map, from gentle to smoky and light to rich. Find a whisky you love, then try its neighbours.' },
-  { path: 'compare', file: 'compare.html', title: 'Compare whiskies', about: 'Put two or three whiskies side by side: price, smoke, richness and tasting notes.' },
+  { path: 'compare', file: 'compare.html', title: 'Compare whiskeys', about: 'Put two or three whiskeys side by side: price, smoke, richness and tasting notes.' },
   { path: 'guide', file: 'guide.html', title: 'A short guide to whisky', about: 'Whisky types, Scotch regions, smoke, casks and how to taste, in plain words.' },
-  { path: 'quiz', file: 'quiz.html', title: 'Taste quiz', about: 'Name a few whiskies you enjoy, answer ten easy questions, and get bottles picked for your taste and budget.' },
-  { path: 'rate', file: 'rate.html', title: 'Rate whiskies you know', about: 'Rate a few whiskies you have tasted and get bottles matched to your taste.' },
-  { path: 'shelf', file: 'shelf.html', title: 'My list', about: 'The whiskies you want to try, have rated or own, in one place.' },
+  { path: 'quiz', file: 'quiz.html', title: 'Taste quiz', about: 'Name a few whiskeys you enjoy, answer ten easy questions, and get bottles picked for your taste and budget.' },
+  { path: 'rate', file: 'rate.html', title: 'Rate whiskeys you know', about: 'Rate a few whiskeys you have tasted and get bottles matched to your taste.' },
+  { path: 'shelf', file: 'shelf.html', title: 'My list', about: 'The whiskeys you want to try, have rated or own, in one place.' },
   { path: 'credits', file: 'credits.html', title: 'Picture credits', about: 'Where the bottle photos and brand marks on Potstill come from.' },
 ];
 

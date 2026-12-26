@@ -90,7 +90,7 @@ export function MapSearch({
         aria-controls="map-matches"
         aria-autocomplete="list"
         aria-activedescendant={showing && active >= 0 ? `map-match-${active}` : undefined}
-        className="field search pr-12 text-base"
+        className="field search pr-12"
         placeholder="Find a bottle"
         value={value}
         onFocus={() => setOpen(true)}

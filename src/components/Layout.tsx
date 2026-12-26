@@ -41,10 +41,10 @@ export function Layout() {
       </a>
       {!fullMap && (
       /* On phones the name scrolls away and the menu stays, so it never covers much of the page. */
-      <header className="sticky -top-16 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)] lg:top-0">
+      <header className="sticky -top-14 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)] lg:top-0">
         <div className="wrap grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 lg:gap-x-4 lg:grid-cols-[1fr_auto_auto]">
-          <Link to="/" className="flex h-16 min-w-0 items-center gap-3 justify-self-start">
-            <Wordmark className="h-8 max-w-full text-[#1c261f]" />
+          <Link to="/" className="flex h-14 min-w-0 items-center gap-3 justify-self-start">
+            <Wordmark className="h-7.5 max-w-full text-[#1c261f]" />
           </Link>
           <div className="flex gap-3 lg:order-last">
             <button
@@ -81,7 +81,7 @@ export function Layout() {
         <div role="status" className="bg-tint">
           <div className="wrap flex flex-wrap items-center justify-between gap-3 py-3">
             <p>
-              We added {carriedOver} {carriedOver === 1 ? 'whisky' : 'whiskies'} you had saved on this device to your
+              We added {carriedOver} {carriedOver === 1 ? 'whisky' : 'whiskeys'} you had saved on this device to your
               account.
             </p>
             <button className="btn" onClick={dismissCarriedOver}>
@@ -97,9 +97,9 @@ export function Layout() {
 
       {!onMap && (
         <footer className="on-dark bg-olive text-page">
-          <div className="wrap grid gap-6 py-10 md:grid-cols-[1fr_2fr]">
+          <div className="wrap grid gap-6 py-7 md:grid-cols-[1fr_2fr]">
             <div>
-              <Wordmark className="h-12 max-w-full" letter="text-gold" />
+              <Wordmark className="h-10 max-w-full" letter="text-gold" />
               <p className="tagline mt-3 text-xl leading-snug">The independent whisky guide.</p>
               <p className="mt-1">We do not sell whisky.</p>
             </div>
@@ -113,7 +113,7 @@ export function Layout() {
                   to="/compare"
                   className="inline-block py-2 font-semibold underline underline-offset-4 hover:decoration-2"
                 >
-                  Compare whiskies
+                  Compare whiskeys
                 </Link>
                 <Link
                   to="/credits"

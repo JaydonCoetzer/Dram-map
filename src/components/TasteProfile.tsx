@@ -19,13 +19,13 @@ export function TasteProfile() {
   if (left > 0)
     return (
       <section className="my-9 rounded-lg bg-tint p-6 sm:p-8">
-        <h2 className="text-3xl">Rate {ENOUGH} whiskies and we'll learn your taste</h2>
+        <h2 className="text-3xl">Rate {ENOUGH} whiskeys and we'll learn your taste</h2>
         <p className="mt-2 max-w-prose text-lg">
           Then every bottle shows how well it suits you.
           {rated.length > 0 && <strong> {rated.length} done, {left} to go.</strong>}
         </p>
         <Link to="/rate" className="btn btn-main mt-5">
-          Rate whiskies you know
+          Rate whiskeys you know
         </Link>
       </section>
     );
@@ -60,7 +60,7 @@ export function TasteProfile() {
           See my taste on the map
         </Link>
         <Link to="/rate" className="btn">
-          Rate more whiskies
+          Rate more whiskeys
         </Link>
       </div>
     </section>

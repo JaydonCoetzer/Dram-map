@@ -54,7 +54,7 @@ export function WhiskyPage() {
   const search = encodeURIComponent(w.name);
 
   return (
-    <article className="wrap pt-3 pb-10 lg:pt-5">
+    <article className="wrap pt-3 pb-7 lg:pt-5">
       <title>{`${w.name} | Potstill`}</title>
       <div className="flex flex-wrap items-center justify-between gap-3">
       <button
@@ -75,7 +75,7 @@ export function WhiskyPage() {
 
       <div className="mt-3 grid gap-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div className="self-start md:sticky md:top-28">
-          <div className="grid place-items-end justify-center overflow-hidden rounded-lg bg-tile pt-10">
+          <div className="grid place-items-end justify-center overflow-hidden rounded-lg bg-tile pt-7">
             <div className="arch grid h-84 w-[min(16rem,70vw)] place-items-end justify-center pt-8 pb-7 md:h-[30rem] md:w-80">
               <Bottle whisky={w} className="h-68 w-auto md:h-[25rem]" />
             </div>
@@ -254,16 +254,16 @@ export function WhiskyPage() {
       </div>
 
       {isLiqueur(w) && (
-        <section aria-labelledby="liqueurs-title" className="mt-14 border-t border-line pt-10">
+        <section aria-labelledby="liqueurs-title" className="mt-9 border-t border-line pt-7">
           <h2 id="liqueurs-title" className="mb-6 text-3xl">
-            More liqueurs and flavoured whiskies
+            More liqueurs and flavoured whiskeys
           </h2>
-          <Rail whiskies={all.filter((x) => isLiqueur(x) && x !== w)} label="More liqueurs and flavoured whiskies" />
+          <Rail whiskies={all.filter((x) => isLiqueur(x) && x !== w)} label="More liqueurs and flavoured whiskeys" />
         </section>
       )}
 
       {cheaper.length > 0 && (
-        <section aria-labelledby="less-title" className="mt-14 border-t border-line pt-10">
+        <section aria-labelledby="less-title" className="mt-9 border-t border-line pt-7">
           <h2 id="less-title" className="text-3xl">
             Similar for less
           </h2>
@@ -285,7 +285,7 @@ export function WhiskyPage() {
       )}
 
       {here && (
-        <section aria-labelledby="similar-title" className="mt-16 border-t border-line pt-10">
+        <section aria-labelledby="similar-title" className="mt-10 border-t border-line pt-7">
           <h2 id="similar-title" className="text-3xl">
             {cheaper.length ? 'More like this' : 'Most similar'}
           </h2>

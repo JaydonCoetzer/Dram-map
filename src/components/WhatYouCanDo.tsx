@@ -60,7 +60,7 @@ export function WhatYouCanDo({ settled }: { settled: boolean }) {
     : [];
   const listed = some('talisker10', 'bainscapemountain');
   return (
-    <section className="wrap py-12 lg:py-20" aria-labelledby="can-do">
+    <section className="wrap py-8 lg:py-12" aria-labelledby="can-do">
       <h2 id="can-do" className="text-4xl sm:text-5xl">
         What you can do here
       </h2>
@@ -87,10 +87,10 @@ export function WhatYouCanDo({ settled }: { settled: boolean }) {
             ))}
           </span>
         </Tile>
-        <Tile to="/map" tone="bg-band" title="See the map" text="Whiskies that taste alike sit close together. Find one you love, then try its neighbours.">
+        <Tile to="/map" tone="bg-band" title="See the map" text="Whiskeys that taste alike sit close together. Find one you love, then try its neighbours.">
           <MapDots all={all} className="h-full w-full rounded-lg bg-arch" />
         </Tile>
-        <Tile wide to="/flavours" tone="bg-tile [--wheel-gap:var(--tile)]" title="Search by flavour" text={`Honey, smoke, vanilla? Tap any of ${FLAVOUR_COUNT} flavours on a wheel to see which whiskies have it.`}>
+        <Tile wide to="/flavours" tone="bg-tile [--wheel-gap:var(--tile)]" title="Search by flavour" text={`Honey, smoke, vanilla? Tap any of ${FLAVOUR_COUNT} flavours on a wheel to see which whiskeys have it.`}>
           <FlavourWheel onPick={() => {}} className="h-24 w-24 sm:h-52 sm:w-52" />
         </Tile>
         <Tile wide to="/shelf" tone="bg-tint" title="Keep your own list" text="Save bottles to try and rate the ones you've had. The more you rate, the better we know your taste.">

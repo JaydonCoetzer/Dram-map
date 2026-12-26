@@ -183,7 +183,7 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
         <p className="mt-4">
           Rate {left} more to see how well each whisky suits you.{' '}
           <Link to="/rate" className="link">
-            Rate whiskies you know
+            Rate whiskeys you know
           </Link>
         </p>
       )}

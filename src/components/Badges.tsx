@@ -42,7 +42,7 @@ export function BadgeShelf() {
   const { badges } = useApp();
   const earned = badges.filter((b) => b.earned).length;
   return (
-    <section id="badges" aria-labelledby="badges-title" className="scroll-mt-20 border-t border-line py-9">
+    <section id="badges" aria-labelledby="badges-title" className="scroll-mt-20 border-t border-line py-7">
       <h2 id="badges-title" className="text-3xl">
         Badges ({earned} of {badges.length})
       </h2>

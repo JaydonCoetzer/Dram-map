@@ -34,7 +34,7 @@ export function Credits() {
     </ul>
   );
   return (
-    <div className="wrap max-w-4xl py-8 lg:py-12">
+    <div className="wrap max-w-4xl py-8 lg:py-8">
       <title>Picture credits | Potstill</title>
       <h1 className="text-5xl">Picture credits</h1>
       <div className="mt-4 max-w-prose space-y-3 text-lg">
@@ -60,11 +60,11 @@ export function Credits() {
           Potstill is independent and is not connected to any of these brands.
         </p>
       </div>
-      <h2 className="mt-10 text-3xl">Photos from Open Food Facts</h2>
+      <h2 className="mt-7 text-3xl">Photos from Open Food Facts</h2>
       {list(Object.entries(credits.bottles).map(([key, code]) => ({ name: byKey.get(key)?.name ?? key, code })))}
       {Object.entries(credits.shops).map(([shop, { url, bottles }]) => (
         <section key={shop}>
-          <h2 className="mt-10 text-3xl">Photos from {shop}</h2>
+          <h2 className="mt-7 text-3xl">Photos from {shop}</h2>
           <p className="mt-3 max-w-prose">
             These belong to{' '}
             <a className="link" href={url} target="_blank" rel="noreferrer">
@@ -81,7 +81,7 @@ export function Credits() {
           </ul>
         </section>
       ))}
-      <h2 className="mt-10 text-3xl">Photos from Pexels</h2>
+      <h2 className="mt-7 text-3xl">Photos from Pexels</h2>
       <p className="mt-3 max-w-prose">Free to use under the Pexels licence. We cropped them.</p>
       <ul className="mt-3 gap-x-8 sm:columns-2">
         {STOCK.map(([name, by, path]) => (
@@ -92,7 +92,7 @@ export function Credits() {
           </li>
         ))}
       </ul>
-      <h2 className="mt-10 text-3xl">Emblems</h2>
+      <h2 className="mt-7 text-3xl">Emblems</h2>
       {list(emblems)}
     </div>
   );

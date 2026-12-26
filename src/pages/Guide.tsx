@@ -91,7 +91,7 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
       <Examples
         items={[
           ['Single malt', 'Malted barley, from one distillery.', 'glenfiddich12'],
-          ['Blend', 'Malt and grain whiskies from several distilleries.', 'johnniewalkerblacklabel'],
+          ['Blend', 'Malt and grain whiskeys from several distilleries.', 'johnniewalkerblacklabel'],
           ['Blended malt', 'Several single malts mixed, no grain whisky.', 'monkeyshoulder'],
           ['Single grain', 'One distillery, other grains allowed.', 'bainscapemountain'],
           ['Irish pot still', 'Malted and unmalted barley together.', 'redbreast12'],
@@ -198,10 +198,10 @@ export function Guide() {
     <PhotoBanner src={tasting} alt="Three small glasses of whisky set out for a tasting" title="A short guide to whisky">
       How it's made, what the label means and how to taste it, in plain words.
     </PhotoBanner>
-    <div className="wrap grid grid-cols-1 gap-x-16 py-6 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-10">
+    <div className="wrap grid grid-cols-1 gap-x-16 py-6 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-7">
       <nav aria-label="In this guide" className="mt-5 lg:sticky lg:top-28 lg:self-start">
         <ul className="flex flex-wrap gap-x-5 lg:block">
-          {[...TOPICS, { id: 'add', title: 'Add more whiskies' }].map((t) => (
+          {[...TOPICS, { id: 'add', title: 'Add more whiskeys' }].map((t) => (
             <li key={t.id}>
               <a href={`#${t.id}`} className="link inline-block py-2.5">
                 {t.title}
@@ -232,7 +232,7 @@ function AddWhiskies() {
   const load = (table: string) => {
     const rows = parseWhiskyTable(table);
     if (!rows) return setMessage('No Whisky or Name column found. Check the first row holds the headings.');
-    if (!rows.length) return setMessage('We found the headings but no whiskies below them.');
+    if (!rows.length) return setMessage('We found the headings but no whiskeys below them.');
     const kept = setImports(mergeImports(imports, rows));
     setMessage(
       `Added ${rows.length} ${rows.length === 1 ? 'row' : 'rows'}.` +
@@ -256,7 +256,7 @@ function AddWhiskies() {
 
   return (
     <section id="add" className="py-8">
-      <h2 className="mb-3 text-3xl">Add more whiskies</h2>
+      <h2 className="mb-3 text-3xl">Add more whiskeys</h2>
       <p className="text-lg">Have your own list in a spreadsheet? You can add it to Potstill.</p>
       <details className="mt-4 rounded-lg bg-band px-5 py-2">
         <summary className="py-3 font-semibold">Add from a spreadsheet</summary>

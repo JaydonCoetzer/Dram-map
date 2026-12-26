@@ -40,9 +40,9 @@ export function RatePage() {
   const count = round.filter((x) => shelf[x.key]?.stars).length;
 
   return (
-    <div className="wrap max-w-4xl py-6 lg:py-10">
-      <title>Rate whiskies you know | Potstill</title>
-      <h1 className="text-3xl sm:text-5xl">Rate whiskies you know</h1>
+    <div className="wrap max-w-4xl py-6 lg:py-7">
+      <title>Rate whiskeys you know | Potstill</title>
+      <h1 className="text-3xl sm:text-5xl">Rate whiskeys you know</h1>
       <p className="mt-2 text-lg text-mute" role="status">
         {left > 0 ? `${rated.length} of ${ENOUGH} rated. Then we can match bottles to you.` : `${rated.length} rated. Each one makes your matches better.`}
       </p>

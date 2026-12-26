@@ -38,7 +38,7 @@ function explain(error: { code?: string; message: string; status?: number }) {
 }
 
 const Shell = ({ title, children }: { title: string; children: ReactNode }) => (
-  <div className="mx-auto w-full max-w-xl px-4 py-10 sm:px-6 lg:py-16">
+  <div className="mx-auto w-full max-w-xl px-4 py-7 sm:px-6 lg:py-10">
     <title>{`${title} | Potstill`}</title>
     <h1 className="text-5xl">{title}</h1>
     {children}
@@ -303,7 +303,7 @@ function Member() {
       <dl className="mt-6 divide-y divide-line border-y border-line text-lg">
         {(
           [
-            ['Whiskies rated', items.filter((i) => i.stars).length],
+            ['Whiskeys rated', items.filter((i) => i.stars).length],
             ['Want to try', items.filter((i) => i.want).length],
             ['I own it', items.filter((i) => i.have).length],
           ] as const

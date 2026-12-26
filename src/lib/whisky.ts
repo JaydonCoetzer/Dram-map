@@ -174,7 +174,7 @@ export function tastes(w: Whisky) {
   return notes ? TASTES.filter(([, re]) => re.test(notes)).map(([name]) => name) : [];
 }
 
-/** Sweetened or flavoured, so it has no place among the whiskies on the map or in the quiz. */
+/** Sweetened or flavoured, so it has no place among the whiskeys on the map or in the quiz. */
 export const isLiqueur = (w: Whisky) => w.type === 'Liqueur';
 
 export const howToServe = (w: Whisky) =>

@@ -2,7 +2,7 @@
 
 Whisky guide and flavour map with South African prices. React, Tailwind and Supabase.
 
-688 whiskies and whisky liqueurs, price and region filters, star ratings that turn into a personal match %, badges, notes, a want-to-try list, a taste quiz, match %, side by side comparison, a flavour map, a beginner guide and CSV import. The whole site works without an account. Signing in keeps ratings on every device.
+688 whiskeys and whisky liqueurs, price and region filters, star ratings that turn into a personal match %, badges, notes, a want-to-try list, a taste quiz, match %, side by side comparison, a flavour map, a beginner guide and CSV import. The whole site works without an account. Signing in keeps ratings on every device.
 
 ## Run it
 
@@ -75,7 +75,7 @@ Pages you have visited still open without internet.
 
 ## Refreshing prices, notes and photos
 
-`scripts/whiskybrother.py` reads Whisky Brother's public product list. Run its steps in order: `download`, `merge`, `photos`, `emblems`. It adds whiskies that are in stock, updates that shop's prices, and fills in notes and photos for bottles we already list. When the shop names a bottle differently, add the pair to `SAME` at the top of the script. A hand-written entry in `details.json` is kept if it has `"by": "hand"`.
+`scripts/whiskybrother.py` reads Whisky Brother's public product list. Run its steps in order: `download`, `merge`, `photos`, `emblems`. It adds whiskeys that are in stock, updates that shop's prices, and fills in notes and photos for bottles we already list. When the shop names a bottle differently, add the pair to `SAME` at the top of the script. A hand-written entry in `details.json` is kept if it has `"by": "hand"`.
 
 `scripts/normangoodfellows.py` does the same for Norman Goodfellows, a shop with more everyday brands. Run it after `whiskybrother.py`: `download`, `merge`, `photos`, then `emblems` from `whiskybrother.py`. `scripts/ngf-names.txt` pairs its names with ours by hand. New names are printed, not added, so nothing is matched by guesswork.
 
@@ -90,7 +90,7 @@ Pictures are found by file name, so adding one needs no code:
 - `src/assets/bottles/<whisky key>.webp`: a photo of that exact bottle with the background removed. The key is the last part of the whisky's web address.
 - `src/assets/emblems/<start of the key>.webp`: a square crop of the brand's emblem, used on the map and on drawn bottles.
 
-Whiskies without a photo get a drawing, and brands without an emblem show initials on the map.
+Whiskeys without a photo get a drawing, and brands without an emblem show initials on the map.
 
 Some pictures come from Open Food Facts contributors under CC BY-SA 3.0, and most from Whisky Brother. Pictures from a shop are listed under `shops` in the credits file, belong to the shop or brand, and are not covered by that licence. `src/data/image-credits.json` lists the source barcode of each one, the Picture credits page shows them, and a test fails if a picture has no credit. Only add pictures you have permission to use: photos on Google Images and shop sites usually belong to someone. Brand names and emblems are trademarks of their owners and are used only to identify the whisky.
 

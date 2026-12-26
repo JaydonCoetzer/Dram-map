@@ -51,7 +51,7 @@ test('the quiz has no more than ten questions, and every whisky fits a style', (
   for (const w of CATALOGUE.filter((x) => !isLiqueur(x))) expect([w.name, STYLES.filter((s) => s.test(w)).length]).toEqual([w.name, 1]);
 });
 
-test('quiz matches start from the whiskies named, within budget, and skip dislikes', () => {
+test('quiz matches start from the whiskeys named, within budget, and skip dislikes', () => {
   const answers = { loves: ['talisker10', 'jameson'], wild: ['laphroaig10'], smoke: 'very', curious: ['rye'], budget: '1' };
   const quiz = scoreQuiz(answers, KEYS);
   expect(quiz.wide).toBe(true);

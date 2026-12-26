@@ -55,9 +55,19 @@
   --font-display: 'Newsreader Variable', Georgia, serif;
   /* One rule: what you press or type in is a pill, what holds content has soft corners.
      The pill is a fixed size, so a button with two lines of text still looks tidy. */
+  /* Compact, with enough of a step between sizes to see what matters. */
+  --text-sm: 0.9rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.1875rem;
+  --text-2xl: 1.375rem;
+  --text-3xl: 1.625rem;
+  --text-4xl: 1.875rem;
+  --text-5xl: 2.375rem;
+  --text-6xl: 2.875rem;
+  --text-7xl: 3.375rem;
   --radius-pill: 2.25rem;
   --radius-md: 0.75rem;
-  --radius-lg: 1.25rem;
+  --radius-lg: 1.125rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-turn: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -65,18 +75,18 @@
 @layer base {
   /* Every size on the site is in rem, so the size set here scales all of it. */
   html {
-    font-size: 100%;
+    font-size: 93.75%;
     line-height: 1.5;
-    scroll-padding-top: 6rem;
+    scroll-padding-top: 5rem;
   }
   html.big {
-    font-size: 125%;
+    font-size: 118.75%;
   }
-  /* iPhone and iPad only: these named fonts are 16px and 20px, and grow or shrink with the phone's own text size.
+  /* iPhone and iPad only: these named fonts are 15px and 20px, and grow or shrink with the phone's own text size.
      See lib/textSize.ts for the limits. */
   @supports (-webkit-touch-callout: none) {
     html {
-      font: -apple-system-callout;
+      font: -apple-system-subheadline;
       line-height: 1.5;
     }
     html.big {
@@ -87,13 +97,12 @@
   /* Headings step down on phones, so they do not push everything else off the screen. */
   @media (width < 40rem) {
     :root {
-      --text-lg: 1.0625rem;
       --text-xl: 1.125rem;
       --text-2xl: 1.25rem;
-      --text-3xl: 1.5rem;
-      --text-4xl: 1.75rem;
-      --text-5xl: 2rem;
-      --text-6xl: 2.25rem;
+      --text-3xl: 1.4375rem;
+      --text-4xl: 1.625rem;
+      --text-5xl: 1.875rem;
+      --text-6xl: 2.125rem;
     }
   }
   body {
@@ -144,7 +153,7 @@
     @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6;
   }
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-pill border border-line bg-arch px-5 py-2 text-center text-[0.9375rem] font-semibold text-ink transition-[color,background-color,border-color,scale] duration-150 ease-out hover:border-ink active:scale-[0.97] disabled:opacity-55;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-pill border border-line bg-arch px-4.5 py-1.5 text-center text-[0.9375rem] font-semibold text-ink transition-[color,background-color,border-color,scale] duration-150 ease-out hover:border-ink active:scale-[0.97] disabled:opacity-55;
   }
   .btn-main {
     @apply border-olive bg-olive text-page hover:border-ink hover:bg-ink;
@@ -157,7 +166,7 @@
     @apply -ml-4 border-transparent bg-transparent px-4 hover:border-transparent hover:bg-band;
   }
   .field {
-    @apply min-h-11 w-full rounded-pill border border-edge bg-arch px-5 py-2 text-ink placeholder:text-mute hover:border-ink;
+    @apply min-h-11 w-full rounded-pill border border-edge bg-arch px-4.5 py-1.5 text-ink placeholder:text-mute hover:border-ink;
     /* Below 16px an iPhone zooms the page when you tap to type. */
     font-size: max(1rem, 16px);
   }
@@ -195,7 +204,7 @@
     @apply rounded-t-full bg-arch;
   }
   .rail {
-    @apply -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6;
+    @apply -mx-4 flex snap-x gap-3.5 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6;
     scrollbar-color: var(--line) transparent;
   }
 }

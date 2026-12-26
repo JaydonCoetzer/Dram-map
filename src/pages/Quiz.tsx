@@ -76,7 +76,7 @@ export function QuizPage() {
   const most = q.kind === 'one' ? 1 : (q.most ?? 99);
 
   return (
-    <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 lg:py-12">
+    <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 lg:py-8">
       <title>Taste quiz | Potstill</title>
       <div className="flex min-h-12 items-center justify-between gap-4">
         {step ? (
@@ -172,7 +172,7 @@ function Results({
   const newFirst = quiz.answers?.mood === 'new';
 
   const closeSection = (
-    <section key="close" className="mt-12">
+    <section key="close" className="mt-8">
       <h2 className="mb-5 text-3xl">Bottles that fit your taste</h2>
       {close.length ? (
         <Picks picks={close} />
@@ -182,7 +182,7 @@ function Results({
     </section>
   );
   const curiousSection = (curious.length > 0 || missing.length > 0) && (
-    <section key="curious" className="mt-14">
+    <section key="curious" className="mt-9">
       <h2 className="mb-5 text-3xl">For your curious side</h2>
       {curious.length > 0 && <Picks picks={curious} />}
       {missing.length > 0 && (
@@ -194,7 +194,7 @@ function Results({
   );
 
   return (
-    <div className="wrap py-10 lg:py-14">
+    <div className="wrap py-7 lg:py-9">
       <title>Your taste | Potstill</title>
       <h1 ref={title} tabIndex={-1} className="text-[min(2rem,10vw)] outline-none sm:text-5xl">
         Your taste: {name.toLowerCase()}
@@ -221,7 +221,7 @@ function Results({
       {newFirst ? [curiousSection, closeSection] : [closeSection, curiousSection]}
 
       {wild && (
-        <section className="mt-14 grid items-center gap-6 rounded-lg bg-band p-5 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-10 sm:p-8">
+        <section className="mt-9 grid items-center gap-6 rounded-lg bg-band p-5 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-10 sm:p-8">
           <span className="grid h-72 place-items-end justify-center rounded-lg bg-tile pt-6 pb-5">
             <Bottle whisky={wild.w} className="h-60 w-auto" />
           </span>

@@ -1,4 +1,4 @@
-# Whisky Kompas
+# Potstill
 
 Whisky guide and flavour map with South African prices. React, Tailwind and Supabase.
 

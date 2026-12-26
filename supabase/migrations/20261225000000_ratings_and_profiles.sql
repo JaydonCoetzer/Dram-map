@@ -1,4 +1,4 @@
--- Personal data for Whisky Kompas members. The whisky list itself ships with the site.
+-- Personal data for Potstill members. The whisky list itself ships with the site.
 -- Every table is private: a member can only see and change their own rows.
 
 create table public.shelf_items (

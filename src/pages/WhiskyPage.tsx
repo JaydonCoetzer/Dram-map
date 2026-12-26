@@ -44,7 +44,7 @@ export function WhiskyPage() {
 
   return (
     <article className="wrap py-6 lg:py-10">
-      <title>{`${w.name} | Whisky Kompas`}</title>
+      <title>{`${w.name} | Potstill`}</title>
       <button
         className="btn"
         onClick={() => (location.key === 'default' ? navigate('/whiskies') : navigate(-1))}

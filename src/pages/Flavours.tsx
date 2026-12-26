@@ -65,7 +65,7 @@ export function Flavours() {
 
   return (
     <div className="wrap py-6 lg:py-10">
-      <title>Flavour wheel | Whisky Kompas</title>
+      <title>Flavour wheel | Potstill</title>
       <h1 className="text-5xl sm:text-6xl">Flavour wheel</h1>
       <p className="mt-2 max-w-prose text-lg text-mute">Tap the flavours you enjoy. Pick as many as you like.</p>
       <div className="mt-5 grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)] lg:gap-12">

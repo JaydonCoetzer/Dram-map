@@ -130,6 +130,9 @@ export const fame = (w: Whisky) =>
       w.name.length / 4 -
       Math.min(20, (w.price?.rand ?? 2000) / 500);
 
+/** 2 for a bottle most people know, 1 for another from the same brands, 0 for the rest. */
+export const known = (w: Whisky) => (RANK.has(w.key) ? 2 : KNOWN_BRANDS.has(brand(w.name)) ? 1 : 0);
+
 /** The next bottles to ask about: common ones first, then those sold by the most shops. */
 export function nextRound(all: Whisky[], done: (key: string) => boolean): Whisky[] {
   const rank = new Map(COMMON.map((k, i) => [k, i]));

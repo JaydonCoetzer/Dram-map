@@ -1,4 +1,5 @@
 import { hasFlavour, TYPES } from './flavours';
+import { known } from './taste';
 import { brand, distance, isPlaced, soldOut, type Placed, type Point, type Whisky } from './whisky';
 
 type Option = { id: string; label: string; hint?: string };
@@ -258,7 +259,9 @@ export function quizMatches(quiz: Quiz, all: Whisky[], disliked: (w: Whisky) => 
     const said = distance(w, quizPoint(quiz));
     // With no limit, a collector's bottle must taste much closer to beat one that people normally buy.
     const dear = Math.max(0, Math.log2(w.price!.rand / 2500)) * 5;
-    return (love ? distance(w, love) * 0.6 + said * 0.4 : said) - shared(w).length * 5 + dear;
+    // Between two that suit them equally, name the one they can find. Not for someone who wants something different.
+    const easy = known(w) * (a.mood === 'new' ? 0 : 3);
+    return (love ? distance(w, love) * 0.6 + said * 0.4 : said) - shared(w).length * 5 + dear - easy;
   };
   const cost = new Map(
     pool.map((w) => [w, taste(w) - (inStyle(w, a.enjoy) ? 12 : 0) - (!quiz.answers && inStyle(w, a.curious) ? 12 : 0)]),

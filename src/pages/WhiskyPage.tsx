@@ -10,6 +10,7 @@ import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
 import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, soldOut, tasteNotes, toKey } from '../lib/whisky';
+import { brandFamily } from '../lib/search';
 import { because, moreLike } from '../lib/taste';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
@@ -43,6 +44,7 @@ export function WhiskyPage() {
     ['Finish', own?.finish],
   ].filter(([, text]) => text);
   const here = isPlaced(w) ? w : null;
+  const family = brandFamily(w, all);
   const cheaper = forLess(w, all);
   const similar = here
     ? moreLike(here, all.filter(isPlaced).filter((x) => !cheaper.includes(x) && fits(x, filters, shelf)))
@@ -107,6 +109,19 @@ export function WhiskyPage() {
                 Compare with another
               </Link>
             </QuickActions>
+            {family && (
+              <p className="mt-5">
+                <button
+                  className="link min-h-11"
+                  onClick={() => {
+                    startSearch({ query: family.name });
+                    navigate('/whiskies');
+                  }}
+                >
+                  See all {family.count} from {family.name}
+                </button>
+              </p>
+            )}
           </header>
 
           <section aria-labelledby="price-title" className="border-y border-line py-6">

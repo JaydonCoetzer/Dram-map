@@ -28,7 +28,7 @@ const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 export function Browse() {
   const { shown, query, setQuery, sort, setSort, anchors, matchFor, rated, filters, limit, setLimit, startSearch } = useApp();
   const [open, setOpen] = useState(false);
-  const sorted = useMemo(() => sortWhiskies(shown, sort, anchors, matchFor), [shown, sort, anchors, matchFor]);
+  const sorted = useMemo(() => sortWhiskies(shown, sort, anchors, matchFor, query), [shown, sort, anchors, matchFor, query]);
   const active = countFilters(filters);
   const fixed = mended(query);
   const only = filters.region?.length === 1 ? (filters.region[0] as RegionName) : null;

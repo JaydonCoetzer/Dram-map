@@ -1,4 +1,6 @@
+import { MENTIONED, searchRank } from './search';
 import type { ShelfItem } from './shelf';
+import { fame } from './taste';
 import {
   age,
   AGE_BANDS,
@@ -85,6 +87,7 @@ export function optionCounts(group: Group, all: Whisky[], filters: Filters, shel
 export const countFilters = (filters: Filters) => Object.values(filters).reduce((t, v) => t + v.length, 0);
 
 export type SortKey =
+  | 'known'
   | 'name'
   | 'za'
   | 'low'
@@ -96,6 +99,7 @@ export type SortKey =
   | 'light'
   | 'old';
 export const SORTS: { key: SortKey; title: string }[] = [
+  { key: 'known', title: 'Best known first' },
   { key: 'name', title: 'Name: A to Z' },
   { key: 'za', title: 'Name: Z to A' },
   { key: 'low', title: 'Price: low to high' },
@@ -108,12 +112,25 @@ export const SORTS: { key: SortKey; title: string }[] = [
   { key: 'old', title: 'Oldest first' },
 ];
 
-export function sortWhiskies(list: Whisky[], by: SortKey, anchors: Point[], matchFor?: (w: Whisky) => number | null) {
+/**
+ * With a search, 'known' puts bottles whose own name was typed before those that only mention it.
+ * When most only mention it, as with "Irish" or "honey", it was not a name, so the best known come first.
+ */
+export function sortWhiskies(
+  list: Whisky[],
+  by: SortKey,
+  anchors: Point[],
+  matchFor?: (w: Whisky) => number | null,
+  query = '',
+) {
+  const rank = new Map(query.trim() && by === 'known' ? list.map((w) => [w, searchRank(w, query)]) : []);
+  if ([...rank.values()].filter((r) => r === MENTIONED).length > rank.size / 2) rank.clear();
   const up = (get: (w: Whisky) => number | null | undefined) => (a: Whisky, b: Whisky) =>
     (get(a) ?? 1e9) - (get(b) ?? 1e9);
   const down = (get: (w: Whisky) => number | null | undefined) => (a: Whisky, b: Whisky) =>
     (get(b) ?? -1e9) - (get(a) ?? -1e9);
   const order: Record<SortKey, (a: Whisky, b: Whisky) => number> = {
+    known: (a, b) => (rank.get(a) ?? 0) - (rank.get(b) ?? 0) || fame(b) - fame(a),
     name: (a, b) => a.name.localeCompare(b.name),
     za: (a, b) => b.name.localeCompare(a.name),
     low: up((w) => w.price?.rand),
@@ -130,8 +147,8 @@ export function sortWhiskies(list: Whisky[], by: SortKey, anchors: Point[], matc
 
 /** The "Where to start" collections on the home page. */
 export const COLLECTIONS: { title: string; about: string; filters: Filters }[] = [
-  { title: 'Under R600', about: 'Good bottles, friendly price', filters: { price: ['Under R600'] } },
   { title: 'Proudly South African', about: 'Local distilleries', filters: { region: ['South African'] } },
+  { title: 'Under R600', about: 'Good bottles, friendly price', filters: { price: ['Under R600'] } },
   {
     title: 'Gentle and easy',
     about: 'No smoke, good to start with',

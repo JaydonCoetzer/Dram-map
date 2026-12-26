@@ -393,7 +393,7 @@ export function MapPage() {
     const mute = css.getPropertyValue('--mute').trim();
     const page = css.getPropertyValue('--page').trim();
     const rem = parseFloat(css.fontSize);
-    const sans = '"Archivo Variable", sans-serif';
+    const sans = '"DM Sans Variable", sans-serif';
 
     const [mx, my] = toScreen({ rich: 50, smoky: 50 }, view, size);
     g.strokeStyle = css.getPropertyValue('--line').trim();
@@ -437,10 +437,10 @@ export function MapPage() {
       const [x, y] = toScreen(middle, view, size);
       g.beginPath();
       g.arc(x, y, R * 2.1, 0, 7);
-      g.fillStyle = '#cba35755';
+      g.fillStyle = '#b7986255';
       g.fill();
       g.lineWidth = 2;
-      g.strokeStyle = '#79570f';
+      g.strokeStyle = '#445247';
       g.stroke();
     }
     for (const { w, x, y, all: here } of [...placed].reverse()) {
@@ -454,13 +454,13 @@ export function MapPage() {
       if (chosen) {
         g.beginPath();
         g.arc(x, y, r + rem * 0.5, 0, 7);
-        g.fillStyle = '#cba357';
+        g.fillStyle = '#b79862';
         g.fill();
       }
       const text = badge(w);
       g.beginPath();
       g.arc(x, y, r, 0, 7);
-      g.fillStyle = on ? '#f3dfae' : '#fffdfa';
+      g.fillStyle = on ? '#e2e5d5' : '#fffdfa';
       g.fill();
       g.lineWidth = 3.5;
       g.strokeStyle = colour;
@@ -483,7 +483,7 @@ export function MapPage() {
         g.drawImage(emblem, x - r + 2, y - r + 2, 2 * r - 4, 2 * r - 4);
         g.restore();
       } else {
-        g.fillStyle = '#13140d';
+        g.fillStyle = '#232522';
         g.font = `700 ${r * (text.length > 2 ? 0.7 : 0.9)}px ${sans}`;
         g.fillText(text, x, y + 1);
       }
@@ -497,7 +497,7 @@ export function MapPage() {
       g.globalAlpha = fade;
       g.beginPath();
       g.roundRect(x - w / 2, y - h / 2, w, h, h / 2);
-      g.fillStyle = '#13140d';
+      g.fillStyle = '#232522';
       g.fill();
       g.lineWidth = 1.5;
       g.strokeStyle = '#fffdfa';

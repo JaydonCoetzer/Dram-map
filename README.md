@@ -56,11 +56,13 @@ Pages you have visited still open without internet.
 
 ## Brand
 
+- **Logo**: the name with a star P as its first letter (`Wordmark` in `src/components/Compass.tsx`, and `public/wordmark.svg`). The P was redrawn from the owner's picture and is used alone for the icons (`public/logo.svg`). Dark green `#1c261f` on paper, a brass P on dark.
+- **Tagline**: The independent whisky guide.
 - **Idea**: a flavour compass. Smoky is up, gentle is down, light is left and rich is right, the same as on the map. The needle is a drop of whisky.
-- **Look**: a calm, elegant shop. Cream pages, stone tiles behind the bottles, black buttons, thin lines, and a rounded arch behind titles and bottles.
-- **Colours** (`src/styles.css`): cream `#fcf7f0`, stone `#dbd7c8`, black `#13140d`, gold `#cba357`. Gold is too pale for text on cream, so words use the darker `#79570f`. The site stays cream when a phone or computer is in dark mode.
+- **Look**: editorial, modern, warm and trustworthy. Paper pages, sage tiles behind the bottles, olive buttons, thin lines, plenty of space, and a rounded arch behind titles and bottles.
+- **Colours** (`src/styles.css`): from the owner's brand guide. Warm paper `#f3eee3`, charcoal ink `#232522`, deep olive `#445247`, muted sage (used as the pale tints `#e4e5da` and `#e2e5d5`), tarnished brass `#b79862`. Rust `#a4634b` is a shade darker (`#964c35`) for error messages, so they are easy to read. Brass is too pale for words on paper: use olive. The site stays light when a phone or computer is in dark mode.
 - **Welcome photo**: `src/assets/welcome.webp`, supplied by the site owner. To change it, replace that file with a wide picture that is dark on the left, where the words go.
-- **Lettering**: Kalnia for headings (one weight, 440, so size does the work) and Archivo for reading and prices. Both are free to use.
+- **Lettering**: Newsreader for headings and DM Sans for reading and prices, both free to use under the Open Font License. `src/assets/fonts` holds a small cut of Newsreader Italic for the tagline.
 - **Pieces**: `src/components/Compass.tsx` holds the logo, the compass on the home page and the small dials.
 
 ## Flavour wheel

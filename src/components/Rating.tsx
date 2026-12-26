@@ -28,7 +28,7 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
               onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(i)}
               aria-pressed={stars === i}
               aria-label={`${i} out of 5 stars: ${WORDS[i]}`}
-              className={`grid h-14 flex-1 place-items-center rounded-full transition-[color,scale] duration-150 ease-out active:scale-90 ${i <= lit ? 'text-accent' : 'text-mute'}`}
+              className={`grid h-14 min-w-0 flex-1 place-items-center rounded-full transition-[color,scale] duration-150 ease-out active:scale-90 ${i <= lit ? 'text-accent' : 'text-mute'}`}
             >
               <Star size="2.4rem" weight={i <= lit ? 'fill' : 'regular'} aria-hidden />
             </button>

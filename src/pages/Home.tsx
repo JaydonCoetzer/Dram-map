@@ -157,7 +157,7 @@ export function Home() {
               favourites.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/quiz" className="btn min-h-12 border-gold bg-gold px-6 text-lg text-coal hover:bg-[#e0bd77]">
+              <Link to="/quiz" className="btn min-h-12 border-gold bg-gold px-6 text-lg text-coal hover:bg-[#cbb083]">
                 Find my whisky
               </Link>
               <Link
@@ -255,7 +255,7 @@ export function Home() {
         </button>
       </section>
 
-      <section className={`py-14 lg:py-20 ${quiz ? 'bg-band' : 'on-gold bg-gold text-coal'}`}>
+      <section className={`py-14 lg:py-20 ${quiz ? 'bg-band' : 'bg-tint'}`}>
         <div className="wrap">
           {quiz ? (
             <>

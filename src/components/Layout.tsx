@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../state/AppState';
 import { BottleDefs } from './Bottle';
-import { Logo } from './Compass';
+import { Wordmark } from './Compass';
 
 const NAV = [
   { to: '/', text: 'Home' },
@@ -41,10 +41,9 @@ export function Layout() {
       {!fullMap && (
       /* On phones the name scrolls away and the menu stays, so it never covers much of the page. */
       <header className="sticky -top-16 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)] lg:top-0">
-        <div className="wrap grid grid-cols-[1fr_auto] items-center gap-x-3 lg:gap-x-4 lg:grid-cols-[1fr_auto_auto]">
+        <div className="wrap grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 lg:gap-x-4 lg:grid-cols-[1fr_auto_auto]">
           <Link to="/" className="flex h-16 min-w-0 items-center gap-3 justify-self-start">
-            <Logo className="h-9 w-9 flex-none max-[359px]:hidden in-[.big]:max-[430px]:hidden" />
-            <span className="font-display text-3xl leading-none max-[359px]:text-2xl">Potstill</span>
+            <Wordmark className="h-8 max-w-full text-[#1c261f]" />
           </Link>
           <div className="flex gap-3 lg:order-last">
             <button
@@ -96,14 +95,12 @@ export function Layout() {
       </main>
 
       {!onMap && (
-        <footer className="on-gold bg-gold text-coal">
+        <footer className="on-dark bg-olive text-page">
           <div className="wrap grid gap-6 py-10 md:grid-cols-[1fr_2fr]">
-            <div className="flex items-start gap-3">
-              <Logo className="h-9 w-9 flex-none [--drop:var(--color-coal)] [--drop-eye:var(--color-gold)]" />
-              <div>
-                <p className="font-display text-3xl leading-none">Potstill</p>
-                <p className="mt-1">An independent guide. We do not sell whisky.</p>
-              </div>
+            <div>
+              <Wordmark className="h-12 max-w-full" letter="text-gold" />
+              <p className="tagline mt-3 text-xl leading-snug">The independent whisky guide.</p>
+              <p className="mt-1">We do not sell whisky.</p>
             </div>
             <div className="max-w-prose space-y-3">
               <p>

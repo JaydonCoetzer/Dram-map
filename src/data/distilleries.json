@@ -65,5 +65,18 @@
 {"prefix":"Buffalo Trace","founded":"1775","place":"Kentucky","history":"One of the longest running distilling sites in the US.","taste":"Brown sugar, vanilla."},
 {"prefix":"Bulleit","founded":"1987","place":"Kentucky","history":"High rye recipe.","taste":"Spicy, dry, oak."},
 {"prefix":"Wild Turkey","founded":"1869","place":"Kentucky","history":"Long known for higher strength bottlings.","taste":"Bold, caramel, pepper."},
-{"prefix":"Tamnavulin","founded":"1966","place":"Speyside","history":"Mothballed 1995, reopened 2007.","taste":"Sweet, sherry, easy."}
+{"prefix":"Tamnavulin","founded":"1966","place":"Speyside","history":"Mothballed 1995, reopened 2007.","taste":"Sweet, sherry, easy."},
+{"prefix":"J&B","founded":"1749","place":"London","history":"A blend named after the wine merchants Justerini & Brooks.","taste":"Light and fresh, apple, citrus, a little honey."},
+{"prefix":"Grant's","founded":"1887","place":"Dufftown, Speyside","history":"From the family company behind Glenfiddich and Balvenie.","taste":"Sweet malt, vanilla, ripe pear, a touch of spice."},
+{"prefix":"Dewar's","founded":"1846","place":"Perth","history":"Built around the malt from Aberfeldy distillery.","taste":"Honey, toffee, soft fruit, vanilla."},
+{"prefix":"Ballantine's","founded":"1827","place":"Edinburgh","history":"Began in a grocer's shop and grew into one of the world's biggest blends.","taste":"Honey, apple, vanilla, milk chocolate."},
+{"prefix":"Scottish Leader","founded":"","place":"Scotland","history":"A blend with malt from Deanston distillery.","taste":"Honey, soft fruit, a wisp of smoke."},
+{"prefix":"White Horse","founded":"1890","place":"Edinburgh","history":"Named after an old Edinburgh inn. Lagavulin gives it a smoky side.","taste":"Malt, honey, light smoke."},
+{"prefix":"Black & White","founded":"1884","place":"London","history":"Created by James Buchanan. The two terriers came later.","taste":"Light fruit, vanilla, a hint of smoke."},
+{"prefix":"Vat 69","founded":"1882","place":"Leith, Edinburgh","history":"William Sanderson made many trial blends. The one in vat 69 won.","taste":"Light and sweet, vanilla, citrus."},
+{"prefix":"William Lawson's","founded":"1849","place":"Scotland","history":"A blend with malt from Macduff distillery.","taste":"Apple, toffee, light oak."},
+{"prefix":"Teeling","founded":"2015","place":"Dublin","history":"The first new distillery in Dublin for over a century, from an old whiskey family.","taste":"Vanilla, soft fruit, spice."},
+{"prefix":"Compass Box","founded":"2000","place":"London","history":"John Glaser's blending house, known for telling you what is in the bottle.","taste":"Vanilla, orchard fruit, spice."},
+{"prefix":"Kilbeggan","founded":"1757","place":"Westmeath, Ireland","history":"One of Ireland's oldest licensed distilleries.","taste":"Sweet malt, honey, light oak."},
+{"prefix":"Paddy","founded":"","place":"Cork, Ireland","history":"Named after Paddy Flaherty, a well loved whiskey salesman.","taste":"Honey, vanilla, soft spice."}
 ]

@@ -1,4 +1,13 @@
 {
+ "1792smallbatch": {
+  "about": "An American bourbon.",
+  "strength": "46.85%",
+  "nose": "Cream, creme brulee, fruit cake, flowers, honey.",
+  "palate": "Cream, fudge.",
+  "finish": "Pepper, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/1792-small-batch-american-whiskey"
+ },
  "aberargieinauguralrelease": {
   "about": "A single malt from the Lowlands. Aged in bourbon, oloroso sherry and sweet sherry casks. No colour added.",
   "strength": "48.2%",
@@ -17,6 +26,16 @@
   "finish": "Spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/aberlour-12-year-old-scotch-whisky"
+ },
+ "aberlour16": {
+  "about": "A 16 year old single malt from Speyside. Aged in bourbon and sherry casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Cream, raisin, spice, nuts.",
+  "palate": "Flowers, spice, plum.",
+  "finish": "Spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/aberlour-16-year-old-scotch-whisky"
  },
  "aberlour18doublesherrycask": {
   "about": "An 18 year old single malt from Speyside. Aged in oloroso sherry and sweet sherry casks.",
@@ -126,6 +145,29 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/ardbeg-10-year-old-scotch-whisky"
  },
+ "ardbeg13anthology": {
+  "about": "A 13 year old single malt from Islay, with a smoky taste.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/ardbeg-anthology-13yr-single-malt-scotch-whisky-750ml"
+ },
+ "ardbeg14theunicornstale": {
+  "about": "A 14 year old single malt from Islay, with a smoky taste. Aged in bourbon and Madeira casks.",
+  "strength": "46%",
+  "nose": "Banana, bread, treacle, tropical fruit, eucalyptus, smoke.",
+  "palate": "Lime, peach, bread, antiseptic, aniseed, barley, malt.",
+  "finish": "Menthol, clove, wood smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/ardbeg-14-year-old-the-unicorns-tale-scotch-whisky"
+ },
+ "ardbeg15thebeithirstale": {
+  "about": "A 15 year old single malt from Islay, with a smoky taste. Aged in bourbon casks.",
+  "strength": "46%",
+  "nose": "Oily, spice, treacle, herbs, apple, raisin, eucalyptus.",
+  "palate": "Peat smoke, coffee, lemon.",
+  "finish": "Vanilla.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/ardbeg-15-year-old-the-beithirs-tale-scotch-whisky"
+ },
  "ardbeg25": {
   "about": "A 25 year old single malt from Islay, with a smoky taste. Aged in bourbon casks.",
   "strength": "46%",
@@ -163,10 +205,28 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/ardbeg-corryvreckan-scotch-whisky"
  },
+ "ardbegdolce": {
+  "about": "A single malt from Islay, with a smoky taste. Aged in bourbon and Marsala casks.",
+  "strength": "47.8%",
+  "size": "750ml",
+  "nose": "Apricot, raisin, date, apple, orange, marmalade, smoke.",
+  "palate": "Cinnamon, star anise, liquorice, date, walnut, honeycomb, dark chocolate.",
+  "finish": "Tobacco, bonfire, embers, peat.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/ardbeg-dolce-scotch-whisky"
+ },
  "ardbegguaranteed30": {
   "about": "A 30 year old single malt from Islay, with a smoky taste.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/ardbeg-guaranteed-30-year-old-scotch-whisky"
+ },
+ "ardbegheavyvapours": {
+  "about": "A single malt from Islay, with a smoky taste.",
+  "strength": "46%",
+  "nose": "Smoke, dark chocolate.",
+  "palate": "Ash, cardamom, coffee, dark chocolate, eucalyptus, aniseed, cinnamon.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/ardbeg-heavy-vapours-scotch-whisky"
  },
  "ardbegscorch": {
   "about": "A single malt from Islay, with a smoky taste. Aged in bourbon casks. No colour added.",
@@ -185,6 +245,26 @@
   "finish": "Smoke, dark fruit.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/ardbeg-smoketrails-napa-valley-edition-scotch-whisky"
+ },
+ "ardbegsmokiverse": {
+  "about": "A single malt from Islay, with a smoky taste. Aged in bourbon casks. No colour added.",
+  "strength": "48.3%",
+  "size": "750ml",
+  "nose": "Bubblegum, barley, bread, peat smoke, tropical fruit.",
+  "palate": "Cream, spice, aniseed, clove, charcoal.",
+  "finish": "Peat, moss, bonfire, embers.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/ardbeg-smokiverse-scotch-whisky"
+ },
+ "ardbegspectacular": {
+  "about": "A single malt from Islay, with a smoky taste. Aged in bourbon and port casks.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Perfume, lavender, incense, leather, almond, nuts, wax.",
+  "palate": "Salt, smoke, eucalyptus, salted caramel, toffee, pecan, nuts.",
+  "finish": "Leather, salted caramel.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/ardbeg-spectacular-scotch-whisky"
  },
  "ardbeguigeadail": {
   "about": "A single malt from Islay, with a smoky taste. Aged in bourbon and sherry casks.",
@@ -332,6 +412,15 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/aultmore-11-year-old-maggies-collection-wb"
  },
+ "aultmore18": {
+  "about": "An 18 year old single malt from Speyside.",
+  "strength": "46%",
+  "nose": "Cereal, vanilla, citrus, peach.",
+  "palate": "Grape, orchard fruit, biscuit, orange, blossom.",
+  "finish": "Raisin, citrus, malt.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/aultmore-18-year-old-scotch-whisky"
+ },
  "bains15founderscollection": {
   "about": "A 15 year old South African grain whisky. 3,600 bottles were made.",
   "strength": "52.5%",
@@ -381,6 +470,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/bains-cape-mountain-south-african-whisky"
  },
+ "balblair12": {
+  "about": "A 12 year old single malt from the Highlands. Aged in bourbon casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Lemon peel, cream, vanilla, green apple.",
+  "palate": "Spice, orange, honey.",
+  "finish": "Cream, vanilla.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/balblair-12-year-old-scotch-whisky"
+ },
  "balblair12whiskybrotherexclusive": {
   "about": "A 12 year old single malt from the Highlands. Aged in bourbon casks. No colour added.",
   "strength": "46%",
@@ -390,6 +489,16 @@
   "finish": "Cream, vanilla.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/balblair-12-year-old-scotch-whisky"
+ },
+ "balblair15": {
+  "about": "A 15 year old single malt from the Highlands. Aged in bourbon casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Honey, spice, gingerbread, prune, lemon peel.",
+  "palate": "Dark chocolate, tropical fruit, spice.",
+  "finish": "Cream, vanilla, citrus.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/balblair-15-year-old-scotch-whisky"
  },
  "balblair18": {
   "about": "An 18 year old single malt from the Highlands. Aged in bourbon casks. No colour added.",
@@ -435,6 +544,11 @@
   "finish": "Flowers.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/ballantines-finest-scotch-whisky"
+ },
+ "ballechin9sherrybutt": {
+  "about": "A 9 year old single malt from the Highlands, with a smoky taste. Aged in a sherry cask.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/ballechin-9yr-first-fill-sherry-butt-750ml"
  },
  "balvenie12doublewood": {
   "about": "A 12 year old single malt from Speyside. Aged in bourbon and oloroso sherry casks.",
@@ -497,6 +611,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/benriach-12-year-old-the-twelve-scotch-whisky"
  },
+ "benriach12thesmokytwelve": {
+  "about": "A 12 year old single malt from Speyside. Aged in bourbon, sherry and Marsala casks.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Vanilla, orange, almond.",
+  "palate": "Dark chocolate, brown sugar, oak.",
+  "finish": "Cocoa, orange.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/benriach-12-year-old-the-smoky-twelve-scotch-whisky"
+ },
  "benriach16capeofstorms": {
   "about": "A 16 year old single malt from Speyside. 195 bottles were made.",
   "strength": "48%",
@@ -509,6 +633,16 @@
   "strength": "50.3%",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/benriach-27-year-old-rum-cask-scotch-whisky"
+ },
+ "benriachsmokeseason": {
+  "about": "A single malt from Speyside, with a smoky taste. Aged in bourbon and new oak casks. No colour added.",
+  "strength": "52.8%",
+  "size": "750ml",
+  "nose": "Caramel, smoke, oak, spice, citrus, barbecue, pine.",
+  "palate": "Caramel, smoke, cinnamon, apple, orange peel, almond.",
+  "finish": "Oak, mocha, cream.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/benriach-smoke-season-scotch-whisky"
  },
  "benrinnes16firsteditions": {
   "about": "A 16 year old single malt from Speyside. Bottled by an independent company, not the distillery, from a single cask. 234 bottles were made. No colour added.",
@@ -564,6 +698,11 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/big-peat-small-batch-scotch-whisky"
  },
+ "blackwhite": {
+  "about": "An everyday blended Scotch whisky, known for the two terriers on its label.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/black-and-white-blended-scotch-whisky-750ml"
+ },
  "blairathol12adelphi": {
   "about": "A 12 year old Scotch single malt. Aged in bourbon casks. Bottled by an independent company, not the distillery, from a single cask. 252 bottles were made. No colour added.",
   "strength": "58.3%",
@@ -571,6 +710,35 @@
   "palate": "Pine, pineapple, brown sugar, hazelnut.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/blair-athol-12-year-old-adelphi-scotch-whisky"
+ },
+ "blantonsgoldedition": {
+  "about": "An American bourbon. From a single cask. No colour added.",
+  "strength": "51.5%",
+  "size": "750ml",
+  "nose": "Honey, rye, dried fruit, vanilla, chocolate.",
+  "palate": "Apricot, pepper, honey, oak.",
+  "finish": "Toffee, apple, pecan, nuts, caramel.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/blantons-gold-edition-american-whiskey"
+ },
+ "blantonsoriginal": {
+  "about": "An American bourbon. From a single cask. No colour added.",
+  "strength": "46.5%",
+  "size": "750ml",
+  "nose": "Vanilla, caramel, butterscotch, baking spice, citrus, oak.",
+  "palate": "Raisin, brown sugar, orange, cinnamon, spice.",
+  "finish": "Vanilla, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/blantons-original-american-whiskey"
+ },
+ "bluespot7": {
+  "about": "A 7 year old Irish single pot still whiskey. Aged in bourbon, sherry and Madeira casks.",
+  "strength": "59.1%",
+  "nose": "Pineapple, kiwi, banana, lime, spice, baked apple, hazelnut.",
+  "palate": "Clove, black pepper, spice, vanilla, cinnamon, nuts.",
+  "finish": "Spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/blue-spot-7-year-old-cask-strength-irish-whiskey"
  },
  "boplaas13yearchristmascask": {
   "about": "A 13 year old South African grain whisky. Aged in bourbon, muscadel and brandy casks. 343 bottles were made.",
@@ -775,6 +943,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/bushmills-21-year-old-irish-whiskey"
  },
+ "bushmills25": {
+  "about": "A 25 year old Irish single malt. Aged in bourbon, oloroso sherry and port casks.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Dark fruit, honey.",
+  "palate": "Almond, cherry, plum, blackberry, dark chocolate, spice, honey.",
+  "finish": "Oak, spice, malt.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/bushmills-25-year-old-irish-whiskey"
+ },
  "bushmillsblackbush": {
   "about": "An Irish blended whiskey. Aged in sherry casks.",
   "strength": "43%",
@@ -822,6 +1000,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/chivas-regal-12-year-old-scotch-whisky"
  },
+ "chivasregal15xv": {
+  "about": "A 15 year old Scotch blended whisky. Aged in brandy casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Red apple, orange, marmalade, honey, cinnamon, sultana.",
+  "palate": "Pear, butterscotch, caramel, toffee.",
+  "finish": "Vanilla.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/chivas-regal-15-year-old-xv-blended-scotch-whisky"
+ },
  "chivasregal18": {
   "about": "An 18 year old Scotch blended whisky.",
   "strength": "43%",
@@ -846,6 +1034,26 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/clynelish-13-year-old-thompson-bros-exclusive-scotch-whisky"
  },
+ "compassboxartistblend": {
+  "about": "A Scotch blended whisky. Aged in bourbon and sherry casks. No colour added.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Cream, cereal, vanilla, dried fruit, citrus, apple.",
+  "palate": "Cream, spice, lemon, butter, apple, rose, raisin.",
+  "finish": "Quince, shortbread, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/compass-box-artist-blend-scotch-whisky"
+ },
+ "compassboxbrleroyale": {
+  "about": "A Scotch blended malt. Aged in bourbon casks. No colour added.",
+  "strength": "49%",
+  "size": "750ml",
+  "nose": "Caramel, vanilla, pear, butter, pastry.",
+  "palate": "Cream, malt, peach, smoke.",
+  "finish": "Toffee, nutmeg, spice, vanilla, custard.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/compass-box-brulee-royale-scotch-whisky"
+ },
  "compassboxcelestial": {
   "about": "A Scotch blended whisky. Aged in sherry casks. No colour added.",
   "strength": "50%",
@@ -860,6 +1068,16 @@
   "strength": "49%",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/compass-box-circus-scotch-whisky"
+ },
+ "compassboxcrimsoncasks": {
+  "about": "A Scotch blended malt. Aged in bourbon, oloroso sherry and red wine casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Chocolate, fudge, clove, cardamom.",
+  "palate": "Plum, jam, redcurrant, cherry, toffee, oak.",
+  "finish": "Raisin, honey, brown sugar.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/compass-box-crimson-casks-scotch-whisky"
  },
  "compassboxdelilahs20thanniversary": {
   "about": "A Scotch blended whisky. Aged in bourbon and new oak casks. No colour added.",
@@ -880,6 +1098,15 @@
   "strength": "52%",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/compass-box-duality-scotch-whisky"
+ },
+ "compassboxhedonism": {
+  "about": "A Scotch grain whisky. Aged in bourbon casks. No colour added.",
+  "strength": "43%",
+  "nose": "Vanilla, coconut, milk chocolate, banana.",
+  "palate": "Coconut, caramel, cream, toffee.",
+  "finish": "Pastry, cream.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/compass-box-hedonism-scotch-whisky"
  },
  "compassboxlastvattedmalt": {
   "about": "A Scotch blended malt. Aged in sherry casks. No colour added.",
@@ -905,6 +1132,44 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/compass-box-nectarosity-scotch-whisky"
  },
+ "compassboxorchardhouse": {
+  "about": "A Scotch blended malt. Aged in bourbon and oloroso sherry casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Apple, pear, peach, black cherry, pineapple, citrus, vanilla.",
+  "palate": "Apple, banana, honey, strawberry, oily, peat, sultana.",
+  "finish": "Cocoa.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/compass-box-orchard-house-scotch-whisky"
+ },
+ "compassboxpeatmonster": {
+  "about": "A Scotch blended malt. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Peat, salt, medicinal.",
+  "palate": "Peat, oak, flowers, smoky bacon, papaya.",
+  "finish": "Peat, flowers, rose, sweet spice, oak.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/compass-box-peat-monster-scotch-whisky"
+ },
+ "compassboxspicetree": {
+  "about": "A Scotch blended malt. No colour added.",
+  "strength": "46%",
+  "nose": "Clove, ginger, cinnamon, nutmeg, vanilla.",
+  "palate": "Spice, vanilla.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/compass-box-spice-tree-scotch-whisky"
+ },
+ "compassboxthespaniard": {
+  "about": "A Scotch blended malt. Aged in sherry and red wine casks. No colour added.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Citrus, apple, vanilla, malt, cinnamon, red berries, strawberry.",
+  "palate": "Citrus, red wine, pear, spice.",
+  "finish": "Vanilla, cinnamon, berries, cherry.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/compass-box-the-spaniard-scotch-whisky"
+ },
  "compassboxtobiastheangel": {
   "about": "A Scotch blended malt. 2,634 bottles were made. No colour added.",
   "strength": "47.6%",
@@ -929,6 +1194,29 @@
   "finish": "Spice, liquorice, apple.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/convalmore-32-year-old-special-releases-2017-scotch-whisky"
+ },
+ "crabbiesyardhead": {
+  "about": "A Scottish single malt made for mixing in long drinks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/crabbies-yardhead-single-malt-750ml"
+ },
+ "craigellachie13": {
+  "about": "A 13 year old single malt from Speyside. Aged in bourbon and sherry casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Apple, clove.",
+  "palate": "Malt, smoke, tropical fruit.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/craigellachie-13-year-old-scotch-whisky"
+ },
+ "craigellachie17": {
+  "about": "A 17 year old single malt from Speyside. Aged in bourbon and sherry casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Vanilla, smoke, liquorice.",
+  "finish": "Smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/craigellachie-17-year-old-scotch-whisky"
  },
  "craigellachie27exceptionalcaskseries": {
   "about": "A 27 year old single malt from Speyside. Aged in bourbon and Sauternes casks.",
@@ -976,6 +1264,24 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/dalmore-18-year-old-scotch-whisky"
  },
+ "dalmore25": {
+  "about": "A 25 year old single malt from the Highlands. Aged in bourbon, sherry and port casks.",
+  "strength": "42%",
+  "nose": "Marzipan, treacle, toffee.",
+  "palate": "Orange peel, chocolate, liquorice.",
+  "finish": "Brown sugar, dark chocolate.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/dalmore-25yo"
+ },
+ "dalmorecigarmaltreserve": {
+  "about": "A single malt from the Highlands. Aged in bourbon, oloroso sherry and red wine casks.",
+  "strength": "44%",
+  "nose": "Caramel, shortbread, biscuit, coffee, cinnamon, vanilla, red berries.",
+  "palate": "Tropical fruit, banana, toffee, vanilla, orange, sherry.",
+  "finish": "Orange zest, clove, cinnamon.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/dalmore-cigar-malt-reserve-scotch-whisky"
+ },
  "dalwhinnie15": {
   "about": "A 15 year old single malt from the Highlands.",
   "strength": "43%",
@@ -1012,6 +1318,31 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/deanston-virgin-oak-scotch-whisky"
  },
+ "dewars15": {
+  "about": "A 15 year old blended Scotch whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/dewars-15yr-750ml"
+ },
+ "dublinink": {
+  "about": "An Irish whiskey. Aged in sherry casks.",
+  "strength": "45%",
+  "size": "750ml",
+  "nose": "Caramel, flowers, spice.",
+  "palate": "Vanilla, nuts.",
+  "finish": "Vanilla, honey.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/dublin-ink-irish-whiskey"
+ },
+ "dunvilles10pxfinish": {
+  "about": "A 10 year old Irish single malt. Aged in sweet sherry casks.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Apricot, grapefruit, toasted almonds, apple, caramel, dark fruit.",
+  "palate": "Green apple, orchard fruit, fig, date, sherry, malt, marzipan.",
+  "finish": "Malt, vanilla, tropical fruit, clove, oak, spice, sherry.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/dunvilles-10-year-old-px-finish-irish-whiskey"
+ },
  "dunvilles12exclusive": {
   "about": "A 12 year old Irish single malt. Aged in bourbon and oloroso sherry casks. From a single cask. 315 bottles were made. No colour added.",
   "strength": "56.1%",
@@ -1038,6 +1369,11 @@
   "finish": "Smoke, sweet spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/dunvilles-1808-irish-whiskey"
+ },
+ "dunvilles21palocortado": {
+  "about": "A 21 year old Irish single malt. Finished in palo cortado sherry casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/dunvilles-21yr-palo-cortado-700ml"
  },
  "dunvillesthreecrowns": {
   "about": "An Irish blended whiskey. Aged in sherry casks.",
@@ -1088,6 +1424,59 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/the-falkland-collection-speyside-scotch-whisky"
  },
+ "famousgrousesmokyblack": {
+  "about": "A Scotch blended whisky.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Smoke.",
+  "palate": "Dried fruit, spice, aniseed, clove, smoke.",
+  "finish": "Smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/famous-grouse-smoky-black-scotch-whisky"
+ },
+ "fercullen20olorosocask": {
+  "about": "A 20 year old Irish whiskey. Aged in oloroso sherry casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/fercullen-20yr-2001-oloroso-750ml"
+ },
+ "fercullen21bourboncask": {
+  "about": "A 21 year old Irish whiskey. Aged in bourbon casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/fercullen-21yr-2000-straight-bourbon-cask-750ml"
+ },
+ "fercullenfalls": {
+  "about": "A small batch blended Irish whiskey.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/fercullen-falls-small-batch-irish-whiskey-750ml"
+ },
+ "fewbourbon": {
+  "about": "A bourbon from Evanston, near Chicago.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/few-bourbon-whiskey-750ml"
+ },
+ "fewrye": {
+  "about": "An American rye whiskey.",
+  "strength": "46.5%",
+  "size": "750ml",
+  "nose": "Caramel, honey.",
+  "finish": "Toasted oak.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/few-rye-american-whiskey"
+ },
+ "finvarathekingsgambit": {
+  "about": "An Irish blended whiskey. Aged in bourbon casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Butterscotch, caramel, spice, oak.",
+  "palate": "Toffee, vanilla, dried fruit, pepper, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/finvara-the-kings-gambit-irish-whiskey"
+ },
+ "firstwatch": {
+  "about": "An everyday blended whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/first-watch-whisky-750ml"
+ },
  "foxesbow": {
   "about": "An Irish blended whiskey. Aged in bourbon, oloroso sherry and rye casks. No colour added.",
   "strength": "43%",
@@ -1097,6 +1486,15 @@
   "finish": "Vanilla.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/foxes-bow-irish-whiskey"
+ },
+ "gelstonsblendedwhiskey": {
+  "about": "An Irish blended whiskey. Aged in bourbon casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Spice.",
+  "palate": "Spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/gelstons-blended-irish-whiskey"
  },
  "gentlemanjack": {
   "about": "An American whiskey.",
@@ -1118,6 +1516,11 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/george-t-stagg-2018-american-whiskey"
  },
+ "gladstoneaxeblackaxe": {
+  "about": "A blended malt Scotch whisky with a smoky side.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/the-gladstone-axe-the-black-axe-whisky-750ml"
+ },
  "glenallachie10caskstrength": {
   "about": "A 10 year old single malt from Speyside. Aged in oloroso sherry, sweet sherry, red wine and new oak casks. No colour added.",
   "strength": "59.8%",
@@ -1135,6 +1538,15 @@
   "finish": "Cream, butterscotch, vanilla, roasted nuts.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glenallachie-11-year-old-marsala-finish-scotch-whisky"
+ },
+ "glenallachie12": {
+  "about": "A 12 year old single malt from Speyside. Aged in oloroso sherry, sweet sherry, red wine and new oak casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Dark chocolate, treacle, heather honey, cinnamon, espresso, raisin.",
+  "palate": "Marzipan, orchard fruit, mocha, butterscotch, nutmeg.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/glenallachie-12-year-old-scotch-whisky"
  },
  "glenallachie15": {
   "about": "A 15 year old single malt from Speyside. Aged in oloroso sherry and sweet sherry casks. No colour added.",
@@ -1165,6 +1577,11 @@
   "finish": "Oak.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glenbrynth-12-year-old-scotch-whisky"
+ },
+ "glenbrynth3": {
+  "about": "A 3 year old blended Scotch whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/glenbrynth-3yr-750ml"
  },
  "glenbrynthbluelabel": {
   "about": "A Scotch blended whisky.",
@@ -1354,6 +1771,34 @@
   "finish": "Spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glenfiddich-21-year-old-gran-reserva-scotch-whisky"
+ },
+ "glenfiddich23grandcru": {
+  "about": "A 23 year old single malt from Speyside.",
+  "strength": "43%",
+  "nose": "Apple, blossom, bread, lemon.",
+  "palate": "Vanilla, oak, brioche, sandalwood, pear, grape.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/glenfiddich-23-year-old-grand-cru-scotch-whisky"
+ },
+ "glenfiddich26grandecouronne": {
+  "about": "A 26 year old single malt from Speyside. Aged in brandy casks.",
+  "strength": "43.8%",
+  "size": "750ml",
+  "nose": "Oak, butter, pastry.",
+  "palate": "Brown sugar, spice.",
+  "finish": "Oak.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/glenfiddich-26-year-old-grande-couronne-scotch-whisky"
+ },
+ "glenfiddich29grandyozakura": {
+  "about": "A 29 year old single malt from Speyside.",
+  "strength": "45.1%",
+  "size": "750ml",
+  "nose": "Ripe fruit, almond, oak, cinnamon, herbs.",
+  "palate": "Toasted oak, cream, vanilla, toffee, spice, lemon, green apple.",
+  "finish": "Oak.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/glenfiddich-29-year-old-grand-yozakura-scotch-whisky"
  },
  "glenfiddich302000s": {
   "about": "A 30 year old single malt from Speyside. Aged in bourbon and oloroso sherry casks.",
@@ -1594,6 +2039,15 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glenlivet-founders-reserve-scotch-whisky"
  },
+ "glenlivetfusioncask": {
+  "about": "A single malt from Speyside. Aged in bourbon and rum casks.",
+  "strength": "43%",
+  "nose": "Orange, vanilla custard, caramel, coconut, lemon.",
+  "palate": "Apricot, peach, apple, toffee, banana, cinnamon, spice.",
+  "finish": "Orange.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/glenlivet-fusion-cask-scotch-whisky"
+ },
  "glenlochy26raremalts": {
   "about": "A 26 year old single malt from the Highlands.",
   "strength": "58.8%",
@@ -1620,6 +2074,16 @@
   "finish": "Almond, coconut, maple syrup.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glenmorangie-12-year-old-scotch-whisky"
+ },
+ "glenmorangie12palocortado": {
+  "about": "A 12 year old single malt from the Highlands. Aged in bourbon and sherry casks.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Toffee, fudge, vanilla, ginger, chocolate, truffle, cinnamon.",
+  "palate": "Oily, pepper, treacle, toffee, milk chocolate, clove, ginger.",
+  "finish": "Nuts, spice, leather, aniseed.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/glenmorangie-12-year-old-palo-cortado"
  },
  "glenmorangie15cadbollestate": {
   "about": "A 15 year old single malt from the Highlands. Aged in bourbon casks.",
@@ -1656,6 +2120,16 @@
   "finish": "Blackberry, spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glenmorangie-25-year-old-scotch-whisky"
+ },
+ "glenmorangie25thealtus": {
+  "about": "A 25 year old single malt from the Highlands. Aged in bourbon and Madeira casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Rose, orange, blossom, honey, peach, vanilla, almond.",
+  "palate": "Oily, mandarin, apple, pear, peach, plum, oak.",
+  "finish": "Oak, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/glenmorangie-25-year-old-the-altus-scotch-whisky"
  },
  "glenmorangieataleoficecream": {
   "about": "A single malt from Speyside. Aged in bourbon and new oak casks.",
@@ -1805,6 +2279,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glen-scotia-18-year-old-scotch-whisky"
  },
+ "glenscotia25": {
+  "about": "A 25 year old single malt from Campbeltown. Aged in bourbon casks. No colour added.",
+  "strength": "48.8%",
+  "size": "750ml",
+  "nose": "Maritime.",
+  "palate": "Sea air, red apple, orange peel, vanilla, syrup, caramel.",
+  "finish": "Sea salt, spice, ginger.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/glen-scotia-25-year-old-scotch-whisky"
+ },
  "glenscotia8portfinish": {
   "about": "An 8 year old single malt from Campbeltown. Aged in bourbon and port casks. From a single cask. 202 bottles were made. No colour added.",
   "strength": "56.4%",
@@ -1813,6 +2297,15 @@
   "finish": "Oak, ginger, orange, sweet spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glen-scotia-8-year-old-port-finish-wb-scotch-whisky"
+ },
+ "glenscotiacampbeltownfestival2023": {
+  "about": "A single malt from Campbeltown. Aged in bourbon and port casks. No colour added.",
+  "strength": "54.7%",
+  "size": "750ml",
+  "nose": "Stone fruit, peach, clove.",
+  "palate": "Molasses, caramel, prune, fig, sandalwood, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/glen-scotia-campbeltown-festival-2023-scotch-whisky"
  },
  "glenscotiadoublecaskpxfinish": {
   "about": "A single malt from Campbeltown. Aged in bourbon and sweet sherry casks.",
@@ -1853,6 +2346,26 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glen-scotia-victoriana-cask-strength-scotch-whisky"
  },
+ "grantstriplewood": {
+  "about": "A blended Scotch whisky, aged in three types of cask.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/grants-triple-wood-blended-scotch-whisky-750ml"
+ },
+ "grantstriplewood12": {
+  "about": "A 12 year old blended Scotch whisky, aged in three types of cask.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/grants-triple-wood-12-year-old-blended-scotch-whisky-750ml"
+ },
+ "greatkingstglasgowblend": {
+  "about": "A Scotch blended whisky. Aged in bourbon and sherry casks. No colour added.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Spice, sherry, peat, vanilla.",
+  "palate": "Smoke, earth, tobacco, cream.",
+  "finish": "Peat, oak.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/great-king-street-glasgow-blend-scotch-whisky"
+ },
  "greenspot": {
   "about": "An Irish single pot still whiskey. Aged in sherry casks.",
   "strength": "43%",
@@ -1879,6 +2392,11 @@
   "strength": "59.9%",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/hanyu-her-eyebrow-japanese-whisky"
+ },
+ "harrier": {
+  "about": "An everyday blended whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/harrier-whiskey-750ml"
  },
  "hazelburn21": {
   "about": "A 21 year old single malt from Campbeltown. Aged in bourbon and sherry casks. No colour added.",
@@ -1981,6 +2499,12 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/highland-park-18-year-old-scotch-whisky"
  },
+ "highlandpark21": {
+  "about": "A 21 year old single malt from the Scottish islands. Aged in bourbon, sherry and red wine casks. No colour added.",
+  "strength": "46%",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/highland-park-21-year-old-scotch-whisky"
+ },
  "hinch5doublewood": {
   "about": "A 5 year old Irish blended whiskey. Aged in bourbon and new oak casks.",
   "strength": "43%",
@@ -2065,6 +2589,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/inchmurrin-12-year-old-scotch-whisky"
  },
+ "inchmurrin18": {
+  "about": "An 18 year old single malt from the Highlands.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Heather honey, oak.",
+  "palate": "Oak, tropical fruit, pineapple, mango, kiwi, citrus.",
+  "finish": "Oak, ginger.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/inchmurrin-18-year-old-scotch-whisky"
+ },
  "inventer10": {
   "about": "A 10 year old South African single malt. Aged in bourbon casks. 240 bottles were made.",
   "strength": "46.3%",
@@ -2084,6 +2618,15 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/the-irishman-12-year-old-irish-whiskey"
  },
+ "irishman17": {
+  "about": "A 17 year old Irish single malt. Aged in oloroso sherry casks. 600 bottles were made.",
+  "strength": "56%",
+  "nose": "Spice, apricot.",
+  "palate": "Spice, oak.",
+  "finish": "Spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/the-irishman-17-year-old-irish-whiskey"
+ },
  "irishmancaribbeancask": {
   "about": "An Irish blended whiskey. Aged in bourbon and rum casks.",
   "strength": "46%",
@@ -2093,6 +2636,16 @@
   "finish": "Fig, banana, oak, spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/the-irishman-caribbean-cask-irish-whiskey"
+ },
+ "irishmancaskstrength": {
+  "about": "An Irish blended whiskey. Aged in bourbon casks.",
+  "strength": "55.3%",
+  "size": "750ml",
+  "nose": "Orchard fruit, vanilla, nuts.",
+  "palate": "Peach, apple, blossom, fig, honey.",
+  "finish": "Oak, spice, toasted almonds.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/the-irishman-cask-strength-irish-whiskey"
  },
  "irishmansinglemalt": {
   "about": "An Irish single malt. Aged in bourbon and oloroso sherry casks.",
@@ -2192,6 +2745,25 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/jameson-select-reserve-irish-whiskey"
  },
+ "jamesonsinglepotstill": {
+  "about": "An Irish single pot still whiskey. Aged in bourbon, sherry and new oak casks.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Spice, cinnamon, nutmeg, toasted oak, honeycomb, salted caramel, fudge.",
+  "palate": "Dark chocolate, spice, toffee, cinnamon, ginger, orange peel, oak.",
+  "finish": "Spice, oak.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/jameson-single-pot-still-irish-whiskey"
+ },
+ "jamesontripletriple": {
+  "about": "An Irish blended whiskey. Aged in bourbon and sherry casks.",
+  "size": "1 litre",
+  "nose": "Pear, citrus, dark fruit, cinnamon, clove.",
+  "palate": "Orchard fruit, blackcurrant, plum, raisin, spice, clove, black pepper.",
+  "finish": "Spice, oak.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/jameson-triple-triple-irish-whiskey"
+ },
  "jamesontripletriplechestnutedition": {
   "about": "An Irish blended whiskey. Aged in bourbon and oloroso sherry casks.",
   "strength": "43%",
@@ -2201,6 +2773,11 @@
   "finish": "Spice, oak.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/jameson-triple-triple-chestnut-edition-irish-whiskey"
+ },
+ "jbrare": {
+  "about": "A light blended Scotch whisky, often mixed with soda or ginger ale.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/j-and-b-rare-blended-scotch-whisky-750ml"
  },
  "jimbeam": {
   "about": "An American bourbon.",
@@ -2212,15 +2789,15 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/jim-beam-white-label-american-whiskey"
  },
- "jimbeamwhitelabel": {
-  "about": "An American bourbon.",
+ "johnniewalker18": {
+  "about": "An 18 year old Scotch blended whisky.",
   "strength": "43%",
   "size": "750ml",
-  "nose": "Vanilla, hay, corn, cereal.",
-  "palate": "Oak, vanilla, custard, spice, pepper.",
-  "finish": "Toasted oak, resin.",
+  "nose": "Toffee, caramel.",
+  "palate": "Malt, cereal, cream, vanilla, almond, tangerine.",
+  "finish": "Dark chocolate, citrus, smoke.",
   "source": "Whisky Brother",
-  "url": "https://www.whiskybrother.com/products/jim-beam-white-label-american-whiskey"
+  "url": "https://www.whiskybrother.com/products/johnnie-walker-18-year-old-scotch-whisky"
  },
  "johnniewalkerblacklabel": {
   "about": "A Scotch blended whisky.",
@@ -2241,6 +2818,44 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/johnnie-walker-black-ruby-blended-scotch-whisky"
  },
+ "johnniewalkerblonde": {
+  "about": "A Scotch blended whisky.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Berries, toffee.",
+  "palate": "Vanilla, apple, caramel.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/johnnie-walker-blonde-scotch-whisky"
+ },
+ "johnniewalkerbluelabel": {
+  "about": "A Scotch blended whisky.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Smoke, raisin.",
+  "palate": "Vanilla, honey, rose, orange, hazelnut, sherry, dark chocolate.",
+  "finish": "Smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/johnnie-walker-blue-label-scotch-whisky"
+ },
+ "johnniewalkerbluelabelelusiveumami": {
+  "about": "A Scotch blended whisky.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Dark chocolate, smoke.",
+  "palate": "Dried fruit, honey, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/johnnie-walker-blue-label-elusive-umami-scotch-whisky"
+ },
+ "johnniewalkerbluelabelicechalet": {
+  "about": "A Scotch blended whisky.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Cream, vanilla, apple, plum, smoke.",
+  "palate": "Apple, berries, spice, smoke, orchard fruit.",
+  "finish": "Spice, smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/johnnie-walker-blue-label-ice-chalet-scotch-whisky"
+ },
  "johnniewalkerdoubleblack": {
   "about": "A Scotch blended whisky.",
   "strength": "43%",
@@ -2251,6 +2866,20 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/johnnie-walker-double-black-scotch-whisky"
  },
+ "johnniewalkergoldlabelreserve": {
+  "about": "A Scotch blended whisky.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Honey.",
+  "palate": "Tropical fruit, cream, vanilla.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/johnnie-walker-gold-label-reserve-scotch-whisky"
+ },
+ "johnniewalkergreenlabel": {
+  "about": "A 15 year old blend of single malts only, with no grain whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/johnnie-walker-green-label-750ml"
+ },
  "johnniewalkerredlabel": {
   "about": "A Scotch blended whisky.",
   "strength": "43%",
@@ -2259,6 +2888,16 @@
   "finish": "Smoke.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/johnnie-walker-red-label-scotch-whisky"
+ },
+ "johnwalkersonskinggeorgev": {
+  "about": "A Scotch blended whisky.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Smoke, orange, raisin, fig, cinnamon.",
+  "palate": "Spice, dried fruit, vanilla, dark chocolate, toffee, nuts.",
+  "finish": "Sea air, smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/john-walker-and-sons-king-george-v-scotch-whisky"
  },
  "jura10": {
   "about": "A 10 year old single malt from the Scottish islands. Aged in bourbon and oloroso sherry casks.",
@@ -2270,6 +2909,11 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/jura-10-year-old-scotch-whisky"
  },
+ "jura12": {
+  "about": "A 12 year old single malt from the Scottish islands. Aged in bourbon casks and finished in oloroso sherry casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/jura-12-year-old-single-malt-scotch-whisky-750ml"
+ },
  "jurajourney": {
   "about": "A single malt from the Scottish islands. Aged in bourbon casks.",
   "strength": "43%",
@@ -2279,6 +2923,11 @@
   "finish": "Smoke.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/jura-journey-single-malt-scotch-whisky"
+ },
+ "jurasevenwood": {
+  "about": "A single malt from the Scottish islands. Aged in seven types of oak cask.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/jura-seven-wood-single-malt-scotch-whisky-750ml"
  },
  "kamikiblendedmalt": {
   "about": "A Japanese blended malt.",
@@ -2416,6 +3065,61 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/kentucky-owl-the-wiseman-bourbon-american-whiskey"
  },
+ "kilbeggan": {
+  "about": "An Irish blended whiskey. Aged in bourbon casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Pear, apple, vanilla, popcorn.",
+  "palate": "Pear, apple, citrus.",
+  "finish": "Vanilla, cereal.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/kilbeggan-irish-whiskey"
+ },
+ "kilkerran12": {
+  "about": "A 12 year old single malt from Campbeltown. Aged in bourbon and sherry casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Pear, marzipan, peat smoke, campfire.",
+  "palate": "Citrus, lemon, peat smoke, leather, pepper, spice, sticky toffee.",
+  "finish": "Peat smoke, campfire, embers, pecan, butterscotch.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/kilkerran-12-year-old-scotch-whisky"
+ },
+ "kilkerranheavilypeatedbatch13": {
+  "about": "A single malt from Campbeltown, with a very smoky taste.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/kilkerran-heavily-peated-batch-13-whisky-750ml"
+ },
+ "killowen5rumandraisin": {
+  "about": "A 5 year old Irish single malt. Finished in rum and sweet sherry casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/killowen-rum-and-raisin-single-malt-5yr-500ml"
+ },
+ "kingrobertii": {
+  "about": "An everyday blended Scotch whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/king-robert-2-blended-scotch-whisky-750ml"
+ },
+ "kingsbarnsbalcomie": {
+  "about": "A single malt from the Lowlands. Aged in oloroso sherry casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Treacle, sultana, cinnamon, dark chocolate, summer berries.",
+  "palate": "Pineapple, orange peel, spice.",
+  "finish": "Dried apricot, hazelnut.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/kingsbarns-balcomie-scotch-whisky"
+ },
+ "kingsbarnsdoocot": {
+  "about": "A single malt from the Lowlands. Aged in bourbon, port and red wine casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Flowers, brown sugar, banana.",
+  "palate": "Pineapple, syrup, summer berries, rhubarb.",
+  "finish": "Kiwi, citrus.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/kingsbarns-doocot-scotch-whisky"
+ },
  "knobcreek": {
   "about": "An American bourbon.",
   "strength": "50%",
@@ -2527,6 +3231,25 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/ledaig-10-year-old-scotch-whisky"
  },
+ "legendarydarksilkie": {
+  "about": "An Irish blended whiskey. Aged in bourbon, sherry and new oak casks.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Apple, pear, smoke, oak.",
+  "palate": "Salted caramel, tobacco, liquorice, dark chocolate, toffee, pear.",
+  "finish": "Malt, smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/the-legendary-dark-silkie-irish-whiskey"
+ },
+ "legendarysilkie": {
+  "about": "An Irish blended whiskey.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Malt, green apple.",
+  "palate": "Honey, orange zest, digestive, biscuit, brioche, butterscotch, ginger.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/the-legendary-silkie-irish-whiskey"
+ },
  "linkwood14northstarwhiskybrotherexclusive": {
   "about": "A 14 year old single malt from Speyside. Bottled by an independent company, not the distillery, from a single cask. 130 bottles were made. No colour added.",
   "strength": "46.1%",
@@ -2585,6 +3308,16 @@
   "finish": "Oak, caramel, cereal, spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/lochlea-orchard-and-oak-scotch-whisky"
+ },
+ "lochlomond12": {
+  "about": "A 12 year old single malt from the Highlands. Aged in bourbon casks.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Green apple, pear, citrus, lemon, cereal.",
+  "palate": "Orchard fruit, lemon, pear, citrus, vanilla, biscuit.",
+  "finish": "Wood smoke, peat.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/loch-lomond-12-year-old-scotch-whisky"
  },
  "lochlomond12louisoosthuizen": {
   "about": "A 12 year old single malt from the Highlands.",
@@ -2741,6 +3474,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/loch-lomond-grainstorm-peated-scotch-whisky"
  },
+ "lochlomondpeatedriojafinish": {
+  "about": "A single malt from the Highlands. Aged in red wine casks.",
+  "strength": "40%",
+  "size": "750ml",
+  "nose": "Wood smoke, malt, biscuit, red berries.",
+  "palate": "Cream, honey, peach, pear, dark chocolate, orange, citrus.",
+  "finish": "Smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/loch-lomond-peated-rioja-finish-scotch-whisky"
+ },
  "lochlomondsinglegrain": {
   "about": "A Scotch grain whisky. Aged in bourbon casks.",
   "strength": "46%",
@@ -2759,6 +3502,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/loch-lomond-steam-and-fire-scotch-whisky"
  },
+ "lochlomondtheopenspecialedition2026": {
+  "about": "A single malt from the Highlands. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Dark berries, redcurrant, citrus, vanilla, honey, malt.",
+  "palate": "Blackberry, raspberry, peach, syrup, apple, toffee, spice.",
+  "finish": "Oak, spice, smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/loch-lomond-the-open-special-edition-2026-scotch-whisky"
+ },
  "lochlomondunpeatedgrainstorm": {
   "about": "A Scotch grain whisky. Aged in bourbon casks.",
   "strength": "40%",
@@ -2768,6 +3521,21 @@
   "finish": "Nuts, spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/loch-lomond-grainstorm-unpeated-scotch-whisky"
+ },
+ "longrow21": {
+  "about": "A 21 year old single malt from Campbeltown, with a smoky taste.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/longrow-21yr-750ml"
+ },
+ "macallan12doublecask": {
+  "about": "A 12 year old single malt from Speyside. Aged in sherry casks. No colour added.",
+  "strength": "40%",
+  "size": "750ml",
+  "nose": "Cream, butterscotch, toffee apple, candied orange, vanilla custard, oak.",
+  "palate": "Spice, ginger, nutmeg, citrus, caramel, raisin.",
+  "finish": "Oak.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/macallan-12-year-old-double-cask-collection-scotch-whisky"
  },
  "macallan15doublecask": {
   "about": "A 15 year old single malt from Speyside. Aged in sherry casks. No colour added.",
@@ -2789,6 +3557,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/macallan-18-year-old-double-cask-scotch-whisky"
  },
+ "macallan18sherryoak": {
+  "about": "An 18 year old single malt from Speyside. Aged in sherry casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/macallan-sherry-18yr-750ml"
+ },
+ "macallan30doublecask": {
+  "about": "A 30 year old single malt from Speyside. Aged in sherry casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/macallan-30yr-double-cask-750ml"
+ },
  "macallananightonearth": {
   "about": "A single malt from Speyside. Aged in bourbon and sherry casks.",
   "strength": "43%",
@@ -2798,6 +3576,24 @@
   "finish": "Butterscotch, biscuit.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/macallan-a-night-on-earth-scotch-whisky"
+ },
+ "macallanclassiccut2021": {
+  "about": "A single malt from Speyside, bottled at a high strength.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/macallan-classic-cut-2021-750ml"
+ },
+ "macallanclassiccut2022": {
+  "about": "A single malt from Speyside, bottled at a high strength.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/macallan-classic-cut-2022-750ml"
+ },
+ "macallanharmonycollectionambermeadow": {
+  "about": "A single malt from Speyside. Aged in bourbon and sherry casks.",
+  "strength": "44.2%",
+  "nose": "Orange, lemon, honeysuckle, vanilla, coconut, barley.",
+  "palate": "Oak, lemon, melon, almond, tea.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/macallan-harmony-collection-amber-meadow-scotch-whisky"
  },
  "macallanharmonyjingedition": {
   "about": "A single malt from Speyside.",
@@ -2849,6 +3645,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/mannochmore-12-year-old-james-eadie-scotch-whisky"
  },
+ "mansasafricanwhisky": {
+  "about": "A South African whisky. Aged in red wine casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Malt, caramel, vanilla, dried apricot, citrus, spice, cinnamon.",
+  "palate": "Cream, toffee, butterscotch, oak, smoke, dried fruit, honey.",
+  "finish": "Roasted nuts, dark chocolate, citrus.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/mansas-african-whisky"
+ },
  "mcconnells5": {
   "about": "A 5 year old Irish blended whiskey. Aged in bourbon casks.",
   "strength": "43%",
@@ -2858,6 +3664,11 @@
   "finish": "Spice, oak, ripe fruit.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/mcconnells-5-year-old-irish-whiskey"
+ },
+ "mcconnells5sherrycask": {
+  "about": "A 5 year old Irish blended whiskey. Aged in sherry casks.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/mcconnells-sherry-cask-irish-whiskey"
  },
  "meikletoir5chinquapinone": {
   "about": "A 5 year old single malt from Speyside. Aged in bourbon and new oak casks. No colour added.",
@@ -2900,6 +3711,16 @@
   "finish": "Ginger, clove, herbs, sea salt.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/milk-honey-apex-dead-sea-israeli-whisky"
+ },
+ "milkhoneyapexpomegranate": {
+  "about": "An Israeli single malt. Aged in bourbon casks. 1,912 bottles were made. No colour added.",
+  "strength": "60.3%",
+  "size": "750ml",
+  "nose": "Pomegranate, vanilla, coffee, butterscotch, apple.",
+  "palate": "Pomegranate, fig, spice, herbs.",
+  "finish": "Toasted oak, red berries.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/milk-honey-apex-pomegranate-israeli-whisky"
  },
  "milkhoneyapexryecask": {
   "about": "An Israeli single malt. Aged in rye casks. No colour added.",
@@ -2992,6 +3813,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/mortlach-23-year-old-rare-malts-scotch-whisky"
  },
+ "nikkafromthebarrel": {
+  "about": "A Japanese blended whisky.",
+  "strength": "51.4%",
+  "size": "500ml",
+  "nose": "Flowers, spice, oak.",
+  "palate": "Spice, toffee, caramel, vanilla.",
+  "finish": "Spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/nikka-from-the-barrel-japanese-whisky"
+ },
  "nikkaninedecades": {
   "about": "A Japanese whisky. 4,000 bottles were made.",
   "strength": "48%",
@@ -3062,6 +3893,11 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/old-rip-van-winkle-10-year-old-american-whiskey"
  },
+ "paddy": {
+  "about": "A blended Irish whiskey, soft and easy to drink.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/paddy-original-irish-whisky-750ml"
+ },
  "parkersheritage102013": {
   "about": "A 10 year old American bourbon. From a single cask.",
   "strength": "48%",
@@ -3079,6 +3915,15 @@
   "strength": "63.7%",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/parkers-heritage-13-year-old-2014-american-whiskey"
+ },
+ "peakyblinder": {
+  "about": "An Irish blended whiskey.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Almond, spice, dark chocolate.",
+  "palate": "Citrus, spice, pepper, dried fruit, smoke, ginger.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/peaky-blinder-irish-whiskey"
  },
  "penderynlegend": {
   "about": "A Welsh whisky. Aged in bourbon and Madeira casks.",
@@ -3127,6 +3972,15 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/penderyn-sherrywood-welsh-whisky"
  },
+ "pogues": {
+  "about": "An Irish blended whiskey. Aged in bourbon and sherry casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Malt, toasted almonds, spice, dark chocolate.",
+  "palate": "Citrus, spice, pepper, dark fruit.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/the-pogues-irish-whiskey"
+ },
  "portcharlotte10": {
   "about": "A 10 year old single malt from Islay, with a smoky taste. Aged in bourbon casks. No colour added.",
   "strength": "50%",
@@ -3141,6 +3995,11 @@
   "strength": "51%",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/port-ellen-37-year-old-2017-release-scotch-whisky"
+ },
+ "propernotwelve": {
+  "about": "An Irish blended whiskey. Aged in bourbon casks.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/proper-no-twelve-irish-whiskey"
  },
  "redbreast12": {
   "about": "A 12 year old Irish single pot still whiskey. Aged in bourbon and oloroso sherry casks.",
@@ -3228,6 +4087,22 @@
   "finish": "Spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/red-spot-15-year-old-irish-whiskey"
+ },
+ "rhinowhisky": {
+  "about": "A single malt from Speyside. Aged in bourbon and rum casks.",
+  "strength": "43%",
+  "nose": "Malt, biscuit, vanilla.",
+  "palate": "Vanilla, malt.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/rhino-whisky-scotch-whisky"
+ },
+ "rockisland": {
+  "about": "A Scotch blended malt. No colour added.",
+  "strength": "46.8%",
+  "nose": "Salt.",
+  "palate": "Peat, smoke, honey, ash, liquorice, pepper.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/rock-island-scotch-whisky"
  },
  "roeco": {
   "about": "An Irish blended whiskey. Aged in bourbon casks.",
@@ -3325,6 +4200,15 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/sailors-home-stormchaser-irish-whiskey"
  },
+ "sazeracrye": {
+  "about": "An American rye whiskey.",
+  "strength": "45%",
+  "nose": "Clove, vanilla, pepper.",
+  "palate": "Citrus, spice.",
+  "finish": "Liquorice, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/sazerac-rye-american-whiskey"
+ },
  "sazeracrye182018": {
   "about": "An 18 year old American rye whiskey.",
   "strength": "45%",
@@ -3342,6 +4226,30 @@
   "finish": "Orange, tobacco, cocoa, fruit cake.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/scallywag-scotch-whisky"
+ },
+ "scottishleader12": {
+  "about": "A 12 year old blended Scotch whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/scottish-leader-12yr-750ml"
+ },
+ "scottishleaderoriginal": {
+  "about": "A blended Scotch whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/scottish-leader-original-750ml"
+ },
+ "scottishleadersupreme": {
+  "about": "A blended Scotch whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/scottish-leader-supreme-750ml"
+ },
+ "sextonsinglemalt": {
+  "about": "An Irish single malt. Aged in oloroso sherry casks.",
+  "strength": "43%",
+  "nose": "Malt, nuts, dark chocolate, marzipan, spice.",
+  "palate": "Honey, malt, spice, nuts.",
+  "finish": "Honey.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/sexton-irish-whiskey"
  },
  "singleton12": {
   "about": "A 12 year old single malt from Speyside.",
@@ -3437,6 +4345,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/smokehead-terminado-tequila-cask-scotch-whisky"
  },
+ "smokeheadtwistedstout": {
+  "about": "A single malt from Islay, with a smoky taste. Aged in bourbon and beer casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Peat smoke, malt, dark chocolate, espresso, toffee.",
+  "palate": "Smoke, cocoa, treacle, vanilla, charred oak, citrus.",
+  "finish": "Peat.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/smokehead-twisted-stout-scotch-whisky"
+ },
  "speyburn10": {
   "about": "A 10 year old single malt from Speyside. Aged in bourbon casks.",
   "strength": "43%",
@@ -3445,6 +4363,15 @@
   "palate": "Toffee, butterscotch, apple.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/speyburn-10-year-old-scotch-whisky"
+ },
+ "speyburn15": {
+  "about": "A 15 year old single malt from Speyside.",
+  "strength": "46%",
+  "nose": "Dark chocolate, spice, raisin, citrus, vanilla.",
+  "palate": "Orange, toffee, vanilla, leather, spice.",
+  "finish": "Spice, cream.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/speyburn-15-year-old-scotch-whisky"
  },
  "speyburn18": {
   "about": "An 18 year old single malt from Speyside.",
@@ -3650,6 +4577,15 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/tamdhu-distinction-edition-2-scotch-whisky"
  },
+ "tamdhudistinctionedition3": {
+  "about": "A single malt from Speyside. Aged in sherry casks.",
+  "strength": "48%",
+  "nose": "Shortbread, vanilla, cream, oak, citrus.",
+  "palate": "Oak, plum, chocolate, lime.",
+  "finish": "Oak, cherry, honeycomb.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/tamdhu-distinction-edition-3-scotch-whisky"
+ },
  "tamnavulindoublecask": {
   "about": "A single malt from Speyside. Aged in sherry casks.",
   "strength": "43%",
@@ -3667,6 +4603,29 @@
   "finish": "Fruit cake, apricot.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/tamnavulin-sherry-cask-scotch-whisky"
+ },
+ "teelingsinglegrain": {
+  "about": "An Irish single grain whiskey. Aged in red wine casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/teeling-single-grain-whiskey-750ml"
+ },
+ "teelingsinglemalt": {
+  "about": "An Irish single malt. Aged in sherry, Madeira and red wine casks. No colour added.",
+  "strength": "46%",
+  "nose": "Melon, fig, toffee, lemon.",
+  "palate": "Citrus, vanilla, spice, clove.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/teeling-single-malt-irish-whiskey"
+ },
+ "teelingsmallbatch": {
+  "about": "An Irish blended whiskey. Aged in rum casks. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Vanilla, spice, rum.",
+  "palate": "Rum.",
+  "finish": "Sweet spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/teeling-small-batch-irish-whiskey"
  },
  "templeton6rye": {
   "about": "A 6 year old American rye whiskey. Aged in new oak casks.",
@@ -3760,6 +4719,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/three-ships-5-year-old-south-african-whisky"
  },
+ "threeships6cheninblancfinish": {
+  "about": "A 6 year old South African single malt.",
+  "strength": "46.3%",
+  "size": "750ml",
+  "nose": "Lemon, cream, biscuit, tropical fruit, tea, hay, honey.",
+  "palate": "Apple, pineapple, pepper, lemon zest.",
+  "finish": "Spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/three-ships-6-year-old-chenin-blanc-finish-south-african-whisky"
+ },
  "threeships8agavecask": {
   "about": "An 8 year old South African single malt. Aged in bourbon casks.",
   "strength": "47.2%",
@@ -3788,6 +4757,11 @@
   "finish": "Spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/three-ships-bourbon-cask-south-african-whisky"
+ },
+ "threeshipsmashtun": {
+  "about": "A South African whisky from the James Sedgwick Distillery in Wellington.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/three-ships-mash-tun-750ml"
  },
  "threeshipsselect": {
   "about": "A South African blended whisky.",
@@ -3902,6 +4876,91 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/tullamore-dew-rum-cask-irish-whiskey"
  },
+ "tullibardine225sauternesfinish": {
+  "about": "A single malt from the Highlands. Finished in Sauternes casks, which held a sweet French wine.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/tullibardine-sauternes-finish-single-malt-750ml"
+ },
+ "twostacksblenderscutcaskstrength": {
+  "about": "A strong blended Irish whiskey, bottled straight from the cask.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/two-stacks-blenders-cut-cask-strenght-blend-64-750ml"
+ },
+ "twostacksdoublebarrelsinglegrain": {
+  "about": "An Irish single grain whiskey.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/two-stacks-double-barrrel-single-grain-750ml"
+ },
+ "twostacksdoublebarrelsinglemalt": {
+  "about": "An Irish single malt.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/two-stacks-double-barrrel-single-malt-750ml"
+ },
+ "twostacksfirstcut": {
+  "about": "A blended Irish whiskey.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/two-stacks-first-cut-complex-blend-750ml"
+ },
+ "twostackssmokemirrors": {
+  "about": "An Irish single malt with a smoky taste.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/two-stacks-smoke-and-mirrors-single-malt-750ml"
+ },
+ "umiki": {
+  "about": "A Japanese blended whisky.",
+  "strength": "46%",
+  "size": "750ml",
+  "palate": "Flowers.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/umiki-japanese-whisky"
+ },
+ "vat69": {
+  "about": "A light, everyday blended Scotch whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/vat-69-blended-scotch-whisky-750ml"
+ },
+ "waterfordbiodynamicluna11": {
+  "about": "An Irish single malt made with barley grown the biodynamic way.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/waterford-biodynamic-luna-1-1-750ml"
+ },
+ "waterfordcooladine11": {
+  "about": "An Irish single malt made with barley from a single farm.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/waterford-cooladine-1-1-750ml"
+ },
+ "waterfordcuveargot": {
+  "about": "An Irish single malt, blended from several single farm whiskies.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/waterford-cuvee-argot-750ml"
+ },
+ "waterfordknockroe11": {
+  "about": "An Irish single malt made with barley from a single farm.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/waterford-knockroe-1-1-750ml"
+ },
+ "waterfordpeatedballybannon11": {
+  "about": "A peated Irish single malt made with barley from a single farm.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/waterford-peated-ballybannon-1-1arcadian-barley-750ml"
+ },
+ "waterfordpeatedfenniscourt11": {
+  "about": "A peated Irish single malt made with barley from a single farm.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/waterford-peated-fenniscourt-1-1arcadian-barley-750ml"
+ },
+ "whaletalewhisky": {
+  "about": "A South African whisky. Aged in bourbon casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/whaletale-whisky-world-whisky"
+ },
+ "whitehorse": {
+  "about": "A blended Scotch whisky with a touch of smoke.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/white-horse-750ml"
+ },
  "wildturkeybourbon": {
   "about": "An American bourbon.",
   "strength": "40.5%",
@@ -3919,6 +4978,31 @@
   "palate": "Marshmallow, almond, nougat, fig, date.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/william-larue-weller-2018-american-whiskey"
+ },
+ "williamlawsons": {
+  "about": "An everyday blended Scotch whisky.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/william-lawsons-whisky-750ml"
+ },
+ "wolfburnlangskip": {
+  "about": "A single malt from the Highlands. Aged in bourbon casks. No colour added.",
+  "strength": "58%",
+  "size": "750ml",
+  "nose": "Apple, oak, raisin, date, fruit cake.",
+  "palate": "Maple syrup, dark chocolate, almond, raisin.",
+  "finish": "Vanilla, caramel.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/wolfburn-langskip-scotch-whisky"
+ },
+ "wolfburnnorthland": {
+  "about": "A single malt from the Highlands. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Sea air, citrus, cereal, peat smoke.",
+  "palate": "Nuts, grape, honey, flowers, coffee, dark chocolate.",
+  "finish": "Peat.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/wolfburn-northland-scotch-whisky"
  },
  "woodfordreserve": {
   "about": "An American bourbon.",
@@ -3968,6 +5052,11 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/writers-tears-double-oak-irish-whiskey"
  },
+ "writerstearsredhead": {
+  "about": "An Irish single malt. Aged in oloroso sherry casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/writers-tears-red-head-750ml"
+ },
  "yamazaki12": {
   "about": "A 12 year old Japanese single malt. Aged in mizunara oak casks.",
   "strength": "43%",
@@ -3988,6 +5077,11 @@
   "strength": "48%",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/yamazaki-sherry-cask-2012-japanese-whisky"
+ },
+ "yellowspot12": {
+  "about": "A 12 year old single pot still Irish whiskey. Aged in bourbon, sherry and Malaga wine casks.",
+  "source": "Norman Goodfellows",
+  "url": "https://ngf.co.za/products/yellow-spot-irish-whisky-750ml"
  },
  "yoichi25scotchmaltwhiskysociety": {
   "about": "A 25 year old Japanese whisky. Aged in bourbon casks.",

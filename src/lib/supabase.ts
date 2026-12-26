@@ -13,19 +13,19 @@ export const linkError = new URLSearchParams(window.location.hash.slice(1)).get(
 /** Null until the two environment variables are set. The site then works in guest mode only. */
 export const supabase = url && key ? createClient(url, key) : null;
 
-type Row = { whisky_key: string; stars: number | null; want: boolean; have: boolean; note: string };
+type Row = { whisky_key: string; stars: number | null; want: boolean; have: boolean; note: string; tastes: string[] };
 
 export const remote: Remote | null = supabase && {
   async load(userId) {
     const [items, profile] = await Promise.all([
-      supabase.from('shelf_items').select('whisky_key,stars,want,have,note').eq('user_id', userId),
+      supabase.from('shelf_items').select('whisky_key,stars,want,have,note,tastes').eq('user_id', userId),
       supabase.from('profiles').select('quiz,imports').eq('user_id', userId).maybeSingle(),
     ]);
     if (items.error) throw items.error;
     if (profile.error) throw profile.error;
     const shelf: Record<string, ShelfItem> = {};
     for (const r of items.data as Row[])
-      shelf[r.whisky_key] = { stars: r.stars ?? undefined, want: r.want, have: r.have, note: r.note };
+      shelf[r.whisky_key] = { stars: r.stars ?? undefined, want: r.want, have: r.have, note: r.note, tastes: r.tastes?.length ? r.tastes : undefined };
     return {
       shelf,
       quiz: (profile.data?.quiz ?? null) as Quiz | null,
@@ -41,6 +41,7 @@ export const remote: Remote | null = supabase && {
         want: !!i.want,
         have: !!i.have,
         note: i.note ?? '',
+        tastes: i.tastes ?? [],
       })),
     );
     if (error) throw error;

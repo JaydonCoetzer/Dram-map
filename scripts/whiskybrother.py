@@ -93,7 +93,7 @@ SAME = {
     "Writers' Tears Copper Pot Distiller's Edition": "Writers' Tears Copper Pot",
 }
 SKIP = {'Helden New Make Spirit', 'The Kinship Collection 2019'}  # not whisky yet, and a set of six
-PAIRS = {'jura10', 'jurajourney'}  # photographed as two bottles for an offer
+PAIRS = {'mcconnells5sherrycask', 'jura10', 'jurajourney'}  # photographed as two bottles for an offer
 KINDS = {'Scotch', 'Irish', 'South African', 'American', 'Japanese', 'Taiwanese', 'Indian', 'Israeli', 'Welsh', 'English',
          'Swedish', 'New Zealand', 'Whisky', 'Irish Blended Whiskey', 'Blended Scotch Whisky', 'Scotch Malt Whisky',
          'Blended Japanese Whisky', 'Bourbon'}
@@ -320,6 +320,41 @@ def save(name, value):
         f.write(json.dumps(value, ensure_ascii=False, indent=1) + '\n')
 
 
+def offer(w, shop, now):
+    """Put one shop's price on a whisky, cheapest first. `now`: its prices for what is in stock."""
+    listed = ([w['price']] if w['price'] else []) + w['chains']
+    old = next((o for o in listed if o['shop'] == shop), None)
+    mine = {'rand': min(now), 'shop': shop} if now else {**old, 'note': SOLD_OUT} if old else None
+    offers = sorted([o for o in listed if o['shop'] != shop] + ([mine] if mine else []), key=lambda o: (SOLD_OUT == o.get('note'), o['rand']))
+    for o in offers:
+        o['rand'] = int(o['rand']) if o['rand'] == int(o['rand']) else o['rand']
+    w['price'], w['chains'] = (offers[0], offers[1:]) if offers else (None, [])
+
+
+def finish(catalogue, known, tags):
+    """Estimate missing map positions, then write the data files. `tags`: the shop's tags for each whisky to place."""
+    # Positions read from the charts, or judged by hand, are what new ones are judged against.
+    brand = lambda n: ' '.join(re.sub('^The ', '', n).lower().split()[:2 if re.match(r'(glen|loch|old|port|isle|big|highland|three|johnnie|ben|milk|compass|jack|jim|wild|woodford|buffalo|black|chivas|famous|monkey) ', re.sub('^The ', '', n), re.I) else 1])
+    placed = collections.defaultdict(list)
+    for w in catalogue:
+        if w['rich'] is not None and w.get('charts'):
+            placed[brand(w['name'])].append((w['rich'], w['smoky']))
+    for w in catalogue:
+        if w['rich'] is None and w['key'] in tags:
+            at = place(known[w['key']], tags[w['key']], placed.get(brand(w['name'])))
+            if at:
+                w['rich'], w['smoky'], w['estimated'] = *at, True
+    catalogue.sort(key=lambda w: w['name'].lower())
+    save('whiskies', catalogue)
+    save('details', dict(sorted(known.items())))
+    with open(ROOT + '/data/whiskies.csv', 'w', newline='') as f:
+        out = csv.writer(f, lineterminator='\n')
+        out.writerow(['Whisky', 'Type', 'Rich', 'Smoky', 'Price ZAR', 'Shop', 'Position estimated'])
+        for w in catalogue:
+            pos = ['NaN' if w[k] is None else round(w[k]) for k in ('rich', 'smoky')]
+            out.writerow([w['name'], w['type'], *pos, (w['price'] or {}).get('rand', ''), (w['price'] or {}).get('shop', ''), 'yes' if w['estimated'] else 'no'])
+
+
 def merge():
     catalogue, known = load('whiskies'), load('details')
     pairs, fresh = pair(catalogue, products())
@@ -329,14 +364,7 @@ def merge():
             continue
         if known.get(w['key'], {}).get('by') != 'hand':
             known[w['key']] = details(p)
-        others = [o for o in ([w['price']] if w['price'] else []) + w['chains'] if o['shop'] != SHOP]
-        old = next((o for o in ([w['price']] if w['price'] else []) + w['chains'] if o['shop'] == SHOP), None)
-        now = in_stock(p)
-        mine = {'rand': min(now), 'shop': SHOP} if now else {**old, 'note': SOLD_OUT} if old else None
-        offers = sorted(others + ([mine] if mine else []), key=lambda o: (SOLD_OUT == o.get('note'), o['rand']))
-        for o in offers:
-            o['rand'] = int(o['rand']) if o['rand'] == int(o['rand']) else o['rand']
-        w['price'], w['chains'] = (offers[0], offers[1:]) if offers else (None, [])
+        offer(w, SHOP, in_stock(p))
     keys = {w['key'] for w in catalogue}
     for p in fresh:
         name, tags, k = tidy(p['title']), set(p['tags']), kind(p)
@@ -354,26 +382,7 @@ def merge():
         catalogue.append(w)
         pairs[key] = p
         known[key] = details(p)
-    # Positions read from the charts, or judged by hand, are what new ones are judged against.
-    brand = lambda n: ' '.join(re.sub('^The ', '', n).lower().split()[:2 if re.match(r'(glen|loch|old|port|isle|big|highland|three|johnnie|ben|milk|compass|jack|jim|wild|woodford|buffalo|black|chivas|famous|monkey) ', re.sub('^The ', '', n), re.I) else 1])
-    placed = collections.defaultdict(list)
-    for w in catalogue:
-        if w['rich'] is not None and w.get('charts'):
-            placed[brand(w['name'])].append((w['rich'], w['smoky']))
-    for w in catalogue:
-        if w['rich'] is None and w['key'] in pairs:
-            at = place(known[w['key']], set(pairs[w['key']]['tags']), placed.get(brand(w['name'])))
-            if at:
-                w['rich'], w['smoky'], w['estimated'] = *at, True
-    catalogue.sort(key=lambda w: w['name'].lower())
-    save('whiskies', catalogue)
-    save('details', dict(sorted(known.items())))
-    with open(ROOT + '/data/whiskies.csv', 'w', newline='') as f:
-        out = csv.writer(f, lineterminator='\n')
-        out.writerow(['Whisky', 'Type', 'Rich', 'Smoky', 'Price ZAR', 'Shop', 'Position estimated'])
-        for w in catalogue:
-            pos = ['NaN' if w[k] is None else round(w[k]) for k in ('rich', 'smoky')]
-            out.writerow([w['name'], w['type'], *pos, (w['price'] or {}).get('rand', ''), (w['price'] or {}).get('shop', ''), 'yes' if w['estimated'] else 'no'])
+    finish(catalogue, known, {k: set(p['tags']) for k, p in pairs.items()})
     json.dump({k: p['images'][0]['src'] for k, p in pairs.items()}, open(CACHE + '/photos.json', 'w'))
     print(len(catalogue), 'whiskies,', len(fresh), 'new,', len(known), 'with details,', sum(w['rich'] is not None for w in catalogue), 'on the map')
 
@@ -425,19 +434,93 @@ def whole(mask):
     return Image.fromarray(out)
 
 
-def cut_out(im, height=640):
+# A bottle that touches its box in the shop's photo: where it starts and ends across the picture.
+BOTTLE = {
+    'ardbeg13anthology': (0.22, 0.53),
+    'dunvilles21palocortado': (0.37, 0.64),
+    'fercullen20olorosocask': (0.372, 0.638),
+    'fercullen21bourboncask': (0.36, 0.632),
+    'jura12': (0.18, 0.53),
+    'macallan30doublecask': (0.5, 0.72),
+    'macallanclassiccut2021': (0.513, 0.69),
+    'macallanclassiccut2022': (0.44, 1),
+    'tullibardine225sauternesfinish': (0.03, 0.51),
+}
+# The same, where the box also shows beside the neck: the side of the bottle that is clear, and a patch over the
+# box next to the cap (left, top, right, bottom). The clear side is mirrored to draw the other one.
+CLEAR = {
+    'ardbeg13anthology': ('left', (0.445, 0, 1, 0.36)),
+    'jura12': ('left', (0.432, 0, 1, 0.26)),
+    'macallan30doublecask': ('right', (0, 0, 0.578, 0.27)),
+    'macallanclassiccut2022': ('right', (0, 0, 0.65, 0.2)),
+    'tullibardine225sauternesfinish': ('left', (0.33, 0, 1, 0.34)),
+    'dunvilles21palocortado': ('left', (0.557, 0, 1, 0.34)),
+}
+# A photo on a grey background needs a lower limit for what counts as white.
+PALE = {
+    'killowen5rumandraisin': 190,
+    **dict.fromkeys(['twostacksblenderscutcaskstrength', 'twostacksdoublebarrelsinglegrain', 'twostacksdoublebarrelsinglemalt', 'twostacksfirstcut', 'twostackssmokemirrors'], 190),
+}
+
+
+def alone(solid):
+    """Where the bottle is, when a box or a badge stands next to it: the part with the narrowest top."""
+    import numpy as np
+    a = np.asarray(solid) > 128
+    ys = np.flatnonzero(a.any(axis=1))
+    busy = a.sum(axis=0) > (ys[-1] - ys[0]) * 0.03
+    edges = np.flatnonzero(np.diff(np.concatenate([[0], busy.view(np.int8), [0]])))
+    parts = [(l, r) for l, r in zip(edges[::2], edges[1::2]) if r - l > busy.sum() * 0.12]
+    if len(parts) < 2:
+        return None
+
+    def shape(part):
+        own = a[:, part[0]:part[1]]
+        rows = np.flatnonzero(own.any(axis=1))
+        tall = rows[-1] - rows[0]
+        widths = own[rows[0]:rows[-1]].sum(axis=1)
+        top, middle = widths[int(tall * 0.04):int(tall * 0.15)].mean(), widths[int(tall * 0.5):int(tall * 0.8)].mean()
+        return top / middle if tall > (ys[-1] - ys[0]) * 0.5 else 9
+
+    return min(parts, key=shape)
+
+
+def mirrored(solid, clear):
+    """Draw one side of the bottle from the other. The cap gives the middle."""
+    import numpy as np
+    from PIL import Image
+    a = np.asarray(solid) > 128
+    if clear == 'right':
+        a = a[:, ::-1]
+    rows = np.flatnonzero(a.any(axis=1))
+    left = a.argmax(axis=1)
+    cap = rows[len(rows) // 50:len(rows) // 20]
+    twice = np.median(left[cap] + a.shape[1] - 1 - a[cap][:, ::-1].argmax(axis=1))
+    x = np.arange(a.shape[1])
+    out = a.any(axis=1)[:, None] & (x >= left[:, None]) & (x <= (twice - left)[:, None])
+    return Image.fromarray(((out[:, ::-1] if clear == 'right' else out) * 255).astype(np.uint8))
+
+
+def cut_out(im, height=640, pale=232, clear=None):
     """Take a bottle off a plain white background."""
     from PIL import Image, ImageChops, ImageDraw, ImageFilter
     page = Image.new('RGB', (im.width + 20, im.height + 20), 'white')
     page.paste(im, (10, 10))
     r, g, b = page.split()
     darkest = ImageChops.darker(ImageChops.darker(r, g), b)
-    white = darkest.point(lambda v: 255 if v > 232 else 0)
+    white = darkest.point(lambda v: 255 if v > pale else 0)
     # Follow the white in from the corner on a small copy, which is quick, then sharpen the edge at full size.
     small = white.resize((page.width // 3, page.height // 3), Image.BOX).point(lambda v: 255 if v > 200 else 0)
     ImageDraw.floodfill(small, (0, 0), 128)
     outside = small.point(lambda v: 255 if v == 128 else 0).filter(ImageFilter.MaxFilter(5)).resize(page.size, Image.NEAREST)
-    solid = whole(ImageChops.invert(ImageChops.darker(outside, white)))
+    solid = ImageChops.invert(ImageChops.darker(outside, white))
+    part = None if clear else alone(solid)
+    if part:
+        only = Image.new('L', solid.size, 0)
+        box = (max(0, part[0] - 2), 0, part[1] + 2, solid.height)
+        only.paste(solid.crop(box), box)
+        solid = only
+    solid = mirrored(solid, clear) if clear else whole(solid)
     alpha = solid.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
     page.putalpha(alpha)
     # Trim to the bottle, not to stray specks.
@@ -454,21 +537,28 @@ def photo(job):
         im = Image.alpha_composite(Image.new('RGBA', im.size, 'white'), im).convert('RGB')
         if key in PAIRS:
             im = im.crop((0, 0, im.width // 2, im.height))
-        cut_out(im).save(f'{ROOT}/src/assets/bottles/{key}.webp', quality=80, method=4)
+        clear, patch = CLEAR.get(key, (None, None))
+        if patch:
+            im.paste('white', tuple(round(v * im.size[i % 2]) for i, v in enumerate(patch)))
+        if key in BOTTLE:
+            left, right = BOTTLE[key]
+            im = im.crop((round(im.width * left), 0, round(im.width * right), im.height))
+        cut_out(im, pale=PALE.get(key, 232), clear=clear).save(f'{ROOT}/src/assets/bottles/{key}.webp', quality=80, method=4)
         return key
     except Exception as e:
         print('no photo:', key, e)
 
 
-def photos():
+def photos(shop=SHOP, home=HOME, listing='/photos.json'):
     from concurrent.futures import ProcessPoolExecutor
     credits = load('image-credits')
-    mine = credits['shops'].setdefault(SHOP, {'url': HOME, 'bottles': [], 'emblems': []})
-    listed = json.load(open(CACHE + '/photos.json'))
+    mine = credits['shops'].setdefault(shop, {'url': home, 'bottles': [], 'emblems': []})
+    listed = json.load(open(CACHE + listing))
+    taken = {*credits['bottles'], *(k for n, s in credits['shops'].items() if n != shop for k in s['bottles'])}
     have = lambda k: os.path.exists(f'{ROOT}/src/assets/bottles/{k}.webp')
     with ProcessPoolExecutor(4) as pool:
         done = sum(1 for k in pool.map(photo, [(k, u) for k, u in listed.items() if not have(k)]) if k)
-    mine['bottles'] = sorted({k for k in mine['bottles'] if have(k)} | {k for k in listed if have(k) and k not in credits['bottles']})
+    mine['bottles'] = sorted({k for k in mine['bottles'] if have(k)} | {k for k in listed if have(k) and k not in taken})
     save('image-credits', credits)
     print(done, 'photos added')
 
@@ -476,7 +566,6 @@ def photos():
 def emblems():
     from PIL import Image
     credits = load('image-credits')
-    mine = credits['shops'][SHOP]
     crops = json.load(open(ROOT + '/scripts/emblem-crops.json'))
     for start, (key, middle, size) in crops.items():
         im = Image.open(f'{ROOT}/src/assets/bottles/{key}.webp').convert('RGBA')
@@ -484,7 +573,8 @@ def emblems():
         page = Image.new('RGBA', (round(half * 2),) * 2, '#efece6')
         page.alpha_composite(im.crop(tuple(round(v) for v in (x - half, y - half, x + half, y + half))).resize(page.size))
         page.convert('RGB').resize((176, 176), Image.LANCZOS).save(f'{ROOT}/src/assets/emblems/{start}.webp', quality=85)
-    mine['emblems'] = sorted(set(mine['emblems']) | set(crops))
+    for shop in credits['shops'].values():
+        shop['emblems'] = sorted(set(shop['emblems']) - set(crops) | {s for s, (key, *_) in crops.items() if key in shop['bottles']})
     save('image-credits', credits)
     print(len(crops), 'brand marks')
 

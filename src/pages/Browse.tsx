@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ActiveFilters, FilterDialog } from '../components/Filters';
 import { Grid, SearchBox, WhiskyCard } from '../components/ui';
+import { ENOUGH } from '../lib/taste';
 import { COLLECTIONS, countFilters, SORTS, sortWhiskies, type SortKey } from '../lib/filters';
 import { REGIONS } from '../lib/whisky';
 import { PAGE_SIZE, useApp } from '../state/AppState';
@@ -23,9 +24,9 @@ const ABOUT: Record<RegionName, string> = {
 const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 
 export function Browse() {
-  const { shown, query, setQuery, sort, setSort, anchors, filters, limit, setLimit, startSearch } = useApp();
+  const { shown, query, setQuery, sort, setSort, anchors, matchFor, rated, filters, limit, setLimit, startSearch } = useApp();
   const [open, setOpen] = useState(false);
-  const sorted = useMemo(() => sortWhiskies(shown, sort, anchors), [shown, sort, anchors]);
+  const sorted = useMemo(() => sortWhiskies(shown, sort, anchors, matchFor), [shown, sort, anchors, matchFor]);
   const active = countFilters(filters);
   const only = filters.region?.length === 1 ? (filters.region[0] as RegionName) : null;
   return (
@@ -86,13 +87,17 @@ export function Browse() {
         </div>
         <div className="mt-4 mb-6 space-y-2">
           <ActiveFilters />
-          {sort === 'match' && !anchors.length && (
+          {sort === 'match' && !anchors.length && rated.length < ENOUGH && (
             <p className="rounded-lg bg-tint px-5 py-3">
               We don't know your taste yet.{' '}
               <Link to="/quiz" className="link">
                 Take the taste quiz
               </Link>{' '}
-              or give a few whiskies 4 or 5 stars.
+              or{' '}
+              <Link to="/rate" className="link">
+                rate {ENOUGH} whiskies you know
+              </Link>
+              .
             </p>
           )}
         </div>

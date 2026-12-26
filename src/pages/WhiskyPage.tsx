@@ -10,11 +10,13 @@ import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
 import { distance, distillery, forLess, howToServe, isPlaced, rand, soldOut, tasteNotes, toKey } from '../lib/whisky';
+import { because } from '../lib/taste';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
 
 const SHOPS = [
   ['Whisky Brother', 'https://www.whiskybrother.com/search?q='],
+  ['Norman Goodfellows', 'https://ngf.co.za/search?q='],
   ['Takealot', 'https://www.takealot.com/all?qsearch='],
   ['Makro', 'https://www.makro.co.za/search?q='],
   ['Checkers', 'https://www.checkers.co.za/search?q='],
@@ -22,7 +24,7 @@ const SHOPS = [
 
 export function WhiskyPage() {
   const key = toKey(useParams().key ?? '');
-  const { all, byKey, filters, shelf, startSearch, query, markSeen } = useApp();
+  const { all, byKey, filters, shelf, startSearch, query, markSeen, matchFor, rated } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
   const w = byKey.get(key);
@@ -49,6 +51,8 @@ export function WhiskyPage() {
         .sort((a, b) => distance(here, a) - distance(here, b))
         .slice(0, 8)
     : [];
+  const mine = shelf[w.key]?.stars ? null : matchFor(w);
+  const reason = mine != null && mine >= 60 ? because(w, rated) : null;
   const search = encodeURIComponent(w.name);
 
   return (
@@ -93,6 +97,12 @@ export function WhiskyPage() {
             {(own?.strength || own?.size) && (
               <p className="mt-3 text-lg text-mute">
                 {[own.strength && `${own.strength} alcohol`, own.size && `${own.size} bottle`].filter(Boolean).join(', ')}
+              </p>
+            )}
+            {mine != null && (
+              <p className="mt-4 text-lg">
+                <strong className="text-good">{mine}% match for you</strong>
+                {reason && <span className="text-mute">, because you like {reason.name}</span>}
               </p>
             )}
             <Link to={`/compare?w=${w.key}`} className="btn mt-5">

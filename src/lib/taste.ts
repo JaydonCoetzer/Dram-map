@@ -1,0 +1,170 @@
+import { FAMILIES, flavoursOf, slug, TYPES } from './flavours';
+import type { ShelfItem } from './shelf';
+import { distance, isPlaced, region, smokeLevel, type Whisky } from './whisky';
+
+/** How many whiskies someone rates before we say how well another one suits them. */
+export const ENOUGH = 5;
+
+export type Rated = { w: Whisky; stars: number; tastes: string[] };
+
+/** Flavour slugs for a bottle: what this person tasted, or else what our notes say. */
+const ours = new WeakMap<Whisky, string[]>();
+export function flavourSlugs(w: Whisky) {
+  let found = ours.get(w);
+  if (!found) ours.set(w, (found = flavoursOf(w).map((f) => slug(f.type.name))));
+  return found;
+}
+
+export const ratedOf = (shelf: Record<string, ShelfItem>, byKey: Map<string, Whisky>): Rated[] =>
+  Object.entries(shelf).flatMap(([key, i]) => {
+    const w = byKey.get(key);
+    return w && i.stars ? [{ w, stars: i.stars, tastes: i.tastes?.length ? i.tastes : flavourSlugs(w) }] : [];
+  });
+
+/** 0 to 1: how alike two whiskies are. Place on the map counts most, then shared flavours, then where it is from. */
+function alike(w: Whisky, r: Rated) {
+  const near = isPlaced(w) && isPlaced(r.w) ? Math.exp(-((distance(w, r.w) / 20) ** 2)) : 0;
+  const mine = flavourSlugs(w);
+  const all = new Set([...mine, ...r.tastes]).size;
+  const shared = all ? mine.filter((f) => r.tastes.includes(f)).length / all : 0;
+  return near * 0.6 + shared * 0.25 + (region(w) === region(r.w) ? 0.15 : 0);
+}
+
+/**
+ * The match in per cent: how much we expect this person to enjoy a whisky, going by what they rated before.
+ * Bottles that are more alike count for more. With nothing alike, it stays near their usual rating.
+ */
+export function matchFor(w: Whisky, rated: Rated[]): number | null {
+  if (rated.length < ENOUGH) return null;
+  const like = (stars: number) => (stars - 1) / 4;
+  const usual = rated.reduce((t, r) => t + like(r.stars), 0) / rated.length;
+  const hold = 0.25;
+  let sum = usual * hold;
+  let weight = hold;
+  for (const r of rated) {
+    const a = alike(w, r) ** 2;
+    sum += a * like(r.stars);
+    weight += a;
+  }
+  return Math.min(99, Math.max(1, Math.round((sum / weight) * 100)));
+}
+
+/** The bottle they liked that is most like this one, to explain a good match. */
+export function because(w: Whisky, rated: Rated[]) {
+  const best = rated
+    .filter((r) => r.stars >= 4 && r.w.key !== w.key)
+    .map((r) => ({ w: r.w, a: alike(w, r) }))
+    .sort((a, b) => b.a - a.a)[0];
+  return best && best.a > 0.45 ? best.w : null;
+}
+
+/** What the ratings say in words. Only counts something once it has come up twice. */
+export function profileOf(rated: Rated[]) {
+  const mean = (list: Rated[]) => list.reduce((t, r) => t + r.stars, 0) / list.length;
+  const usual = rated.length ? mean(rated) : 0;
+  const flavours = TYPES.map(({ type }) => {
+    const list = rated.filter((r) => r.tastes.includes(slug(type.name)));
+    return { name: type.name, slug: slug(type.name), times: list.length, stars: list.length ? mean(list) : 0 };
+  }).filter((f) => f.times > 1);
+  const enjoys = flavours
+    .filter((f) => f.stars >= 3.5 && f.stars >= usual)
+    .sort((a, b) => b.stars - a.stars || b.times - a.times)
+    .slice(0, 4);
+  const avoids = flavours
+    .filter((f) => f.stars <= 2.7 && f.stars < usual)
+    .sort((a, b) => a.stars - b.stars)
+    .slice(0, 3);
+
+  const smoky = rated.filter((r) => ['Smoky', 'Some smoke'].includes(smokeLevel(r.w) ?? ''));
+  const gentle = rated.filter((r) => smokeLevel(r.w) === 'Gentle');
+  const gap = smoky.length && gentle.length ? mean(smoky) - mean(gentle) : null;
+  const smoke =
+    gap == null
+      ? smoky.length
+        ? 'You have only rated whiskies with some smoke. Try a gentle one to compare.'
+        : 'You have only rated gentle whiskies. Try one with some smoke to compare.'
+      : gap > 0.6
+        ? 'You rate smoky whiskies higher than gentle ones.'
+        : gap < -0.6
+          ? 'You rate gentle whiskies higher than smoky ones.'
+          : 'You enjoy smoky and gentle whiskies about the same.';
+
+  const places = [...new Set(rated.map((r) => region(r.w)))]
+    .map((name) => ({ name, list: rated.filter((r) => region(r.w) === name) }))
+    .filter((p) => p.list.length > 1 && mean(p.list) >= 3.5)
+    .sort((a, b) => mean(b.list) - mean(a.list) || b.list.length - a.list.length);
+  return { enjoys, avoids, smoke, place: places[0]?.name.replace(' and other', '') ?? null };
+}
+
+/* ---------- one after the other ---------- */
+
+/** Bottles most people here have come across, in a mixed order so the first few already say something. */
+const COMMON = [
+  'jameson', 'johnniewalkerblacklabel', 'jackdaniels', 'glenfiddich12',
+  'bainscapemountain', 'bells', 'laphroaig10', 'johnniewalkerredlabel',
+  'glenlivet12', 'threeshipsselect', 'jimbeam', 'chivasregal12',
+  'macallan12', 'talisker10', 'monkeyshoulder', 'makersmark',
+  'famousgrouse', 'glenmorangie12', 'bushmillsoriginal', 'ardbeg10',
+  'jbrare', 'balvenie12doublewood', 'threeships5', 'lagavulin16',
+  'tullamoredew', 'grantstriplewood', 'glenfiddich15', 'woodfordreserve',
+  'jamesonselectreserve', 'highlandpark12', 'johnniewalkergreenlabel', 'suntorytoki',
+  'bulleitbourbon', 'singleton12', 'bowmore12', 'jura10',
+  'johnniewalkerdoubleblack', 'scottishleaderoriginal', 'dalmore12', 'buffalotrace',
+  'bushmillsblackbush', 'redbreast12', 'johnniewalkerbluelabel', 'boplaassinglegrain',
+  'oban14', 'caolila12', 'aberlour12', 'whitehorse',
+  'gentlemanjack', 'auchentoshan12', 'kilbeggan', 'hibikiharmony',
+  'dewars15', 'glendronach12',
+];
+export const ROUND = 10;
+
+/** The next bottles to ask about: common ones first, then those sold by the most shops. */
+export function nextRound(all: Whisky[], done: (key: string) => boolean): Whisky[] {
+  const rank = new Map(COMMON.map((k, i) => [k, i]));
+  const place = (w: Whisky) => rank.get(w.key) ?? 1000 - w.chains.length * 100 + (w.price ? Math.min(w.price.rand / 100, 99) : 99);
+  return all
+    .filter((w) => !done(w.key) && !w.imported)
+    .sort((a, b) => place(a) - place(b))
+    .slice(0, ROUND);
+}
+
+/* ---------- badges ---------- */
+
+/**
+ * Badges are for variety and for learning. None of them counts drinks, days in a row or bottles bought,
+ * because an alcohol site should not reward drinking more.
+ */
+export const BADGES = [
+  { id: 'first', name: 'First rating', how: 'Rate your first whisky', goal: 1 },
+  { id: 'notes', name: 'Note taker', how: 'Write a note on 3 whiskies', goal: 3 },
+  { id: 'nose', name: 'Good nose', how: 'Say what you tasted in 3 whiskies', goal: 3 },
+  { id: 'quiz', name: 'Know yourself', how: 'Finish the taste quiz', goal: 1 },
+  { id: 'home', name: 'Home ground', how: 'Rate 3 South African whiskies', goal: 3 },
+  { id: 'smoke', name: 'Fire and calm', how: 'Rate a smoky and a gentle whisky', goal: 2 },
+  { id: 'scotland', name: 'Scottish tour', how: 'Rate one from each Scottish area', goal: 3 },
+  { id: 'world', name: 'World traveller', how: 'Rate whiskies from 4 countries', goal: 4 },
+  { id: 'wheel', name: 'Full circle', how: `Rate one from all ${FAMILIES.length} flavour families`, goal: FAMILIES.length },
+  { id: 'value', name: 'Good find', how: 'Give 4 stars or more to one under R400', goal: 1 },
+] as const;
+export type Badge = (typeof BADGES)[number] & { got: number; earned: boolean };
+
+export function badgesOf(shelf: Record<string, ShelfItem>, byKey: Map<string, Whisky>, quizDone: boolean): Badge[] {
+  const rated = ratedOf(shelf, byKey);
+  const items = Object.values(shelf);
+  const levels = new Set(rated.map((r) => smokeLevel(r.w)));
+  const countries = new Set(
+    rated.map(({ w }) => (w.type === 'Blend' ? 'Scotch' : w.type)).filter((t) => !['Imported', 'Whisky'].includes(t)),
+  );
+  const got: Record<(typeof BADGES)[number]['id'], number> = {
+    first: rated.length,
+    notes: items.filter((i) => i.note?.trim()).length,
+    nose: items.filter((i) => i.tastes?.length).length,
+    quiz: quizDone ? 1 : 0,
+    home: rated.filter((r) => r.w.type === 'South African').length,
+    smoke: +levels.has('Smoky') + +levels.has('Gentle'),
+    scotland: ['Speyside', 'Highlands and Lowlands', 'Islay and Islands'].filter((p) => rated.some((r) => region(r.w) === p)).length,
+    world: countries.size,
+    wheel: FAMILIES.filter((f) => rated.some((r) => f.types.some((t) => r.tastes.includes(slug(t.name))))).length,
+    value: rated.filter((r) => r.stars >= 4 && r.w.price && r.w.price.rand < 400).length,
+  };
+  return BADGES.map((b) => ({ ...b, got: Math.min(got[b.id], b.goal), earned: got[b.id] >= b.goal }));
+}

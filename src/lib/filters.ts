@@ -109,7 +109,7 @@ export const SORTS: { key: SortKey; title: string }[] = [
   { key: 'old', title: 'Oldest first' },
 ];
 
-export function sortWhiskies(list: Whisky[], by: SortKey, anchors: Point[]) {
+export function sortWhiskies(list: Whisky[], by: SortKey, anchors: Point[], matchFor?: (w: Whisky) => number | null) {
   const up = (get: (w: Whisky) => number | null | undefined) => (a: Whisky, b: Whisky) =>
     (get(a) ?? 1e9) - (get(b) ?? 1e9);
   const down = (get: (w: Whisky) => number | null | undefined) => (a: Whisky, b: Whisky) =>
@@ -119,7 +119,7 @@ export function sortWhiskies(list: Whisky[], by: SortKey, anchors: Point[]) {
     za: (a, b) => b.name.localeCompare(a.name),
     low: up((w) => w.price?.rand),
     high: down((w) => w.price?.rand),
-    match: up((w) => nearest(w, anchors)),
+    match: (a, b) => (matchFor?.(b) ?? 0) - (matchFor?.(a) ?? 0) || nearest(a, anchors) - nearest(b, anchors),
     smoky: down((w) => w.smoky),
     gentle: up((w) => w.smoky),
     rich: down((w) => w.rich),

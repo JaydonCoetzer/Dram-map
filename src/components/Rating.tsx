@@ -1,17 +1,118 @@
 import { Check, Star } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { slug, TYPES } from '../lib/flavours';
+import { ENOUGH } from '../lib/taste';
 import type { Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
+import { BadgeMark } from './Badges';
 
 const WORDS = ['', 'Not for me', 'Not great', 'It was fine', 'I like it', 'I love it'];
 
-export function RatingPanel({ whisky }: { whisky: Whisky }) {
-  const { shelf, rate, updateItem, canEdit } = useApp();
-  const item = shelf[whisky.key] ?? {};
-  const stars = item.stars ?? 0;
+/** Five stars to tap. */
+export function StarInput({ whisky, onRate }: { whisky: Whisky; onRate?: () => void }) {
+  const { shelf, rate } = useApp();
+  const stars = shelf[whisky.key]?.stars ?? 0;
   const [hover, setHover] = useState(0);
   const lit = hover || stars;
+  return (
+    <>
+      <div
+        className="mt-3 -ml-2 flex max-w-sm"
+        role="group"
+        aria-label={`Your rating of ${whisky.name}`}
+        onPointerLeave={() => setHover(0)}
+      >
+        {[1, 2, 3, 4, 5].map((i) => (
+          <button
+            key={i}
+            type="button"
+            onClick={() => {
+              if (!onRate || stars !== i) rate(whisky.key, i);
+              onRate?.();
+            }}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(i)}
+            aria-pressed={stars === i}
+            aria-label={`${i} out of 5 stars: ${WORDS[i]}`}
+            className={`grid min-w-0 flex-1 place-items-center rounded-full transition-[color,scale] duration-150 ease-out active:scale-90 h-14 ${i <= lit ? 'text-accent' : 'text-mute'}`}
+          >
+            <Star size="2.4rem" weight={i <= lit ? 'fill' : 'regular'} aria-hidden />
+          </button>
+        ))}
+      </div>
+      <div className="mt-2 flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1">
+        <span className="text-lg font-semibold">{lit ? WORDS[lit] : 'Tap a star to rate it'}</span>
+        {!onRate && stars > 0 && (
+          <button type="button" className="link min-h-11" onClick={() => rate(whisky.key, stars)}>
+            Remove rating
+          </button>
+        )}
+      </div>
+    </>
+  );
+}
+
+/** Says so when something just done on this page earned a badge. */
+export function NewBadge() {
+  const { badges } = useApp();
+  const before = useRef(new Set(badges.filter((b) => b.earned).map((b) => b.id)));
+  const fresh = badges.filter((b) => b.earned && !before.current.has(b.id));
+  const last = fresh[fresh.length - 1];
+  return (
+    <div role="status">
+      {last && (
+        <p className="mt-4 flex items-center gap-3 rounded-lg bg-tint p-3">
+          <BadgeMark badge={last} className="h-12 w-12" />
+          <span>
+            <strong className="block">New badge: {last.name}</strong>
+            <Link to="/shelf#badges" className="link">
+              See your badges
+            </Link>
+          </span>
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** "Which flavours did you taste?" Shown once there is a rating, because it teaches the match. */
+function Tasted({ whisky }: { whisky: Whisky }) {
+  const { shelf, updateItem } = useApp();
+  const picked = shelf[whisky.key]?.tastes ?? [];
+  const toggle = (id: string) => {
+    const next = picked.includes(id) ? picked.filter((p) => p !== id) : [...picked, id];
+    updateItem(whisky.key, { tastes: next.length ? next : undefined });
+  };
+  return (
+    <div className="mt-2 mb-6" role="group" aria-labelledby="tasted-title">
+      <h3 id="tasted-title" className="font-sans text-base font-bold tracking-normal">
+        What did you taste?
+      </h3>
+      <p className="text-mute">Tap any that fit. It helps us learn your taste.</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {TYPES.map(({ type }) => {
+          const on = picked.includes(slug(type.name));
+          return (
+            <button
+              key={type.name}
+              type="button"
+              aria-pressed={on}
+              onClick={() => toggle(slug(type.name))}
+              className={`btn px-4 ${on ? 'btn-on' : ''}`}
+            >
+              {type.name}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+export function RatingPanel({ whisky }: { whisky: Whisky }) {
+  const { shelf, updateItem, canEdit, rated } = useApp();
+  const item = shelf[whisky.key] ?? {};
+  const left = ENOUGH - rated.length;
 
   return (
     <section aria-labelledby="rating-title" className="rounded-lg bg-band p-5 sm:p-7">
@@ -19,30 +120,8 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
         Your rating
       </h2>
       <fieldset disabled={!canEdit}>
-        <div className="mt-3 -ml-2 flex max-w-sm" onPointerLeave={() => setHover(0)}>
-          {[1, 2, 3, 4, 5].map((i) => (
-            <button
-              key={i}
-              type="button"
-              onClick={() => rate(whisky.key, i)}
-              onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(i)}
-              aria-pressed={stars === i}
-              aria-label={`${i} out of 5 stars: ${WORDS[i]}`}
-              className={`grid h-14 min-w-0 flex-1 place-items-center rounded-full transition-[color,scale] duration-150 ease-out active:scale-90 ${i <= lit ? 'text-accent' : 'text-mute'}`}
-            >
-              <Star size="2.4rem" weight={i <= lit ? 'fill' : 'regular'} aria-hidden />
-            </button>
-          ))}
-        </div>
-        <div className="mt-2 flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1">
-          <span className="text-lg font-semibold">{lit ? WORDS[lit] : 'Tap a star to rate it'}</span>
-          {stars > 0 && (
-            <button type="button" className="link min-h-11" onClick={() => rate(whisky.key, stars)}>
-              Remove rating
-            </button>
-          )}
-        </div>
-
+        <StarInput key={whisky.key} whisky={whisky} />
+        {!!item.stars && <Tasted whisky={whisky} />}
         <div className="mt-3 flex flex-wrap gap-3">
           {(
             [
@@ -64,6 +143,15 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
         </div>
         <Note key={whisky.key} whisky={whisky} />
       </fieldset>
+      <NewBadge key={`badge-${whisky.key}`} />
+      {left > 0 && rated.length > 0 && (
+        <p className="mt-4">
+          Rate {left} more to see how well each whisky suits you.{' '}
+          <Link to="/rate" className="link">
+            Rate whiskies you know
+          </Link>
+        </p>
+      )}
       <SaveStatus />
     </section>
   );

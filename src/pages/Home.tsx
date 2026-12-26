@@ -7,6 +7,7 @@ import { FlavourWheel } from '../components/FlavourWheel';
 import { Rail, SearchBox } from '../components/ui';
 import { COLLECTIONS, fits, type Filters } from '../lib/filters';
 import { bottlePhoto, brandEmblem } from '../lib/images';
+import { ENOUGH } from '../lib/taste';
 import { QUESTIONS, quizPicks, tasteName, type Question } from '../lib/quiz';
 import {
   brand,
@@ -262,9 +263,14 @@ export function Home() {
               <h2 className="text-4xl sm:text-5xl">Your taste: {tasteName(quiz)[0].toLowerCase()}</h2>
               <p className="mt-3 mb-6 text-lg text-mute">{tasteName(quiz)[1]} These fit your budget.</p>
               <Rail whiskies={quizPicks(quiz, all, disliked, 8)} label="Bottles that fit your taste" />
-              <Link to="/quiz" className="btn mt-4">
-                See all my matches
-              </Link>
+              <div className="mt-4 flex flex-wrap gap-3">
+                <Link to="/quiz" className="btn">
+                  See all my matches
+                </Link>
+                <Link to="/rate" className="btn">
+                  Rate whiskies you know
+                </Link>
+              </div>
             </>
           ) : (
             <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
@@ -272,6 +278,13 @@ export function Home() {
                 <h2 className="text-4xl sm:text-5xl">Not sure what you like?</h2>
                 <p className="mt-3 max-w-prose text-lg">
                   Name a few whiskies you enjoy, or start fresh. Ten easy questions, then bottles picked for you.
+                </p>
+                <p className="mt-4 max-w-prose text-lg">
+                  Know a few already?{' '}
+                  <Link to="/rate" className="link">
+                    Rate {ENOUGH} whiskies
+                  </Link>{' '}
+                  and we'll learn your taste from those.
                 </p>
               </div>
               <div className="rounded-lg bg-page p-5 text-ink sm:p-8">

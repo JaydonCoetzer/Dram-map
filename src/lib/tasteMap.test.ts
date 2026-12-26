@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { fame } from './taste';
-import { tasteIdeas, tasteMap, pullsOf } from './tasteMap';
+import { CORNERS, tasteIdeas, tasteMap, pullsOf } from './tasteMap';
 import { CATALOGUE, isPlaced } from './whisky';
 
 const byKey = new Map(CATALOGUE.map((w) => [w.key, w]));
@@ -49,4 +49,11 @@ test('every line closes', () => {
 test('well-known bottles stand for a crowded spot', () => {
   const top = [...CATALOGUE].sort((a, b) => fame(b) - fame(a)).slice(0, 60).map((w) => w.key);
   for (const k of ['jameson', 'jackdaniels', 'laphroaig10', 'glenfiddich12', 'bells']) expect(top).toContain(k);
+});
+
+test('the introduction shows a bottle that really sits in each corner', () => {
+  for (const [name, key] of CORNERS) {
+    const w = byKey.get(key)!;
+    expect(`${w.smoky! > 50 ? 'Smoky' : 'Gentle'} and ${w.rich! > 50 ? 'rich' : 'light'}`, key).toBe(name);
+  }
 });

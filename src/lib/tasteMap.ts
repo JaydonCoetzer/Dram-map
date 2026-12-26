@@ -14,6 +14,14 @@ export type TasteMap = {
   at: (p: Point) => number;
 };
 
+/** A bottle many people know for each corner, laid out as on the map. */
+export const CORNERS = [
+  ['Smoky and light', 'laphroaig10'],
+  ['Smoky and rich', 'lagavulin16'],
+  ['Gentle and light', 'glenlivet12'],
+  ['Gentle and rich', 'macallan12'],
+] as const;
+
 /** How far one bottle reaches, in map points out of 100. */
 const REACH = 11;
 /** The edge of an area. One bottle with 4 stars is enough to make a small one. */

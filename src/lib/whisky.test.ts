@@ -5,7 +5,7 @@ import { mergeImports, parseWhiskyTable } from './csv';
 import { COLLECTIONS, fits, matchesSearch, sortWhiskies } from './filters';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
 import { compareWords } from './compare';
-import { quizPicks, scoreQuiz } from './quiz';
+import { QUESTIONS, quizMatches, quizPicks, scoreQuiz, STYLES } from './quiz';
 import details from '../data/details.json';
 import { CATALOGUE, distillery, forLess, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
 
@@ -41,14 +41,42 @@ test('bottles without a price sort last both ways', () => {
   expect(sortWhiskies(CATALOGUE, 'high', []).at(-1)!.price).toBeNull();
 });
 
-test('quiz picks respect the budget and skip dislikes', () => {
-  const quiz = scoreQuiz([0, 0, 0, 0, 0, 0, 0]);
-  expect(quiz).toEqual({ r: 65, s: 45, budget: 0, go: 'South African' });
-  const picks = quizPicks(quiz, CATALOGUE, () => false, 8);
-  expect(picks).toHaveLength(8);
-  expect(picks.every((w) => w.price!.rand < 600)).toBe(true);
-  expect(picks.some((w) => region(w) === 'South African')).toBe(true);
-  expect(quizPicks(quiz, CATALOGUE, (w) => w.key === picks[0].key, 8)).not.toContain(picks[0]);
+const KEYS = new Map(CATALOGUE.map((w) => [w.key, w]));
+const nobody = () => false;
+
+test('the quiz has no more than ten questions, and every whisky fits a style', () => {
+  expect(QUESTIONS.length).toBeLessThanOrEqual(10);
+  for (const w of CATALOGUE) expect([w.name, STYLES.filter((s) => s.test(w)).length]).toEqual([w.name, 1]);
+});
+
+test('quiz matches start from the whiskies named, within budget, and skip dislikes', () => {
+  const answers = { loves: ['talisker10', 'jameson'], wild: ['laphroaig10'], smoke: 'very', curious: ['rye'], budget: '1' };
+  const quiz = scoreQuiz(answers, KEYS);
+  expect(quiz.wide).toBe(true);
+  const m = quizMatches(quiz, CATALOGUE, nobody);
+  const shown = [...m.close, ...m.curious, m.wild!].map((p) => p.w);
+  expect(m.close).toHaveLength(8);
+  expect(new Set(shown).size).toBe(shown.length);
+  expect(shown.every((w) => w.price!.rand < 1200)).toBe(true);
+  expect(shown.some((w) => ['talisker10', 'jameson', 'laphroaig10'].includes(w.key))).toBe(false);
+  for (const name of ['Talisker 10', 'Jameson']) expect(m.close.map((p) => p.why)).toContain(`Close in taste to ${name}`);
+  expect(m.curious.length).toBeGreaterThan(0);
+  expect(m.curious.every((p) => STYLES.find((s) => s.id === 'rye')!.test(p.w))).toBe(true);
+  expect(m.wild!.why).toContain('Laphroaig 10');
+  const gone = m.close[0].w;
+  expect(quizPicks(quiz, CATALOGUE, (w) => w === gone, 8)).not.toContain(gone);
+});
+
+test('no smoke means no smoke, even with a smoky favourite', () => {
+  const m = quizMatches(scoreQuiz({ loves: ['laphroaig10'], wild: ['ardbeg10'], smoke: 'none' }, KEYS), CATALOGUE, nobody);
+  for (const p of [...m.close, ...m.curious, ...(m.wild ? [m.wild] : [])]) expect(p.w.smoky).toBeLessThanOrEqual(30);
+});
+
+test('a skipped quiz and results saved by the first quiz still give bottles', () => {
+  expect(quizPicks(scoreQuiz({}, KEYS), CATALOGUE, nobody, 8)).toHaveLength(8);
+  const old = quizPicks({ r: 65, s: 45, budget: 0, go: 'South African' }, CATALOGUE, nobody, 8);
+  expect(old).toHaveLength(8);
+  expect(old.some((w) => region(w) === 'South African')).toBe(true);
 });
 
 test('reads quoted CSV, semicolons and tabs, and clamps positions', () => {

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
 import { FilterDialog } from '../components/Filters';
+import { MapIntro } from '../components/MapIntro';
 import { MapSearch } from '../components/MapSearch';
 import { countFilters, fits, matchesSearch, RATING_GROUPS, ratingGroup, type Shelf } from '../lib/filters';
 import { brandEmblem } from '../lib/images';
@@ -26,6 +27,7 @@ import {
 } from '../lib/whisky';
 import { fame } from '../lib/taste';
 import { pullsOf, tasteIdeas, tasteMap } from '../lib/tasteMap';
+import { readLocal, writeLocal } from '../lib/shelf';
 import { useApp } from '../state/AppState';
 
 type ColourBy = 'region' | 'price' | 'smoke' | 'mine';
@@ -38,6 +40,8 @@ const COLOURS: Record<
   smoke: { title: 'Colour by smoke level', groups: SMOKE_LEVELS, get: smokeLevel },
   mine: { title: 'Colour by my ratings', groups: RATING_GROUPS, get: ratingGroup },
 };
+/** Set once someone has seen the introduction. */
+const SEEN = 'potstill_map_seen';
 const SHORT: Record<string, string> = {
   'Highlands and Lowlands': 'Highlands',
   'Islay and Islands': 'Islay, Islands',
@@ -152,6 +156,8 @@ export function MapPage() {
   const [by, setBy] = useState<ColourBy>('region');
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState(false);
+  // Anyone sent here to see one bottle or their own taste sees that first.
+  const [intro, setIntro] = useState(() => !readLocal(SEEN) && !params.has('bottle') && !params.has('taste'));
   const [near, setNear] = useState<Placed[]>([]);
   const [size, setSize] = useState<Size>({ w: 0, h: 0 });
   const [view, setView] = useState<View>(WHOLE);
@@ -925,10 +931,20 @@ export function MapPage() {
         )}
       </div>
       {!full && (
-        <p className="flex-none text-center text-sm text-mute [@media(max-height:760px)]:hidden">
-          Bottles close together taste alike. Tap a bottle to see its neighbours, or a numbered group to zoom in. Dashed ring: our estimate.
-        </p>
+        <button
+          className="link mx-auto min-h-11 flex-none px-3 text-mute [@media(max-height:480px)]:hidden"
+          onClick={() => setIntro(true)}
+        >
+          How the map works
+        </button>
       )}
+      <MapIntro
+        open={intro}
+        onClose={() => {
+          writeLocal(SEEN, true);
+          setIntro(false);
+        }}
+      />
       <FilterDialog
         open={open}
         count={points.length}

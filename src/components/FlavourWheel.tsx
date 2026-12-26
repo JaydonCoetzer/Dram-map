@@ -5,7 +5,7 @@ const HUB = 74;
 const FAMILY = 180;
 const TYPE = 292;
 const WORD = 425;
-const INK = '#13140d';
+const INK = '#232522';
 /** How far a picked slice slides out. */
 const POP = 12;
 
@@ -21,18 +21,19 @@ const wedge = (r1: number, r2: number, from: number, to: number) =>
 function RingText({ r, deg, size, children }: { r: number; deg: number; size: number; children: string }) {
   const low = Math.cos((deg * Math.PI) / 180) < -0.01;
   const lines = children.split(' ');
+  // The longest words get a little smaller, so they stay inside their slice.
+  const fit = Math.min(size, 200 / Math.max(...lines.map((l) => l.length)));
   return (
     <text
       transform={`translate(${at(r, deg)}) rotate(${low ? deg + 180 : deg})`}
       textAnchor="middle"
       dominantBaseline="central"
-      fontSize={size}
+      fontSize={fit}
       fontWeight="700"
-      style={{ fontStretch: size < 30 ? '86%' : undefined }}
       fill="#fff"
     >
       {lines.map((l, i) => (
-        <tspan key={l} x="0" y={(i - (lines.length - 1) / 2) * size * 1.05}>
+        <tspan key={l} x="0" y={(i - (lines.length - 1) / 2) * fit * 1.05}>
           {l}
         </tspan>
       ))}
@@ -143,7 +144,7 @@ export function FlavourWheel({
           );
         })}
       </g>
-      {/* The same drop-shaped needle as the logo. It points to your latest pick. */}
+      {/* The same drop-shaped needle as the compass. It points to your latest pick. */}
       <circle r={HUB - 8} fill="var(--color-coal)" />
       <g
         className="transition-transform duration-500 ease-turn"

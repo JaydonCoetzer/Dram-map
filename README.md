@@ -60,7 +60,7 @@ Pages you have visited still open without internet.
 - **Look**: a calm, elegant shop. Cream pages, stone tiles behind the bottles, black buttons, thin lines, and a rounded arch behind titles and bottles.
 - **Colours** (`src/styles.css`): cream `#fcf7f0`, stone `#dbd7c8`, black `#13140d`, gold `#cba357`. Gold is too pale for text on cream, so words use the darker `#79570f`. The site stays cream when a phone or computer is in dark mode.
 - **Welcome photo**: `src/assets/welcome.webp`, supplied by the site owner. To change it, replace that file with a wide picture that is dark on the left, where the words go.
-- **Lettering**: Young Serif for headings (one weight, so size does the work) and Archivo for reading and prices. Both are free to use.
+- **Lettering**: Kalnia for headings (one weight, 440, so size does the work) and Archivo for reading and prices. Both are free to use.
 - **Pieces**: `src/components/Compass.tsx` holds the logo, the compass on the home page and the small dials.
 
 ## Flavour wheel

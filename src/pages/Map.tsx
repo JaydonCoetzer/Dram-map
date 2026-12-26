@@ -490,7 +490,7 @@ export function MapPage() {
       if (more) counts.push({ x: x + r * 0.8, y: y - r * 0.8, more, fade: g.globalAlpha });
     }
     // Counts go on last, so no badge covers them.
-    g.font = `700 ${rem * 0.62}px ${sans}`;
+    g.font = `700 ${rem * 0.7}px ${sans}`;
     for (const { x, y, more, fade } of counts) {
       const text = `+${more}`;
       const [w, h] = [Math.max(rem, g.measureText(text).width + rem * 0.5), rem];
@@ -559,7 +559,8 @@ export function MapPage() {
 
     // The corner names describe the whole map, so they go once zoomed into part of it.
     if (view.z <= 1.5 && !lit.length) {
-    g.font = `700 ${rem * 0.85}px ${sans}`;
+    // Two labels share a row, so on a narrow map they give way to its width.
+    g.font = `700 ${Math.min(rem * 0.85, size.w * 0.052)}px ${sans}`;
     const edge = rem * 0.9;
     g.textAlign = 'left';
     const topEdge = wide ? edge : 4.4 * rem;

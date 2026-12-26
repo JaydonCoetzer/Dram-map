@@ -72,13 +72,38 @@
 }
 
 @layer base {
-  /* Every size on the site is in rem, so these two lines scale all of it. */
+  /* Every size on the site is in rem, so the size set here scales all of it. */
   html {
-    font-size: 112.5%;
+    font-size: 100%;
+    line-height: 1.5;
     scroll-padding-top: 6rem;
   }
   html.big {
-    font-size: 135%;
+    font-size: 125%;
+  }
+  /* iPhone and iPad only: these named fonts are 16px and 20px, and grow or shrink with the phone's own text size.
+     See lib/textSize.ts for the limits. */
+  @supports (-webkit-touch-callout: none) {
+    html {
+      font: -apple-system-callout;
+      line-height: 1.5;
+    }
+    html.big {
+      font: -apple-system-title3;
+      line-height: 1.5;
+    }
+  }
+  /* Headings step down on phones, so they do not push everything else off the screen. */
+  @media (width < 40rem) {
+    :root {
+      --text-lg: 1.0625rem;
+      --text-xl: 1.125rem;
+      --text-2xl: 1.25rem;
+      --text-3xl: 1.5rem;
+      --text-4xl: 1.75rem;
+      --text-5xl: 2rem;
+      --text-6xl: 2.25rem;
+    }
   }
   body {
     @apply bg-page font-sans text-ink antialiased;
@@ -130,7 +155,7 @@
     @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6;
   }
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-pill border border-line bg-arch px-6 py-2 text-center font-semibold text-ink transition-[color,background-color,border-color,scale] duration-150 ease-out hover:border-ink active:scale-[0.97] disabled:opacity-55;
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-pill border border-line bg-arch px-5 py-2 text-center text-[0.9375rem] font-semibold text-ink transition-[color,background-color,border-color,scale] duration-150 ease-out hover:border-ink active:scale-[0.97] disabled:opacity-55;
   }
   .btn-main {
     @apply border-ink bg-ink text-page hover:border-gold hover:bg-gold hover:text-coal;
@@ -143,7 +168,9 @@
     @apply -ml-4 border-transparent bg-transparent px-4 hover:border-transparent hover:bg-band;
   }
   .field {
-    @apply min-h-12 w-full rounded-pill border border-edge bg-arch px-5 py-2 text-ink placeholder:text-mute hover:border-ink;
+    @apply min-h-11 w-full rounded-pill border border-edge bg-arch px-5 py-2 text-ink placeholder:text-mute hover:border-ink;
+    /* Below 16px an iPhone zooms the page when you tap to type. */
+    font-size: max(1rem, 16px);
   }
   textarea.field {
     @apply rounded-lg py-3;
@@ -156,16 +183,16 @@
   }
   /* The magnifying glass and the buttons sit inside the pill. */
   .search {
-    @apply min-h-14 pl-13 text-lg;
+    @apply min-h-12 pl-12;
   }
   .search::-webkit-search-cancel-button {
     display: none;
   }
   .search-icon {
-    @apply pointer-events-none absolute top-1/2 left-5 -translate-y-1/2 text-mute;
+    @apply pointer-events-none absolute top-1/2 left-4.5 -translate-y-1/2 text-mute;
   }
   .search-clear {
-    @apply absolute top-1 right-1 grid h-12 w-12 place-items-center rounded-full hover:bg-band;
+    @apply absolute top-0.5 right-0.5 grid h-11 w-11 place-items-center rounded-full hover:bg-band;
   }
   .link {
     @apply font-semibold text-accent underline decoration-2 underline-offset-4 hover:decoration-4;

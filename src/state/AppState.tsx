@@ -11,6 +11,7 @@ import {
 } from 'react';
 import { fits, matchesSearch, type FilterKey, type Filters, type SortKey } from '../lib/filters';
 import { quizPoint } from '../lib/quiz';
+import { setTextSize } from '../lib/textSize';
 import { readLocal, toggleStars, writeLocal, type ShelfItem } from '../lib/shelf';
 import { remote, supabase } from '../lib/supabase';
 import { isPlaced, withImports, type Point, type Whisky } from '../lib/whisky';
@@ -124,7 +125,7 @@ function useAppState() {
   /* ---------- this device ---------- */
   const [bigText, setBigText] = useState(() => readLocal<boolean>('dm_big') ?? false);
   useEffect(() => {
-    document.documentElement.classList.toggle('big', bigText);
+    setTextSize(bigText);
     writeLocal('dm_big', bigText);
   }, [bigText]);
 

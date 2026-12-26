@@ -72,7 +72,7 @@ export function WhiskyCard({
           </span>
         )}
         {extra && <span className="mt-1 text-sm text-pretty text-good">{extra}</span>}
-        <span className={`mt-auto pt-2 ${whisky.price ? 'text-[min(1.2rem,5.4vw)] font-semibold' : 'text-mute'}`}>
+        <span className={`mt-auto pt-2 ${whisky.price ? 'text-lg font-semibold' : 'text-mute'}`}>
           {whisky.price ? rand(whisky.price.rand) : 'No price yet'}
           {soldOut(whisky) && <span className="block text-sm font-normal text-mute">Sold out when checked</span>}
         </span>
@@ -138,7 +138,7 @@ export function SearchBox({
         onChange={(e) => onChange(e.target.value)}
       />
       {onSubmit ? (
-        <button className="btn btn-main absolute inset-y-1 right-1 min-h-0 @max-[18rem]:w-12 @max-[18rem]:px-0" aria-label="Search">
+        <button className="btn btn-main absolute inset-y-0.5 right-0.5 min-h-0 @max-[18rem]:w-12 @max-[18rem]:px-0" aria-label="Search">
           <span className="@max-[18rem]:hidden">Search</span>
           <ArrowRight size="1.2em" weight="bold" className="@min-[18rem]:hidden" aria-hidden />
         </button>

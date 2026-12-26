@@ -40,10 +40,10 @@ export function Layout() {
       </a>
       {!fullMap && (
       /* On phones the name scrolls away and the menu stays, so it never covers much of the page. */
-      <header className="sticky -top-18 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)] lg:top-0">
+      <header className="sticky -top-16 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)] lg:top-0">
         <div className="wrap grid grid-cols-[1fr_auto] items-center gap-x-3 lg:gap-x-4 lg:grid-cols-[1fr_auto_auto]">
-          <Link to="/" className="flex h-18 min-w-0 items-center gap-3 justify-self-start">
-            <Logo className="h-10 w-10 flex-none max-[359px]:hidden in-[.big]:max-[430px]:hidden" />
+          <Link to="/" className="flex h-16 min-w-0 items-center gap-3 justify-self-start">
+            <Logo className="h-9 w-9 flex-none max-[359px]:hidden in-[.big]:max-[430px]:hidden" />
             <span className="font-display text-3xl leading-none max-[359px]:text-2xl">Potstill</span>
           </Link>
           <div className="flex gap-3 lg:order-last">

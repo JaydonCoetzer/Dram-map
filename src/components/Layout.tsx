@@ -4,7 +4,6 @@ import { useApp } from '../state/AppState';
 import { BottleDefs } from './Bottle';
 import { Wordmark } from './Compass';
 import { SavedNotice } from './MyList';
-import { savedWhiskies } from '../lib/shelf';
 
 const NAV = [
   { to: '/', text: 'Home' },
@@ -19,10 +18,9 @@ const menuLink =
   'my-1 grid min-h-11 flex-none place-items-center rounded-pill px-[min(0.6rem,1.9vw)] font-semibold whitespace-nowrap max-[400px]:text-[0.95rem] transition-colors duration-150 hover:bg-band aria-[current=page]:bg-tint sm:px-4 lg:px-3 xl:px-4';
 
 export function Layout() {
-  const { shelf, byKey, bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver } = useApp();
+  const { bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver } = useApp();
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
-  const saved = savedWhiskies(shelf, byKey).length;
   const account = accountsOn && authReady ? (user ? 'Account' : 'Sign in') : null;
   const onMap = pathname === '/map';
   const fullMap = onMap && new URLSearchParams(search).has('full');
@@ -71,15 +69,7 @@ export function Layout() {
             {/* The Potstill name goes home too, which leaves room for the rest on a phone. */}
             {NAV.map(({ to, text }) => (
               <NavLink key={to} to={to} end={to === '/'} className={`${menuLink} ${to === '/' ? 'max-sm:hidden' : ''}`}>
-                <span>
-                  {text}
-                  {to === '/shelf' && saved > 0 && (
-                    <span className="ml-1.5 text-sm font-bold text-good tabular-nums">
-                      {saved}
-                      <span className="sr-only"> saved</span>
-                    </span>
-                  )}
-                </span>
+                {text}
               </NavLink>
             ))}
           </nav>

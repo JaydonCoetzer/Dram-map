@@ -110,7 +110,13 @@ export function Layout() {
                 Prices were checked in December 2026, so confirm with the shop before buying. Bottles we have no photo of
                 are drawn.
               </p>
-              <p>
+              <p className="flex flex-wrap gap-x-6">
+                <Link
+                  to="/compare"
+                  className="inline-block py-2 font-semibold underline underline-offset-4 hover:decoration-2"
+                >
+                  Compare whiskies
+                </Link>
                 <Link
                   to="/credits"
                   className="inline-block py-2 font-semibold underline underline-offset-4 hover:decoration-2"

@@ -4,6 +4,7 @@ import credits from '../data/image-credits.json';
 import { mergeImports, parseWhiskyTable } from './csv';
 import { COLLECTIONS, fits, matchesSearch, sortWhiskies } from './filters';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
+import { compareWords } from './compare';
 import { quizPicks, scoreQuiz } from './quiz';
 import details from '../data/details.json';
 import { CATALOGUE, distillery, forLess, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
@@ -134,4 +135,18 @@ describe('similar for less', () => {
     }
     expect(offers).toBeGreaterThan(100);
   });
+});
+
+test('a merged bottle keeps its old name and ratings', () => {
+  const kept = CATALOGUE.find((w) => w.key === toKey('Johnnie Walker Black'));
+  expect(kept?.name).toBe('Johnnie Walker Black Label');
+});
+
+test('comparing says what differs in plain words', () => {
+  const [a, b] = ['talisker10', 'jameson'].map((k) => CATALOGUE.find((w) => w.key === k)!);
+  expect(compareWords([a])).toEqual([]);
+  const words = compareWords([a, b]).join(' ');
+  expect(words).toContain('Jameson costs R');
+  expect(words).toContain('Talisker 10 is the smokier one.');
+  expect(words).toContain('They taste quite different.');
 });

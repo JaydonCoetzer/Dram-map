@@ -32,18 +32,18 @@ export function Browse() {
     <div className="relative overflow-x-clip">
       <title>{`${only ?? 'Browse whiskies'} | Potstill`}</title>
       <div aria-hidden="true" className="arch absolute top-6 left-1/2 h-140 w-[min(34rem,94vw)] -translate-x-1/2" />
-      <div className="wrap relative pt-14 pb-14 lg:pt-20 lg:pb-20">
+      <div className="wrap relative pt-8 pb-14 lg:pt-20 lg:pb-20">
         <header className="mx-auto max-w-xl text-center">
-          <h1 className="text-5xl wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskies'}</h1>
-          <p className="mx-auto mt-4 max-w-[26rem] text-lg">
+          <h1 className="text-[min(3rem,10vw)] wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskies'}</h1>
+          <p className={`mx-auto mt-4 max-w-[26rem] text-lg ${only ? '' : 'max-sm:hidden'}`}>
             {only ? ABOUT[only] : 'Search by name, flavour or region, or use the filters to narrow it down.'}
           </p>
-          <div className="mx-auto mt-6 max-w-md">
+          <div className="mx-auto mt-5 max-w-md sm:mt-6">
             <SearchBox id="search" value={query} onChange={setQuery} />
           </div>
         </header>
         <div
-          className="-mx-4 mt-8 flex gap-2.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
+          className="-mx-4 mt-5 flex gap-2.5 sm:mt-8 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
           role="group"
           aria-label="Quick picks"
         >
@@ -61,7 +61,7 @@ export function Browse() {
             );
           })}
         </div>
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-6">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 sm:mt-6 sm:pb-6">
           <div className="contents sm:flex sm:items-center sm:gap-5">
             <button className="btn btn-main sm:px-8" onClick={() => setOpen(true)}>
               <SlidersHorizontal size="1.3em" aria-hidden />

@@ -10,6 +10,7 @@ const SECTIONS: Page[] = [
   { path: 'whiskies', file: 'whiskies/index.html', title: 'Browse whiskies', about: 'Every whisky in the guide, with South African prices, tasting notes and filters for smoke, taste and budget.' },
   { path: 'flavours', file: 'flavours.html', title: 'Flavour wheel', about: 'Tap the flavours you enjoy and see which whiskies have them.' },
   { path: 'map', file: 'map.html', title: 'Flavour map', about: 'Every bottle on one map, from gentle to smoky and light to rich. Find a whisky you love, then try its neighbours.' },
+  { path: 'compare', file: 'compare.html', title: 'Compare whiskies', about: 'Put two or three whiskies side by side: price, smoke, richness and tasting notes.' },
   { path: 'guide', file: 'guide.html', title: 'A short guide to whisky', about: 'Whisky types, Scotch regions, smoke, casks and how to taste, in plain words.' },
   { path: 'quiz', file: 'quiz.html', title: 'Taste quiz', about: 'Seven easy questions, then bottles that fit your taste and budget.' },
 ];

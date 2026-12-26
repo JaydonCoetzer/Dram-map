@@ -97,7 +97,6 @@ Bowmore 18,Scotch,66,85,,,no
 Bowmore Darkest,Scotch,87,73,,,no
 Brora 30,Scotch,53,79,,,no
 Bruichladdich 18 Tears of the Queen,Scotch,34,59,5490,Whisky Brother,yes
-Bruichladdich Classic Laddie,Scotch,34,59,1595,Whisky Brother,yes
 Bruichladdich Cuvee A Lafite,Scotch,40,41,,,no
 Bruichladdich Cuvee C Margaux,Scotch,36,67,,,no
 Bruichladdich Cuvee E d'Yquem,Scotch,74,62,,,no
@@ -287,8 +286,7 @@ Jameson Select Reserve,Irish,56,10,478.99,Solly Kramers Parkhurst,yes
 Jameson Triple Triple Chestnut Edition,Irish,51,12,495,Whisky Brother,yes
 Jim Beam,American,44,24,269.99,Solly Kramers Parkhurst,yes
 Jim Beam White Label,American,44,24,320,Whisky Brother,yes
-Johnnie Walker Black,Blend,27,61,,,no
-Johnnie Walker Black Label,Blend,60,60,359.9,Johnny's,yes
+Johnnie Walker Black Label,Blend,27,61,359.9,Johnny's,no
 Johnnie Walker Black Ruby,Blend,29,38,495,Whisky Brother,yes
 Johnnie Walker Double Black,Blend,62,70,469.9,Johnny's,yes
 Johnnie Walker Red Label,Blend,34,48,239.99,Liquor City,yes
@@ -494,7 +492,7 @@ Three Ships 10 Single Malt,South African,56,38,419.99,Liquor.co.za,yes
 Three Ships 11 Shiraz Finish,South African,66,28,1195,Whisky Brother,yes
 Three Ships 11 WhiskyBrother Exclusive,South African,58,32,1600,Whisky Brother,yes
 Three Ships 13 Cape Ruby Finish,South African,70,30,1390,Whisky Brother,yes
-Three Ships 21 Millennium (out of stock),South African,72,36,3999.99,Mothercity Liquor,yes
+Three Ships 21 Millennium,South African,72,36,3999.99,Mothercity Liquor,yes
 Three Ships 5,South African,36,40,230,Dry Dock Liquor,yes
 Three Ships 8 Agave Cask,South African,42,28,980,Whisky Brother,yes
 Three Ships 9 WhiskyBrother Exclusive,South African,54,32,1500,Whisky Brother,yes

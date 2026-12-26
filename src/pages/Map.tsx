@@ -411,12 +411,15 @@ export function MapPage() {
     const R = rem * Math.min(middle && !wide ? 1.15 : 1.6, 1 + view.z * 0.12);
     g.imageSmoothingQuality = 'high';
     const placed: Spot[] = [];
+    // On a phone the whole map is small, so groups there are bigger and stand clear of each other.
+    const apart = !wide && !lit.length && view.z < 2 ? 2.4 : 1.95;
+    const counts: { x: number; y: number; more: number; fade: number }[] = [];
     const spread = middle ? spreadOut(lit, focus, view, size, R) : null;
     for (const w of drawn) {
       const [x, y] = spread?.get(w.key) ?? toScreen(w, view, size);
       if (x < -R || y < -R || x > size.w + R || y > size.h + R) continue;
       const own = spread?.has(w.key);
-      const over = !own && placed.find((p) => Math.hypot(p.x - x, p.y - y) < R * 1.85);
+      const over = !own && placed.find((p) => Math.hypot(p.x - x, p.y - y) < R * apart);
       if (over) {
         // Around a chosen bottle, tapping a neighbour always means that neighbour.
         if (!spread?.has(over.w.key)) over.all.push(w);
@@ -484,18 +487,23 @@ export function MapPage() {
         g.font = `700 ${r * (text.length > 2 ? 0.7 : 0.9)}px ${sans}`;
         g.fillText(text, x, y + 1);
       }
-      if (more) {
-        g.beginPath();
-        g.arc(x + r * 0.85, y - r * 0.85, rem * 0.5, 0, 7);
-        g.fillStyle = '#13140d';
-        g.fill();
-        g.lineWidth = 1.5;
-        g.strokeStyle = '#fffdfa';
-        g.stroke();
-        g.fillStyle = '#fffdfa';
-        g.font = `700 ${rem * 0.55}px ${sans}`;
-        g.fillText('+' + Math.min(more, 99), x + r * 0.85, y - r * 0.82);
-      }
+      if (more) counts.push({ x: x + r * 0.8, y: y - r * 0.8, more, fade: g.globalAlpha });
+    }
+    // Counts go on last, so no badge covers them.
+    g.font = `700 ${rem * 0.62}px ${sans}`;
+    for (const { x, y, more, fade } of counts) {
+      const text = `+${more}`;
+      const [w, h] = [Math.max(rem, g.measureText(text).width + rem * 0.5), rem];
+      g.globalAlpha = fade;
+      g.beginPath();
+      g.roundRect(x - w / 2, y - h / 2, w, h, h / 2);
+      g.fillStyle = '#13140d';
+      g.fill();
+      g.lineWidth = 1.5;
+      g.strokeStyle = '#fffdfa';
+      g.stroke();
+      g.fillStyle = '#fffdfa';
+      g.fillText(text, x, y + 0.5);
     }
     g.globalAlpha = 1;
 

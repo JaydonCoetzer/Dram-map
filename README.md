@@ -2,7 +2,7 @@
 
 Whisky guide and flavour map with South African prices. React, Tailwind and Supabase.
 
-532 whiskies, price and region filters, star ratings, notes, a want-to-try list, a taste quiz, match %, a flavour map, a beginner guide and CSV import. The whole site works without an account. Signing in keeps ratings on every device.
+530 whiskies, price and region filters, star ratings, notes, a want-to-try list, a taste quiz, match %, side by side comparison, a flavour map, a beginner guide and CSV import. The whole site works without an account. Signing in keeps ratings on every device.
 
 ## Run it
 

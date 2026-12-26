@@ -1,4 +1,4 @@
-import { ArrowLeft } from '@phosphor-icons/react';
+import { ArrowLeft, Scales } from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
@@ -9,7 +9,7 @@ import { Grid, Rail, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
-import { distance, distillery, forLess, howToServe, isPlaced, rand, soldOut, tasteNotes } from '../lib/whisky';
+import { distance, distillery, forLess, howToServe, isPlaced, rand, soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
 
@@ -21,7 +21,7 @@ const SHOPS = [
 ];
 
 export function WhiskyPage() {
-  const { key = '' } = useParams();
+  const key = toKey(useParams().key ?? '');
   const { all, byKey, filters, shelf, startSearch, query, markSeen } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
@@ -95,6 +95,10 @@ export function WhiskyPage() {
                 {[own.strength && `${own.strength} alcohol`, own.size && `${own.size} bottle`].filter(Boolean).join(', ')}
               </p>
             )}
+            <Link to={`/compare?w=${w.key}`} className="btn mt-5">
+              <Scales size="1.3em" aria-hidden />
+              Compare with another
+            </Link>
           </header>
 
           <section aria-labelledby="price-title" className="border-y border-line py-6">
@@ -241,6 +245,10 @@ export function WhiskyPage() {
               ))}
             </Grid>
           )}
+          <Link to={`/compare?w=${[w, ...cheaper.slice(0, 2)].map((x) => x.key).join(',')}`} className="btn mt-7">
+            <Scales size="1.3em" aria-hidden />
+            Compare side by side
+          </Link>
         </section>
       )}
 

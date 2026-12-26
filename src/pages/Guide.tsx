@@ -151,7 +151,10 @@ function AddWhiskies() {
   return (
     <section id="add" className="py-8">
       <h2 className="mb-3 text-3xl">Add more whiskies</h2>
-      <p className="text-lg">
+      <p className="text-lg">Have your own list in a spreadsheet? You can add it to Potstill.</p>
+      <details className="mt-4 rounded-lg bg-band px-5 py-2">
+        <summary className="py-3 font-semibold">Add from a spreadsheet</summary>
+      <p>
         Export a table from{' '}
         <a className="link" href="https://whiskyanalysis.com/index.php/database/" target="_blank" rel="noreferrer">
           WhiskyAnalysis
@@ -159,7 +162,7 @@ function AddWhiskies() {
         </a>
         , save it as CSV and load it here.
       </p>
-      <fieldset disabled={!canEdit} className="mt-5 space-y-5">
+      <fieldset disabled={!canEdit} className="mt-5 mb-4 space-y-5">
         <div>
           <label htmlFor="csv" className="font-bold">
             Choose a CSV file
@@ -205,11 +208,12 @@ function AddWhiskies() {
           >
             Remove imported
           </button>
-          <button className="btn" onClick={() => void copy()}>
-            Copy my ratings
-          </button>
         </div>
       </fieldset>
+      </details>
+      <button className="btn mt-4" onClick={() => void copy()}>
+        Copy my ratings
+      </button>
       <p role="status" className="mt-4 font-semibold whitespace-pre-line">
         {message}
       </p>

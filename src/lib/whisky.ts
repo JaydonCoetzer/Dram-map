@@ -52,14 +52,22 @@ export const DISTILLERIES = distilleryData as Distillery[];
 
 const bareName = (name: string) => name.replace(/^The /, '');
 
+/** Bottles that were once listed twice. Old links and ratings lead to the one that stayed. */
+export const MERGED: Record<string, string> = {
+  johnniewalkerblack: 'johnniewalkerblacklabel',
+  bruichladdichclassicladdie: 'bruichladdichladdieclassic',
+};
+
 /** Turns a bottle name into a stable id: "The Macallan 12 Year Old" and "Macallan 12" share one. */
-export const toKey = (name: string) =>
-  name
+export const toKey = (name: string) => {
+  const key = name
     .toLowerCase()
     .replace(/\(.*?\)/g, '')
     .replace(/^the /, '')
     .replace(/(\d+)\s*(yo|year old|years old)\b/g, '$1')
     .replace(/[^a-z0-9]/g, '');
+  return MERGED[key] ?? key;
+};
 
 export const isPlaced = (w: Whisky): w is Placed => w.rich != null && w.smoky != null;
 

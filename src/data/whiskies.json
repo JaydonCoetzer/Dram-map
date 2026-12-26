@@ -1533,19 +1533,6 @@
   "chains": []
  },
  {
-  "key": "bruichladdichclassicladdie",
-  "name": "Bruichladdich Classic Laddie",
-  "type": "Scotch",
-  "rich": 34.33474715977356,
-  "smoky": 58.971022259192004,
-  "estimated": true,
-  "price": {
-   "rand": 1595,
-   "shop": "Whisky Brother"
-  },
-  "chains": []
- },
- {
   "key": "bruichladdichcuveealafite",
   "name": "Bruichladdich Cuvee A Lafite",
   "type": "Scotch",
@@ -4573,29 +4560,12 @@
   "chains": []
  },
  {
-  "key": "johnniewalkerblack",
-  "name": "Johnnie Walker Black",
+  "key": "johnniewalkerblacklabel",
+  "name": "Johnnie Walker Black Label",
   "type": "Blend",
   "rich": 26.904055390702275,
   "smoky": 61.32542037586548,
   "estimated": false,
-  "charts": {
-   "a": null,
-   "b": [
-    26.904055390702275,
-    61.32542037586548
-   ]
-  },
-  "price": null,
-  "chains": []
- },
- {
-  "key": "johnniewalkerblacklabel",
-  "name": "Johnnie Walker Black Label",
-  "type": "Blend",
-  "rich": 60,
-  "smoky": 60,
-  "estimated": true,
   "price": {
    "rand": 359.9,
    "shop": "Johnny's"
@@ -4609,7 +4579,14 @@
     "rand": 450,
     "shop": "Whisky Brother"
    }
-  ]
+  ],
+  "charts": {
+   "a": null,
+   "b": [
+    26.904055390702275,
+    61.32542037586548
+   ]
+  }
  },
  {
   "key": "johnniewalkerblackruby",
@@ -7640,14 +7617,15 @@
  },
  {
   "key": "threeships21millennium",
-  "name": "Three Ships 21 Millennium (out of stock)",
+  "name": "Three Ships 21 Millennium",
   "type": "South African",
   "rich": 72,
   "smoky": 36,
   "estimated": true,
   "price": {
    "rand": 3999.99,
-   "shop": "Mothercity Liquor"
+   "shop": "Mothercity Liquor",
+   "note": "sold out when checked"
   },
   "chains": []
  },

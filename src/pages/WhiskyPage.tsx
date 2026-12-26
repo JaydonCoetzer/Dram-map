@@ -86,7 +86,7 @@ export function WhiskyPage() {
             <p className="text-lg text-mute">
               <RegionName whisky={w} />
             </p>
-            <h1 className="mt-1 text-5xl leading-tight sm:text-6xl">{w.name}</h1>
+            <h1 className="mt-1 text-[min(3rem,11vw)] leading-tight wrap-anywhere hyphens-auto sm:text-6xl md:max-lg:text-[2.6rem]">{w.name}</h1>
             {(own?.about || tasteNotes(w)) && (
               <p className="mt-4 max-w-prose text-xl leading-normal">{own?.about || tasteNotes(w)}</p>
             )}

@@ -1,46 +1,17 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { BadgeShelf } from '../components/Badges';
+import { MyList } from '../components/MyList';
 import { TasteProfile } from '../components/TasteProfile';
 import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, WhiskyCard } from '../components/ui';
 import { countFilters } from '../lib/filters';
 import { bottlePhoto } from '../lib/images';
+import { savedWhiskies } from '../lib/shelf';
 import { quizPicks, quizPoint, tasteName } from '../lib/quiz';
 import { brand, distance, isPlaced, matchPercent, rand, soldOut, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
-
-function Section({ title, list, empty, notes }: { title: string; list: Whisky[]; empty: string; notes?: boolean }) {
-  const { shelf } = useApp();
-  return (
-    <section className="border-t border-line py-9">
-      <h2 className="mb-5 text-3xl">
-        {title} ({list.length})
-      </h2>
-      {list.length ? (
-        <Grid>
-          {list.map((w) => {
-            const note = notes ? shelf[w.key]?.note?.trim() : '';
-            return (
-              <div key={w.key} className="flex flex-col">
-                <WhiskyCard whisky={w} className="flex-1" />
-                {note && (
-                  <p className="mt-2 line-clamp-3 border-t border-line pt-2 text-mute">
-                    <span className="sr-only">Your note: </span>
-                    {note}
-                  </p>
-                )}
-              </div>
-            );
-          })}
-        </Grid>
-      ) : (
-        <p className="text-lg text-mute">{empty}</p>
-      )}
-    </section>
-  );
-}
 
 /** The visitor's lists as a message, for WhatsApp or email. */
 function listAsText(parts: [string, Whisky[]][], stars: (w: Whisky) => number | undefined) {
@@ -69,7 +40,7 @@ function starters(all: Whisky[]) {
 }
 
 export function ShelfPage() {
-  const { all, shown, shelf, matchFor, quiz, likedWhiskies, disliked, filters, query, startSearch } = useApp();
+  const { all, byKey, shown, shelf, matchFor, quiz, likedWhiskies, disliked, filters, query, startSearch } = useApp();
   const tastesLike = [
     ...likedWhiskies.map((w) => ({ rich: w.rich, smoky: w.smoky, name: w.name })),
     ...(quiz ? [{ ...quizPoint(quiz), name: 'your quiz taste' }] : []),
@@ -91,25 +62,70 @@ export function ShelfPage() {
   const want = all.filter((w) => shelf[w.key]?.want);
   const have = all.filter((w) => shelf[w.key]?.have);
   const rated = all.filter((w) => shelf[w.key]?.stars);
-  const empty = !want.length && !have.length && !rated.length;
+  const empty = !savedWhiskies(shelf, byKey).length;
   const first = useMemo(() => starters(all), [all]);
   const narrowed = countFilters(filters) > 0 || !!query.trim();
 
   return (
     <div className="wrap py-8 lg:py-12">
-      <title>My shelf | Potstill</title>
+      <title>My list | Potstill</title>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-5xl">My shelf</h1>
+        <h1 className="text-5xl">My list</h1>
         {!empty && (
           <ShareButton
             label="Share my list"
             title="My whisky list"
-            text={listAsText([['Want to try', want], ['On my shelf', have], ['Rated by me', rated]], (w) => shelf[w.key]?.stars)}
+            text={listAsText([['Want to try', want], ['I own it', have], ['Rated by me', rated]], (w) => shelf[w.key]?.stars)}
             url={pageUrl()}
           />
         )}
       </div>
       <SaveStatus />
+
+      {empty ? (
+        <section className="mt-2 pb-9">
+          <h2 className="text-3xl">Start your list</h2>
+          <p className="mt-2 mb-6 max-w-prose text-lg">
+            Tap the heart on a bottle you'd like to try. Open a bottle to give it stars, write a note or mark it as one
+            you own. You will find them all here.
+          </p>
+          <Grid>
+            {first.map((w) => (
+              <WhiskyCard key={w.key} whisky={w} />
+            ))}
+          </Grid>
+          <Link to="/whiskies" className="btn mt-8">
+            Browse whiskies
+          </Link>
+        </section>
+      ) : (
+        <MyList />
+      )}
+
+      {tastesLike.length > 0 && (
+        <section id="matches" className="mt-9 scroll-mt-16 border-t border-line py-9">
+          <h2 className="text-3xl">Suggested for you</h2>
+          {narrowed && (
+            <p className="mt-1">
+              Only showing bottles that fit your search and filters.{' '}
+              <button className="link min-h-11" onClick={() => startSearch()}>
+                Clear them
+              </button>
+            </p>
+          )}
+          <div className="mt-5">
+            {suggestions.length ? (
+              <Grid>
+                {suggestions.map(({ w, text }) => (
+                  <WhiskyCard key={w.key} whisky={w} extra={text} />
+                ))}
+              </Grid>
+            ) : (
+              <p className="text-lg text-mute">Nothing fits these filters.</p>
+            )}
+          </div>
+        </section>
+      )}
 
       <TasteProfile />
 
@@ -149,54 +165,6 @@ export function ShelfPage() {
         </section>
       )}
 
-      {tastesLike.length > 0 && (
-        <section className="border-t border-line py-9">
-          <h2 className="text-3xl">Suggested for you</h2>
-          {narrowed && (
-            <p className="mt-1">
-              Only showing bottles that fit your search and filters.{' '}
-              <button className="link min-h-11" onClick={() => startSearch()}>
-                Clear them
-              </button>
-            </p>
-          )}
-          <div className="mt-5">
-            {suggestions.length ? (
-              <Grid>
-                {suggestions.map(({ w, text }) => (
-                  <WhiskyCard key={w.key} whisky={w} extra={text} />
-                ))}
-              </Grid>
-            ) : (
-              <p className="text-lg text-mute">Nothing fits these filters.</p>
-            )}
-          </div>
-        </section>
-      )}
-
-      {empty ? (
-        <section className="border-t border-line py-9">
-          <h2 className="text-3xl">Start your shelf</h2>
-          <p className="mt-2 mb-6 max-w-prose text-lg">
-            Tap the heart on a bottle you'd like to try. Open a bottle to give it stars, write a note or mark it as one
-            you own. They will all be kept here.
-          </p>
-          <Grid>
-            {first.map((w) => (
-              <WhiskyCard key={w.key} whisky={w} />
-            ))}
-          </Grid>
-          <Link to="/whiskies" className="btn mt-8">
-            Browse whiskies
-          </Link>
-        </section>
-      ) : (
-        <>
-          <Section title="Want to try" list={want} empty="Tap the heart on any bottle to add it here." />
-          <Section title="On my shelf" list={have} empty="Own a bottle? Open it and tap On my shelf." />
-          <Section title="Rated by me" list={rated} empty="Open a whisky and tap a star to see it here." notes />
-        </>
-      )}
       <BadgeShelf />
     </div>
   );

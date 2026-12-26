@@ -126,8 +126,8 @@ export function RatePage() {
                 Show me ten more
               </button>
             )}
-            <Link to="/shelf" className={`btn min-h-12 px-6 ${left > 0 ? '' : 'btn-main'}`}>
-              {left > 0 ? 'Go to My shelf' : 'See my matches'}
+            <Link to={left > 0 ? '/shelf' : '/shelf#matches'} className={`btn min-h-12 px-6 ${left > 0 ? '' : 'btn-main'}`}>
+              {left > 0 ? 'Go to My list' : 'See my matches'}
             </Link>
           </div>
         </section>

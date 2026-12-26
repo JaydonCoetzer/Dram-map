@@ -190,7 +190,7 @@ function SignIn() {
           ? 'No password needed. We email you a link, you tap it, and you are in.'
           : mode === 'forgot'
             ? 'Type your email and we will send you a link to choose a new one.'
-            : 'Your ratings, notes and shelf will be there on your phone, tablet and computer.'}
+            : 'Your ratings, notes and list will be there on your phone, tablet and computer.'}
       </p>
       {usesPassword && (
         <div className="mt-6 grid grid-cols-2 gap-2" role="group" aria-label="Sign in or create an account">
@@ -305,7 +305,7 @@ function Member() {
           [
             ['Whiskies rated', items.filter((i) => i.stars).length],
             ['Want to try', items.filter((i) => i.want).length],
-            ['On your shelf', items.filter((i) => i.have).length],
+            ['I own it', items.filter((i) => i.have).length],
           ] as const
         ).map(([label, n]) => (
           <div key={label} className="flex justify-between py-3">
@@ -330,7 +330,7 @@ function Member() {
       )}
       <div className="mt-6 flex flex-wrap gap-3">
         <Link to="/shelf" className="btn btn-main">
-          Go to my shelf
+          Go to my list
         </Link>
         <button className="btn" disabled={state === 'busy'} onClick={() => void leave(false)}>
           {state === 'busy' ? 'Signing out…' : 'Sign out'}
@@ -349,7 +349,7 @@ export function Account() {
           You can still use the whole site. Your ratings and notes are saved in this browser, on this device.
         </p>
         <Link to="/shelf" className="btn btn-main mt-6">
-          Go to my shelf
+          Go to my list
         </Link>
       </Shell>
     );

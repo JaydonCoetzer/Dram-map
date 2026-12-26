@@ -41,7 +41,7 @@ export function WhiskyCard({
   extra?: string;
   className?: string;
 }) {
-  const { shelf, updateItem, canEdit, matchFor } = useApp();
+  const { shelf, updateItem, canEdit, matchFor, setJustSaved } = useApp();
   const item = shelf[whisky.key];
   const mine = matchTo || extra || item?.stars ? null : matchFor(whisky);
   const placed = whisky.rich != null;
@@ -85,7 +85,10 @@ export function WhiskyCard({
         aria-label={`Want to try ${whisky.name}`}
         title={item?.want ? 'On your Want to try list' : 'Want to try'}
         disabled={!canEdit}
-        onClick={() => updateItem(whisky.key, { want: !item?.want })}
+        onClick={() => {
+          updateItem(whisky.key, { want: !item?.want });
+          setJustSaved(item?.want ? null : { key: whisky.key });
+        }}
       >
         <Heart size="1.4rem" weight={item?.want ? 'fill' : 'regular'} aria-hidden />
       </button>

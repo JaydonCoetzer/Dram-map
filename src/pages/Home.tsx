@@ -4,6 +4,7 @@ import welcome from '../assets/welcome.webp';
 import { Bottle } from '../components/Bottle';
 import { DIRECTIONS, PickDirection, type Direction } from '../components/Compass';
 import { FlavourWheel } from '../components/FlavourWheel';
+import { MyListPeek } from '../components/MyList';
 import { Rail, SearchBox } from '../components/ui';
 import { COLLECTIONS, fits, type Filters } from '../lib/filters';
 import { bottlePhoto, brandEmblem } from '../lib/images';
@@ -171,6 +172,8 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <MyListPeek />
 
       <section className="pb-14 lg:pb-20">
         <div className="wrap grid grid-cols-1 items-end gap-x-14 gap-y-10 pt-14 lg:grid-cols-[1.35fr_1fr] lg:pt-16">

@@ -137,6 +137,14 @@ function useAppState() {
   }, [bigText]);
 
   const [seenKeys, setSeenKeys] = useState(() => readLocal<string[]>('dm_seen') ?? []);
+  /** The bottle whose heart was just tapped, so the page can say where it went. */
+  const [justSaved, setJustSaved] = useState<{ key: string } | null>(null);
+  useEffect(() => {
+    if (!justSaved) return;
+    const t = setTimeout(() => setJustSaved(null), 7000);
+    return () => clearTimeout(t);
+  }, [justSaved]);
+
   /** Bottles this person said they have not had, so we do not ask again. */
   const [notHad, setNotHad] = useState(() => readLocal<string[]>('dm_nothad') ?? []);
   const markNotHad = useCallback((key: string, yes: boolean) => {
@@ -197,6 +205,8 @@ function useAppState() {
     seenKeys,
     notHad,
     markNotHad,
+    justSaved,
+    setJustSaved,
     markSeen,
   };
 }

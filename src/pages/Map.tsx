@@ -516,11 +516,14 @@ export function MapPage() {
       const starSize = R * 1.45 + rem * 0.5;
       // Names stay clear of the panel too.
       const from = wide && panel.current ? panel.current.offsetLeft + panel.current.offsetWidth : 0;
+      const floor = !wide && panel.current ? panel.current.offsetTop : size.h;
       if (star) boxes.push([star.x - starSize, star.y - starSize, star.x + starSize, star.y + starSize - 4]);
-      // Names stay off the other badges that stand out.
-      if (middle)
+      // Nor do they run under the zoom buttons.
+      boxes.push(wide ? [size.w - 4 * rem, 0, size.w, 11 * rem] : [size.w - 11 * rem, 0, size.w, 4 * rem]);
+      // Names stay off the other badges, except the faded ones.
+      if (!lit.length || nameLit)
         for (const p of placed)
-          if (p !== star && litKeys.has(p.w.key)) boxes.push([p.x - R + 3, p.y - R + 3, p.x + R - 3, p.y + R - 3]);
+          if (p !== star && (!lit.length || litKeys.has(p.w.key))) boxes.push([p.x - R + 3, p.y - R + 3, p.x + R - 3, p.y + R - 3]);
       for (const { w, x, y } of placed) {
         if (lit.length ? !(nameLit && litKeys.has(w.key)) : view.z < 3) continue;
         const chosen = w === focus;
@@ -537,7 +540,7 @@ export function MapPage() {
         for (const [sx, sy] of spots) {
           const tx = Math.max(from + half + 6, Math.min(size.w - half - 6, sx));
           const b = [tx - half, sy - rem * 0.5, tx + half, sy + rem * 0.5];
-          if (!chosen && (b[1] < 0 || x < from)) continue;
+          if (!chosen && (b[1] < 0 || b[3] > floor || x < from)) continue;
           if (!chosen && boxes.some((a) => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1])) continue;
           boxes.push(b);
           outlined(w.name, tx, sy, ink, 4);
@@ -590,6 +593,16 @@ export function MapPage() {
       setView((v) => clamp({ z: v.z, x: v.x + dx, y: v.y + dy }, size));
     }
   };
+  /** Zooms into a crowded spot until its bottles come apart. False when zooming would not help. */
+  const openUp = (group: Placed[]) => {
+    if (group.length < 6 || middle) return false;
+    const to = frame(group, size, { ...freeArea(size), left: 0 }, Math.min(MAX_ZOOM, view.z * 4));
+    if (to.z < view.z * 1.4) return false;
+    setNear([]);
+    letGo();
+    glide(to);
+    return true;
+  };
   const onUp = (e: React.PointerEvent) => {
     if (!pointers.current.delete(e.pointerId)) return;
     if (moved.current >= 8 || pointers.current.size) return;
@@ -601,7 +614,7 @@ export function MapPage() {
       .sort((a, b) => a.d - b.d);
     if (!hit) setNear([]);
     else if (hit.all.length === 1) choose(hit.all[0]);
-    else setNear(hit.all);
+    else if (!openUp(hit.all)) setNear(hit.all);
   };
   // React adds wheel listeners as passive, which cannot stop the page from scrolling.
   const onWheel = useCallback(
@@ -639,6 +652,7 @@ export function MapPage() {
           : 'wrap flex min-h-0 flex-1 flex-col gap-2 py-2.5'
       }
     >
+      <title>Flavour map | Potstill</title>
       <h1 className="sr-only">Flavour map</h1>
       <div className={`flex flex-none gap-2 ${full ? 'px-2' : ''}`}>
         <MapSearch
@@ -845,7 +859,7 @@ export function MapPage() {
       </div>
       {!full && (
         <p className="flex-none text-center text-sm text-mute [@media(max-height:760px)]:hidden">
-          Bottles close together taste alike. Tap one to see its neighbours. Dashed ring: position is estimated.
+          Bottles close together taste alike. Tap a bottle to see its neighbours, or a numbered group to zoom in. Dashed ring: our estimate.
         </p>
       )}
       <FilterDialog

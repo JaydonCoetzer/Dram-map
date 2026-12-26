@@ -8,7 +8,7 @@ export function Broken() {
         <button className="btn btn-main" onClick={() => window.location.reload()}>
           Try again
         </button>
-        <a href="/" className="btn">
+        <a href={import.meta.env.BASE_URL} className="btn">
           Go to the home page
         </a>
       </div>

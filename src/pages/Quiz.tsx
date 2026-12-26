@@ -39,6 +39,7 @@ export function QuizPage() {
     return (
       <div className="wrap py-10 lg:py-14">
         <p className="text-lg text-mute">Your taste</p>
+        <title>Taste quiz | Potstill</title>
         <h1 ref={title} tabIndex={-1} className="text-5xl outline-none sm:text-5xl">
           {name}
         </h1>
@@ -84,6 +85,7 @@ export function QuizPage() {
           <span key={i} className={`h-2 flex-1 rounded-full ${i <= step ? 'bg-gold' : 'bg-line'}`} />
         ))}
       </div>
+      <title>Taste quiz | Potstill</title>
       <h1 ref={title} tabIndex={-1} className="mt-10 text-3xl outline-none sm:text-4xl">
         {q.title}
       </h1>

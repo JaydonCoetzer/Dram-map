@@ -35,6 +35,10 @@ Row level security means each member can only read and change their own rows.
 
 For accounts, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` under **Settings > Secrets and variables > Actions > Variables**, then run the workflow again. In Supabase, include the repository part in both addresses: `https://<your GitHub name>.github.io/<repository>/account`.
 
+### Link previews and Google
+
+The build writes a small page for every whisky, with its own title and description, and a `sitemap.xml` (`scripts/pages.ts`). WhatsApp and Google read these. The preview picture is `public/share.jpg`. On GitHub Pages the public address is filled in for you. On other hosts, set `SITE_URL` to it (for example `https://example.com`), otherwise the picture and sitemap are left out.
+
 ### Other hosts
 
 Any static host works. Build command `npm run build`, output folder `dist`. Every address must fall back to `index.html`: `vercel.json` and `public/_redirects` do this for Vercel and Netlify.

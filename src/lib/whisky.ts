@@ -138,6 +138,9 @@ export function ageBand(w: Whisky) {
   return a == null ? AGE_BANDS[0] : a <= 10 ? AGE_BANDS[1] : a <= 15 ? AGE_BANDS[2] : AGE_BANDS[3];
 }
 
+/** The shop had none left when we checked, and nobody else we know of sells it. */
+export const soldOut = (w: Whisky) => !!w.price?.note?.startsWith('sold out') && !w.chains.length;
+
 export const shops = (w: Whisky) => [w.price?.shop, ...w.chains.map((c) => c.shop)].filter((s): s is string => !!s);
 
 export const distillery = (w: Whisky) =>
@@ -184,6 +187,17 @@ export const matchPercent = (a: Point, b: Point) => Math.max(0, Math.round(100 -
 /** Distance to the nearest anchor. 999 means "cannot tell", so it sorts last. */
 export const nearest = (w: Whisky, anchors: Point[]) =>
   isPlaced(w) && anchors.length ? Math.min(...anchors.map((a) => distance(w, a))) : 999;
+
+/** Bottles that taste close to this one and cost at least a fifth less. Closest first. */
+export const forLess = (w: Whisky, all: Whisky[], most = 4) => {
+  if (!isPlaced(w) || !w.price) return [];
+  const limit = w.price.rand * 0.8;
+  return all
+    .filter(isPlaced)
+    .filter((x) => x.key !== w.key && x.price && x.price.rand <= limit && !soldOut(x) && matchPercent(x, w) >= 90)
+    .sort((a, b) => distance(a, w) - distance(b, w))
+    .slice(0, most);
+};
 
 /* ---------- imported rows ---------- */
 

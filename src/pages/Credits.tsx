@@ -22,6 +22,7 @@ export function Credits() {
   );
   return (
     <div className="wrap max-w-4xl py-8 lg:py-12">
+      <title>Picture credits | Potstill</title>
       <h1 className="text-5xl">Picture credits</h1>
       <div className="mt-4 max-w-prose space-y-3 text-lg">
         <p>

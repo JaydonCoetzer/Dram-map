@@ -92,6 +92,7 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
 export function Guide() {
   return (
     <div className="wrap grid gap-x-16 py-8 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-12">
+      <title>A short guide to whisky | Potstill</title>
       <h1 className="text-5xl lg:col-span-2">A short guide to whisky</h1>
       <nav aria-label="In this guide" className="mt-5 lg:sticky lg:top-28 lg:self-start">
         <ul className="flex flex-wrap gap-x-5 lg:block">

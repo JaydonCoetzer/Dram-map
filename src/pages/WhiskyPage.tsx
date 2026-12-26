@@ -4,11 +4,12 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
 import { FlavourDial, flavourWords } from '../components/Compass';
 import { RatingPanel } from '../components/Rating';
-import { Grid, RegionName, WhiskyCard } from '../components/ui';
+import { pageUrl, ShareButton } from '../components/Share';
+import { Grid, Rail, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
-import { distance, distillery, howToServe, isPlaced, rand, tasteNotes } from '../lib/whisky';
+import { distance, distillery, forLess, howToServe, isPlaced, rand, soldOut, tasteNotes } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
 
@@ -40,18 +41,20 @@ export function WhiskyPage() {
     ['Finish', own?.finish],
   ].filter(([, text]) => text);
   const here = isPlaced(w) ? w : null;
+  const cheaper = forLess(w, all);
   const similar = here
     ? all
         .filter(isPlaced)
-        .filter((x) => x.key !== w.key && fits(x, filters, shelf))
+        .filter((x) => x.key !== w.key && !cheaper.includes(x) && fits(x, filters, shelf))
         .sort((a, b) => distance(here, a) - distance(here, b))
         .slice(0, 8)
     : [];
   const search = encodeURIComponent(w.name);
 
   return (
-    <article className="wrap py-6 lg:py-10">
+    <article className="wrap pt-3 pb-10 lg:pt-5">
       <title>{`${w.name} | Potstill`}</title>
+      <div className="flex items-center justify-between gap-3">
       <button
         className="btn btn-quiet"
         onClick={() => (location.key === 'default' ? navigate('/whiskies') : navigate(-1))}
@@ -59,8 +62,16 @@ export function WhiskyPage() {
         <ArrowLeft size="1.2em" weight="bold" aria-hidden />
         Back
       </button>
+      {!w.imported && (
+        <ShareButton
+          title={w.name}
+          text={`${w.name}${w.price ? `, ${rand(w.price.rand)}` : ''}`}
+          url={pageUrl(`whiskies/${w.key}`)}
+        />
+      )}
+      </div>
 
-      <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
+      <div className="mt-3 grid gap-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div className="self-start md:sticky md:top-28">
           <div className="grid place-items-end justify-center overflow-hidden rounded-lg bg-tile pt-10">
             <div className="arch grid h-84 w-[min(16rem,70vw)] place-items-end justify-center pt-8 pb-7 md:h-[30rem] md:w-80">
@@ -88,15 +99,16 @@ export function WhiskyPage() {
 
           <section aria-labelledby="price-title" className="border-y border-line py-6">
             <h2 id="price-title" className="font-sans text-base tracking-normal text-mute">
-              {w.price ? 'Lowest price we found' : 'No South African price found yet'}
+              {!w.price ? 'No South African price found yet' : soldOut(w) ? 'Last price we found' : 'Lowest price we found'}
             </h2>
             {w.price && (
               <>
                 <p className="text-4xl font-semibold sm:text-6xl">{rand(w.price.rand)}</p>
                 <p className="mt-1 text-lg">
                   at {w.price.shop}
-                  {w.price.note && <span className="text-mute"> ({w.price.note})</span>}
+                  {w.price.note && !soldOut(w) && <span className="text-mute"> ({w.price.note})</span>}
                 </p>
+                {soldOut(w) && <p className="mt-1 font-semibold">Sold out there when we checked.</p>}
               </>
             )}
             {w.chains.length > 0 && (
@@ -123,8 +135,6 @@ export function WhiskyPage() {
             </div>
             <p className="mt-3 text-mute">Checked Dec 2026. Confirm price and stock before buying.</p>
           </section>
-
-          <RatingPanel whisky={w} />
 
           <section aria-labelledby="taste-title">
             <h2 id="taste-title" className="text-3xl">
@@ -195,6 +205,8 @@ export function WhiskyPage() {
             )}
           </section>
 
+          <RatingPanel whisky={w} />
+
           {notes && (
             <section aria-labelledby="history-title">
               <h2 id="history-title" className="text-3xl">
@@ -214,10 +226,28 @@ export function WhiskyPage() {
         </div>
       </div>
 
+      {cheaper.length > 0 && (
+        <section aria-labelledby="less-title" className="mt-14 border-t border-line pt-10">
+          <h2 id="less-title" className="text-3xl">
+            Similar for less
+          </h2>
+          <p className="mt-2 mb-6 text-lg text-balance text-mute">Close in taste, and at least 20% cheaper.</p>
+          {cheaper.length > 2 ? (
+            <Rail whiskies={cheaper} label="Similar for less" matchTo={here!} />
+          ) : (
+            <Grid>
+              {cheaper.map((x) => (
+                <WhiskyCard key={x.key} whisky={x} matchTo={here!} />
+              ))}
+            </Grid>
+          )}
+        </section>
+      )}
+
       {here && (
         <section aria-labelledby="similar-title" className="mt-16 border-t border-line pt-10">
           <h2 id="similar-title" className="text-3xl">
-            Most similar
+            {cheaper.length ? 'More like this' : 'Most similar'}
           </h2>
           {countFilters(filters) > 0 && (
             <p className="mt-2">

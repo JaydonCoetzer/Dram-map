@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest';
+import { describe, expect, it, test } from 'vitest';
 import csv from '../../data/whiskies.csv?raw';
 import credits from '../data/image-credits.json';
 import { mergeImports, parseWhiskyTable } from './csv';
@@ -6,7 +6,7 @@ import { COLLECTIONS, fits, matchesSearch, sortWhiskies } from './filters';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
 import { quizPicks, scoreQuiz } from './quiz';
 import details from '../data/details.json';
-import { CATALOGUE, distillery, region, tasteNotes, toKey, withImports } from './whisky';
+import { CATALOGUE, distillery, forLess, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
 
 test('catalogue matches the CSV export', () => {
   const lines = csv.trim().split(/\r?\n/).slice(1);
@@ -118,4 +118,20 @@ test('search finds names, flavours and regions, but not the middle of a word', (
   expect(found('honey').every((w) => /honey/i.test(w.name + tasteNotes(w)))).toBe(true);
   expect(found('south african').length).toBe(CATALOGUE.filter((w) => region(w) === 'South African').length);
   expect(found('innamon')).toHaveLength(0);
+});
+
+describe('similar for less', () => {
+  it('only offers close bottles that cost at least a fifth less and are not sold out', () => {
+    let offers = 0;
+    for (const w of CATALOGUE) {
+      for (const x of forLess(w, CATALOGUE)) {
+        offers++;
+        expect(x.key).not.toBe(w.key);
+        expect(x.price!.rand).toBeLessThanOrEqual(w.price!.rand * 0.8);
+        expect(matchPercent(x as Placed, w as Placed)).toBeGreaterThanOrEqual(90);
+        expect(soldOut(x)).toBe(false);
+      }
+    }
+    expect(offers).toBeGreaterThan(100);
+  });
 });

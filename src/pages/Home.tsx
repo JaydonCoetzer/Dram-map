@@ -17,6 +17,7 @@ import {
   rand,
   region,
   REGIONS,
+  soldOut,
   type Placed,
   type Point,
   type Whisky,
@@ -44,7 +45,7 @@ function shelfFor(all: Whisky[], d: Direction) {
     ({ Smoky: w.smoky, Gentle: -w.smoky, Rich: w.rich, Light: -w.rich })[d.name];
   const pool = all
     .filter(isPlaced)
-    .filter((w) => w.price && w.price.rand < 2000 && fits(w, d.filters as unknown as Filters, {}))
+    .filter((w) => w.price && w.price.rand < 2000 && !soldOut(w) && fits(w, d.filters as unknown as Filters, {}))
     .sort((a, b) => +!!bottlePhoto(b) - +!!bottlePhoto(a) || +!!brandEmblem(b) - +!!brandEmblem(a) || lean(b) - lean(a));
   const brands = new Set<string>();
   return pool
@@ -101,7 +102,7 @@ export function Home() {
   const [direction, setDirection] = useState(() => ownDirection(anchors));
   const line = useMemo(() => shelfFor(all, direction), [all, direction]);
   const pick = useMemo(() => {
-    const pool = all.filter((w) => w.price && w.price.rand < 1500 && distillery(w) && bottlePhoto(w));
+    const pool = all.filter((w) => w.price && w.price.rand < 1500 && !soldOut(w) && distillery(w) && bottlePhoto(w));
     return pool[Math.floor(Date.now() / WEEK) % pool.length];
   }, [all]);
   const collection = COLLECTIONS[tab];
@@ -112,7 +113,7 @@ export function Home() {
   const best = useMemo(
     () =>
       inCollection
-        .filter((w) => w.price)
+        .filter((w) => w.price && !soldOut(w))
         .sort(
           (a, b) =>
             +!!bottlePhoto(b) - +!!bottlePhoto(a) ||
@@ -132,6 +133,7 @@ export function Home() {
 
   return (
     <>
+      <title>Potstill | Your free guide to whisky in South Africa</title>
       {/* Phones show the glass above the words. Wider screens put the words on the dark side of the photo. */}
       <section className="on-dark relative bg-moss text-[#fdf8ee] md:flex md:min-h-[clamp(30rem,46vw,42rem)] md:items-center">
         <div className="relative h-[clamp(9rem,28svh,16rem)] md:absolute md:inset-0 md:h-auto">
@@ -305,7 +307,7 @@ export function Home() {
 
       <section className="wrap py-14 lg:py-20">
         <h2 className="text-4xl sm:text-5xl">Browse by region</h2>
-        <ul className="mt-6 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-x-6 lg:grid-cols-3">
           {REGIONS.map((r) => {
             const list = all.filter((w) => region(w) === r.name);
             const face = list.find(bottlePhoto) ?? list.find((w) => w.price) ?? list[0];
@@ -313,11 +315,11 @@ export function Home() {
               <li key={r.name}>
                 <button
                   onClick={() => browse({ filters: { region: [r.name] } })}
-                  className="group flex w-full items-center gap-4 rounded-lg bg-tile p-3 text-left transition-colors duration-150 hover:bg-tint"
+                  className="group flex h-full w-full flex-col gap-3 rounded-lg bg-tile p-4 text-left sm:flex-row sm:items-center sm:gap-4 sm:p-3 transition-colors duration-150 hover:bg-tint"
                 >
                   {face && <Bottle whisky={face} className="h-28 w-auto flex-none" />}
                   <span>
-                    <span className="block font-display text-2xl leading-tight group-hover:underline">
+                    <span className="block font-display text-[1.35rem] leading-tight wrap-anywhere sm:text-2xl group-hover:underline">
                       {r.name}
                     </span>
                     <span className="mt-1 block text-mute">{list.length} bottles</span>

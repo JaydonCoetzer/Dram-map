@@ -1,6 +1,6 @@
 import { Heart, ArrowRight, MagnifyingGlass, Star, X } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
-import { matchPercent, rand, region, REGIONS, styleWords, type Point, type Whisky } from '../lib/whisky';
+import { matchPercent, rand, region, REGIONS, soldOut, styleWords, type Point, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { Bottle } from './Bottle';
 import { MiniDial } from './Compass';
@@ -74,6 +74,7 @@ export function WhiskyCard({
         {extra && <span className="mt-1 text-sm text-pretty text-good">{extra}</span>}
         <span className={`mt-auto pt-2 ${whisky.price ? 'text-[min(1.2rem,5.4vw)] font-semibold' : 'text-mute'}`}>
           {whisky.price ? rand(whisky.price.rand) : 'No price yet'}
+          {soldOut(whisky) && <span className="block text-sm font-normal text-mute">Sold out when checked</span>}
         </span>
       </Link>
       <button
@@ -94,10 +95,10 @@ export const Grid = ({ children }: { children: React.ReactNode }) => (
   <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">{children}</div>
 );
 
-export const Rail = ({ whiskies, label }: { whiskies: Whisky[]; label: string }) => (
+export const Rail = ({ whiskies, label, matchTo }: { whiskies: Whisky[]; label: string; matchTo?: Point }) => (
   <div className="rail" role="group" aria-label={label} tabIndex={0}>
     {whiskies.map((w) => (
-      <WhiskyCard key={w.key} whisky={w} className="w-48 flex-none sm:w-60 snap-start scroll-mx-6" />
+      <WhiskyCard key={w.key} whisky={w} matchTo={matchTo} className="w-48 flex-none sm:w-60 snap-start scroll-mx-6" />
     ))}
   </div>
 );

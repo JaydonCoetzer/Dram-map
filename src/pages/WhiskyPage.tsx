@@ -3,14 +3,14 @@ import { useEffect } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
 import { FlavourDial, flavourWords } from '../components/Compass';
-import { RatingPanel } from '../components/Rating';
+import { QuickActions, RatingPanel } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, Rail, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
-import { distance, distillery, forLess, howToServe, isLiqueur, isPlaced, rand, soldOut, tasteNotes, toKey } from '../lib/whisky';
-import { because } from '../lib/taste';
+import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, soldOut, tasteNotes, toKey } from '../lib/whisky';
+import { because, moreLike } from '../lib/taste';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
 
@@ -45,11 +45,7 @@ export function WhiskyPage() {
   const here = isPlaced(w) ? w : null;
   const cheaper = forLess(w, all);
   const similar = here
-    ? all
-        .filter(isPlaced)
-        .filter((x) => x.key !== w.key && !cheaper.includes(x) && fits(x, filters, shelf))
-        .sort((a, b) => distance(here, a) - distance(here, b))
-        .slice(0, 8)
+    ? moreLike(here, all.filter(isPlaced).filter((x) => !cheaper.includes(x) && fits(x, filters, shelf)))
     : [];
   const mine = shelf[w.key]?.stars ? null : matchFor(w);
   const reason = mine != null && mine >= 60 ? because(w, rated) : null;
@@ -105,10 +101,12 @@ export function WhiskyPage() {
                 {reason && <span className="text-mute">, because you like {reason.name}</span>}
               </p>
             )}
-            <Link to={`/compare?w=${w.key}`} className="btn mt-5">
-              <Scales size="1.3em" aria-hidden />
-              Compare with another
-            </Link>
+            <QuickActions whisky={w}>
+              <Link to={`/compare?w=${w.key}`} className="btn">
+                <Scales size="1.3em" aria-hidden />
+                Compare with another
+              </Link>
+            </QuickActions>
           </header>
 
           <section aria-labelledby="price-title" className="border-y border-line py-6">
@@ -286,11 +284,7 @@ export function WhiskyPage() {
           )}
           <div className="mt-6">
             {similar.length ? (
-              <Grid>
-                {similar.map((x) => (
-                  <WhiskyCard key={x.key} whisky={x} matchTo={here} />
-                ))}
-              </Grid>
+              <Rail whiskies={similar} label={cheaper.length ? 'More like this' : 'Most similar'} matchTo={here} />
             ) : (
               <p className="text-mute">No other bottles fit your filters.</p>
             )}

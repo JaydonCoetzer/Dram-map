@@ -100,10 +100,10 @@ export const Grid = ({ children }: { children: React.ReactNode }) => (
   <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">{children}</div>
 );
 
-export const Rail = ({ whiskies, label, matchTo }: { whiskies: Whisky[]; label: string; matchTo?: Point }) => (
+export const Rail = ({ whiskies, label, matchTo, extra }: { whiskies: Whisky[]; label: string; matchTo?: Point; extra?: (w: Whisky) => string }) => (
   <div className="rail" role="group" aria-label={label} tabIndex={0}>
     {whiskies.map((w) => (
-      <WhiskyCard key={w.key} whisky={w} matchTo={matchTo} className="w-48 flex-none sm:w-60 snap-start scroll-mx-6" />
+      <WhiskyCard key={w.key} whisky={w} matchTo={matchTo} extra={extra?.(w)} className="w-48 flex-none sm:w-60 snap-start scroll-mx-6" />
     ))}
   </div>
 );

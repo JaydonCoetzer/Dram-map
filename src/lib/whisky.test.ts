@@ -2,12 +2,14 @@ import { describe, expect, it, test } from 'vitest';
 import csv from '../../data/whiskies.csv?raw';
 import credits from '../data/image-credits.json';
 import { mergeImports, parseWhiskyTable } from './csv';
-import { COLLECTIONS, fits, matchesSearch, sortWhiskies } from './filters';
+import { COLLECTIONS, fits, sortWhiskies } from './filters';
+import { matchesSearch, mended, searchRank } from './search';
+import { fame, moreLike } from './taste';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
 import { compareWords } from './compare';
 import { QUESTIONS, quizMatches, quizPicks, scoreQuiz, STYLES } from './quiz';
 import details from '../data/details.json';
-import { CATALOGUE, distillery, forLess, isLiqueur, isPlaced, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
+import { brand, CATALOGUE, distillery, forLess, isLiqueur, isPlaced, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
 
 test('catalogue matches the CSV export', () => {
   const lines = csv.trim().split(/\r?\n/).slice(1);
@@ -145,7 +147,7 @@ test('search finds names, flavours and regions, but not the middle of a word', (
   expect(found('aberlour').every((w) => w.name.includes('Aberlour'))).toBe(true);
   expect(found('Honey').length).toBeGreaterThan(5);
   expect(found('honey').every((w) => /honey/i.test(w.name + tasteNotes(w)))).toBe(true);
-  expect(found('south african').length).toBe(CATALOGUE.filter((w) => region(w) === 'South African').length);
+  expect(CATALOGUE.filter((w) => region(w) === 'South African').every((w) => matchesSearch(w, 'south african'))).toBe(true);
   expect(found('innamon')).toHaveLength(0);
 });
 
@@ -187,4 +189,45 @@ test('liqueurs stay off the map and out of the quiz, but search finds them', () 
   expect(liqueurs.length).toBeGreaterThan(10);
   expect(liqueurs.every((w) => !isPlaced(w) && region(w) === 'Liqueurs and flavoured' && w.details?.about)).toBe(true);
   expect(CATALOGUE.filter((w) => matchesSearch(w, 'liqueur')).length).toBeGreaterThanOrEqual(liqueurs.length);
+});
+
+test('search forgives spelling, apostrophes and extra words', () => {
+  const first = (q: string) =>
+    CATALOGUE.filter((w) => matchesSearch(w, q)).sort((a, b) => searchRank(a, q) - searchRank(b, q) || fame(b) - fame(a))[0]?.name;
+  const wanted: Record<string, string> = {
+    'jack daniels': "Jack Daniel's",
+    'johnny walker black': 'Johnnie Walker Black Label',
+    laphroig: 'Laphroaig 10',
+    laphroi: 'Laphroaig 10',
+    glenfidich: 'Glenfiddich 12',
+    'The Macallan 12 year old': 'Macallan 12',
+    mccallan: 'Macallan 12',
+    bells: "Bell's",
+    'bains whisky': "Bain's Cape Mountain",
+    'makers mark': "Maker's Mark",
+    lagavullin: 'Lagavulin 16',
+    jamesons: 'Jameson',
+    'talisker 10 yo': 'Talisker 10',
+    'glen livet 12': 'Glenlivet 12',
+  };
+  for (const [typed, name] of Object.entries(wanted)) expect(first(typed), typed).toBe(name);
+  expect(mended('laphroig')).toBe('Laphroaig');
+  expect(mended('talisker')).toBe(null);
+  expect(CATALOGUE.filter((w) => matchesSearch(w, 'qwertyuiop'))).toHaveLength(0);
+});
+
+test('suggestions stay near the price of the bottle and do not repeat one brand', () => {
+  for (const key of ['talisker10', 'macallan18', 'jameson', 'glenfiddich12']) {
+    const w = CATALOGUE.find((x) => x.key === key) as Placed;
+    const list = moreLike(w, CATALOGUE);
+    expect(list.length, key).toBeGreaterThanOrEqual(4);
+    for (const x of list) expect(x.price!.rand, `${key}: ${x.name}`).toBeLessThanOrEqual(Math.max(w.price!.rand * 1.6, w.price!.rand + 250));
+    const brands = list.map((x) => brand(x.name));
+    for (const b of brands) expect(brands.filter((y) => y === b).length).toBeLessThanOrEqual(2);
+  }
+});
+
+test('every bottle named in the guide is in the catalogue', () => {
+  const keys = ['glenfiddich12', 'johnniewalkerblacklabel', 'monkeyshoulder', 'bainscapemountain', 'redbreast12', 'makersmark', 'aberlour12', 'glenmorangie12', 'auchentoshan12', 'laphroaig10', 'glenscotiadoublecaskrumfinish', 'talisker10', 'auchentoshanamericanoak', 'glendronach12', 'boplaas6yeartawnyportfinish', 'balvenie12doublewood'];
+  expect(keys.filter((k) => !CATALOGUE.some((w) => w.key === k))).toEqual([]);
 });

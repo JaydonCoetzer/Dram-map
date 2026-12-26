@@ -1,6 +1,6 @@
 import { FAMILIES, flavoursOf, slug, TYPES } from './flavours';
 import type { ShelfItem } from './shelf';
-import { brand, CATALOGUE, distance, isLiqueur, isPlaced, region, smokeLevel, soldOut, type Whisky } from './whisky';
+import { brand, CATALOGUE, distance, isLiqueur, isPlaced, region, smokeLevel, soldOut, type Placed, type Whisky } from './whisky';
 
 /** How many whiskies someone rates before we say how well another one suits them. */
 export const ENOUGH = 5;
@@ -180,4 +180,36 @@ export function badgesOf(shelf: Record<string, ShelfItem>, byKey: Map<string, Wh
     value: rated.filter((r) => r.stars >= 4 && r.w.price && r.w.price.rand < 400).length,
   };
   return BADGES.map((b) => ({ ...b, got: Math.min(got[b.id], b.goal), earned: got[b.id] >= b.goal }));
+}
+
+/* ---------- picking bottles to show ---------- */
+
+/** The best of a sorted list with one bottle per brand, so a row is not all Johnnie Walker. */
+export function oneEach<T extends Whisky>(sorted: T[], most: number, per = 1): T[] {
+  const seen = new Map<string, number>();
+  const out: T[] = [];
+  for (const w of sorted) {
+    const n = seen.get(brand(w.name)) ?? 0;
+    if (n >= per) continue;
+    seen.set(brand(w.name), n + 1);
+    if (out.push(w) === most) break;
+  }
+  return out;
+}
+
+/** The most a suggestion should cost: half as much again as the dearest bottle they liked or own, and at least R1,000. */
+export function spend(shelf: Record<string, ShelfItem>, byKey: Map<string, Whisky>) {
+  const paid = Object.entries(shelf).flatMap(([k, i]) => ((i.stars ?? 0) >= 4 || i.have ? (byKey.get(k)?.price?.rand ?? []) : []));
+  return Math.max(1000, ...paid.map((p) => p * 1.5));
+}
+
+/** Bottles that taste like this one and cost about the same or less. Fills up with dearer ones only if there are too few. */
+export function moreLike(w: Placed, pool: Whisky[], most = 8): Placed[] {
+  const near = pool
+    .filter(isPlaced)
+    .filter((x) => x.key !== w.key)
+    .sort((a, b) => distance(a, w) - distance(b, w));
+  const limit = w.price ? Math.max(w.price.rand * 1.6, w.price.rand + 250) : Infinity;
+  const fair = oneEach(near.filter((x) => x.price && !soldOut(x) && x.price.rand <= limit && distance(x, w) < 22), most, 2);
+  return fair.length >= 4 ? fair : [...new Set([...fair, ...near])].slice(0, most);
 }

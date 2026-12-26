@@ -6,7 +6,8 @@ import { MiniDial } from '../components/Compass';
 import { pageUrl, ShareButton } from '../components/Share';
 import { SearchBox, StarRow } from '../components/ui';
 import { compareWords, MOST_COMPARED } from '../lib/compare';
-import { matchesSearch } from '../lib/filters';
+import { matchesSearch, searchRank } from '../lib/search';
+import { fame } from '../lib/taste';
 import { flavoursOf } from '../lib/flavours';
 import { age, distance, isPlaced, rand, region, soldOut, styleWords, toKey, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
@@ -37,11 +38,7 @@ export function Compare() {
   const typed = query.trim().length > 1;
   const found = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const rank = (w: Whisky) => {
-      const name = w.name.toLowerCase();
-      return name.startsWith(q) ? 0 : name.includes(q) ? 1 : 2;
-    };
-    return rest.filter((w) => matchesSearch(w, q)).sort((a, b) => rank(a) - rank(b));
+    return rest.filter((w) => matchesSearch(w, q)).sort((a, b) => searchRank(a, q) - searchRank(b, q) || fame(b) - fame(a));
   }, [rest, query]);
   const [ideasTitle, ideas] = useMemo((): [string, Whisky[]] => {
     if (first)

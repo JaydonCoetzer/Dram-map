@@ -1,15 +1,46 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { Bottle } from '../components/Bottle';
 import { mergeImports, parseWhiskyTable } from '../lib/csv';
 import { ratingGroup } from '../lib/filters';
 import { useApp } from '../state/AppState';
 
+/** Each idea next to a real bottle that shows it. Tap the bottle to read more. */
+function Examples({ items }: { items: [term: string, text: string, key: string][] }) {
+  const { byKey } = useApp();
+  return (
+    <dl className="grid grid-cols-1 gap-3 wrap-anywhere sm:grid-cols-2">
+      {items.map(([term, text, key]) => {
+        const w = byKey.get(key);
+        return (
+          <div key={term} className="relative flex items-center gap-4 rounded-lg bg-band p-3">
+            <span className="grid h-26 w-18 flex-none place-items-center rounded-lg bg-tile">
+              {w && <Bottle whisky={w} className="h-22 w-auto max-w-15 object-contain" />}
+            </span>
+            <div className="min-w-0">
+              <dt className="font-display text-xl leading-tight">{term}</dt>
+              <dd className="mt-1 text-base leading-snug">{text}</dd>
+              {w && (
+                <dd className="mt-1.5 text-base leading-snug">
+                  <Link to={`/whiskies/${w.key}`} className="link after:absolute after:inset-0 after:rounded-lg">
+                    {w.name}
+                  </Link>
+                </dd>
+              )}
+            </div>
+          </div>
+        );
+      })}
+    </dl>
+  );
+}
+
 const list = (...items: [string, string][]) => (
-  <dl className="grid gap-x-6 gap-y-3 sm:grid-cols-[11rem_1fr]">
+  <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-[12rem_1fr]">
     {items.map(([term, text]) => (
-      <div key={term} className="contents">
+      <div key={term} className="sm:contents">
         <dt className="font-bold">{term}</dt>
-        <dd className="-mt-2 sm:mt-0">{text}</dd>
+        <dd>{text}</dd>
       </div>
     ))}
   </dl>
@@ -24,40 +55,65 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
   {
     id: 'types',
     title: 'Types',
-    body: list(
-      ['Single malt', 'Malted barley, one distillery.'],
-      ['Blend', 'Several distilleries, malt and grain.'],
-      ['Blended malt', 'Several malts, no grain.'],
-      ['Single grain', 'One distillery, other grains allowed.'],
-      ['Irish pot still', 'Malted and unmalted barley.'],
-      ['Bourbon', 'At least 51% corn, new charred oak.'],
+    body: (
+      <Examples
+        items={[
+          ['Single malt', 'Malted barley, from one distillery.', 'glenfiddich12'],
+          ['Blend', 'Malt and grain whiskies from several distilleries.', 'johnniewalkerblacklabel'],
+          ['Blended malt', 'Several single malts mixed, no grain whisky.', 'monkeyshoulder'],
+          ['Single grain', 'One distillery, other grains allowed.', 'bainscapemountain'],
+          ['Irish pot still', 'Malted and unmalted barley together.', 'redbreast12'],
+          ['Bourbon', 'American, at least 51% corn, new charred oak.', 'makersmark'],
+        ]}
+      />
     ),
   },
   {
     id: 'regions',
     title: 'Scotch regions',
-    body: list(
-      ['Speyside', 'Fruity and sweet.'],
-      ['Highlands', 'Wide range.'],
-      ['Lowlands', 'Light and soft.'],
-      ['Islay', 'Peat and sea.'],
-      ['Campbeltown', 'Briny and oily.'],
-      ['Islands', 'Coastal, often some smoke.'],
+    body: (
+      <Examples
+        items={[
+          ['Speyside', 'Fruity and sweet.', 'aberlour12'],
+          ['Highlands', 'A wide range, from light to rich.', 'glenmorangie12'],
+          ['Lowlands', 'Light and soft.', 'auchentoshan12'],
+          ['Islay', 'Peat smoke and sea air.', 'laphroaig10'],
+          ['Campbeltown', 'Salty and a little oily.', 'glenscotiadoublecaskrumfinish'],
+          ['Islands', 'Coastal, often with some smoke.', 'talisker10'],
+        ]}
+      />
     ),
   },
   {
     id: 'peat',
     title: 'Peat and smoke',
-    body: 'Peat is old compacted plant matter. Burning it to dry malted barley gives smoke flavour. Higher on the map means smokier.',
+    body: 'Peat is old compacted plant matter. Burning it to dry malted barley gives smoke flavour. Not every Scotch is smoky: most are not. Higher on the map means smokier.',
   },
   {
     id: 'casks',
     title: 'Casks',
+    body: (
+      <Examples
+        items={[
+          ['Bourbon cask', 'Vanilla, coconut, honey.', 'auchentoshanamericanoak'],
+          ['Sherry cask', 'Raisins, spice, chocolate.', 'glendronach12'],
+          ['Port or wine cask', 'Red fruit.', 'boplaas6yeartawnyportfinish'],
+          ['Finish', 'A last spell in a second cask, here sherry.', 'balvenie12doublewood'],
+        ]}
+      />
+    ),
+  },
+  {
+    id: 'label',
+    title: 'Words on the label',
     body: list(
-      ['Ex bourbon', 'Vanilla, coconut, honey.'],
-      ['Sherry', 'Raisins, spice, chocolate.'],
-      ['Port and wine', 'Red fruit.'],
-      ['Finish', 'A last spell in a second cask.'],
+      ['12 years old', 'The youngest whisky in the bottle is 12. The rest may be older.'],
+      ['No age shown', 'The distillery mixed younger and older casks. It is not a bad sign.'],
+      ['Cask strength', 'Bottled with little or no water added, so it is stronger. Add your own water.'],
+      ['Single cask', 'All from one cask, so only a few hundred bottles exist.'],
+      ['Small batch', 'Made from a limited number of casks. There is no fixed rule for how many.'],
+      ['Non chill-filtered', 'It may turn cloudy with ice or water. That is normal.'],
+      ['Whisky or whiskey', 'Ireland and most American brands add the "e". The rest leave it out.'],
     ),
   },
   {
@@ -91,7 +147,7 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
 
 export function Guide() {
   return (
-    <div className="wrap grid gap-x-16 py-8 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-12">
+    <div className="wrap grid grid-cols-1 gap-x-16 py-8 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-12">
       <title>A short guide to whisky | Potstill</title>
       <h1 className="text-5xl lg:col-span-2">A short guide to whisky</h1>
       <nav aria-label="In this guide" className="mt-5 lg:sticky lg:top-28 lg:self-start">

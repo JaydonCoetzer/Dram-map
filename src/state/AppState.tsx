@@ -9,7 +9,8 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
-import { fits, flipFilter, matchesSearch, type FilterKey, type Filters, type SortKey } from '../lib/filters';
+import { fits, flipFilter, type FilterKey, type Filters, type SortKey } from '../lib/filters';
+import { matchesSearch } from '../lib/search';
 import { quizPoint } from '../lib/quiz';
 import { setTextSize } from '../lib/textSize';
 import { readLocal, toggleStars, writeLocal, type ListSort, type ShelfItem } from '../lib/shelf';

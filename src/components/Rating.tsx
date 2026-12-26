@@ -1,4 +1,4 @@
-import { Check, Star } from '@phosphor-icons/react';
+import { Check, Heart, Star } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { slug, TYPES } from '../lib/flavours';
@@ -110,38 +110,63 @@ function Tasted({ whisky }: { whisky: Whisky }) {
   );
 }
 
+/** What most people come to a bottle's page to do, right under its name. */
+export function QuickActions({ whisky, children }: { whisky: Whisky; children?: React.ReactNode }) {
+  const { shelf, updateItem, canEdit } = useApp();
+  const item = shelf[whisky.key] ?? {};
+  return (
+    <div className="mt-5 flex flex-wrap gap-2.5">
+      <button
+        type="button"
+        disabled={!canEdit}
+        aria-pressed={!!item.want}
+        className={`btn ${item.want ? 'btn-on' : 'btn-main'}`}
+        onClick={() => updateItem(whisky.key, { want: !item.want })}
+      >
+        <Heart size="1.3em" weight={item.want ? 'fill' : 'regular'} aria-hidden />
+        Want to try
+      </button>
+      {/* Scrolls instead of linking, so Back still leaves the page in one tap. */}
+      <button
+        type="button"
+        className={`btn ${item.stars ? 'btn-on' : ''}`}
+        onClick={() => {
+          const panel = document.getElementById('rating');
+          panel?.scrollIntoView();
+          panel?.querySelector('button')?.focus({ preventScroll: true });
+        }}
+      >
+        <Star size="1.3em" weight={item.stars ? 'fill' : 'regular'} aria-hidden />
+        {item.stars ? `You gave it ${item.stars} out of 5` : 'Rate it'}
+      </button>
+      <button
+        type="button"
+        disabled={!canEdit}
+        aria-pressed={!!item.have}
+        className={`btn ${item.have ? 'btn-on' : ''}`}
+        onClick={() => updateItem(whisky.key, { have: !item.have })}
+      >
+        {item.have && <Check size="1.2em" weight="bold" aria-hidden />}
+        I own it
+      </button>
+      {children}
+    </div>
+  );
+}
+
 export function RatingPanel({ whisky }: { whisky: Whisky }) {
-  const { shelf, updateItem, canEdit, rated } = useApp();
+  const { shelf, canEdit, rated } = useApp();
   const item = shelf[whisky.key] ?? {};
   const left = ENOUGH - rated.length;
 
   return (
-    <section aria-labelledby="rating-title" className="rounded-lg bg-band p-5 sm:p-7">
+    <section id="rating" aria-labelledby="rating-title" className="scroll-mt-36 rounded-lg bg-band p-5 sm:p-7">
       <h2 id="rating-title" className="text-3xl">
         Your rating
       </h2>
       <fieldset disabled={!canEdit}>
         <StarInput key={whisky.key} whisky={whisky} />
         {!!item.stars && <Tasted whisky={whisky} />}
-        <div className="mt-3 flex flex-wrap gap-3">
-          {(
-            [
-              ['want', 'Want to try'],
-              ['have', 'I own it'],
-            ] as const
-          ).map(([field, text]) => (
-            <button
-              key={field}
-              type="button"
-              aria-pressed={!!item[field]}
-              onClick={() => updateItem(whisky.key, { [field]: !item[field] })}
-              className={`btn ${item[field] ? 'btn-on' : ''}`}
-            >
-              {item[field] && <Check size="1.2em" weight="bold" aria-hidden />}
-              {text}
-            </button>
-          ))}
-        </div>
         <Note key={whisky.key} whisky={whisky} />
       </fieldset>
       {!isEmptyItem(item) && (

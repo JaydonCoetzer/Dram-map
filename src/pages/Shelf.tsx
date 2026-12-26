@@ -5,10 +5,11 @@ import { MyList } from '../components/MyList';
 import { TasteProfile } from '../components/TasteProfile';
 import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
-import { Grid, WhiskyCard } from '../components/ui';
+import { Grid, Rail, WhiskyCard } from '../components/ui';
 import { countFilters } from '../lib/filters';
 import { bottlePhoto } from '../lib/images';
-import { savedWhiskies } from '../lib/shelf';
+import { isEmptyItem, savedWhiskies } from '../lib/shelf';
+import { oneEach, spend } from '../lib/taste';
 import { quizPicks, quizPoint, tasteName } from '../lib/quiz';
 import { brand, distance, isPlaced, matchPercent, rand, soldOut, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
@@ -46,10 +47,11 @@ export function ShelfPage() {
     ...(quiz ? [{ ...quizPoint(quiz), name: 'your quiz taste' }] : []),
   ];
   const avoid = all.filter(isPlaced).filter(disliked);
-  const suggestions = tastesLike.length
+  const limit = Math.round(spend(shelf, byKey) / 50) * 50;
+  const scored = tastesLike.length
     ? shown
         .filter(isPlaced)
-        .filter((w) => w.price && !soldOut(w) && !shelf[w.key]?.stars)
+        .filter((w) => w.price && w.price.rand <= limit && !soldOut(w) && isEmptyItem(shelf[w.key]))
         .map((w) => {
           const near = tastesLike.reduce((a, b) => (distance(w, b) < distance(w, a) ? b : a));
           const mine = matchFor(w);
@@ -57,8 +59,9 @@ export function ShelfPage() {
           return { w, score, text: mine == null ? `${score}% match with ${near.name}` : `${score}% match for you` };
         })
         .sort((a, b) => b.score - a.score || a.w.price!.rand - b.w.price!.rand)
-        .slice(0, 8)
     : [];
+  const why = new Map(scored.map((s) => [s.w.key, s.text]));
+  const suggestions = oneEach(scored.map((s) => s.w), 8);
   const want = all.filter((w) => shelf[w.key]?.want);
   const have = all.filter((w) => shelf[w.key]?.have);
   const rated = all.filter((w) => shelf[w.key]?.stars);
@@ -105,6 +108,7 @@ export function ShelfPage() {
       {tastesLike.length > 0 && (
         <section id="matches" className="mt-9 scroll-mt-16 border-t border-line py-9">
           <h2 className="text-3xl">Suggested for you</h2>
+          <p className="mt-1 text-mute">Up to {rand(limit)}, going by what you like and own.</p>
           {narrowed && (
             <p className="mt-1">
               Only showing bottles that fit your search and filters.{' '}
@@ -115,11 +119,7 @@ export function ShelfPage() {
           )}
           <div className="mt-5">
             {suggestions.length ? (
-              <Grid>
-                {suggestions.map(({ w, text }) => (
-                  <WhiskyCard key={w.key} whisky={w} extra={text} />
-                ))}
-              </Grid>
+              <Rail whiskies={suggestions} label="Suggested for you" extra={(w) => why.get(w.key)!} />
             ) : (
               <p className="text-lg text-mute">Nothing fits these filters.</p>
             )}

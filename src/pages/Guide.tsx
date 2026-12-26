@@ -98,7 +98,7 @@ export function Guide() {
         <ul className="flex flex-wrap gap-x-5 lg:block">
           {[...TOPICS, { id: 'add', title: 'Add more whiskies' }].map((t) => (
             <li key={t.id}>
-              <a href={`#${t.id}`} className="link inline-block py-2">
+              <a href={`#${t.id}`} className="link inline-block py-2.5">
                 {t.title}
               </a>
             </li>

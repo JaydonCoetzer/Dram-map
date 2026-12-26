@@ -82,7 +82,7 @@ function PasswordField({
           minLength={isNew ? MIN_PASSWORD : undefined}
           autoComplete={isNew ? 'new-password' : 'current-password'}
           aria-describedby={isNew ? 'password-help' : undefined}
-          className="field min-h-14 min-w-0 flex-1 text-lg"
+          className="field min-h-12 min-w-0 flex-1 text-lg"
           value={value}
           onChange={(e) => onChange(e.target.value)}
         />
@@ -215,7 +215,7 @@ function SignIn() {
             autoComplete="email"
             autoCapitalize="none"
             spellCheck={false}
-            className="field mt-1 min-h-14 text-lg"
+            className="field mt-1 min-h-12 text-lg"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
@@ -228,7 +228,7 @@ function SignIn() {
             onChange={setPassword}
           />
         )}
-        <button className="btn btn-main min-h-14 w-full text-lg" disabled={busy}>
+        <button className="btn btn-main min-h-12 w-full text-lg" disabled={busy}>
           {busy ? 'One moment…' : text[1]}
         </button>
       </form>
@@ -278,7 +278,7 @@ function NewPassword({ onDone }: { onDone: () => void }) {
       <form onSubmit={submit} className="mt-6 space-y-5">
         <Problem>{problem}</Problem>
         <PasswordField label="New password" isNew value={password} onChange={setPassword} />
-        <button className="btn btn-main min-h-14 w-full text-lg" disabled={busy}>
+        <button className="btn btn-main min-h-12 w-full text-lg" disabled={busy}>
           {busy ? 'One moment…' : 'Save new password'}
         </button>
       </form>

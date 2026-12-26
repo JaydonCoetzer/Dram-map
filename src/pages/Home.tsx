@@ -151,18 +151,18 @@ export function Home() {
         </div>
         <div className="wrap relative pt-2 pb-12 md:py-14">
           <div className="md:max-w-[44%] lg:max-w-[40%] xl:max-w-[42%]">
-            <h1 className="text-[min(3.4rem,15vw)] leading-[1.02] md:text-6xl xl:text-7xl">Welcome to Potstill</h1>
+            <h1 className="text-[min(2.5rem,13vw)] leading-[1.02] md:text-6xl xl:text-7xl">Welcome to Potstill</h1>
             <p className="mt-5 max-w-[30rem] text-xl">
               Your free guide to whisky in South Africa. Find a bottle you'll enjoy, check the price and remember your
               favourites.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
-              <Link to="/quiz" className="btn min-h-14 border-gold bg-gold px-6 text-lg text-coal hover:bg-[#e0bd77]">
+              <Link to="/quiz" className="btn min-h-12 border-gold bg-gold px-6 text-lg text-coal hover:bg-[#e0bd77]">
                 Find my whisky
               </Link>
               <Link
                 to="/whiskies"
-                className="btn min-h-14 border-current bg-moss/60 px-6 text-lg text-inherit hover:bg-moss"
+                className="btn min-h-12 border-current bg-moss/60 px-6 text-lg text-inherit hover:bg-moss"
               >
                 Browse whiskies
               </Link>
@@ -278,7 +278,7 @@ export function Home() {
                 <h3 className="text-3xl">{FIRST.title}</h3>
                 <div className="mt-5 grid gap-3">
                   {FIRST.options.map((o) => (
-                    <Link key={o.id} to="/quiz" state={{ first: o.id }} className="btn min-h-14 justify-start px-5 text-left text-lg">
+                    <Link key={o.id} to="/quiz" state={{ first: o.id }} className="btn min-h-12 justify-start px-5 text-left text-lg">
                       {o.label}
                     </Link>
                   ))}

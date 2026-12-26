@@ -72,7 +72,7 @@ export function QuizPage() {
     setQuiz(scoreQuiz(all, byKey));
     setDraft(null);
   };
-  const row = 'btn min-h-16 w-full justify-start gap-4 px-6 py-3 text-left text-xl';
+  const row = 'btn min-h-13 w-full justify-start gap-3 px-5 py-2.5 text-left text-base';
   const most = q.kind === 'one' ? 1 : (q.most ?? 99);
 
   return (
@@ -127,7 +127,7 @@ export function QuizPage() {
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block leading-tight">{o.label}</span>
-                    {o.hint && <span className={`mt-0.5 block text-base font-normal ${on ? '' : 'text-mute'}`}>{o.hint}</span>}
+                    {o.hint && <span className={`mt-0.5 block text-sm font-normal ${on ? '' : 'text-mute'}`}>{o.hint}</span>}
                   </span>
                   {on && <Check size="1.4rem" weight="bold" className="flex-none" aria-hidden />}
                 </button>
@@ -139,7 +139,7 @@ export function QuizPage() {
 
       {q.kind !== 'one' && (
         <div className="-mx-4 mt-4 bg-page px-4 py-4 [@media(min-height:42rem)]:sticky [@media(min-height:42rem)]:bottom-0">
-          <button className={`btn min-h-14 w-full text-lg ${picked.length ? 'btn-main' : ''}`} disabled={!canEdit} onClick={() => next()}>
+          <button className={`btn min-h-12 w-full text-lg ${picked.length ? 'btn-main' : ''}`} disabled={!canEdit} onClick={() => next()}>
             {picked.length ? 'Next' : q.kind === 'whisky' ? q.skip : 'Skip this one'}
           </button>
         </div>
@@ -196,7 +196,7 @@ function Results({
   return (
     <div className="wrap py-10 lg:py-14">
       <title>Your taste | Potstill</title>
-      <h1 ref={title} tabIndex={-1} className="text-[min(3rem,11vw)] outline-none sm:text-5xl">
+      <h1 ref={title} tabIndex={-1} className="text-[min(2rem,10vw)] outline-none sm:text-5xl">
         Your taste: {name.toLowerCase()}
       </h1>
       <p className="mt-3 max-w-prose text-xl">

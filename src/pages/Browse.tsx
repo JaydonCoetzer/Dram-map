@@ -34,7 +34,7 @@ export function Browse() {
       <div aria-hidden="true" className="arch absolute top-6 left-1/2 h-140 w-[min(34rem,94vw)] -translate-x-1/2" />
       <div className="wrap relative pt-8 pb-14 lg:pt-20 lg:pb-20">
         <header className="mx-auto max-w-xl text-center">
-          <h1 className="text-[min(3rem,10vw)] wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskies'}</h1>
+          <h1 className="text-[min(2rem,10vw)] wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskies'}</h1>
           <p className={`mx-auto mt-4 max-w-[26rem] text-lg ${only ? '' : 'max-sm:hidden'}`}>
             {only ? ABOUT[only] : 'Search by name, flavour or region, or use the filters to narrow it down.'}
           </p>

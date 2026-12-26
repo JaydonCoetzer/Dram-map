@@ -98,7 +98,7 @@ export function Compare() {
   return (
     <div className="wrap py-8 lg:py-12">
       <title>Compare whiskies | Potstill</title>
-      <h1 className="text-[min(3rem,10vw)] sm:text-5xl">Compare whiskies</h1>
+      <h1 className="text-[min(2rem,10vw)] sm:text-5xl">Compare whiskies</h1>
       {chosen.length < 2 && (
         <p className="mt-3 max-w-prose text-lg">
           {chosen.length ? 'Now add one more to see them side by side.' : 'Pick two or three to see them side by side.'}

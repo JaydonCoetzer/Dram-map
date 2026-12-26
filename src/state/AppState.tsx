@@ -22,7 +22,9 @@ import { PersonalStore } from './personalStore';
 const store = new PersonalStore(remote);
 
 /** `sort` is null until the visitor picks one. */
-export type ListView = { filters: Filters; sort: ListSort | null; query: string; full: boolean };
+export type ListView = { filters: Filters; sort: ListSort | null; query: string; full: boolean   /** The bottle to stand in the middle of the shelf again after a visit to its page. */
+  bottle?: string;
+};
 
 export const PAGE_SIZE = 24;
 

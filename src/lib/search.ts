@@ -1,4 +1,4 @@
-import { CATALOGUE, region, tasteNotes, type Whisky } from './whisky';
+import { brand, CATALOGUE, region, tasteNotes, type Whisky } from './whisky';
 
 /** Lower case, without accents, apostrophes or "Year Old", so "Jack Daniel's" and "jack daniels" are the same. */
 export const plain = (text: string) =>
@@ -103,6 +103,9 @@ export function mended(query: string): string | null {
     : null;
 }
 
+/** The rank of a bottle that only has the words in its region or tasting notes. */
+export const MENTIONED = 3;
+
 /** Lower is a better hit: the name itself, then names that start with it, then names that hold it, then flavours. */
 export function searchRank(w: Whisky, query: string) {
   const words = parse(query);
@@ -111,5 +114,18 @@ export function searchRank(w: Whisky, query: string) {
   const full = name.filter((n) => n !== 'the').join(' ');
   if (full === q) return 0;
   if (full.startsWith(q)) return 1;
-  return words.every((x) => name.some((n) => n.includes(x))) ? 2 : 3;
+  return words.every((x) => name.some((n) => n.includes(x))) ? 2 : MENTIONED;
+}
+
+/** The brand as its bottles spell it. Null for one or two bottles, or when a search for the name would find other brands too. */
+export function brandFamily(w: Whisky, all: Whisky[]) {
+  if (w.imported) return null;
+  const names = all.filter((x) => !x.imported && brand(x.name) === brand(w.name)).map((x) => x.name.split(' '));
+  const first = names[0] ?? [];
+  let n = 0;
+  while (n < first.length && names.every((x) => x[n] === first[n])) n++;
+  const name = first.slice(0, n).join(' ');
+  if (names.length < 3 || !name) return null;
+  const count = all.filter((x) => matchesSearch(x, name)).length;
+  return count === names.length ? { name, count } : null;
 }

@@ -102,7 +102,7 @@ function useAppState() {
   /* ---------- searching ---------- */
   const [filters, setFilters] = useState<Filters>({});
   const [query, setQueryState] = useState('');
-  const [sort, setSortState] = useState<SortKey>('name');
+  const [sort, setSortState] = useState<SortKey>('known');
   const [limit, setLimit] = useState(PAGE_SIZE);
   /** How My list is shown. Kept here, so coming back from a bottle finds it the same. */
   const [listView, setListView] = useState<ListView>({ filters: {}, sort: null, query: '', full: false });

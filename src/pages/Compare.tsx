@@ -7,9 +7,9 @@ import { pageUrl, ShareButton } from '../components/Share';
 import { SearchBox, StarRow } from '../components/ui';
 import { compareWords, MOST_COMPARED } from '../lib/compare';
 import { matchesSearch, searchRank } from '../lib/search';
-import { fame } from '../lib/taste';
+import { fame, moreLike } from '../lib/taste';
 import { flavoursOf } from '../lib/flavours';
-import { age, distance, isPlaced, rand, region, soldOut, styleWords, toKey, type Whisky } from '../lib/whisky';
+import { age, isPlaced, rand, region, soldOut, styleWords, toKey, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
 const none = <span className="text-mute">Not known</span>;
@@ -44,14 +44,11 @@ export function Compare() {
     if (first)
       return [
         `Close in taste to ${first.name}`,
-        rest
-          .filter(isPlaced)
-          .filter((w) => w.price && !soldOut(w))
-          .sort((a, b) => distance(a, first) - distance(b, first)),
+        moreLike(first, rest.filter(isPlaced)),
       ];
     const seen = seenKeys.map((k) => byKey.get(k)).filter((w): w is Whisky => !!w && !chosen.includes(w));
     if (seen.length > 1) return ['You looked at these', seen];
-    return ['Sold at several shops', rest.filter((w) => w.price).sort((a, b) => b.chains.length - a.chains.length)];
+    return ['Well known bottles', rest.filter((w) => w.price).sort((a, b) => fame(b) - fame(a))];
   }, [first, rest, seenKeys, byKey, chosen]);
   const list = (typed ? found : ideas).slice(0, 6);
 
@@ -61,7 +58,7 @@ export function Compare() {
       get: (w) =>
         w.price && (
           <>
-            <span className="block text-2xl font-semibold">{rand(w.price.rand)}</span>
+            <span className="block text-xl font-semibold sm:text-2xl">{rand(w.price.rand)}</span>
             <span className="text-mute">{soldOut(w) ? 'Sold out when checked' : `at ${w.price.shop}`}</span>
           </>
         ),
@@ -114,7 +111,7 @@ export function Compare() {
 
       {chosen.length > 0 && (
         <div className="relative mt-7 overflow-x-auto [scrollbar-color:var(--line)_transparent]" role="group" aria-label="Side by side" tabIndex={0}>
-          <table className="w-full table-fixed text-left" style={{ minWidth: `${chosen.length * 8.5}rem`, maxWidth: `${chosen.length * 24}rem` }}>
+          <table className="w-full table-fixed text-left" style={{ minWidth: `${chosen.length * 6.75}rem`, maxWidth: `${chosen.length * 24}rem` }}>
             <thead>
               <tr>
                 {chosen.map((w) => (

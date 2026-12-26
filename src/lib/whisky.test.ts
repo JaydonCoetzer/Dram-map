@@ -3,7 +3,7 @@ import csv from '../../data/whiskies.csv?raw';
 import credits from '../data/image-credits.json';
 import { mergeImports, parseWhiskyTable } from './csv';
 import { COLLECTIONS, fits, sortWhiskies } from './filters';
-import { matchesSearch, mended, searchRank } from './search';
+import { brandFamily, matchesSearch, mended, searchRank } from './search';
 import { fame, moreLike } from './taste';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
 import { compareWords } from './compare';
@@ -230,4 +230,23 @@ test('suggestions stay near the price of the bottle and do not repeat one brand'
 test('every bottle named in the guide is in the catalogue', () => {
   const keys = ['glenfiddich12', 'johnniewalkerblacklabel', 'monkeyshoulder', 'bainscapemountain', 'redbreast12', 'makersmark', 'aberlour12', 'glenmorangie12', 'auchentoshan12', 'laphroaig10', 'glenscotiadoublecaskrumfinish', 'talisker10', 'auchentoshanamericanoak', 'glendronach12', 'boplaas6yeartawnyportfinish', 'balvenie12doublewood'];
   expect(keys.filter((k) => !CATALOGUE.some((w) => w.key === k))).toEqual([]);
+});
+
+test('best known first: common bottles lead, names lead a name search, and a flavour is not taken for a name', () => {
+  const first = (q: string) => sortWhiskies(CATALOGUE.filter((w) => matchesSearch(w, q)), 'known', [], undefined, q)[0].name;
+  expect(first('')).toBe('Jameson');
+  expect(first('glenfiddich 18')).toBe('Glenfiddich 18');
+  expect(first('macallan')).toBe('Macallan 12');
+  expect(first('irish')).toBe('Jameson');
+  expect(first('honey')).not.toMatch(/^Milk/);
+});
+
+test('a brand link opens exactly the bottles it counts', () => {
+  for (const w of CATALOGUE) {
+    const f = brandFamily(w, CATALOGUE);
+    if (f) expect(CATALOGUE.filter((x) => matchesSearch(x, f.name)).length, f.name).toBe(f.count);
+  }
+  const of = (key: string) => brandFamily(CATALOGUE.find((w) => w.key === key)!, CATALOGUE);
+  expect(of('johnniewalkerblacklabel')?.name).toBe('Johnnie Walker');
+  expect(of('highlandpark12')).toBeNull();
 });

@@ -5,25 +5,34 @@ import { FlavourWheel } from '../components/FlavourWheel';
 import { Grid, WhiskyCard } from '../components/ui';
 import { matched, togglePick, type Flavour } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
+import { fame } from '../lib/taste';
 import { brand, tasteNotes, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
 const STEP = 8;
 const BUDGETS = [400, 600, 1000, 2000];
 
-/** Most matching flavours first, then photo and price, with one bottle of each brand before any brand repeats. */
+/** Most matching flavours first, then price, photo and how well known it is, with one bottle of each brand before any brand repeats. */
 function rank(all: Whisky[], picks: Flavour[]) {
   const turns = new Map<string, number>();
   return all
     .map((w) => ({ w, hits: matched(w, picks) }))
     .filter((x) => x.hits.length)
-    .sort((a, b) => +!!bottlePhoto(b.w) - +!!bottlePhoto(a.w) || +!!b.w.price - +!!a.w.price)
+    .sort((a, b) => +!!b.w.price - +!!a.w.price || +!!bottlePhoto(b.w) - +!!bottlePhoto(a.w) || fame(b.w) - fame(a.w))
     .map((x) => {
       const turn = turns.get(brand(x.w.name)) ?? 0;
       turns.set(brand(x.w.name), turn + 1);
       return { ...x, turn };
     })
     .sort((a, b) => b.hits.length - a.hits.length || a.turn - b.turn);
+}
+
+/** A few words from the tasting notes, starting with the ones that match what was picked. */
+function noteWords(w: Whisky, picks: Flavour[]) {
+  const words = [...new Set(tasteNotes(w).toLowerCase().split(/[,.]\s*/).filter(Boolean))];
+  const fits = (word: string) => picks.some((p) => p.types.some((t) => t.notes.test(word)));
+  const list = [...words.filter(fits), ...words.filter((x) => !fits(x))].slice(0, 4).join(', ');
+  return list.charAt(0).toUpperCase() + list.slice(1);
 }
 
 const either = (words: readonly string[]) => `${words.slice(0, -1).join(', ')} or ${words.at(-1)}`;
@@ -149,7 +158,7 @@ export function Flavours() {
                 key={w.key}
                 whisky={w}
                 extra={
-                  full.length ? tasteNotes(w) : `Has ${hits.map((h) => h.name.toLowerCase()).join(' and ')}`
+                  full.length ? noteWords(w, picks) : `Has ${hits.map((h) => h.name.toLowerCase()).join(' and ')}`
                 }
               />
             ))}

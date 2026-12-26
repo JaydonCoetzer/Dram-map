@@ -7,8 +7,8 @@ import { FlavourWheel } from '../components/FlavourWheel';
 import { MyListPeek } from '../components/MyList';
 import { Rail, SearchBox } from '../components/ui';
 import { COLLECTIONS, fits, type Filters } from '../lib/filters';
-import { bottlePhoto, brandEmblem } from '../lib/images';
-import { ENOUGH, oneEach, spend } from '../lib/taste';
+import { bottlePhoto } from '../lib/images';
+import { ENOUGH, fame, oneEach, spend } from '../lib/taste';
 import { isEmptyItem } from '../lib/shelf';
 import { QUESTIONS, quizPicks, tasteName, type Question } from '../lib/quiz';
 import {
@@ -21,7 +21,6 @@ import {
   region,
   REGIONS,
   soldOut,
-  type Placed,
   type Point,
   type Whisky,
 } from '../lib/whisky';
@@ -42,14 +41,12 @@ const BASICS = [
   ['How do I taste it?', 'Smell it first, then take a small sip. A few drops of water can open up the flavour. There is no wrong way.'],
 ] as const;
 
-/** Up to six bottles that lie in one direction: photographed ones first, then the strongest, one per brand. */
+/** Up to six bottles that lie in one direction: photographed ones first, then the best known, one per brand. */
 function shelfFor(all: Whisky[], d: Direction) {
-  const lean = (w: Placed) =>
-    ({ Smoky: w.smoky, Gentle: -w.smoky, Rich: w.rich, Light: -w.rich })[d.name];
   const pool = all
     .filter(isPlaced)
     .filter((w) => w.price && w.price.rand < 2000 && !soldOut(w) && fits(w, d.filters as unknown as Filters, {}))
-    .sort((a, b) => +!!bottlePhoto(b) - +!!bottlePhoto(a) || +!!brandEmblem(b) - +!!brandEmblem(a) || lean(b) - lean(a));
+    .sort((a, b) => +!!bottlePhoto(b) - +!!bottlePhoto(a) || fame(b) - fame(a));
   const brands = new Set<string>();
   return pool
     .filter((w) => !brands.has(brand(w.name)) && brands.add(brand(w.name)))
@@ -117,16 +114,18 @@ export function Home() {
   );
   const best = useMemo(
     () =>
-      inCollection
-        .filter((w) => w.price && !soldOut(w))
-        .sort(
-          (a, b) =>
-            +!!bottlePhoto(b) - +!!bottlePhoto(a) ||
-            +!!distillery(b) - +!!distillery(a) ||
-            nearest(a, anchors) - nearest(b, anchors) ||
-            a.price!.rand - b.price!.rand,
-        )
-        .slice(0, 10),
+      oneEach(
+        inCollection
+          .filter((w) => w.price && !soldOut(w))
+          .sort(
+            (a, b) =>
+              +!!bottlePhoto(b) - +!!bottlePhoto(a) ||
+              nearest(a, anchors) - nearest(b, anchors) ||
+              fame(b) - fame(a),
+          ),
+        10,
+        2,
+      ),
     [inCollection, anchors],
   );
   /** Once someone has rated enough, their own picks take the place of the quiz invitation. */
@@ -354,17 +353,17 @@ export function Home() {
 
       <section className="wrap py-14 lg:py-20">
         <h2 className="text-4xl sm:text-5xl">Browse by region</h2>
-        <ul className="-mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+        <ul className="-mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5 lg:gap-x-4">
           {REGIONS.map((r) => {
-            const list = all.filter((w) => region(w) === r.name);
+            const list = all.filter((w) => region(w) === r.name).sort((a, b) => fame(b) - fame(a));
             const face = list.find(bottlePhoto) ?? list.find((w) => w.price) ?? list[0];
             return (
               <li key={r.name} className="w-40 flex-none sm:w-auto">
                 <button
                   onClick={() => browse({ filters: { region: [r.name] } })}
-                  className="group flex h-full w-full flex-col gap-3 rounded-lg bg-tile p-4 text-left sm:flex-row sm:items-center sm:gap-4 sm:p-3 transition-colors duration-150 hover:bg-tint"
+                  className="group flex h-full w-full flex-col gap-3 rounded-lg bg-tile p-4 text-left sm:flex-row sm:items-center sm:gap-4 sm:p-3 lg:flex-col lg:items-start lg:p-5 transition-colors duration-150 hover:bg-tint"
                 >
-                  {face && <Bottle whisky={face} className="h-28 w-auto flex-none" />}
+                  {face && <Bottle whisky={face} className="h-28 w-auto flex-none lg:h-40" />}
                   <span>
                     <span className="block font-display text-[1.35rem] leading-tight wrap-anywhere sm:text-2xl group-hover:underline">
                       {r.name}

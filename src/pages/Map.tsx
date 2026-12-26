@@ -1,4 +1,4 @@
-import { ArrowsIn, ArrowsOut, Crosshair, SlidersHorizontal, X } from '@phosphor-icons/react';
+import { ArrowsIn, ArrowsOut, Crosshair, Minus, Plus, SlidersHorizontal, X } from '@phosphor-icons/react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
@@ -67,21 +67,17 @@ function emblemImage(w: Whisky, onLoad: () => void) {
 }
 
 const PAD = 34;
-/** From this width the panel sits beside the bottles instead of under them, and the zoom buttons run down the side. */
+/** From this width the panel sits beside the bottles instead of under them, and the zoom buttons beside the search. */
 const WIDE = 700;
-/** A map this short has no room for both the zoom buttons and the panel. Pinching still zooms. */
-const isShort = (s: Size) => s.h < 28 * parseFloat(getComputedStyle(document.documentElement).fontSize);
-/** On narrow screens the zoom buttons sit in a row above the bottles. */
-const topPad = (s: { w: number }) => (s.w < WIDE ? 84 : PAD);
 const MAX_ZOOM = 14;
 type View = { z: number; x: number; y: number };
 type Size = { w: number; h: number };
 
 const toScreen = (p: Point, v: View, s: Size): [number, number] => [
   (PAD + (p.rich / 100) * (s.w - 2 * PAD)) * v.z + v.x,
-  (topPad(s) + (1 - p.smoky / 100) * (s.h - topPad(s) - PAD)) * v.z + v.y,
+  (PAD + (1 - p.smoky / 100) * (s.h - 2 * PAD)) * v.z + v.y,
 ];
-// The edges may move inwards, so bottles there can clear the buttons and the details panel.
+// The edges may move inwards, so bottles there can clear the details panel.
 const clamp = (v: View, s: Size): View => ({
   z: v.z,
   x: Math.min(s.w * 0.5, Math.max(s.w * (0.75 - v.z), v.x)),
@@ -293,14 +289,14 @@ export function MapPage() {
   }, []);
 
   const wide = size.w >= WIDE;
-  /** The part of the map that the panel and the buttons leave free. */
+  /** The part of the map that the panel leaves free. */
   const freeArea = (s: Size): Area => {
     const p = panel.current;
     const beside = s.w >= WIDE;
     return {
       left: beside && p ? p.offsetLeft + p.offsetWidth : 0,
-      top: beside || (p && isShort(s)) ? 0 : 56,
-      right: s.w - (beside ? 70 : 0),
+      top: 0,
+      right: s.w,
       bottom: !beside && p ? p.offsetTop : s.h,
     };
   };
@@ -385,7 +381,7 @@ export function MapPage() {
       frame(
         found,
         s,
-        { left: 0, top: topPad(s) - PAD, right: s.w - (s.w < WIDE ? 0 : 60), bottom: s.h },
+        { left: 0, top: 0, right: s.w, bottom: s.h },
         5,
       );
     glide(goal.current(size));
@@ -562,21 +558,18 @@ export function MapPage() {
     const zoomed = view.z > 1.5 || lit.length > 0;
     const free = size.w - from;
     const labelSize = Math.min(rem * 0.85, free * (zoomed ? 0.045 : 0.05));
-    const top = wide ? rem : isShort(size) && lit.length ? rem : 4.4 * rem;
     g.font = `700 ${labelSize}px ${sans}`;
     const corners = (
       [
-        ['Smoky and light', '↖', -1, top],
-        ['Smoky and rich', '↗', 1, top],
+        ['Smoky and light', '↖', -1, rem],
+        ['Smoky and rich', '↗', 1, rem],
         ['Gentle and light', '↙', -1, floor - rem],
         ['Gentle and rich', '↘', 1, floor - rem],
       ] as const
     ).map(([name, arrow, side, y]) => {
       const text = !zoomed ? name : side < 0 ? `${arrow} ${name}` : `${name} ${arrow}`;
       const w = g.measureText(text).width + rem * 0.7;
-      // The zoom buttons sit in the top right corner on wide maps.
-      const right = size.w - (wide && y === top ? 4.4 * rem : 4);
-      return { text, w, y, x: side < 0 ? from + 4 + w / 2 : right - w / 2 };
+      return { text, w, y, x: side < 0 ? from + 4 + w / 2 : size.w - 4 - w / 2 };
     });
     if (view.z >= 1.2 || lit.length) {
       const boxes: number[][] = [];
@@ -584,8 +577,6 @@ export function MapPage() {
       const starSize = R * 1.45 + rem * 0.5;
       for (const e of corners) boxes.push([e.x - e.w / 2, e.y - rem * 0.8, e.x + e.w / 2, e.y + rem * 0.8]);
       if (star) boxes.push([star.x - starSize, star.y - starSize, star.x + starSize, star.y + starSize - 4]);
-      // Nor do they run under the zoom buttons.
-      boxes.push(wide ? [size.w - 4 * rem, 0, size.w, 11 * rem] : [size.w - 11 * rem, 0, size.w, 4 * rem]);
       // Names stay off the other badges, except the faded ones.
       if (!lit.length || nameLit)
         for (const p of placed)
@@ -702,9 +693,23 @@ export function MapPage() {
     setFind('');
   };
   const active = countFilters(filters);
-  const zoomButton = 'btn h-13 w-13 p-0 text-xl';
+  const zoomButton = 'grid h-full min-w-11 place-items-center rounded-pill px-2 font-semibold hover:bg-band';
+  // Kept off the map itself, so no bottle or label ever sits under it.
+  const zoomControl = (
+    <div role="group" aria-label="Zoom" className="flex h-11 flex-none items-stretch rounded-pill border border-line bg-arch">
+      <button className={zoomButton} aria-label="Zoom out" onClick={() => zoomBy(1 / 1.6)}>
+        <Minus size="1.1em" weight="bold" aria-hidden />
+      </button>
+      <button className={zoomButton} aria-label="Zoom in" onClick={() => zoomBy(1.6)}>
+        <Plus size="1.1em" weight="bold" aria-hidden />
+      </button>
+      <button className={`${zoomButton} px-3.5`} aria-label="Show the whole map" onClick={showEverything}>
+        All
+      </button>
+    </div>
+  );
 
-  const chip = 'flex min-h-12 flex-none items-center gap-2 rounded-pill border bg-arch px-4 font-semibold whitespace-nowrap';
+  const chip = 'flex min-h-11 flex-none items-center gap-2 rounded-pill border bg-arch px-3.5 text-[0.9375rem] font-semibold whitespace-nowrap';
   const several = near.length > 0;
 
   return (
@@ -729,6 +734,7 @@ export function MapPage() {
             if (!q && middle) choose(null);
           }}
         />
+        {wide && zoomControl}
         <button
           className="btn px-4 whitespace-nowrap sm:px-5"
           aria-label={full ? 'Exit full screen' : 'Full screen'}
@@ -818,23 +824,6 @@ export function MapPage() {
           onPointerUp={onUp}
           onPointerCancel={(e) => pointers.current.delete(e.pointerId)}
         />
-        {(wide || !isShort(size) || !(several || middle)) && (
-        <div className={`absolute top-2 right-2 flex gap-2 ${wide ? 'flex-col' : ''}`}>
-          <button className={zoomButton} aria-label="Zoom in" onClick={() => zoomBy(1.6)}>
-            +
-          </button>
-          <button className={zoomButton} aria-label="Zoom out" onClick={() => zoomBy(1 / 1.6)}>
-            −
-          </button>
-          <button
-            className="btn h-13 w-13 p-0"
-            aria-label="Show the whole map"
-            onClick={showEverything}
-          >
-            All
-          </button>
-        </div>
-        )}
         {!drawn.length && (
           <div className="absolute inset-x-4 top-1/3 mx-auto max-w-sm rounded-lg border border-line bg-page p-5 text-center">
             <p className="font-bold">No bottles to show here</p>
@@ -927,13 +916,13 @@ export function MapPage() {
           </section>
         )}
       </div>
-      {!full && (
-        <button
-          className="link mx-auto min-h-11 flex-none px-3 text-mute [@media(max-height:480px)]:hidden"
-          onClick={() => setIntro(true)}
-        >
-          How the map works
-        </button>
+      {(!full || !wide) && (
+        <div className={`flex flex-none items-center gap-3 ${wide ? 'justify-center [@media(max-height:480px)]:hidden' : 'justify-between'} ${full ? 'px-2 pb-2' : ''}`}>
+          <button className="link min-h-11 text-mute" onClick={() => setIntro(true)}>
+            How the map works
+          </button>
+          {!wide && zoomControl}
+        </div>
       )}
       <MapIntro
         open={intro}

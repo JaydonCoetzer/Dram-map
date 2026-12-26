@@ -19,7 +19,7 @@ const ABOUT: Record<RegionName, string> = {
   'South African': 'Made close to home, where warm weather ages whisky faster.',
   Japanese: 'Careful, balanced whisky, inspired by Scotch.',
   'Rest of the world': 'Single malts from Taiwan, India, Israel and Wales.',
-  'Blends and other': 'Whiskies mixed from several distilleries, and a few that keep theirs secret.',
+  'Blends and other': 'Whiskeys mixed from several distilleries, and a few that keep theirs secret.',
   'Liqueurs and flavoured': 'Sweet drinks made with whisky or in its style. Most are lower in alcohol.',
 };
 
@@ -34,11 +34,11 @@ export function Browse() {
   const only = filters.region?.length === 1 ? (filters.region[0] as RegionName) : null;
   return (
     <div className="relative overflow-x-clip">
-      <title>{`${only ?? 'Browse whiskies'} | Potstill`}</title>
+      <title>{`${only ?? 'Browse whiskeys'} | Potstill`}</title>
       <div aria-hidden="true" className="arch absolute top-6 left-1/2 h-140 w-[min(34rem,94vw)] -translate-x-1/2" />
-      <div className="wrap relative pt-8 pb-14 lg:pt-20 lg:pb-20">
+      <div className="wrap relative pt-8 pb-9 lg:pt-12 lg:pb-12">
         <header className="mx-auto max-w-xl text-center">
-          <h1 className="text-[min(2rem,10vw)] wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskies'}</h1>
+          <h1 className="text-[min(2rem,10vw)] wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskeys'}</h1>
           <p className={`mx-auto mt-4 max-w-[26rem] text-lg ${only ? '' : 'max-sm:hidden'}`}>
             {only ? ABOUT[only] : 'Search by name, flavour or region, or use the filters to narrow it down.'}
           </p>
@@ -103,7 +103,7 @@ export function Browse() {
               </Link>{' '}
               or{' '}
               <Link to="/rate" className="link">
-                rate {ENOUGH} whiskies you know
+                rate {ENOUGH} whiskeys you know
               </Link>
               .
             </p>
@@ -116,16 +116,16 @@ export function Browse() {
               ))}
             </Grid>
           ) : (
-            <div className="rounded-lg bg-band px-6 py-12 text-center">
+            <div className="rounded-lg bg-band px-6 py-8 text-center">
               <p className="font-display text-4xl">Nothing matches</p>
               <p className="mt-2 text-mute">Try a shorter name, or remove a filter.</p>
               <button className="btn btn-main mt-5" onClick={() => startSearch()}>
-                Show all whiskies
+                Show all whiskeys
               </button>
             </div>
           )}
           {sorted.length > limit && (
-            <div className="mt-12 text-center">
+            <div className="mt-8 text-center">
               <p className="mb-3 text-mute">
                 Showing {limit} of {sorted.length}
               </p>

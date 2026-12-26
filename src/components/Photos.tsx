@@ -11,7 +11,7 @@ export function PhotoBanner({ src, alt, title, children }: { src: string; alt: s
         <img src={src} alt={alt} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover object-[50%_55%]" />
         <div className="absolute inset-0 bg-linear-to-t from-moss to-transparent to-45% md:bg-linear-to-r md:to-50%" />
       </div>
-      <div className="wrap relative w-full pt-2 pb-9 md:py-12">
+      <div className="wrap relative w-full pt-2 pb-7 md:py-8">
         <div className="md:max-w-[42%]">
           <h1 className="text-4xl sm:text-5xl lg:text-6xl">{title}</h1>
           <p className="mt-4 text-lg">{children}</p>

@@ -13,8 +13,8 @@ import { SearchBox, StarRow } from './ui';
 /** How many show before "See full list". */
 const FIRST = 5;
 
-/** One saved bottle as a row, so many fit on a screen and are easy to scan. */
-function Row({ whisky }: { whisky: Whisky }) {
+/** One bottle as a row, so many fit on a screen and are easy to scan. `about` takes the place of their own note. */
+export function Row({ whisky, about }: { whisky: Whisky; about?: string }) {
   const { shelf, updateItem, canEdit } = useApp();
   const item = shelf[whisky.key] ?? {};
   const note = item.note?.trim();
@@ -33,7 +33,8 @@ function Row({ whisky }: { whisky: Whisky }) {
           <span className="mt-1 text-sm text-mute">
             {[whisky.price && rand(whisky.price.rand), marks].filter(Boolean).join(', ') || 'No price yet'}
           </span>
-          {note && (
+          {about && <span className="mt-1 line-clamp-2 text-sm">{about}</span>}
+          {note && !about && (
             <span className="mt-1 line-clamp-2 text-sm">
               <span className="sr-only">Your note: </span>
               {note}
@@ -85,7 +86,7 @@ export function MyList() {
   const active = countFilters(filters);
 
   return (
-    <section ref={top} aria-label="Saved whiskies" className="mt-5 scroll-mt-32">
+    <section ref={top} aria-label="Saved whiskeys" className="mt-5 scroll-mt-32">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Choose a list">
         {LISTS.map((l) => (
           <button
@@ -132,7 +133,7 @@ export function MyList() {
         </div>
       )}
       <p role="status" className="sr-only">
-        {current.name}: {list.length} {list.length === 1 ? 'whisky' : 'whiskies'}
+        {current.name}: {list.length} {list.length === 1 ? 'whisky' : 'whiskeys'}
       </p>
       {visible.length ? (
         <ul className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
@@ -161,7 +162,7 @@ export function MyList() {
             {!inList.length ? (
               current.empty
             ) : current.id === 'all' ? (
-              'None of your whiskies match that.'
+              'None of your whiskeys match that.'
             ) : (
               <>Nothing in {current.name} matches that.</>
             )}
@@ -178,7 +179,7 @@ export function MyList() {
             </button>
           ) : (
             <Link to="/whiskies" className="btn mt-4">
-              Browse whiskies
+              Browse whiskeys
             </Link>
           )}
         </div>
@@ -194,7 +195,7 @@ export function MyListPeek() {
   const saved = savedWhiskies(shelf, byKey);
   if (!saved.length) return null;
   return (
-    <section className="wrap pt-10 lg:pt-14" aria-labelledby="my-list-title">
+    <section className="wrap pt-7 lg:pt-9" aria-labelledby="my-list-title">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="my-list-title" className="text-3xl">
           My list

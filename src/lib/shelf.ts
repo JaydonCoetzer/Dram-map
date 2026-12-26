@@ -154,7 +154,7 @@ export function mergeOnSignIn(
 /** The lists on the My list page. "Liked" is 4 or 5 stars, the same as everywhere else. */
 export const LISTS = [
   { id: 'all', name: 'All', has: (i: ShelfItem) => !isEmptyItem(i), empty: 'Nothing saved yet.' },
-  { id: 'liked', name: 'Liked', has: (i: ShelfItem) => (i.stars ?? 0) >= 4, empty: 'Whiskies you give 4 or 5 stars show up here.' },
+  { id: 'liked', name: 'Liked', has: (i: ShelfItem) => (i.stars ?? 0) >= 4, empty: 'Whiskeys you give 4 or 5 stars show up here.' },
   { id: 'want', name: 'Want to try', has: (i: ShelfItem) => !!i.want, empty: 'Tap the heart on any bottle to add it here.' },
   { id: 'rated', name: 'Rated', has: (i: ShelfItem) => !!i.stars, empty: 'Open a whisky and tap a star to see it here.' },
   { id: 'own', name: 'I own it', has: (i: ShelfItem) => !!i.have, empty: 'Own a bottle? Open it and tap I own it.' },

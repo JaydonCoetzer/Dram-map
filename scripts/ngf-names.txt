@@ -163,7 +163,7 @@ Milk & Honey Apex Pomegranate Cask Single Malt Whiskey|Milk & Honey Apex Pomegra
 1792 Kentucky Straight Bourbon|1792 Small Batch|1792 Small Batch
 Waterford Cooladine 1.1|Waterford Cooladine 1.1||Irish||An Irish single malt made with barley from a single farm.
 Waterford Knockroe 1.1|Waterford Knockroe 1.1||Irish||An Irish single malt made with barley from a single farm.
-Waterford Cuvee Argot|Waterford Cuvée Argot||Irish||An Irish single malt, blended from several single farm whiskies.
+Waterford Cuvee Argot|Waterford Cuvée Argot||Irish||An Irish single malt, blended from several single farm whiskeys.
 Waterford Biodynamic Luna 1.1|Waterford Biodynamic Luna 1.1||Irish||An Irish single malt made with barley grown the biodynamic way.
 Waterford Peated Ballybannon 1.1Arcadian Barley|Waterford Peated Ballybannon 1.1||Irish||A peated Irish single malt made with barley from a single farm.
 Waterford Peated Fenniscourt 1.1Arcadian Barley|Waterford Peated Fenniscourt 1.1||Irish||A peated Irish single malt made with barley from a single farm.

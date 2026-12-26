@@ -90,9 +90,9 @@ export function Compare() {
   const says = compareWords(chosen);
 
   return (
-    <div className="wrap py-8 lg:py-12">
-      <title>Compare whiskies | Potstill</title>
-      <h1 className="text-[min(2rem,10vw)] sm:text-5xl">Compare whiskies</h1>
+    <div className="wrap py-8 lg:py-8">
+      <title>Compare whiskeys | Potstill</title>
+      <h1 className="text-[min(2rem,10vw)] sm:text-5xl">Compare whiskeys</h1>
       {chosen.length < 2 && (
         <p className="mt-3 max-w-prose text-lg">
           {chosen.length ? 'Now add one more to see them side by side.' : 'Pick two or three to see them side by side.'}
@@ -163,7 +163,7 @@ export function Compare() {
       {chosen.length > 1 && (
         <div className="mt-4">
           <ShareButton
-            title="Compare whiskies"
+            title="Compare whiskeys"
             text={chosen.map((w) => w.name).join(' or ')}
             url={pageUrl(`compare?w=${chosen.map((w) => w.key).join(',')}`)}
             label="Share this comparison"
@@ -172,7 +172,7 @@ export function Compare() {
       )}
 
       {chosen.length < MOST_COMPARED && (
-        <section aria-labelledby="add-title" className={chosen.length ? 'mt-10 border-t border-line pt-8' : 'mt-6'}>
+        <section aria-labelledby="add-title" className={chosen.length ? 'mt-7 border-t border-line pt-8' : 'mt-6'}>
           <h2 id="add-title" className={chosen.length ? 'text-3xl' : 'sr-only'}>
             {chosen.length > 1 ? 'Add a third' : 'Add a whisky'}
           </h2>

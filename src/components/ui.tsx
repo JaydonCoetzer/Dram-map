@@ -48,13 +48,13 @@ export function WhiskyCard({
   return (
     <div className={`relative flex ${className}`}>
       <Link to={`/whiskies/${whisky.key}`} className="group flex w-full min-w-0 flex-col rounded-lg">
-        <span className="grid h-60 place-items-end justify-center rounded-lg bg-tile pt-6 pb-5 sm:h-80">
+        <span className="grid h-50 place-items-end justify-center rounded-lg bg-tile pt-5 pb-4 sm:h-64">
           <Bottle
             whisky={whisky}
-            className="h-48 w-auto transition-transform duration-200 ease-out group-hover:-translate-y-1.5 sm:h-66"
+            className="h-40 w-auto transition-transform duration-200 ease-out group-hover:-translate-y-1.5 sm:h-54"
           />
         </span>
-        <span className="mt-3 text-lg leading-snug font-semibold text-pretty hyphens-auto [overflow-wrap:anywhere] group-hover:underline group-hover:underline-offset-4">
+        <span className="mt-2.5 text-base leading-snug font-semibold text-pretty hyphens-auto [overflow-wrap:anywhere] group-hover:underline group-hover:underline-offset-4">
           {whisky.name}
         </span>
         <span className="mt-1 text-sm text-mute">
@@ -74,7 +74,7 @@ export function WhiskyCard({
         )}
         {mine != null && <span className="mt-1 text-sm font-semibold text-good">{mine}% match for you</span>}
         {extra && <span className="mt-1 text-sm text-pretty text-good">{extra}</span>}
-        <span className={`mt-auto pt-2 ${whisky.price ? 'text-lg font-semibold' : 'text-mute'}`}>
+        <span className={`mt-auto pt-1.5 ${whisky.price ? 'font-semibold' : 'text-mute'}`}>
           {whisky.price ? rand(whisky.price.rand) : 'No price yet'}
           {soldOut(whisky) && <span className="block text-sm font-normal text-mute">Sold out when checked</span>}
         </span>
@@ -97,13 +97,13 @@ export function WhiskyCard({
 }
 
 export const Grid = ({ children }: { children: React.ReactNode }) => (
-  <div className="grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-4">{children}</div>
+  <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">{children}</div>
 );
 
 export const Rail = ({ whiskies, label, matchTo, extra }: { whiskies: Whisky[]; label: string; matchTo?: Point; extra?: (w: Whisky) => string }) => (
   <div className="rail" role="group" aria-label={label} tabIndex={0}>
     {whiskies.map((w) => (
-      <WhiskyCard key={w.key} whisky={w} matchTo={matchTo} extra={extra?.(w)} className="w-48 flex-none sm:w-60 snap-start scroll-mx-6" />
+      <WhiskyCard key={w.key} whisky={w} matchTo={matchTo} extra={extra?.(w)} className="w-40 flex-none sm:w-52 snap-start scroll-mx-6" />
     ))}
   </div>
 );

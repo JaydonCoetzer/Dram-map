@@ -15,7 +15,7 @@ describe('match for you', () => {
     expect(few.length).toBeLessThan(ENOUGH);
     expect(matchFor(get('talisker10'), few)).toBeNull();
   });
-  it('puts whiskies like the loved ones above those like the disliked ones', () => {
+  it('puts whiskeys like the loved ones above those like the disliked ones', () => {
     const rated = ratedOf(smokeLover, byKey);
     const smoky = matchFor(get('ardbeguigeadail'), rated)!;
     const gentle = matchFor(get('glenlivet12'), rated)!;
@@ -37,7 +37,7 @@ describe('match for you', () => {
 
 it('describes a smoke lover', () => {
   const p = profileOf(ratedOf(smokeLover, byKey));
-  expect(p.smoke).toMatch(/smoky whiskies higher/);
+  expect(p.smoke).toMatch(/smoky whiskeys higher/);
   expect(p.enjoys.map((f) => f.name)).toContain('Smoky');
   expect(p.place).toBe('Islay and Islands');
 });
@@ -65,7 +65,7 @@ it('asks about common bottles first, and never the same one twice', () => {
   expect(second.filter((k) => first.includes(k))).toEqual([]);
 });
 
-it('finds saved whiskies again, last one first', () => {
+it('finds saved whiskeys again, last one first', () => {
   const shelf: Record<string, ShelfItem> = { jameson: { stars: 5 }, talisker10: { want: true }, ardbeg10: {}, bells: { stars: 2, have: true } };
   const saved = savedWhiskies(shelf, byKey).map((w) => w.key);
   expect(saved).toEqual(['bells', 'talisker10', 'jameson']);

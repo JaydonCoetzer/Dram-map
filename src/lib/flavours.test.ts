@@ -47,7 +47,7 @@ test('the taste reading follows the ratings, and stays silent with too little', 
   expect(read({ jameson: { stars: 2 }, bells: { stars: 1 } })).toBeNull();
   const smoke = read({ laphroaig10: { stars: 5 }, talisker10: { stars: 5 }, ardbeg10: { stars: 4 }, jameson: { stars: 2 }, bells: { stars: 2 } })!;
   expect(smoke.likes.map((f) => f.id)).toContain('smoky');
-  expect(smoke.says.join(' ')).toMatch(/of the 3 whiskies you like/);
+  expect(smoke.says.join(' ')).toMatch(/of the 3 whiskeys you like/);
   expect(smoke.says.join(' ')).toMatch(/Laphroaig 10/);
   // A quiz alone is enough, and says so.
   const quiz = tasteStory([], { answers: { flavours: ['honey', 'sea'] }, r: 50, s: 50, budget: 1 })!;

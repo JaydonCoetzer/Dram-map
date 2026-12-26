@@ -96,7 +96,7 @@ function contours(grid: number[][], level: number): Point[][] {
   return loops;
 }
 
-/** The shape of someone's taste: one area, or several apart when they enjoy very different whiskies. */
+/** The shape of someone's taste: one area, or several apart when they enjoy very different whiskeys. */
 export function tasteMap(pulls: Pull[]): TasteMap | null {
   if (!pulls.some((p) => p.weight > 0)) return null;
   const build = (used: Pull[]): TasteMap => {

@@ -40,7 +40,7 @@ const ways: { filters: Filters; text: string }[] = [
 
 const BASICS = [
   ['What is whisky?', 'A spirit made from grain, water and yeast, then aged in wooden casks. The grain and the cask give it most of its flavour.'],
-  ['Single malt or blend?', 'A single malt is made from malted barley at one distillery. A blend mixes malt and grain whiskies, often for a softer taste.'],
+  ['Single malt or blend?', 'A single malt is made from malted barley at one distillery. A blend mixes malt and grain whiskeys, often for a softer taste.'],
   ['How do I taste it?', 'Smell it first, then take a small sip. A few drops of water can open up the flavour. There is no wrong way.'],
 ] as const;
 
@@ -167,7 +167,7 @@ export function Home() {
           />
           <div className="absolute inset-0 bg-linear-to-t from-moss to-transparent to-45% md:bg-linear-to-r md:from-moss/90 md:via-moss/70 md:via-35% md:to-60%" />
         </div>
-        <div className="wrap relative pt-2 pb-12 md:py-14">
+        <div className="wrap relative pt-2 pb-8 md:py-9">
           <div className="md:max-w-[44%] lg:max-w-[40%] xl:max-w-[42%]">
             <h1 className="text-[min(2.5rem,13vw)] leading-[1.02] md:text-6xl xl:text-7xl">Welcome to Potstill</h1>
             <p className="mt-5 max-w-[30rem] text-xl">
@@ -182,7 +182,7 @@ export function Home() {
                 to="/whiskies"
                 className="btn min-h-12 border-current bg-moss/60 px-6 text-lg text-inherit hover:bg-moss"
               >
-                Browse whiskies
+                Browse whiskeys
               </Link>
             </div>
           </div>
@@ -193,8 +193,8 @@ export function Home() {
 
       {!settled && <WhatYouCanDo settled={false} />}
 
-      <section className="pb-14 lg:pb-20">
-        <div className="wrap grid grid-cols-1 items-end gap-x-14 gap-y-10 pt-14 lg:grid-cols-[1.35fr_1fr] lg:pt-16">
+      <section className="pb-9 lg:pb-12">
+        <div className="wrap grid grid-cols-1 items-end gap-x-14 gap-y-10 pt-9 lg:grid-cols-[1.35fr_1fr] lg:pt-10">
           <div className="self-center">
             <h2 className="text-4xl sm:text-6xl">Find whisky that tastes right to you</h2>
             <p className="mt-5 max-w-[34rem] text-lg text-mute">
@@ -204,28 +204,28 @@ export function Home() {
               <SearchBox id="home-search" value={query} onChange={setQuery} onSubmit={() => browse({ query })} />
             </div>
           </div>
-          <div className="arch mx-auto w-full max-w-md px-6 pt-14 pb-6 sm:px-12 lg:pt-16">
+          <div className="arch mx-auto w-full max-w-md px-6 pt-9 pb-6 sm:px-12 lg:pt-10">
             <PickDirection value={direction} onChange={setDirection} />
           </div>
         </div>
         <div className="wrap mb-5 flex flex-wrap items-center justify-between gap-x-6 border-t border-line pt-4">
           <h2 className="text-3xl" aria-live="polite">
-            {direction.name} whiskies
+            {direction.name} whiskeys
           </h2>
           <button className="link min-h-12" onClick={() => browse({ filters: direction.filters as unknown as Filters })}>
             See all {all.filter((w) => fits(w, direction.filters as unknown as Filters, shelf)).length}{' '}
-            {direction.name.toLowerCase()} whiskies
+            {direction.name.toLowerCase()} whiskeys
           </button>
         </div>
-        <ShelfLine key={direction.name} whiskies={line} label={`A shelf of ${direction.name.toLowerCase()} whiskies`} />
+        <ShelfLine key={direction.name} whiskies={line} label={`A shelf of ${direction.name.toLowerCase()} whiskeys`} />
       </section>
 
-      <section className="bg-band py-14 [--wheel-gap:var(--band)] lg:py-20">
+      <section className="bg-band py-9 [--wheel-gap:var(--band)] lg:py-12">
         <div className="wrap grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16">
           <div>
             <h2 className="text-4xl sm:text-5xl">Honey, bonfire or fruit cake?</h2>
             <p className="mt-3 max-w-prose text-lg text-mute">
-              Tap a flavour you enjoy, from a whole family to a single word, and we'll show you whiskies that have it.
+              Tap a flavour you enjoy, from a whole family to a single word, and we'll show you whiskeys that have it.
             </p>
             <Link to="/flavours" className="btn btn-main mt-6">
               Open the flavour wheel
@@ -238,7 +238,7 @@ export function Home() {
         </div>
       </section>
 
-      <section className="wrap py-14 lg:py-20">
+      <section className="wrap py-9 lg:py-12">
         <h2 className="text-4xl sm:text-5xl">Where to start</h2>
         <div className="-mx-4 mt-5 flex gap-2.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Collections">
           {COLLECTIONS.map((c, i) => (
@@ -259,7 +259,7 @@ export function Home() {
         </button>
       </section>
 
-      <section className="wrap pb-14 lg:pb-20" aria-label="What is in the guide">
+      <section className="wrap pb-9 lg:pb-12" aria-label="What is in the guide">
         <ul className="grid border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
           {ways.map(({ filters, text }) => (
             <li key={text}>
@@ -278,7 +278,7 @@ export function Home() {
       </section>
 
 
-      <section className={`py-14 lg:py-20 ${quiz || forYou.length ? 'bg-band' : 'bg-tint'}`}>
+      <section className={`py-9 lg:py-12 ${quiz || forYou.length ? 'bg-band' : 'bg-tint'}`}>
         <div className="wrap">
           {quiz ? (
             <>
@@ -290,21 +290,21 @@ export function Home() {
                   See all my matches
                 </Link>
                 <Link to="/rate" className="btn">
-                  Rate whiskies you know
+                  Rate whiskeys you know
                 </Link>
               </div>
             </>
           ) : forYou.length ? (
             <>
               <h2 className="text-4xl sm:text-5xl">Picked from your ratings</h2>
-              <p className="mt-3 mb-6 text-lg text-mute">Whiskies we think you'll enjoy, at prices like the ones you know.</p>
+              <p className="mt-3 mb-6 text-lg text-mute">Whiskeys we think you'll enjoy, at prices like the ones you know.</p>
               <Rail whiskies={forYou} label="Picked from your ratings" />
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link to="/map?taste=1" className="btn">
                   See my taste on the map
                 </Link>
                 <Link to="/rate" className="btn">
-                  Rate more whiskies
+                  Rate more whiskeys
                 </Link>
               </div>
             </>
@@ -313,12 +313,12 @@ export function Home() {
               <div>
                 <h2 className="text-4xl sm:text-5xl">Not sure what you like?</h2>
                 <p className="mt-3 max-w-prose text-lg">
-                  Name a few whiskies you enjoy, or start fresh. Ten easy questions, then bottles picked for you.
+                  Name a few whiskeys you enjoy, or start fresh. Ten easy questions, then bottles picked for you.
                 </p>
                 <p className="mt-4 max-w-prose text-lg">
                   Know a few already?{' '}
                   <Link to="/rate" className="link">
-                    Rate {ENOUGH} whiskies
+                    Rate {ENOUGH} whiskeys
                   </Link>{' '}
                   and we'll learn your taste from those.
                 </p>
@@ -339,7 +339,7 @@ export function Home() {
       </section>
 
       {pick && (
-        <section className="wrap grid items-center gap-8 py-14 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-20 lg:py-24">
+        <section className="wrap grid items-center gap-8 py-9 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-cols-[24rem_minmax(0,1fr)] lg:gap-20 lg:py-14">
           <div className="grid place-items-end justify-center overflow-hidden rounded-lg bg-tile pt-8">
             <div className="arch grid h-96 w-[min(16rem,70vw)] place-items-end justify-center pb-6">
               <Bottle whisky={pick} className="h-76 w-auto" />
@@ -369,12 +369,12 @@ export function Home() {
           className="absolute inset-0 h-full w-full object-cover object-[50%_90%]"
         />
         <div className="absolute inset-0 bg-linear-to-t from-moss via-moss/45 via-40% to-transparent to-65%" />
-        <div className="wrap relative w-full py-8 lg:py-12">
+        <div className="wrap relative w-full py-8 lg:py-8">
           <h2 className="text-4xl sm:text-5xl">Browse by region</h2>
           <p className="mt-2 text-lg">From the Scottish Highlands to the Cape.</p>
         </div>
       </section>
-      <section className="wrap pt-6 pb-14 lg:pt-8 lg:pb-20">
+      <section className="wrap pt-6 pb-9 lg:pt-8 lg:pb-12">
         <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5 lg:gap-x-4">
           {REGIONS.map((r) => {
             const list = all.filter((w) => region(w) === r.name).sort((a, b) => fame(b) - fame(a));
@@ -399,13 +399,13 @@ export function Home() {
         </ul>
         {seen.length > 0 && (
           <>
-            <h2 className="mt-16 mb-5 text-4xl">You looked at</h2>
-            <Rail whiskies={seen} label="Whiskies you looked at" />
+            <h2 className="mt-10 mb-5 text-4xl">You looked at</h2>
+            <Rail whiskies={seen} label="Whiskeys you looked at" />
           </>
         )}
       </section>
 
-      <section className="wrap grid gap-x-16 gap-y-6 pb-14 lg:grid-cols-[1fr_1.6fr] lg:pb-20">
+      <section className="wrap grid gap-x-16 gap-y-6 pb-9 lg:grid-cols-[1fr_1.6fr] lg:pb-12">
         <div>
           <img
             src={casks}

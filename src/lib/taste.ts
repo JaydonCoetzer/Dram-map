@@ -2,7 +2,7 @@ import { FAMILIES, flavoursOf, slug, typeId, TYPES } from './flavours';
 import type { ShelfItem } from './shelf';
 import { brand, CATALOGUE, distance, isLiqueur, isPlaced, region, smokeLevel, soldOut, type Placed, type Whisky } from './whisky';
 
-/** How many whiskies someone rates before we say how well another one suits them. */
+/** How many whiskeys someone rates before we say how well another one suits them. */
 export const ENOUGH = 5;
 
 export type Rated = { w: Whisky; stars: number; tastes: string[] };
@@ -21,7 +21,7 @@ export const ratedOf = (shelf: Record<string, ShelfItem>, byKey: Map<string, Whi
     return w && i.stars ? [{ w, stars: i.stars, tastes: i.tastes?.length ? i.tastes.map(typeId) : flavourSlugs(w) }] : [];
   });
 
-/** 0 to 1: how alike two whiskies are. Place on the map counts most, then shared flavours, then where it is from. */
+/** 0 to 1: how alike two whiskeys are. Place on the map counts most, then shared flavours, then where it is from. */
 function alike(w: Whisky, r: Rated) {
   const near = isPlaced(w) && isPlaced(r.w) ? Math.exp(-((distance(w, r.w) / 20) ** 2)) : 0;
   const mine = flavourSlugs(w);
@@ -81,13 +81,13 @@ export function profileOf(rated: Rated[]) {
   const smoke =
     gap == null
       ? smoky.length
-        ? 'You have only rated whiskies with some smoke. Try a gentle one to compare.'
-        : 'You have only rated gentle whiskies. Try one with some smoke to compare.'
+        ? 'You have only rated whiskeys with some smoke. Try a gentle one to compare.'
+        : 'You have only rated gentle whiskeys. Try one with some smoke to compare.'
       : gap > 0.6
-        ? 'You rate smoky whiskies higher than gentle ones.'
+        ? 'You rate smoky whiskeys higher than gentle ones.'
         : gap < -0.6
-          ? 'You rate gentle whiskies higher than smoky ones.'
-          : 'You enjoy smoky and gentle whiskies about the same.';
+          ? 'You rate gentle whiskeys higher than smoky ones.'
+          : 'You enjoy smoky and gentle whiskeys about the same.';
 
   const places = [...new Set(rated.map((r) => region(r.w)))]
     .map((name) => ({ name, list: rated.filter((r) => region(r.w) === name) }))
@@ -151,13 +151,13 @@ export function nextRound(all: Whisky[], done: (key: string) => boolean): Whisky
  */
 export const BADGES = [
   { id: 'first', name: 'First rating', how: 'Rate your first whisky', goal: 1 },
-  { id: 'notes', name: 'Note taker', how: 'Write a note on 3 whiskies', goal: 3 },
-  { id: 'nose', name: 'Good nose', how: 'Say what you tasted in 3 whiskies', goal: 3 },
+  { id: 'notes', name: 'Note taker', how: 'Write a note on 3 whiskeys', goal: 3 },
+  { id: 'nose', name: 'Good nose', how: 'Say what you tasted in 3 whiskeys', goal: 3 },
   { id: 'quiz', name: 'Know yourself', how: 'Finish the taste quiz', goal: 1 },
-  { id: 'home', name: 'Home ground', how: 'Rate 3 South African whiskies', goal: 3 },
+  { id: 'home', name: 'Home ground', how: 'Rate 3 South African whiskeys', goal: 3 },
   { id: 'smoke', name: 'Fire and calm', how: 'Rate a smoky and a gentle whisky', goal: 2 },
   { id: 'scotland', name: 'Scottish tour', how: 'Rate one from each Scottish area', goal: 3 },
-  { id: 'world', name: 'World traveller', how: 'Rate whiskies from 4 countries', goal: 4 },
+  { id: 'world', name: 'World traveller', how: 'Rate whiskeys from 4 countries', goal: 4 },
   { id: 'wheel', name: 'Full circle', how: `Rate one from all ${FAMILIES.length} flavour families`, goal: FAMILIES.length },
   { id: 'value', name: 'Good find', how: 'Give 4 stars or more to one under R400', goal: 1 },
 ] as const;

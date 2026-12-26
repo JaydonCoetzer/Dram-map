@@ -71,7 +71,7 @@ function useAppState() {
     [user],
   );
 
-  /* ---------- whiskies ---------- */
+  /* ---------- whiskeys ---------- */
   const all = useMemo(() => withImports(imports), [imports]);
   const byKey = useMemo(() => new Map(all.map((w) => [w.key, w])), [all]);
 

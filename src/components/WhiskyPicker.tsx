@@ -23,7 +23,7 @@ const KNOWN = [
   'talisker10',
 ];
 
-/** Choose up to `most` whiskies, by tapping a well known one or by typing a name. */
+/** Choose up to `most` whiskeys, by tapping a well known one or by typing a name. */
 export function WhiskyPicker({
   chosen,
   most,

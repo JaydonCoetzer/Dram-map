@@ -20,7 +20,7 @@ export function Cabinet({ whiskies, name }: { whiskies: Whisky[]; name: string }
   const item = shelf[chosen.key] ?? {};
   const keys = whiskies.map((w) => w.key).join();
 
-  /** Every bottle has the same width of shelf, so the place of each one is easy to work out. */
+  /** The bottles stand close together, and the middle one moves its neighbours aside. Every bottle has the same width of shelf, so the place of each one is easy to work out. */
   const slot = () => (rail.current!.firstElementChild as HTMLElement).offsetWidth;
   const goTo = (i: number) => {
     const to = Math.max(0, Math.min(whiskies.length - 1, i));
@@ -72,7 +72,7 @@ export function Cabinet({ whiskies, name }: { whiskies: Whisky[]; name: string }
         </div>
         <div
           ref={rail}
-          className="relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-[calc(50%-2.375rem)] pt-4 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="relative flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-[calc(50%-var(--slot)/2)] [--slot:3.125rem] sm:[--slot:3.625rem] pt-4 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           onKeyDown={(e) => {
             const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
             if (!step) return;
@@ -87,17 +87,17 @@ export function Cabinet({ whiskies, name }: { whiskies: Whisky[]; name: string }
               data-key={w.key}
               aria-label={w === chosen ? `Open ${w.name}` : w.name}
               tabIndex={w === chosen ? 0 : -1}
-              className={`group relative flex h-40 w-19 flex-none snap-center items-end justify-center outline-offset-[-3px] sm:h-46 ${w === chosen ? 'z-1' : ''}`}
+              className={`group relative flex h-40 w-(--slot) flex-none snap-center items-end justify-center outline-offset-[-3px] sm:h-46 ${w === chosen ? 'z-1' : ''}`}
               onClick={() => (w === chosen ? open() : goTo(i))}
             >
               <span
-                className={`relative flex h-full origin-bottom items-end transition-[scale] duration-200 ease-out ${w === chosen ? '' : 'scale-[0.74]'}`}
+                className={`relative flex h-full origin-bottom items-end transition-[scale,translate] duration-200 ease-out ${w === chosen ? '' : `scale-[0.74] ${i < index ? '-translate-x-3' : 'translate-x-3'}`}`}
               >
                 <span
                   className="absolute inset-x-[-6%] -bottom-1 h-2.5 rounded-[50%] bg-[#3a2811]/55 blur-[3px]"
                   aria-hidden="true"
                 />
-                <Bottle whisky={w} className="relative h-full w-auto max-w-none!" />
+                <Bottle whisky={w} className="relative h-full w-auto max-w-[calc(var(--slot)*1.36)]!" />
               </span>
             </button>
           ))}

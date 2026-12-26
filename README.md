@@ -61,7 +61,11 @@ Pages you have visited still open without internet.
 
 ## Flavour wheel
 
-`src/lib/flavours.ts` holds the wheel's families, types and example words, and the rules that find each type in the tasting notes in `src/data/distilleries.json`. The notes are per brand, so every bottle of a brand gets the same flavours. Brands without notes do not appear in the wheel's results.
+`src/lib/flavours.ts` holds the wheel's families, types and example words, and the rules that find each type in the tasting notes in `src/data/distilleries.json`. The notes are per brand, so every bottle of a brand gets the same flavours. Bottles with their own notes in `details.json` use those instead. Bottles with neither do not appear in the wheel's results.
+
+## Descriptions and tasting notes
+
+`src/data/details.json` holds notes for exact bottles, by whisky key: a short description in our own words, strength, size, and what you smell, taste and are left with. Always give the `source` and its `url`. A bottle's own notes are used on its page, in search, in the filters and on the flavour wheel. Other bottles use the notes for their brand.
 
 ## Pictures
 
@@ -72,7 +76,7 @@ Pictures are found by file name, so adding one needs no code:
 
 Whiskies without a photo get a drawing, and brands without an emblem show initials on the map.
 
-The current pictures come from Open Food Facts contributors under CC BY-SA 3.0. `src/data/image-credits.json` lists the source barcode of each one, the Picture credits page shows them, and a test fails if a picture has no credit. Only add pictures you have permission to use: photos on Google Images and shop sites usually belong to someone. Brand names and emblems are trademarks of their owners and are used only to identify the whisky.
+Most current pictures come from Open Food Facts contributors under CC BY-SA 3.0. Pictures from a shop are listed under `shops` in the credits file, belong to the shop or brand, and are not covered by that licence. `src/data/image-credits.json` lists the source barcode of each one, the Picture credits page shows them, and a test fails if a picture has no credit. Only add pictures you have permission to use: photos on Google Images and shop sites usually belong to someone. Brand names and emblems are trademarks of their owners and are used only to identify the whisky.
 
 ## Data and limits
 

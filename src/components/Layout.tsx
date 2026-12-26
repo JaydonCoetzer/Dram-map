@@ -7,13 +7,14 @@ import { Logo } from './Compass';
 const NAV = [
   { to: '/', text: 'Home' },
   { to: '/whiskies', text: 'Browse' },
+  { to: '/flavours', text: 'Flavours' },
   { to: '/map', text: 'Map' },
   { to: '/shelf', text: 'My shelf' },
   { to: '/guide', text: 'Guide' },
 ];
 
 const menuLink =
-  'my-1 grid min-h-11 flex-none place-items-center rounded-pill px-[min(0.6rem,2.2vw)] font-semibold whitespace-nowrap transition-colors duration-150 hover:bg-band aria-[current=page]:bg-tint sm:px-4';
+  'my-1 grid min-h-11 flex-none place-items-center rounded-pill px-[min(0.6rem,1.9vw)] font-semibold whitespace-nowrap max-[400px]:text-[0.95rem] transition-colors duration-150 hover:bg-band aria-[current=page]:bg-tint sm:px-4 lg:px-3 xl:px-4';
 
 export function Layout() {
   const { bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver } = useApp();
@@ -65,8 +66,9 @@ export function Layout() {
             aria-label="Main"
             className="-mx-4 flex flex-wrap justify-between border-t border-line px-1 max-lg:col-span-2 sm:-mx-6 sm:justify-start sm:px-2 lg:mx-0 lg:border-0 lg:px-0"
           >
+            {/* The Potstill name goes home too, which leaves room for the rest on a phone. */}
             {NAV.map(({ to, text }) => (
-              <NavLink key={to} to={to} end={to === '/'} className={menuLink}>
+              <NavLink key={to} to={to} end={to === '/'} className={`${menuLink} ${to === '/' ? 'max-sm:hidden' : ''}`}>
                 {text}
               </NavLink>
             ))}

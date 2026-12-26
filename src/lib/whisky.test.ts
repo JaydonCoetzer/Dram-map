@@ -5,7 +5,8 @@ import { mergeImports, parseWhiskyTable } from './csv';
 import { COLLECTIONS, fits, matchesSearch, sortWhiskies } from './filters';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
 import { quizPicks, scoreQuiz } from './quiz';
-import { CATALOGUE, distillery, region, toKey, withImports } from './whisky';
+import details from '../data/details.json';
+import { CATALOGUE, distillery, region, tasteNotes, toKey, withImports } from './whisky';
 
 test('catalogue matches the CSV export', () => {
   const lines = csv.trim().split(/\r?\n/).slice(1);
@@ -73,10 +74,19 @@ test('every picture belongs to a whisky and has a credit', () => {
     Object.keys(files).map((p) => p.replace(/^.*\/|\.\w+$/g, '')).sort();
   const bottles = names(import.meta.glob('../assets/bottles/*'));
   const emblems = names(import.meta.glob('../assets/emblems/*'));
-  expect(bottles).toEqual(Object.keys(credits.bottles).sort());
-  expect(emblems).toEqual(Object.keys(credits.emblems).sort());
+  expect(bottles).toEqual([...Object.keys(credits.bottles), ...Object.values(credits.shops).flatMap((s) => s.bottles)].sort());
+  expect(emblems).toEqual([...Object.keys(credits.emblems), ...Object.values(credits.shops).flatMap((s) => s.emblems)].sort());
   for (const b of bottles) expect(CATALOGUE.some((w) => w.key === b), b).toBe(true);
   for (const e of emblems) expect(CATALOGUE.some((w) => w.key.startsWith(e)), e).toBe(true);
+});
+
+test('bottle details belong to a whisky and name their source', () => {
+  for (const [key, d] of Object.entries(details)) {
+    expect(CATALOGUE.some((w) => w.key === key), key).toBe(true);
+    expect(d.source && d.url.startsWith('https://'), key).toBeTruthy();
+  }
+  // A bottle's own notes win over the brand's.
+  expect(flavoursOf(CATALOGUE.find((w) => w.key === 'sailorshomejourney')!).map((t) => t.type.name)).toContain('Sweet');
 });
 
 test('flavour wheel: unique names, every type has a bottle, every tasting note has a flavour', () => {
@@ -105,7 +115,7 @@ test('search finds names, flavours and regions, but not the middle of a word', (
   const found = (q: string) => CATALOGUE.filter((w) => matchesSearch(w, q));
   expect(found('aberlour').every((w) => w.name.includes('Aberlour'))).toBe(true);
   expect(found('Honey').length).toBeGreaterThan(5);
-  expect(found('honey').every((w) => /honey/i.test(w.name + distillery(w)?.taste))).toBe(true);
+  expect(found('honey').every((w) => /honey/i.test(w.name + tasteNotes(w)))).toBe(true);
   expect(found('south african').length).toBe(CATALOGUE.filter((w) => region(w) === 'South African').length);
   expect(found('oney')).toHaveLength(0);
 });

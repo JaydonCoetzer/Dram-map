@@ -5,7 +5,7 @@ import { FlavourWheel } from '../components/FlavourWheel';
 import { Grid, WhiskyCard } from '../components/ui';
 import { matched, togglePick, type Flavour } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
-import { brand, distillery, type Whisky } from '../lib/whisky';
+import { brand, tasteNotes, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
 const STEP = 8;
@@ -141,7 +141,7 @@ export function Flavours() {
                 : 'Nothing at this price. Try a higher one.'}
           </h2>
           <p className="mt-2 mb-6 max-w-prose text-mute">
-            Based on our tasting notes for each brand, so single bottles can differ.
+            Based on tasting notes for the bottle where we have them, and otherwise for the brand.
           </p>
           <Grid>
             {list.slice(0, limit).map(({ w, hits }) => (
@@ -149,7 +149,7 @@ export function Flavours() {
                 key={w.key}
                 whisky={w}
                 extra={
-                  full.length ? distillery(w)?.taste : `Has ${hits.map((h) => h.name.toLowerCase()).join(' and ')}`
+                  full.length ? tasteNotes(w) : `Has ${hits.map((h) => h.name.toLowerCase()).join(' and ')}`
                 }
               />
             ))}

@@ -1,3 +1,4 @@
+import detailData from '../data/details.json';
 import distilleryData from '../data/distilleries.json';
 import whiskyData from '../data/whiskies.json';
 
@@ -13,6 +14,17 @@ export type Imported = {
   country: string;
   type: string;
 };
+/** Notes for one exact bottle. `source` says who the tasting notes come from. */
+export type Details = {
+  about?: string;
+  strength?: string;
+  size?: string;
+  nose?: string;
+  palate?: string;
+  finish?: string;
+  source: string;
+  url: string;
+};
 export type Whisky = {
   key: string;
   name: string;
@@ -26,12 +38,14 @@ export type Whisky = {
   price: Price | null;
   chains: Price[];
   imported?: Imported;
+  details?: Details;
 };
 export type Distillery = { prefix: string; founded: string; place: string; history: string; taste: string };
 export type Placed = Whisky & { rich: number; smoky: number };
 export type Point = { rich: number; smoky: number };
 
-export const CATALOGUE = whiskyData as Whisky[];
+const details = detailData as Record<string, Details>;
+export const CATALOGUE = (whiskyData as Whisky[]).map((w) => (details[w.key] ? { ...w, details: details[w.key] } : w));
 export const DISTILLERIES = distilleryData as Distillery[];
 
 const bareName = (name: string) => name.replace(/^The /, '');
@@ -126,14 +140,19 @@ export const distillery = (w: Whisky) =>
 
 export const TASTES: [string, RegExp][] = [
   ['Sweet', /sweet|honey|toffee|caramel/i],
-  ['Fruity', /fruit|apple|citrus|orange|berr|pear|plum/i],
+  ['Fruity', /fruit|apple|banana|citrus|orange|berr|pear|plum/i],
   ['Vanilla', /vanilla/i],
   ['Spicy', /spic|pepper|cinnamon|ginger/i],
   ['Nutty or chocolate', /nut|almond|chocolate|cocoa/i],
   ['Smoky', /smok|peat/i],
 ];
+/** What this bottle tastes like: its own tasting notes when we have them, otherwise the brand's. */
+export const tasteNotes = ({ details: d, ...w }: Whisky) =>
+  d?.nose || d?.palate || d?.finish
+    ? [d.nose, d.palate, d.finish].filter(Boolean).join(' ')
+    : (distillery(w)?.taste ?? '');
 export function tastes(w: Whisky) {
-  const notes = distillery(w)?.taste;
+  const notes = tasteNotes(w);
   return notes ? TASTES.filter(([, re]) => re.test(notes)).map(([name]) => name) : [];
 }
 

@@ -25,7 +25,7 @@ export function Credits() {
       <h1 className="text-5xl">Picture credits</h1>
       <div className="mt-4 max-w-prose space-y-3 text-lg">
         <p>
-          Bottle photos and label details come from{' '}
+          Most bottle photos and label details come from{' '}
           <a className="link" href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">
             Open Food Facts
           </a>{' '}
@@ -46,8 +46,27 @@ export function Credits() {
           Potstill is independent and is not connected to any of these brands.
         </p>
       </div>
-      <h2 className="mt-10 text-3xl">Bottle photos</h2>
+      <h2 className="mt-10 text-3xl">Photos from Open Food Facts</h2>
       {list(Object.entries(credits.bottles).map(([key, code]) => ({ name: byKey.get(key)?.name ?? key, code })))}
+      {Object.entries(credits.shops).map(([shop, { url, bottles }]) => (
+        <section key={shop}>
+          <h2 className="mt-10 text-3xl">Photos from {shop}</h2>
+          <p className="mt-3 max-w-prose">
+            These belong to{' '}
+            <a className="link" href={url} target="_blank" rel="noreferrer">
+              {shop}
+            </a>{' '}
+            or the brands, and are not covered by the licence above.
+          </p>
+          <ul className="mt-3 gap-x-8 sm:columns-2">
+            {bottles.map((key) => (
+              <li key={key} className="py-1.5">
+                {byKey.get(key)?.name ?? key}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
       <h2 className="mt-10 text-3xl">Emblems</h2>
       {list(emblems)}
     </div>

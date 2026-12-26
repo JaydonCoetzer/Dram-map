@@ -8,11 +8,12 @@ import { Grid, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
-import { distance, distillery, howToServe, isPlaced, rand } from '../lib/whisky';
+import { distance, distillery, howToServe, isPlaced, rand, tasteNotes } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
 
 const SHOPS = [
+  ['Whisky Brother', 'https://www.whiskybrother.com/search?q='],
   ['Takealot', 'https://www.takealot.com/all?qsearch='],
   ['Makro', 'https://www.makro.co.za/search?q='],
   ['Checkers', 'https://www.checkers.co.za/search?q='],
@@ -32,6 +33,12 @@ export function WhiskyPage() {
 
   const notes = distillery(w);
   const extra = w.imported;
+  const own = w.details;
+  const sips = [
+    ['Smell', own?.nose],
+    ['Taste', own?.palate],
+    ['Finish', own?.finish],
+  ].filter(([, text]) => text);
   const here = isPlaced(w) ? w : null;
   const similar = here
     ? all
@@ -69,7 +76,14 @@ export function WhiskyPage() {
               <RegionName whisky={w} />
             </p>
             <h1 className="mt-1 text-5xl leading-tight sm:text-6xl">{w.name}</h1>
-            {notes && <p className="mt-4 max-w-prose text-xl leading-normal">{notes.taste}</p>}
+            {(own?.about || tasteNotes(w)) && (
+              <p className="mt-4 max-w-prose text-xl leading-normal">{own?.about || tasteNotes(w)}</p>
+            )}
+            {(own?.strength || own?.size) && (
+              <p className="mt-3 text-lg text-mute">
+                {[own.strength && `${own.strength} alcohol`, own.size && `${own.size} bottle`].filter(Boolean).join(', ')}
+              </p>
+            )}
           </header>
 
           <section aria-labelledby="price-title" className="border-y border-line py-6">
@@ -116,6 +130,26 @@ export function WhiskyPage() {
             <h2 id="taste-title" className="text-3xl">
               How it tastes
             </h2>
+            {own && sips.length > 0 && (
+              <>
+                <dl className="mt-4 grid gap-4 rounded-lg bg-band p-5 text-lg sm:p-7">
+                  {sips.map(([title, text]) => (
+                    <div key={title} className="sm:grid sm:grid-cols-[6rem_1fr] sm:gap-4">
+                      <dt className="font-bold">{title}</dt>
+                      <dd>{text}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-3 text-mute">
+                  Tasting notes from{' '}
+                  <a className="link" href={own.url} target="_blank" rel="noreferrer">
+                    {own.source}
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                  .
+                </p>
+              </>
+            )}
             {here ? (
               <div className="mt-4 grid grid-cols-1 items-center gap-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
                 <FlavourDial whisky={w} className="w-full max-w-64" />

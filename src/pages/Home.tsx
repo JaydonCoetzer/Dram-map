@@ -194,7 +194,25 @@ export function Home() {
         <ShelfLine key={direction.name} whiskies={line} label={`A shelf of ${direction.name.toLowerCase()} whiskies`} />
       </section>
 
-      <section className="wrap" aria-label="What is in the guide">
+      <section className="bg-band py-14 [--wheel-gap:var(--band)] lg:py-20">
+        <div className="wrap grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16">
+          <div>
+            <h2 className="text-4xl sm:text-5xl">Honey, bonfire or fruit cake?</h2>
+            <p className="mt-3 max-w-prose text-lg text-mute">
+              Tap a flavour you enjoy on the wheel, and we'll show you whiskies known for it.
+            </p>
+            <Link to="/flavours" className="btn btn-main mt-6">
+              Open the flavour wheel
+            </Link>
+          </div>
+          <FlavourWheel
+            onPick={(taste) => navigate(`/flavours?taste=${taste}`)}
+            className="mx-auto w-full max-w-md"
+          />
+        </div>
+      </section>
+
+      <section className="wrap pt-14 lg:pt-20" aria-label="What is in the guide">
         <ul className="grid border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
           {ways.map(({ filters, text }) => (
             <li key={text}>
@@ -284,24 +302,6 @@ export function Home() {
           </div>
         </section>
       )}
-
-      <section className="bg-band py-14 [--wheel-gap:var(--band)] lg:py-20">
-        <div className="wrap grid grid-cols-1 items-center gap-8 md:grid-cols-2 lg:gap-16">
-          <div>
-            <h2 className="text-4xl sm:text-5xl">Honey, bonfire or fruit cake?</h2>
-            <p className="mt-3 max-w-prose text-lg text-mute">
-              Tap a flavour you enjoy on the wheel, and we'll show you whiskies known for it.
-            </p>
-            <Link to="/flavours" className="btn btn-main mt-6">
-              Open the flavour wheel
-            </Link>
-          </div>
-          <FlavourWheel
-            onPick={(taste) => navigate(`/flavours?taste=${taste}`)}
-            className="mx-auto w-full max-w-md"
-          />
-        </div>
-      </section>
 
       <section className="wrap py-14 lg:py-20">
         <h2 className="text-4xl sm:text-5xl">Browse by region</h2>

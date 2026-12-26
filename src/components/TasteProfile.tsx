@@ -18,7 +18,7 @@ export function TasteProfile() {
   const left = ENOUGH - rated.length;
   if (left > 0)
     return (
-      <section className="mt-4 mb-10 rounded-lg bg-tint p-6 sm:p-8">
+      <section className="my-9 rounded-lg bg-tint p-6 sm:p-8">
         <h2 className="text-3xl">Rate {ENOUGH} whiskies and we'll learn your taste</h2>
         <p className="mt-2 max-w-prose text-lg">
           Then every bottle shows how well it suits you.
@@ -31,7 +31,7 @@ export function TasteProfile() {
     );
   const { enjoys, avoids, smoke, place } = profileOf(rated);
   return (
-    <section className="mt-4 mb-10 rounded-lg bg-tint p-6 sm:p-8">
+    <section className="my-9 rounded-lg bg-tint p-6 sm:p-8">
       <h2 className="text-3xl">What your ratings say</h2>
       <p className="mt-2 text-lg">{smoke}</p>
       <dl className="mt-5 grid gap-x-12 gap-y-5 sm:grid-cols-2">

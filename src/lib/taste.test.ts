@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ShelfItem } from './shelf';
+import { LISTS, savedWhiskies, type ShelfItem } from './shelf';
 import { badgesOf, because, ENOUGH, matchFor, nextRound, profileOf, ratedOf, ROUND } from './taste';
 import { CATALOGUE } from './whisky';
 
@@ -63,4 +63,12 @@ it('asks about common bottles first, and never the same one twice', () => {
   expect(first[0]).toBe('jameson');
   const second = nextRound(CATALOGUE, (k) => first.includes(k)).map((w) => w.key);
   expect(second.filter((k) => first.includes(k))).toEqual([]);
+});
+
+it('finds saved whiskies again, last one first', () => {
+  const shelf: Record<string, ShelfItem> = { jameson: { stars: 5 }, talisker10: { want: true }, ardbeg10: {}, bells: { stars: 2, have: true } };
+  const saved = savedWhiskies(shelf, byKey).map((w) => w.key);
+  expect(saved).toEqual(['bells', 'talisker10', 'jameson']);
+  const count = Object.fromEntries(LISTS.map((l) => [l.id, saved.filter((k) => l.has(shelf[k])).length]));
+  expect(count).toEqual({ all: 3, liked: 1, want: 1, rated: 2, own: 1 });
 });

@@ -2,6 +2,7 @@ import { Check, Star } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { slug, TYPES } from '../lib/flavours';
+import { isEmptyItem } from '../lib/shelf';
 import { ENOUGH } from '../lib/taste';
 import type { Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
@@ -126,7 +127,7 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
           {(
             [
               ['want', 'Want to try'],
-              ['have', 'On my shelf'],
+              ['have', 'I own it'],
             ] as const
           ).map(([field, text]) => (
             <button
@@ -143,6 +144,15 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
         </div>
         <Note key={whisky.key} whisky={whisky} />
       </fieldset>
+      {!isEmptyItem(item) && (
+        <p className="mt-3">
+          This one is in{' '}
+          <Link to="/shelf" className="link">
+            My list
+          </Link>
+          .
+        </p>
+      )}
       <NewBadge key={`badge-${whisky.key}`} />
       {left > 0 && rated.length > 0 && (
         <p className="mt-4">

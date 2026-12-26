@@ -117,14 +117,14 @@ export function ShelfPage() {
               <p className="mt-1 text-lg">{tasteName(quiz)[1]}</p>
             </div>
             <Link to="/quiz" className="btn">
-              Redo the quiz
+              See all my matches
             </Link>
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-5">
             <div>
               <h2 className="text-3xl">Tell us your taste</h2>
-              <p className="mt-1 text-lg">Seven quick questions, no whisky knowledge needed.</p>
+              <p className="mt-1 text-lg">Ten easy questions, no whisky knowledge needed.</p>
             </div>
             <Link to="/quiz" className="btn btn-main">
               Take the taste quiz

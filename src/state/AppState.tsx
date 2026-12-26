@@ -72,10 +72,13 @@ function useAppState() {
   const liked = useCallback((w: Whisky) => (shelf[w.key]?.stars ?? 0) >= 4, [shelf]);
   const disliked = useCallback((w: Whisky) => [1, 2].includes(shelf[w.key]?.stars ?? 0), [shelf]);
   const likedWhiskies = useMemo(() => all.filter(isPlaced).filter(liked), [all, liked]);
-  /** Points that stand for the visitor's taste: liked bottles, plus the quiz result. */
+  /** Points that stand for the visitor's taste: liked bottles, those named in the quiz, and the quiz result. */
   const anchors = useMemo<Point[]>(
-    () => [...likedWhiskies, ...(quiz ? [quizPoint(quiz)] : [])],
-    [likedWhiskies, quiz],
+    () => [
+      ...new Set([...likedWhiskies, ...(quiz?.answers?.loves ?? []).map((k) => byKey.get(k)!).filter((w) => w && isPlaced(w))]),
+      ...(quiz ? [quizPoint(quiz)] : []),
+    ] as Point[],
+    [likedWhiskies, quiz, byKey],
   );
 
   const rate = useCallback((key: string, stars: number) => {

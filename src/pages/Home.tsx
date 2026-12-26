@@ -7,7 +7,7 @@ import { FlavourWheel } from '../components/FlavourWheel';
 import { Rail, SearchBox } from '../components/ui';
 import { COLLECTIONS, fits, type Filters } from '../lib/filters';
 import { bottlePhoto, brandEmblem } from '../lib/images';
-import { QUESTIONS, quizPicks, tasteName } from '../lib/quiz';
+import { QUESTIONS, quizPicks, tasteName, type Question } from '../lib/quiz';
 import {
   brand,
   distillery,
@@ -86,6 +86,8 @@ function ShelfLine({ whiskies, label }: { whiskies: Whisky[]; label: string }) {
 }
 
 /** Start the compass where the visitor's own favourites point. */
+const FIRST = QUESTIONS[0] as Extract<Question, { kind: 'one' }>;
+
 function ownDirection(anchors: Point[]): Direction {
   if (!anchors.length) return DIRECTIONS[2]; // Gentle: easy to like, and we have photos of these
   const mean = (k: 'rich' | 'smoky') => anchors.reduce((t, a) => t + a[k], 0) / anchors.length - 50;
@@ -260,21 +262,24 @@ export function Home() {
               <h2 className="text-4xl sm:text-5xl">Your taste: {tasteName(quiz)[0].toLowerCase()}</h2>
               <p className="mt-3 mb-6 text-lg text-mute">{tasteName(quiz)[1]} These fit your budget.</p>
               <Rail whiskies={quizPicks(quiz, all, disliked, 8)} label="Bottles that fit your taste" />
+              <Link to="/quiz" className="btn mt-4">
+                See all my matches
+              </Link>
             </>
           ) : (
             <div className="grid items-center gap-8 md:grid-cols-2 lg:gap-16">
               <div>
                 <h2 className="text-4xl sm:text-5xl">Not sure what you like?</h2>
                 <p className="mt-3 max-w-prose text-lg">
-                  Answer seven easy questions about chocolate, braai smoke and budget. We match you with bottles to try.
+                  Name a few whiskies you enjoy, or start fresh. Ten easy questions, then bottles picked for you.
                 </p>
               </div>
               <div className="rounded-lg bg-page p-5 text-ink sm:p-8">
-                <h3 className="text-3xl">{QUESTIONS[0].title}</h3>
+                <h3 className="text-3xl">{FIRST.title}</h3>
                 <div className="mt-5 grid gap-3">
-                  {QUESTIONS[0].options.map((o, i) => (
-                    <Link key={o} to="/quiz" state={{ first: i }} className="btn min-h-14 justify-start px-5 text-left text-lg">
-                      {o}
+                  {FIRST.options.map((o) => (
+                    <Link key={o.id} to="/quiz" state={{ first: o.id }} className="btn min-h-14 justify-start px-5 text-left text-lg">
+                      {o.label}
                     </Link>
                   ))}
                 </div>

@@ -12,7 +12,7 @@ const SECTIONS: Page[] = [
   { path: 'map', file: 'map.html', title: 'Flavour map', about: 'Every bottle on one map, from gentle to smoky and light to rich. Find a whisky you love, then try its neighbours.' },
   { path: 'compare', file: 'compare.html', title: 'Compare whiskies', about: 'Put two or three whiskies side by side: price, smoke, richness and tasting notes.' },
   { path: 'guide', file: 'guide.html', title: 'A short guide to whisky', about: 'Whisky types, Scotch regions, smoke, casks and how to taste, in plain words.' },
-  { path: 'quiz', file: 'quiz.html', title: 'Taste quiz', about: 'Seven easy questions, then bottles that fit your taste and budget.' },
+  { path: 'quiz', file: 'quiz.html', title: 'Taste quiz', about: 'Name a few whiskies you enjoy, answer ten easy questions, and get bottles picked for your taste and budget.' },
 ];
 
 const safe = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');

@@ -23,6 +23,10 @@ const bottles = byName(bottleFiles);
 const emblems = [...byName(emblemFiles)].sort((a, b) => b[0].length - a[0].length);
 
 export const bottlePhoto = (w: Whisky) => bottles.get(w.key);
+/** Set in vite.config.ts from the photo files. */
+declare const __BOTTLE_SHAPES__: Record<string, number>;
+/** Width divided by height, of the photo or else of the drawing. */
+export const bottleShape = (w: Whisky) => __BOTTLE_SHAPES__[w.key] ?? 60 / 160;
 export const brandEmblem = (w: Whisky) => {
   const key = toKey(w.name);
   return emblems.find(([start]) => key.startsWith(start))?.[1];

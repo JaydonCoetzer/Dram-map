@@ -5,6 +5,7 @@ import { Bottle } from '../components/Bottle';
 import { DIRECTIONS, PickDirection, type Direction } from '../components/Compass';
 import { FlavourWheel } from '../components/FlavourWheel';
 import { MyListPeek } from '../components/MyList';
+import { WhatYouCanDo } from '../components/WhatYouCanDo';
 import { Rail, SearchBox } from '../components/ui';
 import { COLLECTIONS, fits, type Filters } from '../lib/filters';
 import { bottlePhoto } from '../lib/images';
@@ -139,6 +140,8 @@ export function Home() {
       8,
     );
   }, [quiz, rated, shelf, byKey, all, matchFor]);
+  /** Someone who has used the site before gets their own things first, and this overview at the end. */
+  const settled = !!quiz || Object.values(shelf).some((i) => !isEmptyItem(i));
   const seen = seenKeys.map((k) => byKey.get(k)).filter((w): w is Whisky => !!w);
 
   const browse = (next: { filters?: Filters; query?: string }) => {
@@ -166,8 +169,8 @@ export function Home() {
           <div className="md:max-w-[44%] lg:max-w-[40%] xl:max-w-[42%]">
             <h1 className="text-[min(2.5rem,13vw)] leading-[1.02] md:text-6xl xl:text-7xl">Welcome to Potstill</h1>
             <p className="mt-5 max-w-[30rem] text-xl">
-              Your free guide to whisky in South Africa. Find a bottle you'll enjoy, check the price and remember your
-              favourites.
+              Your free guide to whisky in South Africa. See how {all.filter((w) => !w.imported).length} bottles taste, what
+              they cost and which ones you'd enjoy.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link to="/quiz" className="btn min-h-12 border-gold bg-gold px-6 text-lg text-coal hover:bg-[#cbb083]">
@@ -185,6 +188,8 @@ export function Home() {
       </section>
 
       <MyListPeek />
+
+      {!settled && <WhatYouCanDo settled={false} />}
 
       <section className="pb-14 lg:pb-20">
         <div className="wrap grid grid-cols-1 items-end gap-x-14 gap-y-10 pt-14 lg:grid-cols-[1.35fr_1fr] lg:pt-16">
@@ -231,24 +236,6 @@ export function Home() {
         </div>
       </section>
 
-      <section className="wrap pt-14 lg:pt-20" aria-label="What is in the guide">
-        <ul className="grid border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
-          {ways.map(({ filters, text }) => (
-            <li key={text}>
-              <button
-                className="group flex w-full items-baseline gap-4 py-3 text-left sm:flex-col sm:gap-1 sm:px-6 sm:py-6"
-                onClick={() => browse({ filters })}
-              >
-                <span className="min-w-[2.2em] font-display text-4xl sm:text-6xl">
-                  {all.filter((w) => fits(w, filters, shelf)).length}
-                </span>
-                <span className="group-hover:underline group-hover:underline-offset-4">{text}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="wrap py-14 lg:py-20">
         <h2 className="text-4xl sm:text-5xl">Where to start</h2>
         <div className="-mx-4 mt-5 flex gap-2.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Collections">
@@ -269,6 +256,25 @@ export function Home() {
           See all {inCollection.length} bottles
         </button>
       </section>
+
+      <section className="wrap pb-14 lg:pb-20" aria-label="What is in the guide">
+        <ul className="grid border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-line">
+          {ways.map(({ filters, text }) => (
+            <li key={text}>
+              <button
+                className="group flex w-full items-baseline gap-4 py-3 text-left sm:flex-col sm:gap-1 sm:px-6 sm:py-6"
+                onClick={() => browse({ filters })}
+              >
+                <span className="min-w-[2.2em] font-display text-4xl sm:text-6xl">
+                  {all.filter((w) => fits(w, filters, shelf)).length}
+                </span>
+                <span className="group-hover:underline group-hover:underline-offset-4">{text}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+
 
       <section className={`py-14 lg:py-20 ${quiz || forYou.length ? 'bg-band' : 'bg-tint'}`}>
         <div className="wrap">
@@ -400,46 +406,7 @@ export function Home() {
         </dl>
       </section>
 
-      <MapInvite all={all} />
+      {settled && <WhatYouCanDo settled />}
     </>
-  );
-}
-
-/** A real plot of every placed bottle, faded behind the invitation to open the map. */
-function MapInvite({ all }: { all: Whisky[] }) {
-  const placed = all.filter(isPlaced);
-  return (
-    <section className="bg-band">
-      <div className="wrap grid items-center gap-8 py-14 md:grid-cols-2 lg:gap-16 lg:py-20">
-        <div>
-          <h2 className="text-4xl sm:text-5xl">Every bottle on one map</h2>
-          <p className="mt-3 max-w-prose text-lg text-mute">
-            Gentle to smoky, light to rich. Find a whisky you love, then try its neighbours.
-          </p>
-          <Link to="/map" className="btn btn-main mt-6">
-            Open the flavour map
-          </Link>
-        </div>
-        <figure>
-          <svg viewBox="-3 -3 206 126" className="w-full rounded-lg bg-arch" aria-hidden="true">
-            <path d="M100 0v120M0 60h200" stroke="var(--line)" strokeWidth=".6" />
-            {placed.map((w) => (
-              <circle
-                key={w.key}
-                cx={w.rich * 2}
-                cy={120 - w.smoky * 1.2}
-                r="2.1"
-                fill={REGIONS.find((r) => r.name === region(w))!.colour}
-              />
-            ))}
-          </svg>
-          <figcaption className="mt-2 flex justify-between text-mute">
-            <span>Light</span>
-            <span>Smokier towards the top</span>
-            <span>Rich</span>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
   );
 }

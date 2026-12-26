@@ -220,6 +220,34 @@
   animation: set-down 320ms var(--ease-out) backwards;
 }
 
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+.fade-in {
+  animation: fade-in 200ms ease;
+}
+
+/* A shelf of oak. The grain is drawn once and laid over both faces, the front one in shadow. */
+.board {
+  overflow: hidden;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='32'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .22' numOctaves='3' seed='8' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .27 0 0 0 0 .15 0 0 0 0 .05 0 0 0 1.5 -.52'/%3E%3C/filter%3E%3Crect width='900' height='32' filter='url(%23g)'/%3E%3C/svg%3E"),
+    #bd9560;
+  box-shadow: 0 0.6rem 0.9rem -0.55rem rgb(58 40 17 / 0.45);
+  @media (width >= 40rem) {
+    border-radius: 0.1875rem;
+  }
+}
+.board > :first-child {
+  background: linear-gradient(rgb(70 45 15 / 0.32), rgb(255 236 200 / 0.28));
+}
+.board > :last-child {
+  border-top: 1px solid rgb(255 232 190 / 0.6);
+  background: linear-gradient(rgb(70 42 12 / 0.36), rgb(50 28 6 / 0.62));
+}
+
 .wheel-group {
   transition: transform 200ms var(--ease-out);
 }

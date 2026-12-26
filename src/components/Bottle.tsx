@@ -1,7 +1,7 @@
 import { bottlePhoto, brandEmblem } from '../lib/images';
 import { age, brand, distillery, region, REGIONS, type Whisky } from '../lib/whisky';
 
-const SHAPES = [
+export const SHAPES = [
   'M23 14h14v30c0 9 15 13 15 29v77a6 6 0 0 1-6 6H14a6 6 0 0 1-6-6V73c0-16 15-20 15-29z',
   'M23 14h14v34c0 6 17 8 17 22v82a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V70c0-14 17-16 17-22z',
   'M24 14h12v36c0 11 13 17 13 34v65q0 7-8 7H19q-8 0-8-7V84c0-17 13-23 13-34z',

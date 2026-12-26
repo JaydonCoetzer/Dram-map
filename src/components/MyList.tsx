@@ -7,7 +7,7 @@ import { LIST_SORTS, LISTS, savedWhiskies, type ListSort } from '../lib/shelf';
 import { rand, type Whisky } from '../lib/whisky';
 import { useApp, type ListView } from '../state/AppState';
 import { Bottle } from './Bottle';
-import { Cabinet } from './Cabinet';
+import { Cabinet, EmptyShelf } from './Cabinet';
 import { ActiveFilters, FilterDialog } from './Filters';
 import { SearchBox, StarRow } from './ui';
 
@@ -108,7 +108,7 @@ export function MyList() {
         ))}
       </div>
       {list.length > 0 && <Cabinet whiskies={list} name={current.name} />}
-      {(saved.length > 1 || q || active > 0) && (
+      {((saved.length > 1 && inList.length > 0) || q || active > 0) && (
         <div className="mt-4 flex flex-wrap gap-2.5">
           {(saved.length > FIRST || q) && (
             <div className="w-full md:w-auto md:max-w-md md:flex-1">
@@ -162,32 +162,31 @@ export function MyList() {
             </li>
           )}
         </ul>
+      ) : !inList.length ? (
+        <EmptyShelf>
+          <p className="max-w-prose text-pretty">{current.empty}</p>
+          <Link to="/whiskies" className="btn mt-3">
+            Browse whiskeys
+          </Link>
+        </EmptyShelf>
       ) : (
-        <div className="mt-5 rounded-lg bg-band px-6 py-8">
+        <div className="mt-5 rounded-lg bg-band px-6 py-7">
           <p className="max-w-prose text-lg">
-            {!inList.length ? (
-              current.empty
-            ) : current.id === 'all' ? (
+            {current.id === 'all' ? (
               'None of your whiskeys match that.'
             ) : (
               <>Nothing in {current.name} matches that.</>
             )}
           </p>
-          {inList.length ? (
-            <button
-              className="btn mt-4"
-              onClick={() => {
-                change({ query: '', filters: {} });
-                setParams({}, { replace: true, preventScrollReset: true });
-              }}
-            >
-              Show everything I saved
-            </button>
-          ) : (
-            <Link to="/whiskies" className="btn mt-4">
-              Browse whiskeys
-            </Link>
-          )}
+          <button
+            className="btn mt-4"
+            onClick={() => {
+              change({ query: '', filters: {} });
+              setParams({}, { replace: true, preventScrollReset: true });
+            }}
+          >
+            Show everything I saved
+          </button>
         </div>
       )}
       <FilterDialog open={open} onClose={() => setOpen(false)} count={list.length} own={own} />

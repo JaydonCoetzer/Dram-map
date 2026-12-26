@@ -46,9 +46,10 @@ function Groups() {
 }
 
 /** The filters slide over the page, on every size of screen. */
-export function FilterDialog({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function FilterDialog({ open, onClose, count }: { open: boolean; onClose: () => void; count?: number }) {
   const ref = useRef<HTMLDialogElement>(null);
   const { shown, startSearch, query } = useApp();
+  const found = count ?? shown.length;
   useEffect(() => {
     if (open) ref.current?.showModal();
     else ref.current?.close();
@@ -76,7 +77,7 @@ export function FilterDialog({ open, onClose }: { open: boolean; onClose: () => 
               Clear all
             </button>
             <button className="btn btn-main flex-1" onClick={onClose}>
-              Show {shown.length} {shown.length === 1 ? 'bottle' : 'bottles'}
+              Show {found} {found === 1 ? 'bottle' : 'bottles'}
             </button>
           </div>
         </div>

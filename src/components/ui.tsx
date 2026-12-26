@@ -1,18 +1,9 @@
-import { Star } from '@phosphor-icons/react';
+import { Heart, Star } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { matchPercent, rand, region, REGIONS, styleWords, type Point, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { Bottle } from './Bottle';
-
-export function Logo({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
-      <circle cx="24" cy="24" r="21" fill="none" stroke="#eca24a" strokeWidth="3" />
-      <path d="M33 15 27.5 27.5 20.5 20.5Z" fill="#eca24a" />
-      <path d="M15 33 20.5 20.5 27.5 27.5Z" fill="#f6f1e8" />
-    </svg>
-  );
-}
+import { MiniDial } from './Compass';
 
 export function StarRow({ stars, className = '' }: { stars: number; className?: string }) {
   return (
@@ -38,7 +29,7 @@ export function RegionName({ whisky }: { whisky: Whisky }) {
   );
 }
 
-/** One whisky in a grid or a sideways row. The whole tile is a link. */
+/** One whisky in a grid or a sideways row. The whole tile is a link, with a heart in its corner. */
 export function WhiskyCard({
   whisky,
   matchTo,
@@ -50,32 +41,52 @@ export function WhiskyCard({
   extra?: string;
   className?: string;
 }) {
-  const { shelf } = useApp();
+  const { shelf, updateItem, canEdit } = useApp();
   const item = shelf[whisky.key];
   const placed = whisky.rich != null;
   return (
-    <Link to={`/whiskies/${whisky.key}`} className={`group flex flex-col rounded-lg ${className}`}>
-      <span className="grid h-52 place-items-end justify-center rounded-lg bg-band pt-4 pb-3 transition-colors duration-150 group-hover:bg-tint">
-        <Bottle whisky={whisky} className="h-44 w-auto" />
-      </span>
-      <span className="mt-3 text-lg leading-snug font-bold text-pretty hyphens-auto [overflow-wrap:anywhere] group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">
-        {whisky.name}
-      </span>
-      <span className="mt-1 text-sm text-mute">
-        {region(whisky)}
-        {placed && <span className="block">{styleWords(whisky)}</span>}
-      </span>
-      {!!item?.stars && <StarRow stars={item.stars} className="mt-1" />}
-      {matchTo && placed && (
-        <span className="mt-1 text-sm font-semibold text-good">
-          {matchPercent(whisky as Whisky & Point, matchTo)}% match
+    <div className={`relative flex ${className}`}>
+      <Link to={`/whiskies/${whisky.key}`} className="group flex w-full min-w-0 flex-col rounded-lg">
+        <span className="grid h-60 place-items-end justify-center rounded-lg bg-tile pt-6 pb-5 sm:h-80">
+          <Bottle
+            whisky={whisky}
+            className="h-48 w-auto transition-transform duration-200 ease-out group-hover:-translate-y-1.5 sm:h-66"
+          />
         </span>
-      )}
-      {extra && <span className="mt-1 text-sm text-pretty text-good">{extra}</span>}
-      <span className={`mt-auto pt-2 ${whisky.price ? 'font-display text-xl font-semibold' : 'text-mute'}`}>
-        {whisky.price ? rand(whisky.price.rand) : 'No price yet'}
-      </span>
-    </Link>
+        <span className="mt-3 text-lg leading-snug font-semibold text-pretty hyphens-auto [overflow-wrap:anywhere] group-hover:underline group-hover:underline-offset-4">
+          {whisky.name}
+        </span>
+        <span className="mt-1 text-sm text-mute">
+          {region(whisky)}
+          {placed && (
+            <span className="mt-1 flex items-center gap-2 text-ink">
+              <MiniDial whisky={whisky} className="h-6 w-6 flex-none" />
+              {styleWords(whisky)}
+            </span>
+          )}
+        </span>
+        {!!item?.stars && <StarRow stars={item.stars} className="mt-1" />}
+        {matchTo && placed && (
+          <span className="mt-1 text-sm font-semibold text-good">
+            {matchPercent(whisky as Whisky & Point, matchTo)}% match
+          </span>
+        )}
+        {extra && <span className="mt-1 text-sm text-pretty text-good">{extra}</span>}
+        <span className={`mt-auto pt-2 ${whisky.price ? 'text-[min(1.2rem,5.4vw)] font-semibold' : 'text-mute'}`}>
+          {whisky.price ? rand(whisky.price.rand) : 'No price yet'}
+        </span>
+      </Link>
+      <button
+        className="absolute top-1 right-1 grid h-12 w-12 place-items-center rounded-lg text-ink transition-[scale] duration-150 ease-out active:scale-90"
+        aria-pressed={!!item?.want}
+        aria-label={`Want to try ${whisky.name}`}
+        title={item?.want ? 'On your Want to try list' : 'Want to try'}
+        disabled={!canEdit}
+        onClick={() => updateItem(whisky.key, { want: !item?.want })}
+      >
+        <Heart size="1.6rem" weight={item?.want ? 'fill' : 'regular'} aria-hidden />
+      </button>
+    </div>
   );
 }
 
@@ -86,7 +97,7 @@ export const Grid = ({ children }: { children: React.ReactNode }) => (
 export const Rail = ({ whiskies, label }: { whiskies: Whisky[]; label: string }) => (
   <div className="rail" role="group" aria-label={label} tabIndex={0}>
     {whiskies.map((w) => (
-      <WhiskyCard key={w.key} whisky={w} className="w-44 flex-none snap-start scroll-mx-6" />
+      <WhiskyCard key={w.key} whisky={w} className="w-48 flex-none sm:w-60 snap-start scroll-mx-6" />
     ))}
   </div>
 );
@@ -96,7 +107,7 @@ export function SearchBox({
   onChange,
   onSubmit,
   id,
-  placeholder = 'Try Aberlour or Boplaas',
+  placeholder = 'Try Aberlour, honey or Irish',
 }: {
   value: string;
   onChange: (v: string) => void;
@@ -114,7 +125,7 @@ export function SearchBox({
       }}
     >
       <label htmlFor={id} className="sr-only">
-        Search by whisky name
+        Search by name, flavour or region
       </label>
       <input
         id={id}

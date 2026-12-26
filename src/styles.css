@@ -1,37 +1,45 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/besley';
-@import '@fontsource-variable/libre-franklin';
+@import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource/belleza/latin-400.css';
+@import '@fontsource/belleza/latin-ext-400.css';
 
 :root {
   color-scheme: light;
-  --page: #ffffff;
-  --band: #f1f3f6;
-  --ink: #141b2d;
-  --mute: #4c566b;
-  --line: #c9d0dc;
-  --accent: #93460c;
-  --tint: #fbecdb;
-  --good: #1c6a40;
-  --bad: #a42a3b;
+  --page: #fcf7f0;
+  --arch: #fffdfa;
+  --band: #f1ebde;
+  --tile: #dbd7c8;
+  --ink: #13140d;
+  --mute: #55533f;
+  --line: #cbc5b2;
+  --accent: #79570f;
+  --tint: #f3e4bd;
+  --good: #2b6135;
+  --bad: #9c2b2b;
+  --wheel-gap: var(--page);
 }
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --page: #121727;
-    --band: #1a2135;
-    --ink: #f3f0ea;
-    --mute: #b7bfce;
-    --line: #434d66;
-    --accent: #f0ab58;
-    --tint: #3a2c1e;
-    --good: #74d39c;
-    --bad: #ff9aa7;
+    --page: #15150f;
+    --arch: #211f17;
+    --band: #1f1e16;
+    --tile: #37352a;
+    --ink: #f8f2e7;
+    --mute: #c5bfad;
+    --line: #525042;
+    --accent: #dfba6c;
+    --tint: #43371a;
+    --good: #8fcf97;
+    --bad: #ff9f96;
   }
 }
 
 @theme inline {
   --color-page: var(--page);
+  --color-arch: var(--arch);
   --color-band: var(--band);
+  --color-tile: var(--tile);
   --color-ink: var(--ink);
   --color-mute: var(--mute);
   --color-line: var(--line);
@@ -41,16 +49,17 @@
   --color-bad: var(--bad);
 }
 @theme {
-  --color-navy: #141b2d;
-  --color-navy-deep: #0c111f;
-  --color-navy-line: #47516b;
-  --color-navy-mute: #c3cad8;
-  --color-bone: #f6f1e8;
-  --color-amber: #eca24a;
-  --color-copper: #a34d0d;
-  --color-copper-dark: #843c07;
-  --font-sans: 'Libre Franklin Variable', system-ui, sans-serif;
-  --font-display: 'Besley Variable', 'Clarendon', Georgia, serif;
+  /* The same in light and dark mode. */
+  --color-gold: #cba357;
+  --color-coal: #13140d;
+  --font-sans: 'Archivo Variable', system-ui, sans-serif;
+  /* One weight only. Its figures dip below the line, so prices use the reading font. */
+  --font-display: 'Belleza', 'Archivo Variable', serif;
+  --radius-sm: 2px;
+  --radius-md: 3px;
+  --radius-lg: 3px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-turn: cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 @layer base {
@@ -71,8 +80,11 @@
     @apply font-display text-balance;
   }
   h1,
-  h2 {
-    letter-spacing: -0.015em;
+  h2,
+  h3,
+  .font-display {
+    font-weight: 400;
+    line-height: 1.1;
   }
   button,
   summary,
@@ -87,12 +99,13 @@
     outline: 3px solid var(--accent);
     outline-offset: 3px;
   }
-  .on-navy :focus-visible {
-    outline-color: var(--color-amber);
+  .on-gold :focus-visible {
+    outline-color: var(--color-coal);
   }
   @media (prefers-reduced-motion: reduce) {
     * {
       transition: none !important;
+      animation: none !important;
     }
   }
 }
@@ -102,25 +115,55 @@
     @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6;
   }
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border-2 border-line bg-page px-5 py-2 text-center font-semibold text-ink transition-colors duration-150 hover:border-ink disabled:opacity-55;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-ink bg-page px-5 py-2 text-center font-semibold text-ink transition-[color,background-color,border-color,scale] duration-150 ease-out hover:bg-tint active:scale-[0.97] disabled:opacity-55;
   }
   .btn-main {
-    @apply border-copper bg-copper text-white hover:border-copper-dark hover:bg-copper-dark;
-  }
-  .btn-navy {
-    @apply border-navy-line bg-transparent text-bone hover:border-bone;
+    @apply bg-ink text-page hover:border-gold hover:bg-gold hover:text-coal;
   }
   .btn-on {
-    @apply border-copper bg-tint text-ink hover:border-copper;
+    @apply bg-tint;
   }
   .field {
-    @apply min-h-12 w-full rounded-md border-2 border-line bg-page px-4 py-2 text-ink placeholder:text-mute hover:border-mute;
+    @apply min-h-12 w-full rounded-md border border-mute bg-arch px-4 py-2 text-ink placeholder:text-mute hover:border-ink;
   }
   .link {
     @apply font-semibold text-accent underline decoration-2 underline-offset-4 hover:decoration-4;
   }
+  /* The rounded doorway behind titles and bottles. */
+  .arch {
+    @apply rounded-t-full bg-arch;
+  }
   .rail {
     @apply -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-4 sm:-mx-6 sm:px-6;
     scrollbar-color: var(--line) transparent;
+  }
+}
+
+/* Bottles are set down on the shelf one after another when the compass turns. */
+@keyframes set-down {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+.set-down {
+  animation: set-down 320ms var(--ease-out) backwards;
+}
+
+.wheel-part {
+  outline: none;
+  cursor: pointer;
+  transition: transform 200ms var(--ease-out);
+}
+.wheel-part > path {
+  transition: fill 200ms ease;
+}
+.wheel-part:focus-visible > path:first-child {
+  stroke: var(--accent);
+  stroke-width: 9;
+}
+@media (hover: hover) and (pointer: fine) {
+  .wheel-part:hover > path:first-child {
+    filter: brightness(1.18);
   }
 }

@@ -4,6 +4,7 @@ import {
   AGE_BANDS,
   ageBand,
   bodyLevel,
+  distillery,
   nearest,
   PRICE_BANDS,
   priceBand,
@@ -78,7 +79,10 @@ export const countFilters = (filters: Filters) => Object.values(filters).reduce(
 
 export const matchesSearch = (w: Whisky, query: string) => {
   const q = query.trim().toLowerCase();
-  return !q || w.name.toLowerCase().includes(q);
+  if (!q || w.name.toLowerCase().includes(q)) return true;
+  // Longer words also find flavours and places, such as "honey" or "Islay". Only from the start of a word.
+  if (q.length < 4) return false;
+  return ` ${region(w)} ${distillery(w)?.taste ?? ''}`.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').includes(` ${q}`);
 };
 
 export type SortKey =

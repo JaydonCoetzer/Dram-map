@@ -50,6 +50,18 @@ On a phone, open the site and choose Add to Home Screen. It works offline after 
 - `src/pages`, `src/components`: what you see.
 - `data/whiskies.csv`: reference export. A test checks that the site still matches it, so update both together.
 
+## Brand
+
+- **Idea**: a flavour compass. Smoky is up, gentle is down, light is left and rich is right, the same as on the map. The needle is a drop of whisky.
+- **Look**: a calm, elegant shop. Cream pages, stone tiles behind the bottles, black buttons, thin lines, and a rounded arch behind titles and bottles.
+- **Colours** (`src/styles.css`): cream `#fcf7f0`, stone `#dbd7c8`, black `#13140d`, gold `#cba357`. Gold is too pale for text on cream, so words use the darker `#79570f`. Dark mode has its own set.
+- **Lettering**: Belleza for headings (one weight, so size does the work) and Archivo for reading and prices. Both are free to use.
+- **Pieces**: `src/components/Compass.tsx` holds the logo, the compass on the home page and the small dials.
+
+## Flavour wheel
+
+`src/lib/flavours.ts` holds the wheel's families, types and example words, and the rules that find each type in the tasting notes in `src/data/distilleries.json`. The notes are per brand, so every bottle of a brand gets the same flavours. Brands without notes do not appear in the wheel's results.
+
 ## Pictures
 
 Pictures are found by file name, so adding one needs no code:

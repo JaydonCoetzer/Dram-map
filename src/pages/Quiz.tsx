@@ -1,13 +1,18 @@
 import { ArrowLeft } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Grid, WhiskyCard } from '../components/ui';
 import { QUESTIONS, quizPicks, scoreQuiz, tasteName } from '../lib/quiz';
 import { useApp } from '../state/AppState';
 
 export function QuizPage() {
   const { quiz, setQuiz, all, disliked, canEdit } = useApp();
-  const [answers, setAnswers] = useState<number[]>([]);
+  const { state } = useLocation();
+  const [answers, setAnswers] = useState<number[]>(() => {
+    // The home page asks the first question itself.
+    const first: unknown = state?.first;
+    return typeof first === 'number' && QUESTIONS[0].options[first] ? [first] : [];
+  });
   const title = useRef<HTMLHeadingElement>(null);
   const step = answers.length;
   const done = step === QUESTIONS.length;
@@ -34,11 +39,11 @@ export function QuizPage() {
     return (
       <div className="wrap py-10 lg:py-14">
         <p className="text-lg text-mute">Your taste</p>
-        <h1 ref={title} tabIndex={-1} className="text-4xl font-semibold outline-none sm:text-5xl">
+        <h1 ref={title} tabIndex={-1} className="text-5xl outline-none sm:text-5xl">
           {name}
         </h1>
         <p className="mt-3 text-xl">{about}</p>
-        <h2 className="mt-10 mb-5 text-2xl font-semibold">Bottles to try, in your budget</h2>
+        <h2 className="mt-10 mb-5 text-3xl">Bottles to try, in your budget</h2>
         <Grid>
           {picks.map((w) => (
             <WhiskyCard key={w.key} whisky={w} />
@@ -76,10 +81,10 @@ export function QuizPage() {
       </div>
       <div className="mt-4 flex gap-1.5" aria-hidden="true">
         {QUESTIONS.map((_, i) => (
-          <span key={i} className={`h-2 flex-1 rounded-full ${i <= step ? 'bg-copper' : 'bg-line'}`} />
+          <span key={i} className={`h-2 flex-1 rounded-full ${i <= step ? 'bg-gold' : 'bg-line'}`} />
         ))}
       </div>
-      <h1 ref={title} tabIndex={-1} className="mt-10 text-3xl font-semibold outline-none sm:text-4xl">
+      <h1 ref={title} tabIndex={-1} className="mt-10 text-3xl outline-none sm:text-4xl">
         {q.title}
       </h1>
       <div className="mt-6 grid gap-3">

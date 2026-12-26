@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import casks from '../assets/photos/casks.webp';
+import moor from '../assets/photos/moor.webp';
 import welcome from '../assets/welcome.webp';
 import { Bottle } from '../components/Bottle';
 import { DIRECTIONS, PickDirection, type Direction } from '../components/Compass';
@@ -357,9 +359,23 @@ export function Home() {
         </section>
       )}
 
-      <section className="wrap py-14 lg:py-20">
-        <h2 className="text-4xl sm:text-5xl">Browse by region</h2>
-        <ul className="-mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5 lg:gap-x-4">
+      <section className="on-dark relative flex min-h-72 items-end overflow-hidden bg-moss text-[#fdf8ee] sm:min-h-80 lg:min-h-104">
+        <img
+          src={moor}
+          alt="A white cottage on open moorland in the Scottish Highlands"
+          loading="lazy"
+          width="1600"
+          height="768"
+          className="absolute inset-0 h-full w-full object-cover object-[50%_90%]"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-moss via-moss/45 via-40% to-transparent to-65%" />
+        <div className="wrap relative w-full py-8 lg:py-12">
+          <h2 className="text-4xl sm:text-5xl">Browse by region</h2>
+          <p className="mt-2 text-lg">From the Scottish Highlands to the Cape.</p>
+        </div>
+      </section>
+      <section className="wrap pt-6 pb-14 lg:pt-8 lg:pb-20">
+        <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-x-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-5 lg:gap-x-4">
           {REGIONS.map((r) => {
             const list = all.filter((w) => region(w) === r.name).sort((a, b) => fame(b) - fame(a));
             const face = list.find(bottlePhoto) ?? list.find((w) => w.price) ?? list[0];
@@ -391,6 +407,14 @@ export function Home() {
 
       <section className="wrap grid gap-x-16 gap-y-6 pb-14 lg:grid-cols-[1fr_1.6fr] lg:pb-20">
         <div>
+          <img
+            src={casks}
+            alt="Oak casks stacked on wooden racks"
+            loading="lazy"
+            width="900"
+            height="1080"
+            className="mb-6 aspect-2/1 h-auto w-full rounded-lg bg-tile object-cover lg:aspect-4/3"
+          />
           <h2 className="text-4xl sm:text-5xl">Whisky, made simple</h2>
           <Link to="/guide" className="btn mt-6">
             Read the guide

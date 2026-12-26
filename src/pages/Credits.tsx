@@ -3,6 +3,19 @@ import { useApp } from '../state/AppState';
 
 const PRODUCT = 'https://world.openfoodfacts.org/product/';
 
+/** Stock pictures, each free to use under the Pexels licence. */
+const STOCK = [
+  ['Tasting glasses', 'Doug Brown', 'photo/14641303'],
+  ['Highland moorland', 'Daniel J. Schwarz', 'photo/34482318'],
+  ['Peat bog', 'Raul Ling', 'photo/29070548'],
+  ['Scottish coast', 'Ray Bilcliff', 'photo/24335195'],
+  ['Barley', 'Ylanite Koppens', 'photo/8545776'],
+  ['Copper still, at a tequila distillery', 'Los Muertos Crew', 'photo/10040002'],
+  ['Casks', 'Rachel Claire', 'photo/6752422'],
+  ['Glass on a bar', 'Marcelo Verfe', 'photo/17533225'],
+  ['Clip of whisky being poured', 'Paul', 'video/11590175'],
+] as const;
+
 export function Credits() {
   const { all, byKey } = useApp();
   const emblems = Object.entries(credits.emblems).map(([start, code]) => {
@@ -68,6 +81,17 @@ export function Credits() {
           </ul>
         </section>
       ))}
+      <h2 className="mt-10 text-3xl">Photos from Pexels</h2>
+      <p className="mt-3 max-w-prose">Free to use under the Pexels licence. We cropped them.</p>
+      <ul className="mt-3 gap-x-8 sm:columns-2">
+        {STOCK.map(([name, by, path]) => (
+          <li key={path}>
+            <a className="link inline-block py-1.5" href={`https://www.pexels.com/${path}/`} target="_blank" rel="noreferrer">
+              {name}, by {by}
+            </a>
+          </li>
+        ))}
+      </ul>
       <h2 className="mt-10 text-3xl">Emblems</h2>
       {list(emblems)}
     </div>

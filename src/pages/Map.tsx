@@ -16,6 +16,7 @@ import {
   rand,
   region,
   REGIONS,
+  soldOut,
   SMOKE_LEVELS,
   smokeLevel,
   styleWords,
@@ -23,6 +24,8 @@ import {
   type Point,
   type Whisky,
 } from '../lib/whisky';
+import { fame } from '../lib/taste';
+import { pullsOf, tasteIdeas, tasteMap } from '../lib/tasteMap';
 import { useApp } from '../state/AppState';
 
 type ColourBy = 'region' | 'price' | 'smoke' | 'mine';
@@ -30,7 +33,7 @@ const COLOURS: Record<
   ColourBy,
   { title: string; groups: readonly { name: string; colour: string }[]; get: (w: Whisky, s: Shelf) => string | null }
 > = {
-  region: { title: 'Colour by region', groups: REGIONS, get: region },
+  region: { title: 'Colour by region', groups: REGIONS.filter((r) => r.name !== 'Liqueurs and flavoured'), get: region },
   price: { title: 'Colour by price', groups: PRICE_BANDS, get: priceBand },
   smoke: { title: 'Colour by smoke level', groups: SMOKE_LEVELS, get: smokeLevel },
   mine: { title: 'Colour by my ratings', groups: RATING_GROUPS, get: ratingGroup },
@@ -86,15 +89,15 @@ const zoomAt = (v: View, s: Size, factor: number, x = s.w / 2, y = s.h / 2): Vie
 };
 type Area = { left: number; top: number; right: number; bottom: number };
 /** Zooms so that all these points fit in the free part of the map. */
-const frame = (points: Point[], s: Size, free: Area, most: number): View => {
+const frame = (points: Point[], s: Size, free: Area, most: number, margin = 110): View => {
   const at = points.map((p) => toScreen(p, WHOLE, s));
   const xs = at.map((p) => p[0]);
   const ys = at.map((p) => p[1]);
   const [left, right, top, bottom] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
   const z = Math.min(
     most,
-    Math.max(60, free.right - free.left - 110) / Math.max(1, right - left),
-    Math.max(50, free.bottom - free.top - 110) / Math.max(1, bottom - top),
+    Math.max(60, free.right - free.left - margin) / Math.max(1, right - left),
+    Math.max(50, free.bottom - free.top - margin) / Math.max(1, bottom - top),
   );
   return clamp(
     {
@@ -135,7 +138,7 @@ function spreadOut(list: Placed[], fixed: Placed | null, v: View, s: Size, r: nu
 type Spot = { w: Placed; x: number; y: number; all: Placed[] };
 
 export function MapPage() {
-  const { all, byKey, shelf, anchors, filters, startSearch, liked, disliked, bigText } = useApp();
+  const { all, byKey, shelf, quiz, matchFor, filters, startSearch, liked, disliked, bigText } = useApp();
   const navigate = useNavigate();
   const { state } = useLocation();
   const [params, setParams] = useSearchParams();
@@ -145,7 +148,7 @@ export function MapPage() {
   const asked = byKey.get(params.get('bottle') ?? '');
   const focus = asked && isPlaced(asked) ? asked : null;
   const [find, setFind] = useState(focus?.name ?? '');
-  const [taste, setTaste] = useState(false);
+  const taste = !focus && params.has('taste');
   const [by, setBy] = useState<ColourBy>('region');
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState(false);
@@ -163,8 +166,8 @@ export function MapPage() {
       all
         .filter(isPlaced)
         .filter((w) => fits(w, filters, shelf) && !hidden.has(get(w, shelf) ?? ''))
-        // Badges drawn first keep their place, so favourites and bottles with a price win.
-        .sort((a, b) => +liked(b) - +liked(a) || +!!b.price - +!!a.price),
+        // Badges drawn first keep their place, so favourites and then well-known bottles stand for their spot.
+        .sort((a, b) => +liked(b) - +liked(a) || fame(b) - fame(a)),
     [all, filters, hidden, get, shelf, liked],
   );
   /** Search looks through every bottle, whatever the filters say. Names come before flavours and regions. */
@@ -179,26 +182,41 @@ export function MapPage() {
       .filter((w) => matchesSearch(w, q))
       .sort((a, b) => rank(a) - rank(b) || +isPlaced(b) - +isPlaced(a) || a.name.localeCompare(b.name));
   }, [all, find]);
-  /** What the map is looking around: one bottle, or the middle of the visitor's own taste. */
+  /** The shape of the visitor's taste. Worked out again after every rating. */
+  const mine = useMemo(() => tasteMap(pullsOf(shelf, byKey, quiz)), [shelf, byKey, quiz]);
+  const zones = taste ? mine : null;
+  /** What the map is looking around: one bottle, or the strongest part of the visitor's own taste. */
   const middle = useMemo<Point | null>(() => {
-    if (focus) return focus;
-    if (!taste || !anchors.length) return null;
-    const mean = (k: 'rich' | 'smoky') => anchors.reduce((t, a) => t + a[k], 0) / anchors.length;
-    return { rich: mean('rich'), smoky: mean('smoky') };
-  }, [focus, taste, anchors]);
+    return focus ?? zones?.areas[0]?.peak ?? null;
+  }, [focus, zones]);
   const neighbours = useMemo(
     () =>
-      middle
+      zones
+        ? tasteIdeas(
+            zones,
+            points.filter((w) => !shelf[w.key]?.stars && !quiz?.answers?.loves?.includes(w.key) && !soldOut(w)),
+            (w) => (matchFor(w) ?? 0) + zones.at(w),
+            NEIGHBOURS,
+          )
+        : middle
         ? points
             .filter((w) => w.key !== focus?.key && !disliked(w))
             .sort((a, b) => distance(a, middle) - distance(b, middle))
             .slice(0, NEIGHBOURS)
         : NONE,
-    [middle, points, focus, disliked],
+    [zones, middle, points, focus, disliked, shelf, quiz, matchFor],
   );
   const hits = useMemo(() => (middle ? NONE : matches.filter(isPlaced)), [middle, matches]);
   /** These stand out, and the rest of the map fades behind them. */
-  const lit = useMemo(() => (middle ? [...(focus ? [focus] : []), ...neighbours] : hits), [middle, focus, neighbours, hits]);
+  const lit = useMemo(
+    () =>
+      zones
+        ? [...neighbours, ...points.filter((w) => liked(w) && !neighbours.includes(w))]
+        : middle
+          ? [...(focus ? [focus] : []), ...neighbours]
+          : hits,
+    [zones, points, liked, middle, focus, neighbours, hits],
+  );
   const drawn = useMemo<Placed[]>(() => {
     const keys = new Set(lit.map((w) => w.key));
     return [...lit, ...points.filter((w) => !keys.has(w.key))];
@@ -294,7 +312,10 @@ export function MapPage() {
     // A new bottle, or new filters around the same one.
     const isNew = lastGroup.current !== lit;
     lastGroup.current = lit;
-    if (middle && isNew) goal.current = (s) => frame([middle, ...neighbours], s, freeArea(s), 7);
+    if (middle && isNew) goal.current = (s) =>
+        zones
+          ? frame([...zones.areas.flatMap((a) => a.outline), ...neighbours], s, freeArea(s), 4, 44)
+          : frame([middle, ...neighbours], s, freeArea(s), 7);
     if (goal.current && (isNew || resized)) {
       const to = goal.current(size);
       if (was && !resized) glide(to);
@@ -306,38 +327,41 @@ export function MapPage() {
       // Keep the same part of the map in view when its size changes.
       setView((v) => clamp({ z: v.z, x: (v.x * size.w) / was.w, y: (v.y * size.h) / was.h }, size));
     }
-  }, [size, middle, neighbours, lit, glide]);
+  }, [size, middle, zones, neighbours, lit, glide]);
 
   // Leaving full screen goes back a step in the browser, where an older bottle may be waiting. Keep the current one.
-  const inFull = useRef<{ bottle: string | null } | null>(null);
+  const inFull = useRef<{ bottle: string | null; taste: boolean } | null>(null);
   const bottle = params.get('bottle');
   useLayoutEffect(() => {
     if (full) {
-      inFull.current = { bottle };
+      inFull.current = { bottle, taste };
       return;
     }
     const last = inFull.current;
     inFull.current = null;
-    if (!last || last.bottle === bottle) return;
+    if (!last || (last.bottle === bottle && last.taste === taste)) return;
     setParams(
       (p) => {
         if (last.bottle) p.set('bottle', last.bottle);
         else p.delete('bottle');
+        if (last.taste) p.set('taste', '1');
+        else p.delete('taste');
         return p;
       },
       { replace: true, preventScrollReset: true },
     );
-  }, [full, bottle, setParams]);
+  }, [full, bottle, taste, setParams]);
 
-  /** Looks around one bottle, or around nothing. */
-  const choose = (w: Whisky | null) => {
+  /** Looks around one bottle, the visitor's own taste, or nothing. */
+  const choose = (w: Whisky | null, own = false) => {
     setNear([]);
-    setTaste(false);
     if (w) setFind(w.name);
     setParams(
       (p) => {
         if (w) p.set('bottle', w.key);
         else p.delete('bottle');
+        if (own) p.set('taste', '1');
+        else p.delete('taste');
         return p;
       },
       { replace: true, state, preventScrollReset: true },
@@ -405,10 +429,31 @@ export function MapPage() {
     g.lineTo(size.w, my);
     g.stroke();
 
+    if (zones) {
+      const trace = (loops: Point[][]) => {
+        g.beginPath();
+        for (const loop of loops) {
+          loop.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...toScreen(p, view, size)));
+          g.closePath();
+        }
+      };
+      trace(zones.outlines);
+      g.fillStyle = '#44524733';
+      g.fill('evenodd');
+      g.lineWidth = 2.5;
+      g.lineJoin = 'round';
+      g.strokeStyle = '#445247';
+      g.stroke();
+      // Darker where several favourites meet.
+      trace(zones.cores);
+      g.fillStyle = '#4452472e';
+      g.fill('evenodd');
+    }
+
     let current = true;
     const redraw = () => current && setEmblemsLoaded((n) => n + 1);
     // Emblems grow as you zoom in, so there is more to see.
-    const R = rem * Math.min(middle && !wide ? 1.15 : 1.6, 1 + view.z * 0.12);
+    const R = rem * Math.min(zones && !wide ? 0.7 : middle && !wide ? 1.15 : 1.6, 1 + view.z * 0.12);
     g.imageSmoothingQuality = 'high';
     const placed: Spot[] = [];
     // On a phone the whole map is small, so groups there are bigger and stand clear of each other.
@@ -432,17 +477,6 @@ export function MapPage() {
     g.textBaseline = 'middle';
     const nearKeys = new Set(near.map((w) => w.key));
     const litKeys = new Set(lit.map((w) => w.key));
-    if (middle && !focus) {
-      // The visitor's own taste is a place, not a bottle.
-      const [x, y] = toScreen(middle, view, size);
-      g.beginPath();
-      g.arc(x, y, R * 2.1, 0, 7);
-      g.fillStyle = '#b7986255';
-      g.fill();
-      g.lineWidth = 2;
-      g.strokeStyle = '#445247';
-      g.stroke();
-    }
     for (const { w, x, y, all: here } of [...placed].reverse()) {
       const more = here.length - 1;
       const chosen = w === focus;
@@ -518,13 +552,34 @@ export function MapPage() {
     };
     // Bottles that stand out are always named, unless there are too many to read.
     const nameLit = lit.length <= 24;
-    if (view.z >= 3 || nameLit) {
+    // Names stay clear of the panel too.
+    const from = wide && panel.current ? panel.current.offsetLeft + panel.current.offsetWidth : 0;
+    const floor = !wide && panel.current ? panel.current.offsetTop : size.h;
+    // The corner names stay put at every zoom. Zoomed in, arrows show that they lie that way.
+    const zoomed = view.z > 1.5 || lit.length > 0;
+    const free = size.w - from;
+    const labelSize = Math.min(rem * 0.85, free * (zoomed ? 0.045 : 0.05));
+    const top = wide ? rem : isShort(size) && lit.length ? rem : 4.4 * rem;
+    g.font = `700 ${labelSize}px ${sans}`;
+    const corners = (
+      [
+        ['Smoky and light', '↖', -1, top],
+        ['Smoky and rich', '↗', 1, top],
+        ['Gentle and light', '↙', -1, floor - rem],
+        ['Gentle and rich', '↘', 1, floor - rem],
+      ] as const
+    ).map(([name, arrow, side, y]) => {
+      const text = !zoomed ? name : side < 0 ? `${arrow} ${name}` : `${name} ${arrow}`;
+      const w = g.measureText(text).width + rem * 0.7;
+      // The zoom buttons sit in the top right corner on wide maps.
+      const right = size.w - (wide && y === top ? 4.4 * rem : 4);
+      return { text, w, y, x: side < 0 ? from + 4 + w / 2 : right - w / 2 };
+    });
+    if (view.z >= 1.2 || lit.length) {
       const boxes: number[][] = [];
       const star = focus && placed.find((p) => p.w === focus);
       const starSize = R * 1.45 + rem * 0.5;
-      // Names stay clear of the panel too.
-      const from = wide && panel.current ? panel.current.offsetLeft + panel.current.offsetWidth : 0;
-      const floor = !wide && panel.current ? panel.current.offsetTop : size.h;
+      for (const e of corners) boxes.push([e.x - e.w / 2, e.y - rem * 0.8, e.x + e.w / 2, e.y + rem * 0.8]);
       if (star) boxes.push([star.x - starSize, star.y - starSize, star.x + starSize, star.y + starSize - 4]);
       // Nor do they run under the zoom buttons.
       boxes.push(wide ? [size.w - 4 * rem, 0, size.w, 11 * rem] : [size.w - 11 * rem, 0, size.w, 4 * rem]);
@@ -533,7 +588,7 @@ export function MapPage() {
         for (const p of placed)
           if (p !== star && (!lit.length || litKeys.has(p.w.key))) boxes.push([p.x - R + 3, p.y - R + 3, p.x + R - 3, p.y + R - 3]);
       for (const { w, x, y } of placed) {
-        if (lit.length ? !(nameLit && litKeys.has(w.key)) : view.z < 3) continue;
+        if (lit.length ? !(nameLit && litKeys.has(w.key)) : view.z < 1.2) continue;
         const chosen = w === focus;
         g.font = `${chosen ? 700 : 600} ${rem * (chosen ? 0.95 : 0.8)}px ${sans}`;
         const half = g.measureText(w.name).width / 2;
@@ -557,24 +612,21 @@ export function MapPage() {
       }
     }
 
-    // The corner names describe the whole map, so they go once zoomed into part of it.
-    if (view.z <= 1.5 && !lit.length) {
-    // Two labels share a row, so on a narrow map they give way to its width.
-    g.font = `700 ${Math.min(rem * 0.85, size.w * 0.052)}px ${sans}`;
-    const edge = rem * 0.9;
-    g.textAlign = 'left';
-    const topEdge = wide ? edge : 4.4 * rem;
-    outlined('Smoky and light', 10, topEdge, mute, 5);
-    outlined('Gentle and light', 10, size.h - edge, mute, 5);
-    g.textAlign = 'right';
-    // The zoom buttons sit in the top right corner.
-    outlined('Smoky and rich', size.w - (wide ? 4.4 * rem : 10), topEdge, mute, 5);
-    outlined('Gentle and rich', size.w - 10, size.h - edge, mute, 5);
+    g.font = `700 ${labelSize}px ${sans}`;
+    for (const e of corners) {
+      g.beginPath();
+      g.roundRect(e.x - e.w / 2, e.y - rem * 0.7, e.w, rem * 1.4, rem * 0.7);
+      g.fillStyle = page;
+      g.globalAlpha = 0.9;
+      g.fill();
+      g.globalAlpha = 1;
+      g.fillStyle = mute;
+      g.fillText(e.text, e.x, e.y + 0.5);
     }
     return () => {
       current = false;
     };
-  }, [emblemsLoaded, drawn, lit, middle, focus, near, view, size, wide, by, groups, get, shelf, liked, bigText, fontsReady]);
+  }, [emblemsLoaded, drawn, lit, middle, zones, neighbours, focus, near, view, size, wide, by, groups, get, shelf, liked, bigText, fontsReady]);
 
   /* ---------- fingers, mouse and wheel ---------- */
   const spots = useRef<Spot[]>([]);
@@ -642,10 +694,9 @@ export function MapPage() {
   }, [onWheel]);
 
   const showTaste = () => {
-    if (!anchors.length) return navigate('/quiz');
-    choose(null);
+    if (!mine) return navigate('/quiz');
+    choose(null, true);
     setFind('');
-    setTaste(true);
   };
   const active = countFilters(filters);
   const zoomButton = 'btn h-13 w-13 p-0 text-xl';
@@ -696,7 +747,7 @@ export function MapPage() {
           Filters{active ? ` (${active})` : ''}
         </button>
         <button
-          className={`${chip} hover:border-ink ${taste && middle && !focus ? 'border-tint bg-tint' : 'border-line'}`}
+          className={`${chip} hover:border-ink ${zones ? 'border-tint bg-tint' : 'border-line'}`}
           onClick={showTaste}
         >
           <Crosshair size="1.3em" aria-hidden />
@@ -798,7 +849,7 @@ export function MapPage() {
         {(several || middle) && (
           <section
             ref={panel}
-            aria-label={several ? 'Bottles at this spot' : 'Closest in taste'}
+            aria-label={several ? 'Bottles at this spot' : zones ? 'Your taste' : 'Closest in taste'}
             className={`absolute rounded-lg border border-line bg-page ${wide ? 'top-2 bottom-2 left-2 w-88 overflow-auto' : `inset-x-2 bottom-2 ${several ? 'max-h-[62%] overflow-auto' : ''}`}`}
           >
             <div className={`flex items-center gap-3 p-2 ${several ? 'sticky top-0 bg-page' : ''}`}>
@@ -812,12 +863,19 @@ export function MapPage() {
                     ? 'Tap one to see what is near it.'
                     : focus
                       ? `${styleWords(focus)}${focus.price ? `. ${rand(focus.price.rand)}` : wide ? '. No price yet' : ''}`
-                      : 'The middle of what you like.'}
+                      : wide
+                        ? `${zones && zones.areas.length > 1 ? `The ${zones.areas.length} shaded areas are` : 'The shaded area is'} what you enjoy. Every rating changes the shape.`
+                        : 'Grows as you rate'}
                 </p>
               </div>
               {!several && focus && (
                 <Link to={`/whiskies/${focus.key}`} className="btn btn-main px-3" aria-label={`Details of ${focus.name}`}>
                   Details
+                </Link>
+              )}
+              {!several && zones && (
+                <Link to="/rate" className="btn btn-main px-3 whitespace-nowrap">
+                  Rate more
                 </Link>
               )}
               <button
@@ -834,7 +892,7 @@ export function MapPage() {
             </div>
             {!several && (
               <h3 className="border-t border-line px-4 pt-1.5 font-sans text-sm font-semibold">
-                Closest in taste{active || hidden.size ? ', with your filters' : ''}
+                {zones ? 'Try these next' : 'Closest in taste'}{active || hidden.size ? ', with your filters' : ''}
               </h3>
             )}
             {!several && !neighbours.length && (
@@ -854,8 +912,8 @@ export function MapPage() {
                       {(several || wide) && <span className="block text-sm text-mute">{region(w)}</span>}
                     </span>
                     <span className={`flex-none text-sm ${several || wide ? 'text-right' : 'flex gap-3 pt-1'}`}>
-                      {!several && middle && (
-                        <span className="block font-semibold text-good">{matchPercent(w, middle)}% match</span>
+                      {!several && middle && (!zones || matchFor(w) != null) && (
+                        <span className="block font-semibold text-good">{zones ? matchFor(w) : matchPercent(w, middle)}% match</span>
                       )}
                       {w.price ? rand(w.price.rand) : several || wide ? 'No price yet' : ''}
                     </span>

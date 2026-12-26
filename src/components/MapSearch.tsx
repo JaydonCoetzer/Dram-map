@@ -140,7 +140,7 @@ export function MapSearch({
                   <span className="min-w-0 flex-1">
                     <span className="block leading-tight font-semibold">{w.name}</span>
                     <span className="block text-sm text-mute">
-                      {isPlaced(w) ? region(w) : 'Not on the map yet. Open its page.'}
+                      {isPlaced(w) ? region(w) : 'Not on the map. Open its page.'}
                       {isPlaced(w) && w.price ? `, ${rand(w.price.rand)}` : ''}
                     </span>
                   </span>

@@ -1,6 +1,6 @@
 import { FAMILIES, flavoursOf, slug, TYPES } from './flavours';
 import type { ShelfItem } from './shelf';
-import { distance, isPlaced, region, smokeLevel, type Whisky } from './whisky';
+import { brand, CATALOGUE, distance, isLiqueur, isPlaced, region, smokeLevel, soldOut, type Whisky } from './whisky';
 
 /** How many whiskies someone rates before we say how well another one suits them. */
 export const ENOUGH = 5;
@@ -117,12 +117,25 @@ const COMMON = [
 ];
 export const ROUND = 10;
 
+const RANK = new Map(COMMON.map((k, i) => [k, i]));
+const KNOWN_BRANDS = new Set(CATALOGUE.filter((w) => RANK.has(w.key)).map((w) => brand(w.name)));
+/** Higher for bottles more people will recognise: the common ones, then their brands, then what more shops stock. */
+export const fame = (w: Whisky) =>
+  RANK.has(w.key)
+    ? 1000 - RANK.get(w.key)!
+    : (KNOWN_BRANDS.has(brand(w.name)) ? 100 : 0) +
+      w.chains.length * 20 +
+      (w.price && !soldOut(w) ? 10 : 0) -
+      // A plain bottling has a shorter name and a lower price than the rare ones.
+      w.name.length / 4 -
+      Math.min(20, (w.price?.rand ?? 2000) / 500);
+
 /** The next bottles to ask about: common ones first, then those sold by the most shops. */
 export function nextRound(all: Whisky[], done: (key: string) => boolean): Whisky[] {
   const rank = new Map(COMMON.map((k, i) => [k, i]));
   const place = (w: Whisky) => rank.get(w.key) ?? 1000 - w.chains.length * 100 + (w.price ? Math.min(w.price.rand / 100, 99) : 99);
   return all
-    .filter((w) => !done(w.key) && !w.imported)
+    .filter((w) => !done(w.key) && !w.imported && !isLiqueur(w))
     .sort((a, b) => place(a) - place(b))
     .slice(0, ROUND);
 }
@@ -152,7 +165,7 @@ export function badgesOf(shelf: Record<string, ShelfItem>, byKey: Map<string, Wh
   const items = Object.values(shelf);
   const levels = new Set(rated.map((r) => smokeLevel(r.w)));
   const countries = new Set(
-    rated.map(({ w }) => (w.type === 'Blend' ? 'Scotch' : w.type)).filter((t) => !['Imported', 'Whisky'].includes(t)),
+    rated.map(({ w }) => (w.type === 'Blend' ? 'Scotch' : w.type)).filter((t) => !['Imported', 'Whisky', 'Liqueur'].includes(t)),
   );
   const got: Record<(typeof BADGES)[number]['id'], number> = {
     first: rated.length,

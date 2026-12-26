@@ -9,7 +9,7 @@ import { Grid, Rail, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
-import { distance, distillery, forLess, howToServe, isPlaced, rand, soldOut, tasteNotes, toKey } from '../lib/whisky';
+import { distance, distillery, forLess, howToServe, isLiqueur, isPlaced, rand, soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { because } from '../lib/taste';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
@@ -164,14 +164,14 @@ export function WhiskyPage() {
                     </div>
                   ))}
                 </dl>
-                <p className="mt-3 text-mute">
+                {own.url && <p className="mt-3 text-mute">
                   Tasting notes from{' '}
                   <a className="link" href={own.url} target="_blank" rel="noreferrer">
                     {own.source}
                     <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                   .
-                </p>
+                </p>}
               </>
             )}
             {here ? (
@@ -191,7 +191,7 @@ export function WhiskyPage() {
                 </div>
               </div>
             ) : (
-              <p className="mt-3 text-mute">We have not placed this one on the flavour map yet.</p>
+              <p className="mt-3 text-mute">{isLiqueur(w) ? 'Liqueurs are sweetened or flavoured, so they are not on the flavour map.' : 'We have not placed this one on the flavour map yet.'}</p>
             )}
             {flavoursOf(w).length > 0 && (
               <>
@@ -239,6 +239,15 @@ export function WhiskyPage() {
           )}
         </div>
       </div>
+
+      {isLiqueur(w) && (
+        <section aria-labelledby="liqueurs-title" className="mt-14 border-t border-line pt-10">
+          <h2 id="liqueurs-title" className="mb-6 text-3xl">
+            More liqueurs and flavoured whiskies
+          </h2>
+          <Rail whiskies={all.filter((x) => isLiqueur(x) && x !== w)} label="More liqueurs and flavoured whiskies" />
+        </section>
+      )}
 
       {cheaper.length > 0 && (
         <section aria-labelledby="less-title" className="mt-14 border-t border-line pt-10">

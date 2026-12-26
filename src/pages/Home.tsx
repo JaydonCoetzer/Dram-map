@@ -30,7 +30,7 @@ const WEEK = 6048e5;
 
 /** The guide in three numbers. Each one opens its own list. */
 const ways: { filters: Filters; text: string }[] = [
-  { filters: {}, text: 'whiskies to explore' },
+  { filters: {}, text: 'bottles to explore' },
   { filters: { price: PRICE_BANDS.map((b) => b.name).filter((n) => n !== 'No price') }, text: 'with a South African price' },
   { filters: { region: ['South African'] }, text: 'made in South Africa' },
 ];

@@ -19,6 +19,7 @@ SOLD_OUT = 'sold out when we checked'
 
 # Our name -> the shop's name, where the two differ. None: not the same bottle, whatever the names suggest.
 SAME = {
+    "Shanky's Whip": "Shanky's Whip Black Irish Whiskey Liqueur",
     'Aberlour 18 Double Sherry Cask': 'Aberlour 18 Year Old',
     'Ardbeg Smoketrails Napa Valley': 'Ardbeg Smoketrails Napa Valley Edition',
     'Auchroisk 30 Signatory': "Auchroisk 30 Year Old Symington's Choice Signatory",
@@ -92,6 +93,7 @@ SAME = {
     'Woodford Reserve Malt': 'Woodford Reserve Straight Malt',
     "Writers' Tears Copper Pot Distiller's Edition": "Writers' Tears Copper Pot",
 }
+LIQUEURS = {'Magnum Cream Liqueur', "Shanky's Whip Black Irish Whiskey Liqueur"}  # the ones made with whisky
 SKIP = {'Helden New Make Spirit', 'The Kinship Collection 2019'}  # not whisky yet, and a set of six
 PAIRS = {'mcconnells5sherrycask', 'jura10', 'jurajourney'}  # photographed as two bottles for an offer
 KINDS = {'Scotch', 'Irish', 'South African', 'American', 'Japanese', 'Taiwanese', 'Indian', 'Israeli', 'Welsh', 'English',
@@ -289,7 +291,7 @@ def region(tags, what):
 
 def products():
     seen = {p['id']: p for f in sorted(glob.glob(CACHE + '/products-*.json')) for p in json.load(open(f))['products']}
-    out = [p for p in seen.values() if p['product_type'] in KINDS and p['title'] not in SKIP and p['images']]
+    out = [p for p in seen.values() if (p['product_type'] in KINDS or p['title'] in LIQUEURS) and p['title'] not in SKIP and p['images']]
     return [p for p in out if not re.search(r'gift pack|drampack|calendar|course\b(?! collection)', p['title'], re.I) or p['title'] in SAME.values()]
 
 
@@ -340,7 +342,7 @@ def finish(catalogue, known, tags):
         if w['rich'] is not None and w.get('charts'):
             placed[brand(w['name'])].append((w['rich'], w['smoky']))
     for w in catalogue:
-        if w['rich'] is None and w['key'] in tags:
+        if w['rich'] is None and w['key'] in tags and w['type'] != 'Liqueur':
             at = place(known[w['key']], tags[w['key']], placed.get(brand(w['name'])))
             if at:
                 w['rich'], w['smoky'], w['estimated'] = *at, True

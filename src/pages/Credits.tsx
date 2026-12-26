@@ -43,7 +43,7 @@ export function Credits() {
         </p>
         <p>
           Brand names, emblems and label designs belong to their owners. We show them only to identify each whisky.
-          Whisky Kompas is independent and is not connected to any of these brands.
+          Potstill is independent and is not connected to any of these brands.
         </p>
       </div>
       <h2 className="mt-10 text-3xl">Bottle photos</h2>

@@ -1,10 +1,10 @@
 {
- "name": "Whisky Kompas",
- "short_name": "Whisky Kompas",
+ "name": "Potstill",
+ "short_name": "Potstill",
  "description": "Whisky directory and flavour map with South African prices",
  "start_url": "./",
  "scope": "./",
- "display": "standalone",
+ "display": "browser",
  "background_color": "#fcf7f0",
  "theme_color": "#fcf7f0",
  "icons": [

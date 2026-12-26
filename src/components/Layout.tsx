@@ -1,22 +1,25 @@
-import { BookOpen, House, MagnifyingGlass, MapTrifold, Star, type Icon } from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../state/AppState';
 import { BottleDefs } from './Bottle';
 import { Logo } from './Compass';
 
-const NAV: { to: string; text: string; icon: Icon }[] = [
-  { to: '/', text: 'Home', icon: House },
-  { to: '/whiskies', text: 'Browse', icon: MagnifyingGlass },
-  { to: '/map', text: 'Map', icon: MapTrifold },
-  { to: '/shelf', text: 'My shelf', icon: Star },
-  { to: '/guide', text: 'Guide', icon: BookOpen },
+const NAV = [
+  { to: '/', text: 'Home' },
+  { to: '/whiskies', text: 'Browse' },
+  { to: '/map', text: 'Map' },
+  { to: '/shelf', text: 'My shelf' },
+  { to: '/guide', text: 'Guide' },
 ];
+
+const menuLink =
+  'grid min-h-12 flex-none place-items-center border-b-3 border-transparent px-[min(0.6rem,2.2vw)] font-semibold whitespace-nowrap hover:border-line aria-[current=page]:border-gold sm:px-4';
 
 export function Layout() {
   const { bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver } = useApp();
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
+  const account = accountsOn && authReady ? (user ? 'Account' : 'Sign in') : null;
   const onMap = pathname === '/map';
   const fullMap = onMap && new URLSearchParams(search).has('full');
 
@@ -35,37 +38,39 @@ export function Layout() {
         Skip to content
       </a>
       {!fullMap && (
-      <header className="sticky top-0 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)]">
-        <div className="wrap flex min-h-18 items-center gap-3 py-2">
-          <Link to="/" className="mr-auto flex min-h-12 min-w-0 items-center gap-3">
+      /* On phones the name scrolls away and the menu stays, so it never covers much of the page. */
+      <header className="sticky -top-18 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)] lg:top-0">
+        <div className="wrap grid grid-cols-[1fr_auto] items-center gap-x-3 lg:gap-x-4 lg:grid-cols-[1fr_auto_auto]">
+          <Link to="/" className="flex h-18 min-w-0 items-center gap-3 justify-self-start">
             <Logo className="h-10 w-10 flex-none max-[359px]:hidden" />
-            <span className="font-display text-2xl leading-none max-[359px]:text-lg sm:text-3xl">Whisky Kompas</span>
+            <span className="font-display text-3xl leading-none max-[359px]:text-2xl">Potstill</span>
           </Link>
-          <nav aria-label="Main" className="hidden lg:flex">
+          <div className="flex gap-3 lg:order-last">
+            <button
+              className="btn px-3 whitespace-nowrap sm:px-4"
+              onClick={() => setBigText(!bigText)}
+              aria-label={bigText ? 'Smaller text' : 'Bigger text'}
+            >
+              {/* Next to a Sign in button there is only room for the short label on a phone. */}
+              {account && <span className="sm:hidden">{bigText ? 'A-' : 'A+'}</span>}
+              <span className={account ? 'max-sm:hidden' : ''}>{bigText ? 'Smaller text' : 'Bigger text'}</span>
+            </button>
+            {account && (
+              <Link to="/account" className="btn px-3 whitespace-nowrap sm:px-4">
+                {account}
+              </Link>
+            )}
+          </div>
+          <nav
+            aria-label="Main"
+            className="-mx-4 flex flex-wrap justify-between border-t border-line px-1 max-lg:col-span-2 sm:-mx-6 sm:justify-start sm:px-2 lg:mx-0 lg:border-0 lg:px-0"
+          >
             {NAV.map(({ to, text }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={to === '/'}
-                className="grid min-h-12 place-items-center border-b-2 border-transparent px-4 font-semibold hover:border-line aria-[current=page]:border-gold"
-              >
+              <NavLink key={to} to={to} end={to === '/'} className={menuLink}>
                 {text}
               </NavLink>
             ))}
           </nav>
-          <button
-            className="btn px-3 sm:px-4"
-            onClick={() => setBigText(!bigText)}
-            aria-label={bigText ? 'Smaller text' : 'Bigger text'}
-          >
-            <span className="sm:hidden">{bigText ? 'A−' : 'A+'}</span>
-            <span className="hidden sm:inline">{bigText ? 'Smaller text' : 'Bigger text'}</span>
-          </button>
-          {accountsOn && authReady && (
-            <Link to="/account" className="btn px-3 whitespace-nowrap sm:px-4">
-              {user ? 'Account' : 'Sign in'}
-            </Link>
-          )}
         </div>
       </header>
       )}
@@ -94,7 +99,7 @@ export function Layout() {
             <div className="flex items-start gap-3">
               <Logo className="h-9 w-9 flex-none [--drop:var(--color-coal)] [--drop-eye:var(--color-gold)]" />
               <div>
-                <p className="font-display text-3xl leading-none">Whisky Kompas</p>
+                <p className="font-display text-3xl leading-none">Potstill</p>
                 <p className="mt-1">An independent guide. We do not sell whisky.</p>
               </div>
             </div>
@@ -117,24 +122,6 @@ export function Layout() {
         </footer>
       )}
 
-      {!fullMap && (
-      <nav
-        aria-label="Main"
-        className="sticky bottom-0 z-20 grid grid-cols-5 border-t border-line bg-page pb-[env(safe-area-inset-bottom)] lg:hidden"
-      >
-        {NAV.map(({ to, text, icon: I }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={to === '/'}
-            className="flex min-h-16 flex-col items-center justify-center gap-0.5 border-t-3 border-transparent text-[min(0.875rem,4.2vw)] font-semibold text-mute aria-[current=page]:border-gold aria-[current=page]:text-ink"
-          >
-            <I size="1.5rem" aria-hidden />
-            <span className="whitespace-nowrap">{text}</span>
-          </NavLink>
-        ))}
-      </nav>
-      )}
       <ScrollRestoration />
     </div>
   );

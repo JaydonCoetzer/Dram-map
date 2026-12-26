@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import welcome from '../assets/welcome.webp';
 import { Bottle } from '../components/Bottle';
 import { DIRECTIONS, PickDirection, type Direction } from '../components/Compass';
 import { FlavourWheel } from '../components/FlavourWheel';
@@ -131,12 +132,47 @@ export function Home() {
 
   return (
     <>
+      {/* Phones show the glass above the words. Wider screens put the words on the dark side of the photo. */}
+      <section className="on-dark relative bg-moss text-[#fdf8ee] md:flex md:min-h-[clamp(30rem,46vw,42rem)] md:items-center">
+        <div className="relative h-[clamp(9rem,28svh,16rem)] md:absolute md:inset-0 md:h-auto">
+          <img
+            src={welcome}
+            alt="A crystal glass of whisky with ice, standing on a leather coaster in evening light"
+            width="1200"
+            height="600"
+            fetchPriority="high"
+            className="absolute inset-0 h-full w-full object-cover object-[62%_50%] md:object-left xl:object-center"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-moss to-transparent to-45% md:bg-linear-to-r md:from-moss/90 md:via-moss/70 md:via-35% md:to-60%" />
+        </div>
+        <div className="wrap relative pt-2 pb-12 md:py-14">
+          <div className="md:max-w-[44%] lg:max-w-[40%] xl:max-w-[42%]">
+            <h1 className="text-[min(3.4rem,15vw)] leading-[1.02] md:text-6xl xl:text-7xl">Welcome to Potstill</h1>
+            <p className="mt-5 max-w-[30rem] text-xl">
+              Your free guide to whisky in South Africa. Find a bottle you'll enjoy, check the price and remember your
+              favourites.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link to="/quiz" className="btn min-h-14 border-gold bg-gold px-6 text-lg text-coal hover:bg-[#e0bd77]">
+                Find my whisky
+              </Link>
+              <Link
+                to="/whiskies"
+                className="btn min-h-14 border-current bg-moss/60 px-6 text-lg text-inherit hover:bg-moss"
+              >
+                Browse whiskies
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="pb-14 lg:pb-20">
-        <div className="wrap grid grid-cols-1 items-end gap-x-14 gap-y-10 pt-8 lg:grid-cols-[1.35fr_1fr] lg:pt-10">
+        <div className="wrap grid grid-cols-1 items-end gap-x-14 gap-y-10 pt-14 lg:grid-cols-[1.35fr_1fr] lg:pt-16">
           <div className="self-center">
-            <h1 className="text-[min(3.1rem,14vw)] leading-[1.02] sm:text-7xl">Find whisky that tastes right to you</h1>
+            <h2 className="text-4xl sm:text-6xl">Find whisky that tastes right to you</h2>
             <p className="mt-5 max-w-[34rem] text-lg text-mute">
-              A free guide to whisky in South Africa. Turn the compass to see bottles that taste that way.
+              Turn the compass to see bottles that taste that way, or search for one you know.
             </p>
             <div className="mt-6 max-w-[34rem]">
               <SearchBox id="home-search" value={query} onChange={setQuery} onSubmit={() => browse({ query })} />
@@ -237,7 +273,7 @@ export function Home() {
           </div>
           <div>
             <h2 className="text-xl text-mute">This week's pick</h2>
-            <p className="mt-1 font-display text-4xl leading-tight text-balance lg:text-6xl">{pick.name}</p>
+            <p className="mt-1 font-display text-4xl leading-tight text-balance wrap-anywhere lg:text-5xl xl:text-6xl">{pick.name}</p>
             <p className="mt-4 max-w-prose text-lg">
               {region(pick)}. {distillery(pick)!.taste}
             </p>

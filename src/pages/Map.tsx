@@ -94,7 +94,6 @@ export function MapPage() {
   const [near, setNear] = useState<Whisky[]>(focus ? [focus] : []);
   const [size, setSize] = useState<Size>({ w: 0, h: 0 });
   const [view, setView] = useState<View>({ z: 1, x: 0, y: 0 });
-  const [darkMode, setDarkMode] = useState(() => matchMedia('(prefers-color-scheme: dark)').matches);
   const [fontsReady, setFontsReady] = useState(false);
   const [emblemsLoaded, setEmblemsLoaded] = useState(0);
   const box = useRef<HTMLDivElement>(null);
@@ -119,13 +118,9 @@ export function MapPage() {
   useEffect(() => {
     const watch = new ResizeObserver(([e]) => setSize({ w: e.contentRect.width, h: e.contentRect.height }));
     watch.observe(box.current!);
-    const mq = matchMedia('(prefers-color-scheme: dark)');
-    const onMode = () => setDarkMode(mq.matches);
-    mq.addEventListener('change', onMode);
     void document.fonts.ready.then(() => setFontsReady(true));
     return () => {
       watch.disconnect();
-      mq.removeEventListener('change', onMode);
     };
   }, []);
 
@@ -294,7 +289,7 @@ export function MapPage() {
     return () => {
       current = false;
     };
-  }, [emblemsLoaded, drawn, near, view, size, by, groups, get, shelf, liked, bigText, darkMode, fontsReady]);
+  }, [emblemsLoaded, drawn, near, view, size, by, groups, get, shelf, liked, bigText, fontsReady]);
 
   /* ---------- fingers, mouse and wheel ---------- */
   const pointers = useRef(new Map<number, [number, number]>());

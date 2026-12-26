@@ -3,8 +3,9 @@
 @import '@fontsource/belleza/latin-400.css';
 @import '@fontsource/belleza/latin-ext-400.css';
 
+/* One look for everyone: the site stays cream when a phone is in dark mode. */
 :root {
-  color-scheme: light;
+  color-scheme: only light;
   --page: #fcf7f0;
   --arch: #fffdfa;
   --band: #f1ebde;
@@ -17,22 +18,6 @@
   --good: #2b6135;
   --bad: #9c2b2b;
   --wheel-gap: var(--page);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --page: #15150f;
-    --arch: #211f17;
-    --band: #1f1e16;
-    --tile: #37352a;
-    --ink: #f8f2e7;
-    --mute: #c5bfad;
-    --line: #525042;
-    --accent: #dfba6c;
-    --tint: #43371a;
-    --good: #8fcf97;
-    --bad: #ff9f96;
-  }
 }
 
 @theme inline {
@@ -49,9 +34,10 @@
   --color-bad: var(--bad);
 }
 @theme {
-  /* The same in light and dark mode. */
   --color-gold: #cba357;
   --color-coal: #13140d;
+  /* The dark side of the welcome photo. */
+  --color-moss: #14190b;
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
   /* One weight only. Its figures dip below the line, so prices use the reading font. */
   --font-display: 'Belleza', 'Archivo Variable', serif;
@@ -98,6 +84,9 @@
   :focus-visible {
     outline: 3px solid var(--accent);
     outline-offset: 3px;
+  }
+  .on-dark :focus-visible {
+    outline-color: var(--color-gold);
   }
   .on-gold :focus-visible {
     outline-color: var(--color-coal);

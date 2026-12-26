@@ -1,6 +1,6 @@
 // Network first, so updates show straight away. The cache is only an offline fallback.
 // Requests to other sites (Supabase) are never touched, so personal data is never cached here.
-const CACHE = 'whisky-kompas-4';
+const CACHE = 'potstill-1';
 const HOME = self.registration.scope;
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -10,7 +10,9 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     (async () => {
-      for (const name of await caches.keys()) if (name.startsWith('whisky-kompas') && name !== CACHE) await caches.delete(name);
+      // The site used to be called Whisky Kompas, so clear those copies too.
+      for (const name of await caches.keys())
+        if (/^(potstill|whisky-kompas)-/.test(name) && name !== CACHE) await caches.delete(name);
       await self.clients.claim();
     })(),
   );

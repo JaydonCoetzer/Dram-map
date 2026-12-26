@@ -627,7 +627,7 @@ export function MapPage() {
   const active = countFilters(filters);
   const zoomButton = 'btn h-13 w-13 p-0 text-xl';
 
-  const chip = 'flex min-h-12 flex-none items-center gap-2 rounded-md border px-3 font-semibold whitespace-nowrap';
+  const chip = 'flex min-h-12 flex-none items-center gap-2 rounded-pill border bg-arch px-4 font-semibold whitespace-nowrap';
   const several = near.length > 0;
 
   return (
@@ -652,7 +652,7 @@ export function MapPage() {
           }}
         />
         <button
-          className="btn px-3 whitespace-nowrap sm:px-4"
+          className="btn px-4 whitespace-nowrap sm:px-5"
           aria-label={full ? 'Exit full screen' : 'Full screen'}
           onClick={full ? leaveFull : enterFull}
         >
@@ -667,12 +667,12 @@ export function MapPage() {
         role="group"
         aria-label="Map choices"
       >
-        <button className={`${chip} border-ink hover:bg-tint`} onClick={() => setOpen(true)}>
+        <button className={`${chip} border-line hover:border-ink`} onClick={() => setOpen(true)}>
           <SlidersHorizontal size="1.3em" aria-hidden />
           Filters{active ? ` (${active})` : ''}
         </button>
         <button
-          className={`${chip} border-ink hover:bg-tint ${taste && middle && !focus ? 'bg-tint' : ''}`}
+          className={`${chip} hover:border-ink ${taste && middle && !focus ? 'border-tint bg-tint' : 'border-line'}`}
           onClick={showTaste}
         >
           <Crosshair size="1.3em" aria-hidden />
@@ -680,7 +680,7 @@ export function MapPage() {
         </button>
         <select
           aria-label="Colour the badges by"
-          className="field w-auto flex-none px-3 font-semibold"
+          className="field w-auto flex-none border-line font-semibold"
           value={by}
           onChange={(e) => {
             setBy(e.target.value as ColourBy);

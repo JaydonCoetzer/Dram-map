@@ -39,18 +39,18 @@ export function Browse() {
           </div>
         </header>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-6">
-          <div className="flex items-center gap-5 max-sm:w-full max-sm:justify-between">
-            <button className="btn btn-main px-8" onClick={() => setOpen(true)}>
+          <div className="contents sm:flex sm:items-center sm:gap-5">
+            <button className="btn btn-main sm:px-8" onClick={() => setOpen(true)}>
               <SlidersHorizontal size="1.3em" aria-hidden />
               Filters{active ? ` (${active})` : ''}
             </button>
-            <p role="status" className="text-lg">
+            <p role="status" className="text-lg max-sm:order-last max-sm:w-full">
               <span className="font-semibold text-accent">{shown.length}</span> {shown.length === 1 ? 'bottle' : 'bottles'}
             </p>
           </div>
           <select
             aria-label="Sort by"
-            className="field px-3 sm:w-60"
+            className="field max-sm:w-auto max-sm:min-w-44 max-sm:flex-1 sm:w-64"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
           >
@@ -64,7 +64,7 @@ export function Browse() {
         <div className="mt-4 mb-6 space-y-2">
           <ActiveFilters />
           {sort === 'match' && !anchors.length && (
-            <p className="rounded-md bg-tint px-4 py-3">
+            <p className="rounded-lg bg-tint px-5 py-3">
               We don't know your taste yet.{' '}
               <Link to="/quiz" className="link">
                 Take the taste quiz

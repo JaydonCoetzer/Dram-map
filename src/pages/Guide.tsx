@@ -167,7 +167,7 @@ function AddWhiskies() {
             id="csv"
             type="file"
             accept=".csv,.tsv,.txt"
-            className="field mt-1 file:mr-4 file:rounded-md file:border-0 file:bg-tint file:px-4 file:py-1.5 file:font-semibold file:text-ink"
+            className="field mt-1 file:mr-4 file:rounded-pill file:border-0 file:bg-tint file:px-4 file:py-1.5 file:font-semibold file:text-ink"
             onChange={(e) => {
               void e.target.files?.[0]?.text().then(load);
               e.target.value = '';

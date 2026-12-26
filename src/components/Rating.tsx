@@ -19,7 +19,7 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
         Your rating
       </h2>
       <fieldset disabled={!canEdit}>
-        <div className="mt-3 flex max-w-md gap-1.5" onPointerLeave={() => setHover(0)}>
+        <div className="mt-3 -ml-2 flex max-w-sm" onPointerLeave={() => setHover(0)}>
           {[1, 2, 3, 4, 5].map((i) => (
             <button
               key={i}
@@ -28,9 +28,9 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
               onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(i)}
               aria-pressed={stars === i}
               aria-label={`${i} out of 5 stars: ${WORDS[i]}`}
-              className={`grid h-14 flex-1 place-items-center rounded-md border-2 bg-page transition-colors duration-150 ${i <= lit ? 'border-accent text-accent' : 'border-line text-mute'}`}
+              className={`grid h-14 flex-1 place-items-center rounded-full transition-[color,scale] duration-150 ease-out active:scale-90 ${i <= lit ? 'text-accent' : 'text-mute'}`}
             >
-              <Star size="1.9rem" weight={i <= lit ? 'fill' : 'regular'} aria-hidden />
+              <Star size="2.4rem" weight={i <= lit ? 'fill' : 'regular'} aria-hidden />
             </button>
           ))}
         </div>

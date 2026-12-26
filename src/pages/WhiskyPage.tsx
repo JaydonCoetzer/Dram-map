@@ -46,7 +46,7 @@ export function WhiskyPage() {
     <article className="wrap py-6 lg:py-10">
       <title>{`${w.name} | Potstill`}</title>
       <button
-        className="btn"
+        className="btn btn-quiet"
         onClick={() => (location.key === 'default' ? navigate('/whiskies') : navigate(-1))}
       >
         <ArrowLeft size="1.2em" weight="bold" aria-hidden />

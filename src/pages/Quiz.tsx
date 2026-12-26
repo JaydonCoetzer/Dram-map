@@ -66,12 +66,12 @@ export function QuizPage() {
     <div className="mx-auto w-full max-w-2xl px-4 py-8 sm:px-6 lg:py-14">
       <div className="flex min-h-12 items-center justify-between gap-4">
         {step ? (
-          <button className="btn" onClick={() => setAnswers(answers.slice(0, -1))}>
+          <button className="btn btn-quiet" onClick={() => setAnswers(answers.slice(0, -1))}>
             <ArrowLeft size="1.2em" weight="bold" aria-hidden />
             Back
           </button>
         ) : (
-          <Link to="/" className="btn">
+          <Link to="/" className="btn btn-quiet">
             Close
           </Link>
         )}

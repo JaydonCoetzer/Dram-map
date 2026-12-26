@@ -13,7 +13,7 @@ const NAV = [
 ];
 
 const menuLink =
-  'grid min-h-12 flex-none place-items-center border-b-3 border-transparent px-[min(0.6rem,2.2vw)] font-semibold whitespace-nowrap hover:border-line aria-[current=page]:border-gold sm:px-4';
+  'my-1 grid min-h-11 flex-none place-items-center rounded-pill px-[min(0.6rem,2.2vw)] font-semibold whitespace-nowrap transition-colors duration-150 hover:bg-band aria-[current=page]:bg-tint sm:px-4';
 
 export function Layout() {
   const { bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver } = useApp();
@@ -33,7 +33,7 @@ export function Layout() {
       <BottleDefs />
       <a
         href="#main"
-        className="sr-only z-30 rounded-md bg-page px-4 py-3 font-bold focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
+        className="sr-only z-30 rounded-pill bg-page px-5 py-3 font-bold focus:not-sr-only focus:absolute focus:top-2 focus:left-2"
       >
         Skip to content
       </a>
@@ -42,12 +42,12 @@ export function Layout() {
       <header className="sticky -top-18 z-20 border-b border-line bg-page pt-[env(safe-area-inset-top)] lg:top-0">
         <div className="wrap grid grid-cols-[1fr_auto] items-center gap-x-3 lg:gap-x-4 lg:grid-cols-[1fr_auto_auto]">
           <Link to="/" className="flex h-18 min-w-0 items-center gap-3 justify-self-start">
-            <Logo className="h-10 w-10 flex-none max-[359px]:hidden" />
+            <Logo className="h-10 w-10 flex-none max-[359px]:hidden in-[.big]:max-[430px]:hidden" />
             <span className="font-display text-3xl leading-none max-[359px]:text-2xl">Potstill</span>
           </Link>
           <div className="flex gap-3 lg:order-last">
             <button
-              className="btn px-3 whitespace-nowrap sm:px-4"
+              className="btn px-4 whitespace-nowrap sm:px-5"
               onClick={() => setBigText(!bigText)}
               aria-label={bigText ? 'Smaller text' : 'Bigger text'}
             >
@@ -56,7 +56,7 @@ export function Layout() {
               <span className={account ? 'max-sm:hidden' : ''}>{bigText ? 'Smaller text' : 'Bigger text'}</span>
             </button>
             {account && (
-              <Link to="/account" className="btn px-3 whitespace-nowrap sm:px-4">
+              <Link to="/account" className="btn px-4 whitespace-nowrap sm:px-5">
                 {account}
               </Link>
             )}

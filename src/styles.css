@@ -13,6 +13,8 @@
   --ink: #13140d;
   --mute: #55533f;
   --line: #cbc5b2;
+  /* Outline of anything you type in or choose from. Dark enough to find easily. */
+  --edge: #8b8670;
   --accent: #79570f;
   --tint: #f3e4bd;
   --good: #2b6135;
@@ -28,6 +30,7 @@
   --color-ink: var(--ink);
   --color-mute: var(--mute);
   --color-line: var(--line);
+  --color-edge: var(--edge);
   --color-accent: var(--accent);
   --color-tint: var(--tint);
   --color-good: var(--good);
@@ -41,9 +44,11 @@
   --font-sans: 'Archivo Variable', system-ui, sans-serif;
   /* One weight only. Its figures dip below the line, so prices use the reading font. */
   --font-display: 'Belleza', 'Archivo Variable', serif;
-  --radius-sm: 2px;
-  --radius-md: 3px;
-  --radius-lg: 3px;
+  /* One rule: what you press or type in is a pill, what holds content has soft corners.
+     The pill is a fixed size, so a button with two lines of text still looks tidy. */
+  --radius-pill: 2.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-turn: cubic-bezier(0.77, 0, 0.175, 1);
 }
@@ -104,16 +109,42 @@
     @apply mx-auto w-full max-w-[76rem] px-4 sm:px-6;
   }
   .btn {
-    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-md border border-ink bg-page px-5 py-2 text-center font-semibold text-ink transition-[color,background-color,border-color,scale] duration-150 ease-out hover:bg-tint active:scale-[0.97] disabled:opacity-55;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-pill border border-line bg-arch px-6 py-2 text-center font-semibold text-ink transition-[color,background-color,border-color,scale] duration-150 ease-out hover:border-ink active:scale-[0.97] disabled:opacity-55;
   }
   .btn-main {
-    @apply bg-ink text-page hover:border-gold hover:bg-gold hover:text-coal;
+    @apply border-ink bg-ink text-page hover:border-gold hover:bg-gold hover:text-coal;
   }
   .btn-on {
-    @apply bg-tint;
+    @apply border-tint bg-tint;
+  }
+  /* For stepping back or out, so the main button stands alone. */
+  .btn-quiet {
+    @apply -ml-4 border-transparent bg-transparent px-4 hover:border-transparent hover:bg-band;
   }
   .field {
-    @apply min-h-12 w-full rounded-md border border-mute bg-arch px-4 py-2 text-ink placeholder:text-mute hover:border-ink;
+    @apply min-h-12 w-full rounded-pill border border-edge bg-arch px-5 py-2 text-ink placeholder:text-mute hover:border-ink;
+  }
+  textarea.field {
+    @apply rounded-lg py-3;
+  }
+  select.field {
+    @apply appearance-none truncate bg-no-repeat pr-11;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2313140d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 1rem center;
+    background-size: 1.1rem;
+  }
+  /* The magnifying glass and the buttons sit inside the pill. */
+  .search {
+    @apply min-h-14 pl-13 text-lg;
+  }
+  .search::-webkit-search-cancel-button {
+    display: none;
+  }
+  .search-icon {
+    @apply pointer-events-none absolute top-1/2 left-5 -translate-y-1/2 text-mute;
+  }
+  .search-clear {
+    @apply absolute top-1 right-1 grid h-12 w-12 place-items-center rounded-full hover:bg-band;
   }
   .link {
     @apply font-semibold text-accent underline decoration-2 underline-offset-4 hover:decoration-4;

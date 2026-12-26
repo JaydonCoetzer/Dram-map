@@ -144,5 +144,10 @@ export const COLLECTIONS: { title: string; about: string; filters: Filters }[] =
     about: 'Toffee, honey, orchard fruit',
     filters: { taste: ['Sweet', 'Fruity'] },
   },
+  {
+    title: 'Liqueurs',
+    about: 'Honey, apple, cinnamon and cream',
+    filters: { region: ['Liqueurs and flavoured'] },
+  },
   { title: 'Special occasion', about: 'R1,200 to R2,500', filters: { price: ['R1,200 to R2,500'] } },
 ];

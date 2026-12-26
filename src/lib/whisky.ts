@@ -94,6 +94,7 @@ export const REGIONS = [
   { name: 'Japanese', colour: '#a566dc' },
   { name: 'Rest of the world', colour: '#b9783f' },
   { name: 'Blends and other', colour: '#8b919e' },
+  { name: 'Liqueurs and flavoured', colour: '#c0579b' },
 ] as const;
 
 const SPEYSIDE =
@@ -173,8 +174,15 @@ export function tastes(w: Whisky) {
   return notes ? TASTES.filter(([, re]) => re.test(notes)).map(([name]) => name) : [];
 }
 
+/** Sweetened or flavoured, so it has no place among the whiskies on the map or in the quiz. */
+export const isLiqueur = (w: Whisky) => w.type === 'Liqueur';
+
 export const howToServe = (w: Whisky) =>
-  (w.smoky ?? 0) > 66
+  isLiqueur(w)
+    ? /cream/i.test(w.name)
+      ? 'Cold, over ice or in coffee.'
+      : 'Cold, over ice, or in a long drink.'
+    :   (w.smoky ?? 0) > 66
     ? 'Neat, then add a few drops of water to open up the smoke.'
     : w.type === 'Blend' || w.type === 'American' || (w.rich ?? 100) < 40
       ? 'Good over ice or in a highball with soda and lemon.'

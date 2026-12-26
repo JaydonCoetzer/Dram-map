@@ -7,6 +7,7 @@ Aberlour 12 Non Chill-Filtered,Scotch,88,20,,,no
 Aberlour 16,Scotch,87,21,1499,Norman Goodfellows,yes
 Aberlour 18 Double Sherry Cask,Scotch,84,19,2895,Whisky Brother,yes
 Aberlour A'bunadh,Scotch,96,22,1899.9,Johnny's,yes
+Aerotude Fynbosity,Liqueur,NaN,NaN,559,Norman Goodfellows,no
 Aerstone 10 Land Cask,Scotch,52,92,385,Norman Goodfellows,yes
 Aerstone 10 Sea Cask,Scotch,17,9,385,Norman Goodfellows,yes
 Amrut Cask Strength,Indian,52,18,1200,Whisky Brother,yes
@@ -56,12 +57,13 @@ Auchentoshan Three Wood,Scotch,64,39,899.99,Decanter Liquor,no
 Auchroisk 30 Signatory,Scotch,57,14,5500,Whisky Brother,yes
 Aultmore 11 Maggie's Collection Exclusive,Scotch,52,14,2290,Whisky Brother,yes
 Aultmore 18,Scotch,41,9,2799,Norman Goodfellows,yes
+Baileys Original Irish Cream,Liqueur,NaN,NaN,169,Norman Goodfellows,no
 Bain's 15 Founder's Collection,South African,57,18,1590,Whisky Brother,yes
 Bain's 21 Double Cask,South African,76,12,3790,Whisky Brother,yes
 Bain's 23 Chardonnay Cask Finish,South African,46,14,3990,Whisky Brother,yes
 Bain's 23 Pinotage Cask,South African,82,12,4390,Whisky Brother,yes
 Bain's Cape Mountain,South African,44,10,259,Norman Goodfellows,yes
-Balblair 12,Scotch,44,13,989,Norman Goodfellows,yes
+Balblair 12,Scotch,44,13,980,Whisky Brother,yes
 Balblair 12 WhiskyBrother Exclusive,Scotch,44,13,980,Whisky Brother,yes
 Balblair 15,Scotch,57,20,1899,Norman Goodfellows,yes
 Balblair 18,Scotch,60,20,3250,Whisky Brother,yes
@@ -179,6 +181,7 @@ Deanston 12,Scotch,36,36,990,Whisky Brother,no
 Deanston 14 Maggie's Collection,Scotch,36,36,2390,Whisky Brother,yes
 Deanston Virgin Oak,Scotch,35,20,600,Whisky Brother,yes
 Dewar's 15,Blend,52,14,749,Norman Goodfellows,yes
+Drambuie,Liqueur,NaN,NaN,479,Norman Goodfellows,no
 Drayman's Highveld Single Malt,South African,48,18,500,Drayman's,yes
 Drayman's Protea Smoked,South African,42,58,365,Drayman's,yes
 Dublin Ink,Irish,47,10,449,Norman Goodfellows,yes
@@ -199,6 +202,8 @@ Fercullen Falls,Irish,52,14,659,Norman Goodfellows,yes
 FEW Bourbon,American,52,14,1549,Norman Goodfellows,yes
 FEW Rye,American,52,16,1669,Norman Goodfellows,yes
 Finvara The King's Gambit,Irish,55,19,499,Norman Goodfellows,yes
+Fireball,Liqueur,NaN,NaN,269,Norman Goodfellows,no
+Fireball Salted Caramel,Liqueur,NaN,NaN,269,Norman Goodfellows,no
 Firstwatch,Blend,52,14,209,Norman Goodfellows,yes
 Foxes Bow,Irish,47,9,495,Whisky Brother,yes
 Gelston's Blended Whiskey,Irish,52,18,319,Norman Goodfellows,yes
@@ -301,8 +306,10 @@ Glenmorangie Quinta Ruban,Scotch,58,36,,,no
 Glenmorangie Signet,Scotch,59,48,2999,Norman Goodfellows,no
 Glenmorangie Triple Cask Reserve,Scotch,48,16,479,Norman Goodfellows,yes
 Glenrothes 1975 Vintage,Scotch,52,18,13000,Whisky Brother,yes
+Grant's Summer Orange,Liqueur,NaN,NaN,219,Norman Goodfellows,no
 Grant's Triple Wood,Blend,52,14,229,Norman Goodfellows,yes
 Grant's Triple Wood 12,Blend,52,14,339,Norman Goodfellows,yes
+Grant's Tropical Fiesta,Liqueur,NaN,NaN,219,Norman Goodfellows,no
 Great King St. Glasgow Blend,Blend,60,66,735,Norman Goodfellows,yes
 Green Spot,Irish,54,10,999.9,Johnny's,yes
 Hakushu 18 Scotch Malt Whisky Society,Japanese,52,14,59000,Whisky Brother,yes
@@ -344,6 +351,9 @@ Isle of Raasay Unpeated Rye Cask,Scotch,52,14,1890,Whisky Brother,yes
 J&B Rare,Blend,52,14,199,Norman Goodfellows,yes
 Jack Daniel's,American,52,30,299,Norman Goodfellows,yes
 Jack Daniel's Single Barrel,American,52,30,649,Norman Goodfellows,yes
+Jack Daniel's Tennessee Apple,Liqueur,NaN,NaN,299,Norman Goodfellows,no
+Jack Daniel's Tennessee Fire,Liqueur,NaN,NaN,299,Norman Goodfellows,no
+Jack Daniel's Tennessee Honey,Liqueur,NaN,NaN,299,Norman Goodfellows,no
 Jameson,Irish,34,8,338.99,Solly Kramers Parkhurst,yes
 Jameson 18,Irish,45,9,1999,Norman Goodfellows,yes
 Jameson Select Reserve,Irish,56,10,478.99,Solly Kramers Parkhurst,yes
@@ -462,6 +472,7 @@ Macallan Harmony Collection Amber Meadow,Scotch,61,25,3799,Norman Goodfellows,ye
 Macallan Harmony Jing Edition,Scotch,68,34,3999,Norman Goodfellows,yes
 Macallan Rare Cask 2023,Scotch,68,34,5669,Norman Goodfellows,yes
 Maclean's Nose,Blend,44,36,490,Whisky Brother,yes
+Magnum Cream Liqueur,Liqueur,NaN,NaN,450,Whisky Brother,no
 Maker's Mark,American,64,12,409.99,Solly Kramers Parkhurst,yes
 Maker's Mark No 46 French Oaked,American,49,18,759,Norman Goodfellows,yes
 Mannochmore 12 James Eadie,Scotch,52,14,1490,Whisky Brother,yes
@@ -491,6 +502,7 @@ Oban 14,Scotch,48,44,1499,Mothercity Liquor,no
 Oban 18,Scotch,55,30,,,no
 Octomore,Scotch,6,96,,,no
 Octomore 3.152,Scotch,14,99,,,no
+Odd Ball Peanut Butter Whisky Liqueur,Liqueur,NaN,NaN,209,Norman Goodfellows,no
 Old Pulteney 12,Scotch,44,19,605,The Drink Shop,no
 Old Pulteney 15,Scotch,44,19,1790,Whisky Brother,yes
 Old Pulteney 18,Scotch,44,19,2990,Whisky Brother,yes
@@ -543,6 +555,8 @@ Scottish Leader 12,Blend,52,14,409,Norman Goodfellows,yes
 Scottish Leader Original,Blend,52,14,295,Norman Goodfellows,yes
 Scottish Leader Supreme,Blend,52,14,299,Norman Goodfellows,yes
 Sexton Single Malt,Irish,63,19,699,Norman Goodfellows,yes
+Shamrock Gold Whiskey Liqueur,Liqueur,NaN,NaN,259,Norman Goodfellows,no
+Shanky's Whip,Liqueur,NaN,NaN,390,Whisky Brother,no
 Singleton 12,Scotch,58,55,519,Norman Goodfellows,no
 Singleton 15,Scotch,67,53,1030,Whisky Brother,no
 Singleton 18,Scotch,83,71,,,no
@@ -556,6 +570,9 @@ Smokehead Rum Rebel,Scotch,37,72,1190,Whisky Brother,yes
 Smokehead Sherry Cask Blast,Scotch,37,72,995,Whisky Brother,yes
 Smokehead Terminado Tequila Cask,Scotch,36,80,969,Norman Goodfellows,yes
 Smokehead Twisted Stout,Scotch,59,87,979,Norman Goodfellows,yes
+Southern Comfort,Liqueur,NaN,NaN,239,Norman Goodfellows,no
+Southern Comfort Black,Liqueur,NaN,NaN,199,Norman Goodfellows,no
+Southern Comfort Lime,Liqueur,NaN,NaN,239,Norman Goodfellows,no
 Speyburn 10,Scotch,71,16,595,Whisky Brother,yes
 Speyburn 15,Scotch,63,22,1569,Norman Goodfellows,yes
 Speyburn 18,Scotch,80,30,2749,Norman Goodfellows,yes

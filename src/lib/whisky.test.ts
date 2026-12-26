@@ -7,7 +7,7 @@ import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavou
 import { compareWords } from './compare';
 import { QUESTIONS, quizMatches, quizPicks, scoreQuiz, STYLES } from './quiz';
 import details from '../data/details.json';
-import { CATALOGUE, distillery, forLess, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
+import { CATALOGUE, distillery, forLess, isLiqueur, isPlaced, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
 
 test('catalogue matches the CSV export', () => {
   const lines = csv.trim().split(/\r?\n/).slice(1);
@@ -46,7 +46,7 @@ const nobody = () => false;
 
 test('the quiz has no more than ten questions, and every whisky fits a style', () => {
   expect(QUESTIONS.length).toBeLessThanOrEqual(10);
-  for (const w of CATALOGUE) expect([w.name, STYLES.filter((s) => s.test(w)).length]).toEqual([w.name, 1]);
+  for (const w of CATALOGUE.filter((x) => !isLiqueur(x))) expect([w.name, STYLES.filter((s) => s.test(w)).length]).toEqual([w.name, 1]);
 });
 
 test('quiz matches start from the whiskies named, within budget, and skip dislikes', () => {
@@ -112,7 +112,7 @@ test('every picture belongs to a whisky and has a credit', () => {
 test('bottle details belong to a whisky and name their source', () => {
   for (const [key, d] of Object.entries(details)) {
     expect(CATALOGUE.some((w) => w.key === key), key).toBe(true);
-    expect(d.source && d.url.startsWith('https://'), key).toBeTruthy();
+    expect(d.source === 'Potstill' ? !d.url : d.source && d.url.startsWith('https://'), key).toBeTruthy();
   }
   // A bottle's own notes win over the brand's.
   expect(flavoursOf(CATALOGUE.find((w) => w.key === 'sailorshomejourney')!).map((t) => t.type.name)).toContain('Sweet');
@@ -180,4 +180,11 @@ test('comparing says what differs in plain words', () => {
   // Two alike and one apart: name the one that differs.
   const three = ['talisker10', 'laphroaigoakselect', 'johnniewalkerblacklabel'].map((k) => CATALOGUE.find((w) => w.key === k)!);
   expect(compareWords(three)).toContain('Johnnie Walker Black Label is the least smoky.');
+});
+
+test('liqueurs stay off the map and out of the quiz, but search finds them', () => {
+  const liqueurs = CATALOGUE.filter(isLiqueur);
+  expect(liqueurs.length).toBeGreaterThan(10);
+  expect(liqueurs.every((w) => !isPlaced(w) && region(w) === 'Liqueurs and flavoured' && w.details?.about)).toBe(true);
+  expect(CATALOGUE.filter((w) => matchesSearch(w, 'liqueur')).length).toBeGreaterThanOrEqual(liqueurs.length);
 });

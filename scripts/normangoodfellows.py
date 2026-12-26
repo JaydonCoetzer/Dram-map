@@ -12,7 +12,20 @@ import whiskybrother as wb
 
 SHOP, HOME = 'Norman Goodfellows', 'https://ngf.co.za/'
 LIST = wb.CACHE + '/ngf-{}.json'
-EXTRAS = re.compile(r'moutai|zacapa|gift ?box|glass|g/box|twin pack|combo|\bpack\b|bar spoon|honey 750|apple|fire 750|orange|tropical|peanut|gift 1l', re.I)
+EXTRAS = re.compile(r'moutai|zacapa|gift ?box|glass|g/box|twin pack|combo|\bpack\b|bar spoon|skatter|gift 1l', re.I)
+# Whisky liqueurs and flavoured whisky, which the shop keeps outside its whisky list.
+LIQUEURS = {
+    'southern-comfort-750ml',
+    'southern-comfort-lime-750ml',
+    'southern-comfort-black-750ml',
+    'fireball-no-6-spiced-liqueur-750ml',
+    'fireball-salted-caramel-spiced-liqueur-750ml',
+    'drambuie-750ml',
+    'baileys-original-irish-cream-750ml',
+    'shamrock-gold-whiskey-liqueur-750ml',
+    'aerotude-fynbosity-whisky-liqueur-750ml',
+    'odd-ball-whisky-and-peanut-butter-flavoured-liqueur-750ml',
+}
 # The shop shows another bottle here.
 WRONG_PHOTO = {'Compass Box Brulee Royale'}
 short = lambda t: re.sub(r'\s*\b750 ?ml\b.*', '', t, flags=re.I).strip()
@@ -40,6 +53,16 @@ def download():
             break
         open(LIST.format(page), 'wb').write(data)
         time.sleep(1)
+    found = []
+    for page in range(1, 40):
+        ask = urllib.request.Request(f'{HOME}products.json?limit=250&page={page}', headers={'User-Agent': 'whisky-list-refresh (automated script)'})
+        with urllib.request.urlopen(ask, timeout=60) as r:
+            some = json.load(r)['products']
+        found += [p for p in some if p['handle'] in LIQUEURS]
+        if len(some) < 250:
+            break
+        time.sleep(0.5)
+    json.dump({'products': found}, open(LIST.format('liqueurs'), 'w'))
 
 
 def products():
@@ -47,6 +70,8 @@ def products():
     while os.path.exists(LIST.format(page)):
         yield from json.load(open(LIST.format(page)))['products']
         page += 1
+    if os.path.exists(LIST.format('liqueurs')):
+        yield from json.load(open(LIST.format('liqueurs')))['products']
 
 
 def merge():

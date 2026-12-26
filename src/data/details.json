@@ -55,6 +55,15 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/aberlour-abunadh-scotch-whisky"
  },
+ "aerotudefynbosity": {
+  "about": "A whisky liqueur with fynbos and honey.",
+  "strength": "35%",
+  "size": "750ml",
+  "palate": "Honey, fynbos herbs, floral notes.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
  "aerstone10landcask": {
   "about": "A 10 year old single malt from the Lowlands, with a smoky taste.",
   "strength": "43%",
@@ -420,6 +429,15 @@
   "finish": "Raisin, citrus, malt.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/aultmore-18-year-old-scotch-whisky"
+ },
+ "baileysoriginalirishcream": {
+  "about": "Irish cream liqueur made with Irish whiskey, cream and cocoa.",
+  "strength": "17%",
+  "size": "750ml",
+  "palate": "Creamy chocolate, vanilla, caramel.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "bains15founderscollection": {
   "about": "A 15 year old South African grain whisky. 3,600 bottles were made.",
@@ -1323,6 +1341,15 @@
   "source": "Norman Goodfellows",
   "url": "https://ngf.co.za/products/dewars-15yr-750ml"
  },
+ "drambuie": {
+  "about": "Scotch whisky with heather honey, herbs and spices. Half of a Rusty Nail cocktail.",
+  "strength": "40%",
+  "size": "750ml",
+  "palate": "Heather honey, herbs, orange, sweet spice.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
  "dublinink": {
   "about": "An Irish whiskey. Aged in sherry casks.",
   "strength": "45%",
@@ -1471,6 +1498,23 @@
   "palate": "Toffee, vanilla, dried fruit, pepper, spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/finvara-the-kings-gambit-irish-whiskey"
+ },
+ "fireball": {
+  "about": "A South African spiced liqueur, made with secret spices. It is not the Canadian cinnamon whisky of the same name.",
+  "size": "750ml",
+  "palate": "Sweet, warm spice.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "fireballsaltedcaramel": {
+  "about": "A South African spiced liqueur with salted caramel. The label does not call it a whisky.",
+  "strength": "33%",
+  "size": "750ml",
+  "palate": "Salted caramel, sugar, warm spice.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "firstwatch": {
   "about": "An everyday blended whisky.",
@@ -2346,6 +2390,14 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/glen-scotia-victoriana-cask-strength-scotch-whisky"
  },
+ "grantssummerorange": {
+  "about": "Grant's Scotch whisky with orange flavour. The label calls it a spirit drink, because flavour was added.",
+  "size": "750ml",
+  "palate": "Sweet orange, vanilla, honey.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
  "grantstriplewood": {
   "about": "A blended Scotch whisky, aged in three types of cask.",
   "source": "Norman Goodfellows",
@@ -2355,6 +2407,14 @@
   "about": "A 12 year old blended Scotch whisky, aged in three types of cask.",
   "source": "Norman Goodfellows",
   "url": "https://ngf.co.za/products/grants-triple-wood-12-year-old-blended-scotch-whisky-750ml"
+ },
+ "grantstropicalfiesta": {
+  "about": "Grant's Scotch whisky with tropical fruit flavour. The label calls it a spirit drink, because flavour was added.",
+  "size": "750ml",
+  "palate": "Tropical fruit, sweet citrus, vanilla.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "greatkingstglasgowblend": {
   "about": "A Scotch blended whisky. Aged in bourbon and sherry casks. No colour added.",
@@ -2718,6 +2778,33 @@
   "finish": "Citrus, cereal.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/jack-daniels-single-barrel-american-whiskey"
+ },
+ "jackdanielstennesseeapple": {
+  "about": "An apple liqueur blended with Jack Daniel's Tennessee whiskey.",
+  "strength": "35%",
+  "size": "750ml",
+  "palate": "Green apple, caramel, vanilla.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "jackdanielstennesseefire": {
+  "about": "A cinnamon liqueur blended with Jack Daniel's Tennessee whiskey.",
+  "strength": "35%",
+  "size": "750ml",
+  "palate": "Hot cinnamon, sweet spice, vanilla, a little oak.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "jackdanielstennesseehoney": {
+  "about": "A honey liqueur blended with Jack Daniel's Tennessee whiskey.",
+  "strength": "35%",
+  "size": "750ml",
+  "palate": "Honey, caramel, vanilla, a little oak.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "jameson": {
   "about": "An Irish blended whiskey. Aged in bourbon casks.",
@@ -3621,6 +3708,17 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/macleans-nose-scotch-whisky"
  },
+ "magnumcreamliqueur": {
+  "about": "A cream liqueur made with Speyside single malt Scotch whisky. Comes in a steel flask shaped like a milk churn.",
+  "strength": "17%",
+  "size": "750ml",
+  "nose": "Cream, caramel.",
+  "palate": "Chocolate, fruit.",
+  "finish": "Ginger.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/magnum-cream-liqueur",
+  "by": "hand"
+ },
  "makersmark": {
   "about": "An American bourbon.",
   "strength": "45%",
@@ -3851,6 +3949,14 @@
   "finish": "Dark chocolate, smoke.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/oban-14-year-old-scotch-whisky"
+ },
+ "oddballpeanutbutterwhiskyliqueur": {
+  "about": "A peanut butter flavoured liqueur with a dash of Scotch whisky.",
+  "size": "750ml",
+  "palate": "Roasted peanut, nutty caramel, sugar.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "oldpulteney12": {
   "about": "A 12 year old single malt from the Highlands. Aged in bourbon casks.",
@@ -4251,6 +4357,26 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/sexton-irish-whiskey"
  },
+ "shamrockgoldwhiskeyliqueur": {
+  "about": "An Irish liqueur, triple distilled and infused with vanilla.",
+  "size": "750ml",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand",
+  "strength": "35%",
+  "palate": "Vanilla, sweet."
+ },
+ "shankyswhip": {
+  "about": "A black liqueur made with Irish whiskey, vanilla and caramel. It tastes creamy but has no cream in it.",
+  "strength": "33%",
+  "size": "750ml",
+  "nose": "Toffee, butter, cream, vanilla, sweet spice.",
+  "palate": "Rich, spicy.",
+  "finish": "Cream.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/shankys-whip-black-irish-whiskey-liqueur",
+  "by": "hand"
+ },
  "singleton12": {
   "about": "A 12 year old single malt from Speyside.",
   "strength": "43%",
@@ -4354,6 +4480,31 @@
   "finish": "Peat.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/smokehead-twisted-stout-scotch-whisky"
+ },
+ "southerncomfort": {
+  "about": "A sweet American liqueur with fruit and spice, first made in New Orleans in the 1870s.",
+  "strength": "35%",
+  "size": "750ml",
+  "palate": "Orange, peach, vanilla, sweet spice.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "southerncomfortblack": {
+  "about": "A darker Southern Comfort, with more whiskey character than the original.",
+  "size": "750ml",
+  "palate": "Caramel, vanilla, orange, spice, oak.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "southerncomfortlime": {
+  "about": "Southern Comfort with lime. Made for long, cold drinks.",
+  "size": "750ml",
+  "palate": "Lime, citrus, sugar, soft fruit.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "speyburn10": {
   "about": "A 10 year old single malt from Speyside. Aged in bourbon casks.",

@@ -251,3 +251,19 @@ Loch Lomond Buitenverwachting Red Wine Finish 7Yr Single Malt|=Loch Lomond Buite
 Loch Lomond Buitenverwachting White Cask Finish Single Malt 7Yr|=Loch Lomond Buitenverwachting 7 White Cask
 The Irishman 17Yr Single Malt|The Irishman 17|The Irishman 17
 Glen Scotia Double Cask Rum Cask Finish|=Glen Scotia Double Cask Rum Finish
+# Liqueurs and flavoured whisky. Their descriptions are written by hand in details.json.
+Jack Daniels Tennessee Honey|=Jack Daniel's Tennessee Honey
+Jack Daniels Tennesse Fire|=Jack Daniel's Tennessee Fire
+Jack Daniels Tennessee Apple|=Jack Daniel's Tennessee Apple
+Southern Comfort|=Southern Comfort
+Southern Comfort Lime|=Southern Comfort Lime
+Southern Comfort Black|=Southern Comfort Black
+Grants Summer Orange Blended Scotch Whisky|=Grant's Summer Orange
+Grants Tropical Fiesta Blended Scotch Whisky|=Grant's Tropical Fiesta
+Fireball No  6 Spiced Liqueur|=Fireball
+Fireball Salted Caramel  Spiced Liqueur|=Fireball Salted Caramel
+Drambuie|=Drambuie
+Baileys Original Irish Cream|=Baileys Original Irish Cream
+Shamrock Gold Whiskey Liqueur|=Shamrock Gold Whiskey Liqueur
+Aerotude Fynbosity whisky Liqueur|=Aerotude Fynbosity
+Odd Ball Whisky & Peanut Butter Flavoured Liqueur|=Odd Ball Peanut Butter Whisky Liqueur

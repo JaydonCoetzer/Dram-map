@@ -55,9 +55,14 @@ export function TasteProfile() {
         )}
       </dl>
       <p className="mt-5 text-mute">From {rated.length} ratings. The more you rate, the better it gets.</p>
-      <Link to="/rate" className="btn mt-4">
-        Rate more whiskies
-      </Link>
+      <div className="mt-4 flex flex-wrap gap-3">
+        <Link to="/map?taste=1" className="btn btn-main">
+          See my taste on the map
+        </Link>
+        <Link to="/rate" className="btn">
+          Rate more whiskies
+        </Link>
+      </div>
     </section>
   );
 }

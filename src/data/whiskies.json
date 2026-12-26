@@ -146,6 +146,20 @@
   ]
  },
  {
+  "key": "aerotudefynbosity",
+  "name": "Aerotude Fynbosity",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 559,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "aerstone10landcask",
   "name": "Aerstone 10 Land Cask",
   "type": "Scotch",
@@ -946,6 +960,20 @@
   "region": "Speyside"
  },
  {
+  "key": "baileysoriginalirishcream",
+  "name": "Baileys Original Irish Cream",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 169,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "bains15founderscollection",
   "name": "Bain's 15 Founder's Collection",
   "type": "South African",
@@ -1018,10 +1046,15 @@
   "smoky": 12.6,
   "estimated": true,
   "price": {
-   "rand": 989,
-   "shop": "Norman Goodfellows"
+   "rand": 980,
+   "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 989,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -2921,6 +2954,20 @@
   "region": "Blends and other"
  },
  {
+  "key": "drambuie",
+  "name": "Drambuie",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 479,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "draymanshighveldsinglemalt",
   "name": "Drayman's Highveld Single Malt",
   "type": "South African",
@@ -3197,6 +3244,34 @@
   "estimated": true,
   "price": {
    "rand": 499,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "fireball",
+  "name": "Fireball",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 269,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "fireballsaltedcaramel",
+  "name": "Fireball Salted Caramel",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 269,
    "shop": "Norman Goodfellows"
   },
   "chains": []
@@ -5015,6 +5090,20 @@
   "region": "Speyside"
  },
  {
+  "key": "grantssummerorange",
+  "name": "Grant's Summer Orange",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 219,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "grantstriplewood",
   "name": "Grant's Triple Wood",
   "type": "Blend",
@@ -5041,6 +5130,20 @@
   },
   "chains": [],
   "region": "Blends and other"
+ },
+ {
+  "key": "grantstropicalfiesta",
+  "name": "Grant's Tropical Fiesta",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 219,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
  },
  {
   "key": "greatkingstglasgowblend",
@@ -5721,6 +5824,48 @@
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "jackdanielstennesseeapple",
+  "name": "Jack Daniel's Tennessee Apple",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 299,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielstennesseefire",
+  "name": "Jack Daniel's Tennessee Fire",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 299,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielstennesseehoney",
+  "name": "Jack Daniel's Tennessee Honey",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 299,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
  },
  {
   "key": "jameson",
@@ -7685,6 +7830,20 @@
   "region": "Blends and other"
  },
  {
+  "key": "magnumcreamliqueur",
+  "name": "Magnum Cream Liqueur",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 450,
+   "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
   "key": "makersmark",
   "name": "Maker's Mark",
   "type": "American",
@@ -8158,6 +8317,21 @@
    "b": null
   },
   "price": null,
+  "chains": []
+ },
+ {
+  "key": "oddballpeanutbutterwhiskyliqueur",
+  "name": "Odd Ball Peanut Butter Whisky Liqueur",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 209,
+   "shop": "Norman Goodfellows",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -8988,6 +9162,35 @@
   "chains": []
  },
  {
+  "key": "shamrockgoldwhiskeyliqueur",
+  "name": "Shamrock Gold Whiskey Liqueur",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 259,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "shankyswhip",
+  "name": "Shanky's Whip",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 390,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
   "key": "singleton12",
   "name": "Singleton 12",
   "type": "Scotch",
@@ -9221,6 +9424,49 @@
   },
   "chains": [],
   "region": "Islay and Islands"
+ },
+ {
+  "key": "southerncomfort",
+  "name": "Southern Comfort",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 239,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "southerncomfortblack",
+  "name": "Southern Comfort Black",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 199,
+   "shop": "Norman Goodfellows",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "southerncomfortlime",
+  "name": "Southern Comfort Lime",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "region": "Liqueurs and flavoured",
+  "price": {
+   "rand": 239,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
  },
  {
   "key": "speyburn10",

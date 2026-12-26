@@ -19,6 +19,7 @@ const ABOUT: Record<RegionName, string> = {
   Japanese: 'Careful, balanced whisky, inspired by Scotch.',
   'Rest of the world': 'Single malts from Taiwan, India, Israel and Wales.',
   'Blends and other': 'Whiskies mixed from several distilleries, and a few that keep theirs secret.',
+  'Liqueurs and flavoured': 'Sweet drinks made with whisky or in its style. Most are lower in alcohol.',
 };
 
 const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);

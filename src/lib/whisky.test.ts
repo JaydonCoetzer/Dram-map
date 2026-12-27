@@ -9,7 +9,7 @@ import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavou
 import { compareWords } from './compare';
 import { asked, questionsFor, quizMatches, quizPicks, scoreQuiz, STYLES } from './quiz';
 import details from '../data/details.json';
-import { brand, CATALOGUE, distillery, forLess, isLiqueur, isPlaced, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
+import { brand, CATALOGUE, distillery, forLess, isLiqueur, isPlaced, matchPercent, pricedAt, region, shops, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
 
 test('catalogue matches the CSV export', () => {
   const lines = csv.trim().split(/\r?\n/).slice(1);
@@ -287,4 +287,17 @@ test('a brand link opens exactly the bottles it counts', () => {
   const of = (key: string) => brandFamily(CATALOGUE.find((w) => w.key === key)!, CATALOGUE);
   expect(of('johnniewalkerblacklabel')?.name).toBe('Johnnie Walker');
   expect(of('highlandpark12')).toBeNull();
+});
+
+it('never piles bottles we know nothing about onto one spot of the map', () => {
+  const spots = new Map<string, number>();
+  for (const w of CATALOGUE.filter(isPlaced)) spots.set(`${w.rich},${w.smoky}`, (spots.get(`${w.rich},${w.smoky}`) ?? 0) + 1);
+  expect(Math.max(...spots.values())).toBeLessThanOrEqual(8);
+});
+
+it('finds what Checkers lists, with or without its price', () => {
+  const there = CATALOGUE.filter((w) => shops(w).includes('Checkers'));
+  expect(there.length).toBeGreaterThan(90);
+  expect(there.some((w) => !pricedAt(w).includes('Checkers'))).toBe(true);
+  expect(CATALOGUE.every((w) => new Set(shops(w)).size === shops(w).length)).toBe(true);
 });

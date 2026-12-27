@@ -52,7 +52,7 @@ export function Browse() {
           </div>
         </header>
         <div
-          className="-mx-4 mt-5 flex gap-2.5 sm:mt-8 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:justify-center sm:px-0"
+          className="-mx-4 mt-5 flex gap-2.5 sm:mt-8 overflow-x-auto px-4 pb-2 sm:mx-auto sm:max-w-2xl sm:flex-wrap sm:justify-center sm:px-0"
           role="group"
           aria-label="Quick picks"
         >

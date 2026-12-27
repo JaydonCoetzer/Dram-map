@@ -154,6 +154,7 @@ export const COLLECTIONS: { title: string; about: string; filters: Filters }[] =
     about: 'No smoke, good to start with',
     filters: { smoke: ['Gentle'], body: ['Light', 'Medium'] },
   },
+  { title: 'At Checkers', about: 'What the supermarket lists', filters: { shop: ['Checkers'] } },
   { title: 'For smoke lovers', about: 'Braai smoke in a glass', filters: { smoke: ['Smoky'] } },
   {
     title: 'Sweet and fruity',

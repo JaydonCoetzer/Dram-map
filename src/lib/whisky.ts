@@ -39,6 +39,8 @@ export type Whisky = {
   charts?: { a: number[] | null; b: number[] | null };
   price: Price | null;
   chains: Price[];
+  /** Checkers lists it on its website. We know that much, but not always its price. */
+  checkers?: boolean;
   imported?: Imported;
   details?: Details;
 };
@@ -76,7 +78,7 @@ export const brand = (name: string) =>
   bareName(name)
     .toLowerCase()
     .split(' ')
-    .slice(0, /^(glen|loch|old|port|isle|the) /i.test(name) ? 2 : 1)
+    .slice(0, /^(glen|loch|old|port|isle|the|private) /i.test(name) ? 2 : 1)
     .join(' ');
 
 export const rand = (value: number) =>
@@ -151,7 +153,9 @@ export function ageBand(w: Whisky) {
 /** The shop had none left when we checked, and nobody else we know of sells it. */
 export const soldOut = (w: Whisky) => !!w.price?.note?.startsWith('sold out') && !w.chains.length;
 
-export const shops = (w: Whisky) => [w.price?.shop, ...w.chains.map((c) => c.shop)].filter((s): s is string => !!s);
+/** The shops whose price we have. */
+export const pricedAt = (w: Whisky) => [w.price?.shop, ...w.chains.map((c) => c.shop)].filter((s): s is string => !!s);
+export const shops = (w: Whisky) => [...new Set([...pricedAt(w), ...(w.checkers ? ['Checkers'] : [])])];
 
 export const distillery = (w: Whisky) =>
   DISTILLERIES.find((d) => bareName(w.name).toLowerCase().startsWith(d.prefix.toLowerCase()));

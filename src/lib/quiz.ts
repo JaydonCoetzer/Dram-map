@@ -4,7 +4,7 @@ import { brand, distance, isPlaced, soldOut, type Placed, type Point, type Whisk
 
 type Option = { id: string; label: string; hint?: string };
 export type Question = { title: string; help?: string; /** The button for moving on without an answer. */ skip: string } & (
-  | { id: 'smoke' | 'sound' | 'budget'; kind: 'one'; options: Option[] }
+  | { id: 'know' | 'pudding' | 'drink' | 'smell' | 'smoke' | 'budget'; kind: 'one'; options: Option[] }
   | { id: 'curious'; kind: 'many'; options: Option[] }
   | { id: 'loves'; kind: 'whisky'; most: number }
   /** Star ratings, their favourites first. They are saved with the rest of the ratings, not with the quiz. */
@@ -12,16 +12,20 @@ export type Question = { title: string; help?: string; /** The button for moving
 );
 
 export type Answers = {
+  /** 'new', 'some' or 'well'. Decides which questions come next. */
+  know?: string;
   /** Keys of up to three favourites. */
   loves?: string[];
+  /** Everyday tastes. Each stands for flavours to look for. */
+  pudding?: string;
+  drink?: string;
+  smell?: string;
   smoke?: string;
-  /** Only asked when we know no bottle they like. */
-  sound?: string;
   /** Styles they want to try. */
   curious?: string[];
   budget?: string;
-  /* Longer quizzes before this one also asked these. Results saved then still use them. */
-  know?: string;
+  /* Earlier quizzes also asked these. Results saved then still use them. */
+  sound?: string;
   wild?: string[];
   enjoy?: string[];
   flavours?: string[];
@@ -59,97 +63,165 @@ export const STYLES: (Option & { test: (w: Whisky) => boolean })[] = [
   },
 ];
 
-/** `types` are names on the flavour wheel. `word` finishes "Has the ... you like". */
-const FLAVOURS: (Option & { types: string[]; word: string })[] = [
-  { id: 'honey', label: 'Honey and toffee', types: ['Sweet'], word: 'sweetness' },
-  { id: 'vanilla', label: 'Vanilla and cream', types: ['Vanilla'], word: 'vanilla' },
-  { id: 'dried', label: 'Raisins and fruit cake', types: ['Dried fruit'], word: 'dried fruit' },
-  { id: 'fresh', label: 'Citrus and peach', types: ['Fresh fruit'], word: 'fresh fruit' },
-  { id: 'floral', label: 'Apples and flowers', types: ['Floral'], word: 'apple and floral notes' },
-  { id: 'spice', label: 'Pepper and cinnamon', types: ['Spice'], word: 'spice' },
-  { id: 'nutty', label: 'Nuts and chocolate', types: ['Cereal'], word: 'nutty, malty side' },
-  { id: 'sea', label: 'Sea salt and seaweed', types: ['Coastal'], word: 'seaside character' },
+/** `types` are names on the flavour wheel. `word` finishes "Has the ... you like", and `note` starts a reason. */
+const FLAVOURS: { id: string; types: string[]; word: string; note: string }[] = [
+  { id: 'honey', types: ['Sweet'], word: 'sweetness', note: 'Honey and toffee' },
+  { id: 'vanilla', types: ['Vanilla'], word: 'vanilla', note: 'Vanilla' },
+  { id: 'dried', types: ['Dried fruit'], word: 'dried fruit', note: 'Dried fruit' },
+  { id: 'fresh', types: ['Fresh fruit'], word: 'fresh fruit', note: 'Fresh fruit' },
+  { id: 'floral', types: ['Floral'], word: 'apple and floral notes', note: 'Apples and flowers' },
+  { id: 'spice', types: ['Spice'], word: 'spice', note: 'Spice' },
+  { id: 'nutty', types: ['Cereal'], word: 'nutty, malty side', note: 'Nuts and malt' },
+  { id: 'sea', types: ['Coastal'], word: 'seaside character', note: 'A taste of the sea' },
+  { id: 'smoke', types: ['Smoky'], word: 'smoke', note: 'Smoke' },
+  { id: 'wood', types: ['Wood'], word: 'oak and leather', note: 'Oak and leather' },
 ];
 
-/** One easy choice stands for how rich they like it and which flavours to look for. */
-const SOUNDS: (Option & { rich: number; flavours: string[] })[] = [
-  { id: 'light', label: 'Light and fresh', hint: 'Apples, citrus and flowers', rich: 28, flavours: ['fresh', 'floral'] },
-  { id: 'sweet', label: 'Smooth and sweet', hint: 'Honey, toffee and vanilla', rich: 48, flavours: ['honey', 'vanilla'] },
-  { id: 'rich', label: 'Rich and fruity', hint: 'Raisins, spice and fruit cake', rich: 76, flavours: ['dried', 'spice'] },
+/** `rich` is where it points on the map, from light to rich. */
+type Clue = Option & { flavours: string[]; rich?: number };
+const PUDDINGS: Clue[] = [
+  { id: 'light', label: 'Fruit salad or lemon sorbet', flavours: ['fresh'], rich: 28 },
+  { id: 'middle', label: 'Milk tart or crème brûlée', flavours: ['vanilla'], rich: 48 },
+  { id: 'rich', label: 'Malva pudding or sticky toffee', flavours: ['honey'], rich: 66 },
+  { id: 'cake', label: 'Christmas cake', flavours: ['dried'], rich: 80 },
 ];
-const flavoursIn = (a?: Answers) => {
-  const ids = a?.flavours ?? SOUNDS.find((x) => x.id === a?.sound)?.flavours ?? [];
-  return FLAVOURS.filter((f) => ids.includes(f.id));
-};
+const DRINKS: Clue[] = [
+  { id: 'crisp', label: 'Lemonade', flavours: ['fresh'], rich: 30 },
+  { id: 'tea', label: 'Rooibos with honey', flavours: ['honey'], rich: 45 },
+  { id: 'ginger', label: 'Ginger beer', flavours: ['spice'], rich: 55 },
+  { id: 'coffee', label: 'Strong coffee', flavours: ['nutty'], rich: 72 },
+];
+const SMELLS: Clue[] = [
+  { id: 'garden', label: 'Flowers in a garden', flavours: ['floral'], rich: 30 },
+  { id: 'baking', label: 'Bread in the oven', flavours: ['nutty'] },
+  { id: 'sea', label: 'Sea air', flavours: ['sea'] },
+  { id: 'fire', label: 'A braai or campfire', flavours: ['smoke'] },
+  { id: 'wood', label: 'Old wood and leather', flavours: ['wood'], rich: 68 },
+];
+/** The one flavour question of the five-question quiz. */
+const SOUNDS: Record<string, string[]> = { light: ['fresh', 'floral'], sweet: ['honey', 'vanilla'], rich: ['dried', 'spice'] };
+
+const cluesIn = (a?: Answers) =>
+  [
+    { from: 'the pudding you chose', clue: PUDDINGS.find((x) => x.id === a?.pudding) },
+    { from: 'the drink you chose', clue: DRINKS.find((x) => x.id === a?.drink) },
+    { from: 'the smell you love', clue: SMELLS.find((x) => x.id === a?.smell) },
+  ].flatMap(({ from, clue }) => (clue ? [{ from, clue }] : []));
+
+/** The flavours to look for. `from` says which everyday answer pointed to it, when they did not name it themselves. */
+function flavoursIn(a?: Answers): ((typeof FLAVOURS)[number] & { from?: string })[] {
+  const named = a?.flavours ?? SOUNDS[a?.sound ?? ''];
+  if (named) return FLAVOURS.filter((f) => named.includes(f.id));
+  const clues = cluesIn(a);
+  return FLAVOURS.flatMap((f) => {
+    const by = clues.find(({ clue }) => clue.flavours.includes(f.id));
+    return by ? [{ ...f, from: by.from }] : [];
+  });
+}
 
 /** The wheel's types behind the flavours someone chose in the quiz. */
 export const quizFlavours = (quiz: Quiz | null) => flavoursIn(quiz?.answers).flatMap((f) => f.types);
 
-/**
- * Bottles first: what someone drinks says more than what they can describe. Always five questions. The fourth depends
- * on whether we know a bottle they like yet.
- */
-export const questionsFor = (likesOne: boolean): Question[] => [
-  {
-    id: 'loves',
-    kind: 'whisky',
-    title: 'What are your favourite whiskeys?',
-    help: 'Choose up to three. One is enough.',
-    most: 3,
-    skip: "I don't have one yet",
-  },
-  {
-    id: 'rate',
-    kind: 'rate',
-    title: 'How would you rate these?',
-    help: 'One tap each. The more you rate, the better we know your taste.',
-    skip: 'Skip these',
-  },
-  {
-    id: 'smoke',
-    kind: 'one',
-    title: 'How smoky do you like it?',
-    help: 'Some whiskeys taste of smoke, a bit like a braai or a campfire. This is called peat.',
-    options: [
-      { id: 'none', label: 'No smoke, please', hint: 'Like Jameson' },
-      { id: 'hint', label: 'Just a hint', hint: "Like Bell's" },
-      { id: 'clear', label: 'Clearly smoky', hint: 'Like Highland Park 12' },
-      { id: 'very', label: 'The smokier the better', hint: 'Like Laphroaig 10' },
-    ],
-    skip: "I don't know yet",
-  },
-  likesOne
-    ? {
-        id: 'curious',
-        kind: 'many',
-        title: 'Want to try something different?',
-        help: 'Tap any you are curious about.',
-        options: STYLES,
-        skip: 'Stick to what I like',
-      }
-    : { id: 'sound', kind: 'one', title: 'Which sounds best to you?', options: SOUNDS, skip: "I don't know yet" },
-  {
-    id: 'budget',
-    kind: 'one',
-    title: 'What would you spend on a bottle?',
-    options: [
-      { id: '0', label: 'Under R600' },
-      { id: '1', label: 'Under R1,200' },
-      { id: '2', label: 'R600 to R2,500' },
-      { id: '3', label: 'No limit' },
-    ],
-    skip: 'Skip this one',
-  },
-];
+const KNOW: Question = {
+  id: 'know',
+  kind: 'one',
+  title: 'How well do you know whisky?',
+  help: 'So we ask you the right questions.',
+  options: [
+    { id: 'new', label: 'I am new to it' },
+    { id: 'some', label: 'I have a few favourites' },
+    { id: 'well', label: 'I know it well' },
+  ],
+  skip: 'Skip this one',
+};
+const LOVES: Question = {
+  id: 'loves',
+  kind: 'whisky',
+  title: 'What are your favourite whiskeys?',
+  help: 'Choose up to three. One is enough.',
+  most: 3,
+  skip: "I can't think of one",
+};
+const RATE: Question = {
+  id: 'rate',
+  kind: 'rate',
+  title: 'How would you rate these?',
+  help: 'One tap each. The more you rate, the better we know your taste.',
+  skip: 'Skip these',
+};
+const PUDDING: Question = {
+  id: 'pudding',
+  kind: 'one',
+  title: 'Which pudding would you choose?',
+  options: PUDDINGS,
+  skip: 'None of these',
+};
+const DRINK: Question = {
+  id: 'drink',
+  kind: 'one',
+  title: 'And something to drink?',
+  options: DRINKS,
+  skip: 'None of these',
+};
+const SMELL: Question = {
+  id: 'smell',
+  kind: 'one',
+  title: 'Which smell do you love most?',
+  help: 'Much of what we taste in whisky is really smell.',
+  options: SMELLS,
+  skip: 'None of these',
+};
+const SMOKE: Question = {
+  id: 'smoke',
+  kind: 'one',
+  title: 'How smoky do you like it?',
+  help: 'Some whiskeys taste of smoke, a bit like a braai or a campfire. This is called peat.',
+  options: [
+    { id: 'none', label: 'No smoke, please', hint: 'Like Jameson' },
+    { id: 'hint', label: 'Just a hint', hint: "Like Bell's" },
+    { id: 'clear', label: 'Clearly smoky', hint: 'Like Highland Park 12' },
+    { id: 'very', label: 'The smokier the better', hint: 'Like Laphroaig 10' },
+  ],
+  skip: "I don't know yet",
+};
+const CURIOUS: Question = {
+  id: 'curious',
+  kind: 'many',
+  title: 'Want to try something different?',
+  help: 'Tap any you are curious about.',
+  options: STYLES,
+  skip: 'Stick to what I like',
+};
+const BUDGET: Question = {
+  id: 'budget',
+  kind: 'one',
+  title: 'What would you spend on a bottle?',
+  options: [
+    { id: '0', label: 'Under R600' },
+    { id: '1', label: 'Under R1,200' },
+    { id: '2', label: 'R600 to R2,500' },
+    { id: '3', label: 'No limit' },
+  ],
+  skip: 'Skip this one',
+};
 
-/** Their last answers, ready to change. Leaves out what the quiz no longer asks, so nothing hidden steers the results. */
-export const startFrom = (a: Answers = {}): Answers => ({
-  loves: a.loves,
-  smoke: a.smoke === 'unsure' ? undefined : a.smoke,
-  sound: a.sound,
-  curious: a.curious,
-  budget: a.budget,
-});
+/**
+ * Someone new gets everyday questions they can answer without knowing any whisky, then a few bottles. Everyone else
+ * starts with their favourites and their stars, which say the most. The quick, fun ones break up the rest.
+ */
+export const questionsFor = (know?: string): Question[] =>
+  know === 'new'
+    ? [KNOW, PUDDING, DRINK, SMELL, SMOKE, RATE, BUDGET]
+    : [KNOW, LOVES, RATE, PUDDING, SMOKE, SMELL, CURIOUS, BUDGET];
+
+/** Only the answers to questions this person was asked, so nothing left over from before steers the results. */
+export function asked(a: Answers): Answers {
+  const ids = questionsFor(a.know).map((q) => q.id as string);
+  return Object.fromEntries(Object.entries(a).filter(([id]) => ids.includes(id)));
+}
+
+/** Their last answers, ready to change. */
+export const startFrom = (a: Answers = {}): Answers => asked({ ...a, smoke: a.smoke === 'unsure' ? undefined : a.smoke });
 
 /**
  * What is saved. r = rich, s = smoky, budget = answer index. The first quiz saved those and `go`, one style to
@@ -172,15 +244,18 @@ export function enjoyed(a: Answers | undefined, byKey: Map<string, Whisky>, rate
 
 export function scoreQuiz(a: Answers, byKey: Map<string, Whisky>, rated: Rated[] = []): Quiz {
   const loves = enjoyed(a, byKey, rated);
-  // What they say counts for a little more than what they drink.
-  const blend = (said: number | undefined, drinks: number[], fallback: number) =>
+  // What they say about smoke counts for a little more than what they drink. A pudding only hints, so it counts for less.
+  const blend = (said: number | undefined, drinks: number[], fallback: number, trust: number) =>
     Math.round(
-      said == null ? (drinks.length ? mean(drinks) : fallback) : drinks.length ? said * 0.6 + mean(drinks) * 0.4 : said,
+      said == null
+        ? drinks.length ? mean(drinks) : fallback
+        : drinks.length ? said * trust + mean(drinks) * (1 - trust) : said,
     );
   const smokes = loves.map((w) => w.smoky);
+  const clues = cluesIn(a).flatMap(({ clue }) => clue.rich ?? []);
   return {
-    r: blend(SOUNDS.find((x) => x.id === a.sound)?.rich, loves.map((w) => w.rich), 50),
-    s: blend({ none: 10, hint: 32, clear: 64, very: 90 }[a.smoke ?? ''], smokes, 22),
+    r: blend(clues.length ? mean(clues) : undefined, loves.map((w) => w.rich), 50, 0.35),
+    s: blend({ none: 10, hint: 32, clear: 64, very: 90 }[a.smoke ?? ''], smokes, a.smell === 'fire' ? 40 : 22, 0.6),
     budget: +(a.budget ?? 3),
     wide: smokes.length > 1 && Math.max(...smokes) - Math.min(...smokes) > 45,
     answers: a,
@@ -250,10 +325,12 @@ export function quizMatches(
     .filter((w) => w.smoky <= smokeLimit && !named.has(w.key) && !disliked(w));
 
   const liked = flavoursIn(a).map((f) => ({
-    word: f.word,
-    types: TYPES.filter((t) => f.types.includes(t.type.name)).map((t) => t.type),
+    ...f,
+    look: TYPES.filter((t) => f.types.includes(t.type.name)).map((t) => t.type),
   }));
-  const shared = (w: Whisky) => liked.filter((f) => f.types.some((t) => hasFlavour(w, t))).map((f) => f.word);
+  const shared = (w: Whisky) => liked.filter((f) => f.look.some((t) => hasFlavour(w, t)));
+  // However many flavours there are, together they never outweigh where a bottle sits on the map.
+  const each = Math.min(5, 15 / Math.max(1, liked.length));
   const inStyle = (w: Whisky, ids: string[] = []) => STYLES.some((s) => ids.includes(s.id) && s.test(w));
   const nearestLove = (w: Placed) =>
     loves.length ? loves.reduce((x, y) => (distance(w, y) < distance(w, x) ? y : x)) : null;
@@ -265,11 +342,11 @@ export function quizMatches(
     // With no limit, a collector's bottle must taste much closer to beat one that people normally buy.
     const dear = Math.max(0, Math.log2(w.price!.rand / 2500)) * 5;
     // Between two that suit them equally, name the one they can find. Not for someone who wants something different.
-    const easy = known(w) * (a.mood === 'new' ? 0 : 3);
+    const easy = known(w) * (a.mood === 'new' ? 0 : a.know === 'new' ? 5 : 3);
     // Close to one they did not like, and closer to that than to one they do.
     const low = Math.min(Infinity, ...lows.map((l) => distance(w, l)));
     const wary = low < NEAR && !(love && distance(w, love) <= low) ? NEAR - low : 0;
-    return (love ? distance(w, love) * 0.6 + said * 0.4 : said) - shared(w).length * 5 + dear - easy + wary;
+    return (love ? distance(w, love) * 0.6 + said * 0.4 : said) - shared(w).length * each + dear - easy + wary;
   };
   const cost = new Map(
     pool.map((w) => [w, taste(w) - (inStyle(w, enjoy) ? bonus : 0) - (!quiz.answers && inStyle(w, a.curious) ? 12 : 0)]),
@@ -280,7 +357,9 @@ export function quizMatches(
     const love = nearestLove(w);
     const words = shared(w);
     if (love && distance(w, love) <= NEAR) return `Close in taste to ${love.name}`;
-    if (words.length) return `Has the ${listed(words)} you like`;
+    const hint = words.find((f) => f.from);
+    if (hint) return `${hint.note}, like ${hint.from}`;
+    if (words.length) return `Has the ${listed(words.map((f) => f.word))} you like`;
     const style = STYLES.find((s) => enjoy.includes(s.id) && s.test(w));
     return style ? `${style.label}, a style you enjoy` : 'Fits how light and smoky you like it';
   };
@@ -325,7 +404,7 @@ export function quizMatches(
         1,
         1,
         (w) => {
-          const words = shared(w);
+          const words = shared(w).filter((f) => !f.from).map((f) => f.word);
           return words.length ? `A style you did not mention, with the ${listed(words)} you like` : 'A style you did not mention';
         },
       )[0] ?? null;

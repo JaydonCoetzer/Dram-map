@@ -30,7 +30,10 @@
   "dalwhinnie15": "5000281003603",
   "singleton12": "5000281021621",
   "jimbeam": "5010196091596",
-  "glenmorangie10original": "5010494560282"
+  "glenmorangie10original": "5010494560282",
+  "cardhu12": "5000267102566",
+  "jamesoncaskmatesstout": "5011007025410",
+  "jamesoncaskmatesipa": "5011007025960"
  },
  "emblems": {
   "aberlour": "5000299639214",
@@ -87,7 +90,8 @@
   "tullamore": "5011026108033",
   "wildturkey": "8000040500081",
   "woodford": "5099873025871",
-  "yamazaki": "4901777254800"
+  "yamazaki": "4901777254800",
+  "cardhu": "5000267102566"
  },
  "shops": {
   "Whisky Brother": {
@@ -756,6 +760,7 @@
     "paddy",
     "scottishleader12",
     "scottishleaderoriginal",
+    "scottishleadersignature",
     "scottishleadersupreme",
     "shamrockgoldwhiskeyliqueur",
     "southerncomfort",

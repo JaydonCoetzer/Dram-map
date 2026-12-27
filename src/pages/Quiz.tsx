@@ -301,7 +301,7 @@ function Results({
           You have rated {rated.length} of {ENOUGH}. Rate {left} more and every bottle shows how well it suits you.
         </p>
       )}
-      <SaveStatus />
+      <SaveStatus quiet />
 
       {newFirst ? [curiousSection, closeSection] : [closeSection, curiousSection]}
 

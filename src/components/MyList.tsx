@@ -108,13 +108,11 @@ export function MyList() {
         ))}
       </div>
       {list.length > 0 && <Cabinet whiskies={list} name={current.name} />}
-      {((saved.length > 1 && inList.length > 0) || q || active > 0) && (
+      {(saved.length > FIRST || q || active > 0) && (
         <div className="mt-4 flex flex-wrap gap-2.5">
-          {(saved.length > FIRST || q) && (
-            <div className="w-full md:w-auto md:max-w-md md:flex-1">
-              <SearchBox id="my-search" value={query} onChange={(v) => change({ query: v })} placeholder="Find one of yours" />
-            </div>
-          )}
+          <div className="w-full md:w-auto md:max-w-md md:flex-1">
+            <SearchBox id="my-search" value={query} onChange={(v) => change({ query: v })} placeholder="Find one of yours" />
+          </div>
           <button className="btn" onClick={() => setOpen(true)}>
             <SlidersHorizontal size="1.3em" aria-hidden />
             Filters{active ? ` (${active})` : ''}
@@ -190,30 +188,6 @@ export function MyList() {
         </div>
       )}
       <FilterDialog open={open} onClose={() => setOpen(false)} count={list.length} own={own} />
-    </section>
-  );
-}
-
-/** The last few saved bottles, for the home page. */
-export function MyListPeek() {
-  const { shelf, byKey } = useApp();
-  const saved = savedWhiskies(shelf, byKey);
-  if (!saved.length) return null;
-  return (
-    <section className="wrap pt-7 lg:pt-9" aria-labelledby="my-list-title">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="my-list-title" className="text-3xl">
-          My list
-        </h2>
-        <Link to="/shelf" className="btn">
-          {saved.length > 3 ? `See all ${saved.length}` : 'Open my list'}
-        </Link>
-      </div>
-      <ul className="mt-5 grid gap-3 md:grid-cols-3">
-        {saved.slice(0, 3).map((w) => (
-          <Row key={w.key} whisky={w} />
-        ))}
-      </ul>
     </section>
   );
 }

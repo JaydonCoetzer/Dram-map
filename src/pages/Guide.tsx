@@ -184,11 +184,6 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
       </div>
     ),
   },
-  {
-    id: 'match',
-    title: 'About the match %',
-    body: 'It measures how close two bottles sit on the flavour map. 100% means the same spot. It is a guide to style, not a lab test or a quality score. Badges with a dashed ring are placed by our own judgement, so treat their matches as rougher.',
-  },
 ];
 
 export function Guide() {
@@ -201,7 +196,7 @@ export function Guide() {
     <div className="wrap grid grid-cols-1 gap-x-16 py-6 lg:grid-cols-[14rem_minmax(0,42rem)] lg:py-7">
       <nav aria-label="In this guide" className="mt-5 lg:sticky lg:top-28 lg:self-start">
         <ul className="flex flex-wrap gap-x-5 lg:block">
-          {[...TOPICS, { id: 'add', title: 'Add more whiskeys' }].map((t) => (
+          {[...TOPICS, { id: 'add', title: 'Use your own list' }].map((t) => (
             <li key={t.id}>
               <a href={`#${t.id}`} className="link inline-block py-2.5">
                 {t.title}
@@ -256,7 +251,7 @@ function AddWhiskies() {
 
   return (
     <section id="add" className="py-8">
-      <h2 className="mb-3 text-3xl">Add more whiskeys</h2>
+      <h2 className="mb-3 text-3xl">Use your own list</h2>
       <p className="text-lg">Have your own list in a spreadsheet? You can add it to Potstill.</p>
       <details className="mt-4 rounded-lg bg-band px-5 py-2">
         <summary className="py-3 font-semibold">Add from a spreadsheet</summary>
@@ -316,15 +311,15 @@ function AddWhiskies() {
           </button>
         </div>
       </fieldset>
+        <button className="btn mb-4" onClick={() => void copy()}>
+          Copy my ratings
+        </button>
+      <p className="mb-4 text-mute">
+        {user ? 'Ratings and imports save to your account.' : 'Ratings and imports save in this browser only.'}
+      </p>
       </details>
-      <button className="btn mt-4" onClick={() => void copy()}>
-        Copy my ratings
-      </button>
       <p role="status" className="mt-4 font-semibold whitespace-pre-line">
         {message}
-      </p>
-      <p className="mt-2 text-mute">
-        {user ? 'Ratings and imports save to your account.' : 'Ratings and imports save in this browser only.'}
       </p>
     </section>
   );

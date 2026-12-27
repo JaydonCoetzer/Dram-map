@@ -80,14 +80,15 @@ export function RatePage() {
         </section>
       )}
       <NewBadge />
-      <SaveStatus />
+      <SaveStatus quiet />
 
       <section className="mt-8 border-t border-line pt-8">
-        <h2 className="text-3xl">Or choose one yourself</h2>
+        <h2 className="text-3xl">Looking for another one?</h2>
         <div className="mt-4">
           <WhiskyPicker
             chosen={[]}
             most={1}
+            ideas={false}
             hide={Object.keys(shelf).filter((k) => shelf[k].stars)}
             onChange={([key]) => {
               const chosen = byKey.get(key);

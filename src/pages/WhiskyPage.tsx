@@ -10,7 +10,8 @@ import { Grid, Rail, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
-import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, soldOut, tasteNotes, toKey } from '../lib/whisky';
+import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, shops,
+  soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { brandFamily } from '../lib/search';
 import { because, moreLike } from '../lib/taste';
 import { useApp } from '../state/AppState';
@@ -23,6 +24,18 @@ const SHOPS = [
   ['Makro', 'https://www.makro.co.za/search?q='],
   ['Checkers', 'https://www.checkers.co.za/search?q='],
 ];
+
+/** A shop's name, as a link to this bottle there when we know its address. */
+function Shop({ name, search }: { name: string; search: string }) {
+  const url = SHOPS.find(([n]) => n === name)?.[1];
+  if (!url) return name;
+  return (
+    <a className="link inline-flex min-h-11 items-center" href={url + search} target="_blank" rel="noreferrer">
+      {name}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
 
 export function WhiskyPage() {
   const key = toKey(useParams().key ?? '');
@@ -53,6 +66,8 @@ export function WhiskyPage() {
   const mine = shelf[w.key]?.stars ? null : matchFor(w);
   const reason = mine != null && mine >= 60 ? because(w, rated) : null;
   const search = encodeURIComponent(w.name);
+  const listed = shops(w);
+  const others = SHOPS.filter(([name]) => !listed.includes(name));
 
   return (
     <article className="wrap pt-3 pb-7 lg:pt-5">
@@ -139,7 +154,7 @@ export function WhiskyPage() {
               <>
                 <p className="text-4xl font-semibold sm:text-6xl">{rand(w.price.rand)}</p>
                 <p className="mt-1 text-lg">
-                  at {w.price.shop}
+                  at <Shop name={w.price.shop} search={search} />
                   {w.price.note && !soldOut(w) && <span className="text-mute"> ({w.price.note})</span>}
                 </p>
                 {soldOut(w) && <p className="mt-1 font-semibold">Sold out there when we checked.</p>}
@@ -148,9 +163,9 @@ export function WhiskyPage() {
             {w.chains.length > 0 && (
               <ul className="mt-3 max-w-md divide-y divide-line border-t border-line">
                 {w.chains.map((c) => (
-                  <li key={c.shop} className="flex justify-between gap-4 py-2">
+                  <li key={c.shop} className="flex min-h-11 items-center justify-between gap-4 py-0.5">
                     <span>
-                      {c.shop}
+                      <Shop name={c.shop} search={search} />
                       {c.note && <span className="block text-sm text-mute">{c.note}</span>}
                     </span>
                     <span className="font-semibold tabular-nums">{rand(c.rand)}</span>
@@ -158,19 +173,18 @@ export function WhiskyPage() {
                 ))}
               </ul>
             )}
-            <p className="mt-5 mb-2 font-bold">Check today's price</p>
-            <div className="flex flex-wrap gap-3">
-              {SHOPS.map(([name, url]) => (
-                <a key={name} className="btn" href={url + search} target="_blank" rel="noreferrer">
-                  {name}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ))}
-            </div>
-            <p className="mt-3 text-mute">Checked Dec 2026. Confirm price and stock before buying.</p>
+            {others.length > 0 && (
+              <p className="mt-4 flex flex-wrap items-center gap-x-4">
+                <span>Also try</span>
+                {others.map(([name]) => (
+                  <Shop key={name} name={name} search={search} />
+                ))}
+              </p>
+            )}
+            <p className="mt-2 text-mute">Checked Dec 2026. Confirm price and stock before buying.</p>
           </section>
 
-          <section aria-labelledby="taste-title">
+          <section aria-labelledby="taste-title" className="@container">
             <h2 id="taste-title" className="text-3xl">
               How it tastes
             </h2>
@@ -195,8 +209,8 @@ export function WhiskyPage() {
               </>
             )}
             {here ? (
-              <div className="mt-4 grid grid-cols-1 items-center gap-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
-                <FlavourDial whisky={w} className="w-full max-w-64" />
+              <div className="mt-4 grid grid-cols-1 items-center gap-4 @[20em]:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-8 sm:@[20em]:grid-cols-[13rem_minmax(0,1fr)]">
+                <FlavourDial whisky={w} className="w-full max-w-52" />
                 <div>
                   <div className="flex items-center gap-1">
                     <p className="font-display text-2xl leading-tight">{flavourWords(w)}</p>
@@ -205,9 +219,6 @@ export function WhiskyPage() {
                       sweeter, often from sherry casks. Light ones are fresher and easier to sip.
                     </InfoButton>
                   </div>
-                  <p className="mt-2 text-mute">
-                    Smoke {Math.round(here.smoky)} out of 100. Richness {Math.round(here.rich)} out of 100.
-                  </p>
                   <p className="mt-3">
                   {w.estimated && <span className="text-mute">This position is our estimate. </span>}
                   <Link to={`/map?bottle=${w.key}`} className="link">
@@ -221,8 +232,7 @@ export function WhiskyPage() {
             )}
             {flavoursOf(w).length > 0 && (
               <>
-                <h3 className="mt-6 text-2xl">On the flavour wheel</h3>
-                <ul className="mt-2 flex flex-wrap gap-2.5">
+                <ul aria-label="Its flavours, on the flavour wheel" className="mt-5 flex flex-wrap gap-2.5">
                   {flavoursOf(w).map(({ type }) => (
                     <li key={type.name}>
                       <Link to={`/flavours?taste=${slug(type.name)}`} className="btn px-4">
@@ -290,18 +300,20 @@ export function WhiskyPage() {
               ))}
             </Grid>
           )}
-          <Link to={`/compare?w=${[w, ...cheaper.slice(0, 2)].map((x) => x.key).join(',')}`} className="btn mt-7">
-            <Scales size="1.3em" aria-hidden />
-            Compare side by side
-          </Link>
         </section>
       )}
 
       {here && (
         <section aria-labelledby="similar-title" className="mt-10 border-t border-line pt-7">
-          <h2 id="similar-title" className="text-3xl">
-            {cheaper.length ? 'More like this' : 'Most similar'}
-          </h2>
+          <div className="flex items-center gap-1">
+            <h2 id="similar-title" className="text-3xl">
+              {cheaper.length ? 'More like this' : 'Most similar'}
+            </h2>
+            <InfoButton about="What the match between two bottles means">
+              How close two bottles sit on the flavour map. 100% means the same spot. It is about style, not about which
+              one is better.
+            </InfoButton>
+          </div>
           {countFilters(filters) > 0 && (
             <p className="mt-2">
               Only showing bottles that fit your filters.{' '}

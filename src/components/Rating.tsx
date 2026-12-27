@@ -1,4 +1,4 @@
-import { Check, Heart, Star } from '@phosphor-icons/react';
+import { Check, Heart, Minus, Plus, Star } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { slug, typeId, TYPES } from '../lib/flavours';
@@ -166,8 +166,7 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
       </h2>
       <fieldset disabled={!canEdit}>
         <StarInput key={whisky.key} whisky={whisky} />
-        {!!item.stars && <Tasted whisky={whisky} />}
-        <Note key={whisky.key} whisky={whisky} />
+        <More key={`more-${whisky.key}`} whisky={whisky} />
       </fieldset>
       {!isEmptyItem(item) && (
         <p className="mt-3">
@@ -187,8 +186,31 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
           </Link>
         </p>
       )}
-      <SaveStatus />
+      <SaveStatus quiet />
     </section>
+  );
+}
+
+/** Flavours and a note, for those who want them. Open from the start once there is something in it. */
+function More({ whisky }: { whisky: Whisky }) {
+  const { shelf } = useApp();
+  const item = shelf[whisky.key];
+  const [open, setOpen] = useState<boolean | null>(null);
+  // Ratings from an account can arrive after the page does. Once open, it stays open while a note is cleared.
+  if (open === null && (item?.note || item?.tastes?.length)) setOpen(true);
+  return (
+    <div className="mt-3">
+      <button type="button" className="btn" aria-expanded={!!open} onClick={() => setOpen(!open)}>
+        {open ? <Minus size="1.2em" aria-hidden /> : <Plus size="1.2em" aria-hidden />}
+        {item?.stars ? 'Flavours and a note' : 'Add a note'}
+      </button>
+      {open && (
+        <div className="fade-in mt-5">
+          {!!item?.stars && <Tasted whisky={whisky} />}
+          <Note whisky={whisky} />
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -213,8 +235,8 @@ function Note({ whisky }: { whisky: Whisky }) {
   );
 }
 
-/** Says in plain words where the ratings are kept and whether they are safe. */
-export function SaveStatus() {
+/** Says in plain words where the ratings are kept and whether they are safe. Quiet leaves out the everyday message that My list already has. */
+export function SaveStatus({ quiet = false }: { quiet?: boolean }) {
   const { sync, accountsOn, retrySync, shelf } = useApp();
   // Announce "Saved" only after something was being saved, not on every page load.
   const [changed, setChanged] = useState(false);
@@ -225,7 +247,8 @@ export function SaveStatus() {
   }, [sync]);
 
   let text: React.ReactNode = null;
-  if (sync === 'device')
+  if (sync === 'device' && quiet && !accountsOn) text = null;
+  else if (sync === 'device')
     text = Object.keys(shelf).length ? (
       <>
         Saved on this device only.{' '}
@@ -261,7 +284,7 @@ export function SaveStatus() {
       </>
     );
   return (
-    <p role="status" className="mt-3 min-h-7 text-mute">
+    <p role="status" className={text || !quiet ? 'mt-3 min-h-7 text-mute' : ''}>
       {text}
     </p>
   );

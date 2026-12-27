@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from 'vitest';
-import { convertFirstSite, GUEST_KEY, loadPersonal, userKey, type ShelfItem } from '../lib/shelf';
+import { convertFirstSite, emptyPersonal, GUEST_KEY, loadGuest, loadPersonal, startFresh, userKey, type ShelfItem } from '../lib/shelf';
 import { PersonalStore, type Remote } from './personalStore';
 
 function fakeRemote(rows: Record<string, ShelfItem> = {}) {
@@ -125,4 +125,26 @@ test('nothing can be changed until the account has loaded once', async () => {
   expect(store.updateItem('a', { want: true })).toBe(true);
   await store.flush();
   expect(db.rows.a).toEqual({ stars: 5, want: true });
+});
+
+test('starting fresh clears our own data and nothing else', () => {
+  // Like the browser's storage: the names are listed, the methods are not.
+  const storage = (kept: Record<string, string>) =>
+    Object.create(
+      {
+        getItem(this: Record<string, string>, k: string) { return this[k] ?? null; },
+        setItem(this: Record<string, string>, k: string, v: string) { this[k] = v; },
+        removeItem(this: Record<string, string>, k: string) { delete this[k]; },
+      },
+      Object.getOwnPropertyDescriptors(kept),
+    ) as Storage;
+  const old = { shelf: { jameson: { stars: 5 } }, quiz: null, imports: [], unsaved: { shelf: [], profile: false } };
+  const local = storage({ [GUEST_KEY]: JSON.stringify(old), dm_seen: '["jameson"]', dm_big: 'false', 'another-site': 'keep' });
+  const session = storage({ potstill_pick: '1', other: 'keep' });
+  vi.stubGlobal('localStorage', local);
+  vi.stubGlobal('sessionStorage', session);
+  expect(startFresh()).toBe(true);
+  expect(loadGuest()).toEqual(emptyPersonal());
+  expect(Object.keys(local).sort()).toEqual(['another-site', GUEST_KEY]);
+  expect(Object.keys(session)).toEqual(['other']);
 });

@@ -59,6 +59,21 @@ export function loadPersonal(key: string): Personal | null {
   return { ...personal, shelf };
 }
 
+/**
+ * Forgets everything this site keeps in the browser for someone without an account, so the next page they see is a
+ * first visit. Other sites can share this address's storage, so only our own names are touched. False if it is blocked.
+ */
+export function startFresh() {
+  try {
+    for (const store of [localStorage, sessionStorage])
+      for (const key of Object.keys(store)) if (/^(dm_|potstill_)/.test(key)) store.removeItem(key);
+  } catch {
+    return false;
+  }
+  // Emptied and not removed, so other open tabs hear about it and do not write the old list back.
+  return writeLocal(GUEST_KEY, emptyPersonal());
+}
+
 /** The first site showed these six as liked until the visitor rated something. */
 const FIRST_SITE_LIKES = [
   'BenRiach 12',

@@ -18,6 +18,7 @@ import { ShelfPage } from './pages/Shelf';
 import { WhiskyPage } from './pages/WhiskyPage';
 import { AppStateProvider } from './state/AppState';
 import './styles.css';
+import './lib/textSize'; // After the styles, because it measures them.
 
 const router = createBrowserRouter([
   {

@@ -11,7 +11,6 @@ const NAV = [
   { to: '/whiskies', text: 'Browse' },
   { to: '/flavours', text: 'Flavours' },
   { to: '/shelf', text: 'My list' },
-  { to: '/guide', text: 'Guide' },
 ];
 
 /** Three ways to choose by taste. They share one place in the menu, and this switch at the top of each. */
@@ -25,14 +24,15 @@ const menuLink =
   'my-1 grid min-h-11 flex-none place-items-center rounded-pill px-[min(0.6rem,1.9vw)] font-semibold whitespace-nowrap max-[400px]:text-[0.95rem] transition-colors duration-150 hover:bg-band aria-[current=page]:bg-tint sm:px-4 lg:px-3 xl:px-4';
 
 export function Layout() {
-  const { bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver, startSearch } = useApp();
+  const { user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver, startSearch } = useApp();
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const account = accountsOn && authReady ? (user ? 'Account' : 'Sign in') : null;
   const onMap = pathname === '/map';
   const byTaste = WAYS.some((w) => w.to === pathname);
   const here = (to: string) =>
-    to === '/' ? pathname === '/' : to === '/flavours' ? byTaste : pathname === to || pathname.startsWith(`${to}/`);
+    // The guide opens from the home page, so it counts as part of it.
+    to === '/' ? pathname === '/' || pathname === '/guide' : to === '/flavours' ? byTaste : pathname === to || pathname.startsWith(`${to}/`);
   const fullMap = onMap && new URLSearchParams(search).has('full');
 
   // A "reset my password" link signs the visitor in, then they still need to choose a new one.
@@ -66,15 +66,6 @@ export function Layout() {
             >
               <MagnifyingGlass size="1.3em" aria-hidden />
             </Link>
-            <button
-              className="btn px-4 whitespace-nowrap sm:px-5"
-              onClick={() => setBigText(!bigText)}
-              aria-label={bigText ? 'Smaller text' : 'Bigger text'}
-            >
-              {/* Next to a Sign in button there is only room for the short label on a phone. */}
-              {account && <span className="sm:hidden">{bigText ? 'A-' : 'A+'}</span>}
-              <span className={account ? 'max-sm:hidden' : ''}>{bigText ? 'Smaller text' : 'Bigger text'}</span>
-            </button>
             {account && (
               <Link to="/account" className="btn px-4 whitespace-nowrap sm:px-5">
                 {account}
@@ -83,16 +74,15 @@ export function Layout() {
           </div>
           <nav
             aria-label="Main"
-            className="@container -mx-4 border-t border-line px-1 max-lg:col-span-2 sm:-mx-6 sm:px-2 lg:mx-0 lg:border-0 lg:px-0 lg:[container-type:normal]"
+            className="-mx-4 border-t border-line px-1 max-lg:col-span-2 sm:-mx-6 sm:px-2 lg:mx-0 lg:border-0 lg:px-0"
           >
             <div className="flex flex-wrap justify-between sm:justify-start">
-            {/* With large text on a small phone, the Potstill name is the way home. */}
             {NAV.map(({ to, text }) => (
               <Link
                 key={to}
                 to={to}
                 aria-current={here(to) ? 'page' : undefined}
-                className={`${menuLink} ${to === '/' ? '@max-[21rem]:hidden' : ''}`}
+                className={menuLink}
               >
                 {text}
               </Link>

@@ -76,6 +76,26 @@ export function Home() {
 
       <HowTo />
 
+      <section className="wrap lg:pt-2">
+        <div className="grid items-center overflow-hidden rounded-lg bg-band sm:grid-cols-2">
+          <img
+            src={casks}
+            alt="Oak casks stacked on wooden racks"
+            loading="lazy"
+            width="900"
+            height="1080"
+            className="aspect-2/1 h-full w-full bg-tile object-cover"
+          />
+          <div className="p-5 sm:p-9">
+            <h2 className="text-4xl sm:text-5xl">New to whisky?</h2>
+            <p className="mt-3 max-w-prose sm:text-lg">Our short guide explains the types, the regions and how to taste, in plain words.</p>
+            <Link to="/guide" className="btn mt-5">
+              Read the guide
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section className="wrap py-9 lg:py-12">
         <h2 className="text-4xl sm:text-5xl">Find a bottle</h2>
         <div className="mt-5 max-w-[34rem]">
@@ -134,26 +154,6 @@ export function Home() {
             <Rail whiskies={seen} label="Whiskeys you looked at" />
           </>
         )}
-      </section>
-
-      <section className="wrap pb-9 lg:pb-12">
-        <div className="grid items-center overflow-hidden rounded-lg bg-band sm:grid-cols-2">
-          <img
-            src={casks}
-            alt="Oak casks stacked on wooden racks"
-            loading="lazy"
-            width="900"
-            height="1080"
-            className="aspect-2/1 h-full w-full bg-tile object-cover"
-          />
-          <div className="p-5 sm:p-9">
-            <h2 className="text-4xl sm:text-5xl">New to whisky?</h2>
-            <p className="mt-3 max-w-prose sm:text-lg">Our short guide explains the types, the regions and how to taste, in plain words.</p>
-            <Link to="/guide" className="btn mt-5">
-              Read the guide
-            </Link>
-          </div>
-        </div>
       </section>
     </>
   );

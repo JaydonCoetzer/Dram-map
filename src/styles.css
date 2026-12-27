@@ -79,18 +79,11 @@
     line-height: 1.5;
     scroll-padding-top: 5rem;
   }
-  html.big {
-    font-size: 118.75%;
-  }
-  /* iPhone and iPad only: these named fonts are 15px and 20px, and grow or shrink with the phone's own text size.
+  /* iPhone and iPad only: this named font is 15px, and grows or shrinks with the phone's own text size.
      See lib/textSize.ts for the limits. */
   @supports (-webkit-touch-callout: none) {
     html {
       font: -apple-system-subheadline;
-      line-height: 1.5;
-    }
-    html.big {
-      font: -apple-system-title3;
       line-height: 1.5;
     }
   }

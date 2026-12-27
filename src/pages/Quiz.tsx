@@ -2,16 +2,25 @@ import { ArrowLeft, Check } from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
+import { RateCard } from '../components/RateCard';
+import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, WhiskyCard } from '../components/ui';
 import { WhiskyPicker } from '../components/WhiskyPicker';
-import { QUESTIONS, quizMatches, scoreQuiz, tasteName, type Answers, type Pick, type Quiz } from '../lib/quiz';
+import { enjoyed, QUESTIONS, quizMatches, scoreQuiz, STYLES, tasteName, type Answers, type Pick, type Quiz } from '../lib/quiz';
+import { ENOUGH, nextRound } from '../lib/taste';
 import { rand, region } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
 /** Answers so far, so looking something up halfway does not lose them. */
 const DRAFT = 'potstill_quiz';
-type Draft = { step: number; answers: Answers };
+type Draft = {
+  step: number;
+  answers: Answers;
+  /** The bottles to rate in this quiz, and which one is up. */
+  round?: string[];
+  at?: number;
+};
 function readDraft(): Draft | null {
   try {
     const d = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null') as Draft | null;
@@ -30,7 +39,7 @@ function keepDraft(d: Draft | null) {
 }
 
 export function QuizPage() {
-  const { quiz, setQuiz, byKey, canEdit } = useApp();
+  const { quiz, setQuiz, all: whiskeys, byKey, canEdit, shelf, rated, notHad } = useApp();
   const { state } = useLocation();
   const navigate = useNavigate();
   // Null shows the results.
@@ -50,39 +59,66 @@ export function QuizPage() {
   }, [draft, state, navigate]);
 
   // Move focus with the question, so screen readers read it and Tab starts at the answers.
-  const at = draft?.step ?? -1;
-  const shown = useRef(at);
+  const page = draft?.step ?? -1;
+  const shown = useRef(page);
   useEffect(() => {
-    if (shown.current === at) return;
-    shown.current = at;
+    if (shown.current === page) return;
+    shown.current = page;
     title.current?.focus({ preventScroll: true });
     window.scrollTo(0, 0);
-  }, [at]);
+  }, [page]);
+
+  // Bottles they have not rated yet, so doing the quiz again teaches us something new.
+  const needsRound = !!draft && QUESTIONS[draft.step].kind === 'rate' && canEdit && !draft.round?.some((k) => byKey.has(k));
+  useEffect(() => {
+    if (!needsRound) return;
+    const fresh = nextRound(whiskeys, (k) => !!shelf[k]?.stars || notHad.includes(k), draft.answers.know === 'new' ? 5 : 8);
+    setDraft({ ...draft, round: fresh.map((w) => w.key), at: 0 });
+  });
 
   if (!draft && quiz) return <Results quiz={quiz} title={title} onRedo={() => setDraft({ step: 0, answers: quiz.answers ?? {} })} />;
 
-  const { step, answers } = draft ?? { step: 0, answers: {} };
+  const { step, answers, round: keys, at = 0 } = draft ?? { step: 0, answers: {} as Answers };
   const q = QUESTIONS[step];
-  const value = answers[q.id];
+  const value = q.kind === 'rate' || q.kind === 'styles' ? undefined : answers[q.id];
   const picked = Array.isArray(value) ? value : value ? [value] : [];
-  const set = (v: string | string[]) => setDraft({ step, answers: { ...answers, [q.id]: v } });
+  const set = (v: string | string[]) => setDraft({ ...draft, step, answers: { ...answers, [q.id]: v } });
   const next = (v?: string | string[]) => {
-    const all = { ...answers, [q.id]: v ?? value ?? [] };
-    if (step + 1 < QUESTIONS.length) return setDraft({ step: step + 1, answers: all });
-    setQuiz(scoreQuiz(all, byKey));
+    const all = q.kind === 'rate' || q.kind === 'styles' ? answers : { ...answers, [q.id]: v ?? value ?? [] };
+    if (step + 1 < QUESTIONS.length) return setDraft({ ...draft, step: step + 1, answers: all });
+    setQuiz(scoreQuiz(all, byKey, rated));
     setDraft(null);
   };
+
+  const round = (keys ?? []).map((k) => byKey.get(k)).filter((w) => !!w);
+  const here = Math.min(at, Math.max(0, round.length - 1));
+  const given = round.filter((w) => shelf[w.key]?.stars).length;
+  const styled = [...(answers.enjoy ?? []), ...(answers.curious ?? [])];
+  /** Each style is one they enjoy, one they want to try, or neither. */
+  const setStyle = (id: string, kind: 'enjoy' | 'curious') => {
+    const without = (list: string[] = []) => list.filter((x) => x !== id);
+    const on = answers[kind]?.includes(id);
+    const next = { ...answers, enjoy: without(answers.enjoy), curious: without(answers.curious) };
+    if (!on) next[kind] = [...next[kind], id];
+    setDraft({ ...draft, step, answers: next });
+  };
+  const ready = q.kind === 'styles' ? styled.length > 0 : picked.length > 0;
   const row = 'btn min-h-13 w-full justify-start gap-3 px-5 py-2.5 text-left text-base';
-  const most = q.kind === 'one' ? 1 : (q.most ?? 99);
+  const most = q.kind === 'many' ? (q.most ?? 99) : 1;
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 lg:py-8">
       <title>Taste quiz | Potstill</title>
       <div className="flex min-h-12 items-center justify-between gap-4">
         {step ? (
-          <button className="btn btn-quiet" onClick={() => setDraft({ step: step - 1, answers })}>
+          <button className="btn btn-quiet" onClick={() => setDraft({ ...draft, step: step - 1, answers })}>
             <ArrowLeft size="1.2em" weight="bold" aria-hidden />
             Back
+          </button>
+        ) : quiz ? (
+          <button className="btn btn-quiet" onClick={() => setDraft(null)}>
+            <ArrowLeft size="1.2em" weight="bold" aria-hidden />
+            My matches
           </button>
         ) : (
           <Link to="/" className="btn btn-quiet">
@@ -104,7 +140,47 @@ export function QuizPage() {
       {q.help && <p className="mt-3 text-lg text-mute">{q.help}</p>}
 
       <div className="mt-6" key={q.id}>
-        {q.kind === 'whisky' ? (
+        {q.kind === 'rate' ? (
+          round[here] && (
+            <RateCard
+              small
+              whisky={round[here]}
+              at={here}
+              total={round.length}
+              onNext={() =>
+                here + 1 < round.length ? setDraft({ step, answers, round: keys, at: here + 1 }) : next()
+              }
+              onBack={() => setDraft({ step, answers, round: keys, at: here - 1 })}
+            />
+          )
+        ) : q.kind === 'styles' ? (
+          <ul className="divide-y divide-line">
+            {STYLES.map((s) => (
+              <li key={s.id} role="group" aria-label={s.label} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
+                <span className="min-w-0 flex-[1_1_9rem]">
+                  <span className="block text-lg leading-tight font-semibold">{s.label}</span>
+                  {s.hint && <span className="block text-sm text-mute">{s.hint}</span>}
+                </span>
+                <span className="flex gap-2">
+                  {(['enjoy', 'curious'] as const).map((kind) => {
+                    const on = !!answers[kind]?.includes(s.id);
+                    return (
+                      <button
+                        key={kind}
+                        disabled={!canEdit}
+                        aria-pressed={on}
+                        onClick={() => setStyle(s.id, kind)}
+                        className={`btn px-3.5 whitespace-nowrap ${on ? 'btn-on' : ''}`}
+                      >
+                        {kind === 'enjoy' ? 'Enjoy it' : 'Want to try'}
+                      </button>
+                    );
+                  })}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : q.kind === 'whisky' ? (
           <WhiskyPicker
             chosen={picked.filter((k) => byKey.has(k))}
             most={q.most}
@@ -139,8 +215,8 @@ export function QuizPage() {
 
       {q.kind !== 'one' && (
         <div className="-mx-4 mt-4 bg-page px-4 py-4 [@media(min-height:42rem)]:sticky [@media(min-height:42rem)]:bottom-0">
-          <button className={`btn min-h-12 w-full text-lg ${picked.length ? 'btn-main' : ''}`} disabled={!canEdit} onClick={() => next()}>
-            {picked.length ? 'Next' : q.kind === 'whisky' ? q.skip : 'Skip this one'}
+          <button className={`btn min-h-12 w-full text-lg ${ready ? 'btn-main' : ''}`} disabled={!canEdit} onClick={() => next()}>
+            {q.kind === 'rate' ? (given || here ? 'Skip the rest' : 'Skip these') : ready ? 'Next' : q.kind === 'whisky' ? q.skip : 'Skip this one'}
           </button>
         </div>
       )}
@@ -165,10 +241,14 @@ function Results({
   title: React.RefObject<HTMLHeadingElement | null>;
   onRedo: () => void;
 }) {
-  const { all, byKey, disliked } = useApp();
-  const { close, curious, missing, wild } = useMemo(() => quizMatches(quiz, all, disliked), [quiz, all, disliked]);
+  const { all, byKey, disliked, rated } = useApp();
+  const { close, curious, missing, wild } = useMemo(
+    () => quizMatches(quiz, all, disliked, 8, rated),
+    [quiz, all, disliked, rated],
+  );
   const [name, about] = tasteName(quiz);
-  const loves = (quiz.answers?.loves ?? []).map((k) => byKey.get(k)?.name).filter(Boolean);
+  const loves = enjoyed(quiz.answers, byKey, rated).slice(0, 3).map((w) => w.name);
+  const left = ENOUGH - rated.length;
   const newFirst = quiz.answers?.mood === 'new';
 
   const closeSection = (
@@ -201,12 +281,15 @@ function Results({
       </h1>
       <p className="mt-3 max-w-prose text-xl">
         {about}
-        {loves.length > 0 && ` We started from ${new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(loves as string[])}.`}
+        {loves.length > 0 && ` We started from ${new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(loves)}.`}
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <button className="btn" onClick={onRedo}>
-          Change my answers
+        <button className="btn btn-main" onClick={onRedo}>
+          Take the quiz again
         </button>
+        <Link to="/rate" className="btn">
+          Rate more whiskeys
+        </Link>
         <ShareButton
           label="Share my matches"
           title="My whisky matches"
@@ -217,6 +300,12 @@ function Results({
           url={pageUrl('quiz')}
         />
       </div>
+      {left > 0 && (
+        <p className="mt-4 max-w-prose text-mute">
+          You have rated {rated.length} of {ENOUGH}. Rate {left} more and every bottle shows how well it suits you.
+        </p>
+      )}
+      <SaveStatus />
 
       {newFirst ? [curiousSection, closeSection] : [closeSection, curiousSection]}
 

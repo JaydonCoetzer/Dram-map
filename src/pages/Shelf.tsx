@@ -41,7 +41,7 @@ function starters(all: Whisky[]) {
 }
 
 export function ShelfPage() {
-  const { all, byKey, shown, shelf, matchFor, quiz, likedWhiskies, disliked, filters, query, startSearch } = useApp();
+  const { all, byKey, shown, shelf, matchFor, rated: ratings, quiz, likedWhiskies, disliked, filters, query, startSearch } = useApp();
   const tastesLike = [
     ...likedWhiskies.map((w) => ({ rich: w.rich, smoky: w.smoky, name: w.name })),
     ...(quiz ? [{ ...quizPoint(quiz), name: 'your quiz taste' }] : []),
@@ -137,9 +137,14 @@ export function ShelfPage() {
               <h2 className="text-3xl">{tasteName(quiz)[0]}</h2>
               <p className="mt-1 text-lg">{tasteName(quiz)[1]}</p>
             </div>
-            <Link to="/quiz" className="btn">
-              See all my matches
-            </Link>
+            <div className="flex flex-wrap gap-3">
+              <Link to="/quiz" className="btn">
+                See all my matches
+              </Link>
+              <Link to="/quiz" state={{ redo: true }} className="btn">
+                Take the quiz again
+              </Link>
+            </div>
           </div>
         ) : (
           <div className="flex flex-wrap items-center justify-between gap-5">
@@ -158,7 +163,7 @@ export function ShelfPage() {
         <section className="pb-7">
           <h2 className="mb-5 text-3xl">Your quiz matches</h2>
           <Grid>
-            {quizPicks(quiz, all, disliked, 4).map((w) => (
+            {quizPicks(quiz, all, disliked, 4, ratings).map((w) => (
               <WhiskyCard key={w.key} whisky={w} />
             ))}
           </Grid>

@@ -8,6 +8,7 @@ import { SavedNotice } from './MyList';
 const NAV = [
   { to: '/', text: 'Home' },
   { to: '/whiskies', text: 'Browse' },
+  { to: '/quiz', text: 'Quiz' },
   { to: '/flavours', text: 'Flavours' },
   { to: '/map', text: 'Map' },
   { to: '/shelf', text: 'My list' },

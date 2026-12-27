@@ -39,7 +39,7 @@ export function RatePage() {
       <title>Rate whiskeys you know | Potstill</title>
       <h1 className="text-3xl sm:text-5xl">Rate whiskeys you know</h1>
       <p className="mt-2 text-lg text-mute" role="status">
-        {left > 0 ? `${rated.length} of ${ENOUGH} rated. Then we can match bottles to you.` : `${rated.length} rated. Each one makes your matches better.`}
+        {left > 0 ? `${rated.length} of ${ENOUGH} rated. Then we can match bottles to you.` : `${rated.length} rated. The more you rate, the better we know your taste.`}
       </p>
 
       {w ? (

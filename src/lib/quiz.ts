@@ -102,7 +102,7 @@ export const questionsFor = (likesOne: boolean): Question[] => [
     id: 'rate',
     kind: 'rate',
     title: 'How would you rate these?',
-    help: 'One tap each, so we learn your taste.',
+    help: 'One tap each. The more you rate, the better we know your taste.',
     skip: 'Skip these',
   },
   {

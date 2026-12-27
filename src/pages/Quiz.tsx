@@ -269,11 +269,12 @@ function Results({
           url={pageUrl('quiz')}
         />
       </div>
-      {left > 0 && (
-        <p className="mt-4 max-w-prose text-mute">
-          You have rated {rated.length} of {ENOUGH}. Rate {left} more and every bottle shows how well it suits you.
-        </p>
-      )}
+      <p className="mt-4 max-w-prose text-mute">
+        The more you rate, the better these get.{' '}
+        {left > 0
+          ? `Rate ${left} more and every bottle shows how well it suits you.`
+          : `You have rated ${rated.length} so far.`}
+      </p>
       <SaveStatus quiet />
 
       {newFirst ? [curiousSection, closeSection] : [closeSection, curiousSection]}

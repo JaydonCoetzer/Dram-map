@@ -52,7 +52,7 @@ export function HowTo() {
   const usual = ['bainscapemountain', 'talisker10', 'jameson', 'macallan12'].flatMap((k) => byKey.get(k) ?? []);
   const shown = [...new Set([...saved.slice(0, 5), ...(saved.length < 4 ? usual : [])])].slice(0, 5);
   const map = star && (
-    <div className="flex flex-col rounded-lg bg-band p-4 sm:p-7 lg:col-start-1 lg:row-span-2 lg:row-start-1">
+    <div className="flex flex-col rounded-lg bg-band p-4 sm:p-7 lg:col-start-2 lg:row-span-2 lg:row-start-1">
       <MapPicture all={all} star={star} />
       <h3 className="mt-5 text-3xl">The map shows what tastes alike</h3>
       <p className="mt-2 max-w-prose sm:text-lg">
@@ -70,7 +70,7 @@ export function HowTo() {
     </div>
   );
   const list = (
-    <div className="flex flex-col rounded-lg bg-tile p-4 sm:p-7 lg:col-start-2 lg:row-start-1">
+    <div className="flex flex-col rounded-lg bg-tile p-4 sm:p-7 lg:col-start-1">
       <div className="-mx-1" aria-hidden="true">
         <div className="relative z-1 -mb-2 flex h-32 items-end justify-center gap-3 overflow-hidden sm:h-36 sm:gap-5">
           {shown.map((w) => (
@@ -83,7 +83,8 @@ export function HowTo() {
       <p className="mt-2 max-w-prose sm:text-lg">
         {saved.length
           ? `You have saved ${saved.length} so far. Tap the heart or give stars on any bottle to add more.`
-          : "Tap the heart on a bottle you want to try. Give stars to the ones you've had. They all go on your own shelf."}
+          : "Tap the heart on a bottle you want to try. Give stars to the ones you've had. They all go on your own shelf."}{' '}
+        <strong>The more you rate, the better we know your taste.</strong>
       </p>
       <div className="mt-auto pt-4">
         <Link to={saved.length ? '/shelf' : '/rate'} className="btn btn-main">
@@ -92,29 +93,33 @@ export function HowTo() {
       </div>
     </div>
   );
+  const quizCard = (
+    <div className="rounded-lg bg-tint p-4 sm:p-7 lg:col-start-1">
+      <h3 className="text-3xl">The quiz learns your taste</h3>
+      <p className="mt-2 max-w-prose sm:text-lg">Name your favourites, rate a few bottles, and get whiskeys picked for you.</p>
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <Link to="/quiz" className="btn btn-main">
+          {quiz ? 'See my matches' : 'Take the quiz'}
+        </Link>
+        {quiz && (
+          <Link to="/quiz" state={{ redo: true }} className="link inline-flex min-h-11 items-center">
+            Take the quiz again
+          </Link>
+        )}
+      </div>
+    </div>
+  );
   return (
     <section className="wrap py-9 lg:py-12" aria-labelledby="how-to">
       <h2 id="how-to" tabIndex={-1} className="scroll-mt-20 outline-none text-4xl sm:text-5xl">
         How to use Potstill
       </h2>
-      <div className="mt-5 grid gap-4 lg:mt-7 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[1fr_auto]">
+      <div className={`mt-5 grid gap-4 lg:mt-7 lg:grid-cols-[1fr_1.25fr] ${saved.length ? 'lg:grid-rows-[1fr_auto]' : 'lg:grid-rows-[auto_1fr]'}`}>
+        {/* The easiest first, and the map, which takes the most explaining, last. */}
         {saved.length > 0 && list}
-        {map}
+        {quizCard}
         {!saved.length && list}
-        <div className="rounded-lg bg-tint p-4 sm:p-7 lg:col-start-2 lg:row-start-2">
-          <h3 className="text-3xl">The quiz learns your taste</h3>
-          <p className="mt-2 max-w-prose sm:text-lg">Name your favourites, rate a few bottles, and get whiskeys picked for you.</p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
-            <Link to="/quiz" className="btn btn-main">
-              {quiz ? 'See my matches' : 'Take the quiz'}
-            </Link>
-            {quiz && (
-              <Link to="/quiz" state={{ redo: true }} className="link inline-flex min-h-11 items-center">
-                Take the quiz again
-              </Link>
-            )}
-          </div>
-        </div>
+        {map}
       </div>
       <p className="mt-5 sm:text-lg">
         There is also a{' '}

@@ -103,7 +103,7 @@ export function HowTo() {
         {!saved.length && list}
         <div className="rounded-lg bg-tint p-4 sm:p-7 lg:col-start-2 lg:row-start-2">
           <h3 className="text-3xl">The quiz learns your taste</h3>
-          <p className="mt-2 max-w-prose sm:text-lg">Ten easy questions, then bottles picked for you and your budget.</p>
+          <p className="mt-2 max-w-prose sm:text-lg">Name your favourites, rate a few bottles, and get whiskeys picked for you.</p>
           <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
             <Link to="/quiz" className="btn btn-main">
               {quiz ? 'See my matches' : 'Take the quiz'}

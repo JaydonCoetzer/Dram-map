@@ -14,6 +14,7 @@ export function RateCard({
   onNext,
   onBack,
   small,
+  had,
 }: {
   whisky: Whisky;
   at: number;
@@ -22,6 +23,8 @@ export function RateCard({
   onBack?: () => void;
   /** Takes less room, so a question fits above it. */
   small?: boolean;
+  /** One they named as a favourite, so there is no need to ask if they have had it. */
+  had?: boolean;
 }) {
   const { markNotHad, updateItem, canEdit } = useApp();
   const title = useRef<HTMLHeadingElement>(null);
@@ -38,7 +41,7 @@ export function RateCard({
   };
 
   return (
-    <section className="rounded-lg bg-band p-5 sm:p-8">
+    <section className={`rounded-lg bg-band sm:p-8 ${small ? 'px-4 pt-2 pb-4' : 'p-5'}`}>
       <div className="flex min-h-11 items-center justify-between gap-4 text-mute">
         <span>
           Bottle {at + 1} of {total}
@@ -52,10 +55,10 @@ export function RateCard({
       </div>
       <div
         key={w.key}
-        className={`set-down mt-3 grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-x-5 gap-y-4 ${small ? 'sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-8' : 'sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-x-10'}`}
+        className={`set-down grid grid-cols-[6.5rem_minmax(0,1fr)] items-center gap-x-5 sm:mt-3 sm:gap-y-4 ${small ? 'mt-1 gap-y-1 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-x-8' : 'mt-3 gap-y-4 sm:grid-cols-[14rem_minmax(0,1fr)] sm:gap-x-10'}`}
       >
-        <div className={`grid place-items-center rounded-lg bg-tile p-3 sm:row-span-2 ${small ? 'h-40 sm:h-68' : 'h-52 sm:h-88'}`}>
-          <Bottle whisky={w} className={`w-auto max-w-full object-contain ${small ? 'h-34 sm:h-58' : 'h-44 sm:h-76'}`} />
+        <div className={`grid place-items-center rounded-lg bg-tile p-3 sm:row-span-2 ${small ? 'h-32 sm:h-68' : 'h-52 sm:h-88'}`}>
+          <Bottle whisky={w} className={`w-auto max-w-full object-contain ${small ? 'h-28 sm:h-58' : 'h-44 sm:h-76'}`} />
         </div>
         <div className="sm:self-end">
           <p className="text-mute">
@@ -71,20 +74,27 @@ export function RateCard({
         </div>
         <fieldset disabled={!canEdit} className="col-span-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:self-start">
           <StarInput
+            key={w.key}
             whisky={w}
             onRate={() => {
               markNotHad(w.key, false);
               onNext();
             }}
           />
-          <div className={`mt-3 grid gap-3 sm:flex sm:flex-wrap ${small ? 'min-[360px]:grid-cols-2' : ''}`}>
-            <button className={`btn min-h-12 ${small ? 'px-3 sm:px-6' : 'px-6'}`} onClick={() => notHad(false)}>
-              Haven't had it
+          {had ? (
+            <button className="btn mt-3 min-h-12 px-6" onClick={onNext}>
+              Not sure
             </button>
-            <button className={`btn min-h-12 ${small ? 'px-3 sm:px-6' : 'px-6'}`} onClick={() => notHad(true)}>
-              {small ? 'I want to try it' : 'No, but I want to try it'}
-            </button>
-          </div>
+          ) : (
+            <div className={`mt-3 grid gap-3 sm:flex sm:flex-wrap ${small ? 'min-[360px]:grid-cols-2' : ''}`}>
+              <button className={`btn min-h-12 ${small ? 'px-3 sm:px-6' : 'px-6'}`} onClick={() => notHad(false)}>
+                Haven't had it
+              </button>
+              <button className={`btn min-h-12 ${small ? 'px-3 sm:px-6' : 'px-6'}`} onClick={() => notHad(true)}>
+                {small ? 'I want to try it' : 'No, but I want to try it'}
+              </button>
+            </div>
+          )}
         </fieldset>
       </div>
     </section>

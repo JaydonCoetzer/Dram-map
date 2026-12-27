@@ -32,7 +32,8 @@ export function StarInput({ whisky, onRate }: { whisky: Whisky; onRate?: () => v
               if (!onRate || stars !== i) rate(whisky.key, i);
               onRate?.();
             }}
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(i)}
+            // Not on enter: the next bottle appears under a mouse that has not moved, and would look rated already.
+            onPointerMove={(e) => e.pointerType === 'mouse' && setHover(i)}
             aria-pressed={stars === i}
             aria-label={`${i} out of 5 stars: ${WORDS[i]}`}
             className={`grid min-w-0 flex-1 place-items-center rounded-full transition-[color,scale] duration-150 ease-out active:scale-90 h-14 ${i <= lit ? 'text-accent' : 'text-mute'}`}

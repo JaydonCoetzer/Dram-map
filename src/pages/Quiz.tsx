@@ -7,13 +7,13 @@ import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, WhiskyCard } from '../components/ui';
 import { WhiskyPicker } from '../components/WhiskyPicker';
-import { enjoyed, QUESTIONS, quizMatches, scoreQuiz, STYLES, tasteName, type Answers, type Pick, type Quiz } from '../lib/quiz';
+import { enjoyed, questionsFor, quizMatches, scoreQuiz, startFrom, tasteName, type Answers, type Pick, type Quiz } from '../lib/quiz';
 import { ENOUGH, nextRound } from '../lib/taste';
 import { rand, region } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
 /** Answers so far, so looking something up halfway does not lose them. */
-const DRAFT = 'potstill_quiz';
+const DRAFT = 'potstill_quiz5';
 type Draft = {
   step: number;
   answers: Answers;
@@ -24,7 +24,7 @@ type Draft = {
 function readDraft(): Draft | null {
   try {
     const d = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null') as Draft | null;
-    return d && QUESTIONS[d.step] && d.answers ? d : null;
+    return d && questionsFor(true)[d.step] && d.answers ? d : null;
   } catch {
     return null;
   }
@@ -44,7 +44,7 @@ export function QuizPage() {
   const navigate = useNavigate();
   // Null shows the results.
   const [draft, setDraft] = useState<Draft | null>(() => {
-    return readDraft() ?? (quiz?.answers && !state?.redo ? null : { step: 0, answers: quiz?.answers ?? {} });
+    return readDraft() ?? (quiz?.answers && !state?.redo ? null : { step: 0, answers: startFrom(quiz?.answers) });
   });
   const title = useRef<HTMLHeadingElement>(null);
 
@@ -64,24 +64,30 @@ export function QuizPage() {
     window.scrollTo(0, 0);
   }, [page]);
 
-  // Bottles they have not rated yet, so doing the quiz again teaches us something new.
-  const needsRound = !!draft && QUESTIONS[draft.step].kind === 'rate' && canEdit && !draft.round?.some((k) => byKey.has(k));
+  const questions = questionsFor(!!draft?.answers.loves?.length || rated.some((r) => r.stars >= 4));
+  // Their favourites, then well known bottles. Never one with stars already, so doing the quiz again teaches us more.
+  const needsRound = !!draft && questions[draft.step].kind === 'rate' && canEdit && !draft.round;
   useEffect(() => {
     if (!needsRound) return;
-    const fresh = nextRound(whiskeys, (k) => !!shelf[k]?.stars || notHad.includes(k), draft.answers.know === 'new' ? 5 : 8);
-    setDraft({ ...draft, round: fresh.map((w) => w.key), at: 0 });
+    const loves = draft.answers.loves ?? [];
+    const mine = loves.filter((k) => byKey.has(k) && !shelf[k]?.stars);
+    const done = (k: string) => !!shelf[k]?.stars || notHad.includes(k) || loves.includes(k);
+    const fresh = nextRound(whiskeys, done, (loves.length ? 6 : 5) - mine.length);
+    setDraft({ ...draft, round: [...mine, ...fresh.map((w) => w.key)], at: 0 });
   });
 
-  if (!draft && quiz) return <Results quiz={quiz} title={title} onRedo={() => setDraft({ step: 0, answers: quiz.answers ?? {} })} />;
+  if (!draft && quiz) return <Results quiz={quiz} title={title} onRedo={() => setDraft({ step: 0, answers: startFrom(quiz.answers) })} />;
 
   const { step, answers, round: keys, at = 0 } = draft ?? { step: 0, answers: {} as Answers };
-  const q = QUESTIONS[step];
-  const value = q.kind === 'rate' || q.kind === 'styles' ? undefined : answers[q.id];
+  const q = questions[step];
+  const value = q.kind === 'rate' ? undefined : answers[q.id];
   const picked = Array.isArray(value) ? value : value ? [value] : [];
-  const set = (v: string | string[]) => setDraft({ ...draft, step, answers: { ...answers, [q.id]: v } });
-  const next = (v?: string | string[]) => {
-    const all = q.kind === 'rate' || q.kind === 'styles' ? answers : { ...answers, [q.id]: v ?? value ?? [] };
-    if (step + 1 < QUESTIONS.length) return setDraft({ ...draft, step: step + 1, answers: all });
+  const set = (v: string[]) =>
+    // Other favourites mean other bottles to rate.
+    setDraft({ step, answers: { ...answers, [q.id]: v }, ...(q.kind !== 'whisky' && { round: keys, at }) });
+  const next = (v?: string) => {
+    const all = q.kind === 'rate' ? answers : { ...answers, [q.id]: v ?? value ?? (q.kind === 'one' ? undefined : []) };
+    if (step + 1 < questions.length) return setDraft({ ...draft, step: step + 1, answers: all });
     setQuiz(scoreQuiz(all, byKey, rated));
     setDraft(null);
   };
@@ -89,18 +95,8 @@ export function QuizPage() {
   const round = (keys ?? []).map((k) => byKey.get(k)).filter((w) => !!w);
   const here = Math.min(at, Math.max(0, round.length - 1));
   const given = round.filter((w) => shelf[w.key]?.stars).length;
-  const styled = [...(answers.enjoy ?? []), ...(answers.curious ?? [])];
-  /** Each style is one they enjoy, one they want to try, or neither. */
-  const setStyle = (id: string, kind: 'enjoy' | 'curious') => {
-    const without = (list: string[] = []) => list.filter((x) => x !== id);
-    const on = answers[kind]?.includes(id);
-    const next = { ...answers, enjoy: without(answers.enjoy), curious: without(answers.curious) };
-    if (!on) next[kind] = [...next[kind], id];
-    setDraft({ ...draft, step, answers: next });
-  };
-  const ready = q.kind === 'styles' ? styled.length > 0 : picked.length > 0;
+  const ready = picked.length > 0;
   const row = 'btn min-h-13 w-full justify-start gap-3 px-5 py-2.5 text-left text-base';
-  const most = q.kind === 'many' ? (q.most ?? 99) : 1;
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-6 sm:px-6 lg:py-8">
@@ -122,24 +118,25 @@ export function QuizPage() {
           </Link>
         )}
         <p className="text-right text-mute">
-          Question {step + 1} of {QUESTIONS.length}
+          Question {step + 1} of {questions.length}
         </p>
       </div>
       <div className="mt-3 flex gap-1.5" aria-hidden="true">
-        {QUESTIONS.map((x, i) => (
+        {questions.map((x, i) => (
           <span key={x.id} className={`h-2 flex-1 rounded-full ${i <= step ? 'bg-gold' : 'bg-line'}`} />
         ))}
       </div>
-      <h1 ref={title} tabIndex={-1} className="mt-8 text-3xl outline-none sm:text-4xl">
+      <h1 ref={title} tabIndex={-1} className="mt-5 text-3xl outline-none sm:mt-8 sm:text-4xl">
         {q.title}
       </h1>
-      {q.help && <p className="mt-3 text-lg text-mute">{q.help}</p>}
+      {q.help && <p className="mt-2 text-lg text-mute sm:mt-3">{q.help}</p>}
 
-      <div className="mt-6" key={q.id}>
+      <div className="mt-4 sm:mt-6" key={q.id}>
         {q.kind === 'rate' ? (
           round[here] && (
             <RateCard
               small
+              had={answers.loves?.includes(round[here].key)}
               whisky={round[here]}
               at={here}
               total={round.length}
@@ -149,53 +146,25 @@ export function QuizPage() {
               onBack={() => setDraft({ step, answers, round: keys, at: here - 1 })}
             />
           )
-        ) : q.kind === 'styles' ? (
-          <ul className="divide-y divide-line">
-            {STYLES.map((s) => (
-              <li key={s.id} role="group" aria-label={s.label} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3">
-                <span className="min-w-0 flex-[1_1_9rem]">
-                  <span className="block text-lg leading-tight font-semibold">{s.label}</span>
-                  {s.hint && <span className="block text-sm text-mute">{s.hint}</span>}
-                </span>
-                <span className="flex gap-2">
-                  {(['enjoy', 'curious'] as const).map((kind) => {
-                    const on = !!answers[kind]?.includes(s.id);
-                    return (
-                      <button
-                        key={kind}
-                        disabled={!canEdit}
-                        aria-pressed={on}
-                        onClick={() => setStyle(s.id, kind)}
-                        className={`btn px-3.5 whitespace-nowrap ${on ? 'btn-on' : ''}`}
-                      >
-                        {kind === 'enjoy' ? 'Enjoy it' : 'Want to try'}
-                      </button>
-                    );
-                  })}
-                </span>
-              </li>
-            ))}
-          </ul>
         ) : q.kind === 'whisky' ? (
           <WhiskyPicker
             chosen={picked.filter((k) => byKey.has(k))}
             most={q.most}
-            hide={q.id === 'wild' ? answers.loves : answers.wild}
             onChange={set}
           />
         ) : (
-          <div className={`grid grid-cols-1 gap-3 ${q.kind === 'many' ? 'sm:grid-cols-2' : ''}`} role="group" aria-label={q.title}>
+          <div className={`grid gap-3 ${q.kind === 'many' ? 'grid-cols-1 gap-2.5 min-[360px]:grid-cols-2' : 'grid-cols-1'}`} role="group" aria-label={q.title}>
             {q.options.map((o) => {
               const on = picked.includes(o.id);
               return (
                 <button
                   key={o.id}
-                  disabled={!canEdit || (q.kind === 'many' && !on && picked.length >= most)}
+                  disabled={!canEdit}
                   aria-pressed={on}
                   onClick={() =>
                     q.kind === 'one' ? next(o.id) : set(on ? picked.filter((x) => x !== o.id) : [...picked, o.id])
                   }
-                  className={`${row} ${on ? 'btn-on' : ''}`}
+                  className={`${row} ${q.kind === 'many' ? 'rounded-lg px-3.5' : ''} ${on ? 'btn-on' : ''}`}
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block leading-tight">{o.label}</span>
@@ -209,13 +178,17 @@ export function QuizPage() {
         )}
       </div>
 
-      {q.kind !== 'one' && (
-        <div className="-mx-4 mt-4 bg-page px-4 py-4 [@media(min-height:42rem)]:sticky [@media(min-height:42rem)]:bottom-0">
-          <button className={`btn min-h-12 w-full text-lg ${ready ? 'btn-main' : ''}`} disabled={!canEdit} onClick={() => next()}>
-            {q.kind === 'rate' ? (given || here ? 'Skip the rest' : 'Skip these') : ready ? 'Next' : q.kind === 'whisky' ? q.skip : 'Skip this one'}
-          </button>
-        </div>
-      )}
+      {/* Every question has a way on, answered or not. */}
+      <div
+        className={`-mx-4 bg-page px-4 ${
+          // Rating has its own buttons, which must never end up behind this one.
+          q.kind === 'rate' ? 'py-2' : 'mt-4 py-4 [@media(min-height:42rem)]:sticky [@media(min-height:42rem)]:bottom-0'
+        }`}
+      >
+        <button className={`btn min-h-12 w-full ${q.kind === 'rate' ? 'border-transparent bg-transparent underline underline-offset-4' : 'text-lg'} ${ready ? 'btn-main' : ''}`} disabled={!canEdit} onClick={() => next()}>
+          {ready ? 'Next' : q.kind === 'rate' && (given || here) ? 'Skip the rest' : q.skip}
+        </button>
+      </div>
     </div>
   );
 }

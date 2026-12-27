@@ -12,7 +12,6 @@ import {
 import { fits, flipFilter, type FilterKey, type Filters, type SortKey } from '../lib/filters';
 import { matchesSearch } from '../lib/search';
 import { quizPoint } from '../lib/quiz';
-import { setTextSize } from '../lib/textSize';
 import { readLocal, toggleStars, writeLocal, type ListSort, type ShelfItem } from '../lib/shelf';
 import { remote, supabase } from '../lib/supabase';
 import { badgesOf, matchFor as match, ratedOf } from '../lib/taste';
@@ -133,12 +132,6 @@ function useAppState() {
   );
 
   /* ---------- this device ---------- */
-  const [bigText, setBigText] = useState(() => readLocal<boolean>('dm_big') ?? false);
-  useEffect(() => {
-    setTextSize(bigText);
-    writeLocal('dm_big', bigText);
-  }, [bigText]);
-
   const [seenKeys, setSeenKeys] = useState(() => readLocal<string[]>('dm_seen') ?? []);
   /** The bottle whose heart was just tapped, so the page can say where it went. */
   const [justSaved, setJustSaved] = useState<{ key: string } | null>(null);
@@ -205,8 +198,6 @@ function useAppState() {
     listView,
     setListView,
     startSearch,
-    bigText,
-    setBigText,
     seenKeys,
     notHad,
     markNotHad,

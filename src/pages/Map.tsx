@@ -135,7 +135,7 @@ function spreadOut(list: Placed[], fixed: Placed | null, v: View, s: Size, r: nu
 type Spot = { w: Placed; x: number; y: number; all: Placed[] };
 
 export function MapPage() {
-  const { all, byKey, shelf, quiz, matchFor, filters, startSearch, liked, disliked, bigText } = useApp();
+  const { all, byKey, shelf, quiz, matchFor, filters, startSearch, liked, disliked } = useApp();
   const navigate = useNavigate();
   const { state } = useLocation();
   const [params, setParams] = useSearchParams();
@@ -616,7 +616,7 @@ export function MapPage() {
     return () => {
       current = false;
     };
-  }, [emblemsLoaded, drawn, lit, middle, zones, neighbours, focus, near, view, size, wide, by, groups, get, shelf, liked, bigText, fontsReady]);
+  }, [emblemsLoaded, drawn, lit, middle, zones, neighbours, focus, near, view, size, wide, by, groups, get, shelf, liked, fontsReady]);
 
   /* ---------- fingers, mouse and wheel ---------- */
   const spots = useRef<Spot[]>([]);

@@ -10,11 +10,9 @@ function fit() {
   if (held !== size) root.style.fontSize = `${held}px`;
 }
 
-export function setTextSize(big: boolean) {
-  document.documentElement.classList.toggle('big', big);
-  fit();
-}
-
+fit();
+// Measured again once everything has loaded, in case the styles came in late.
+window.addEventListener('load', fit);
 // The setting may have changed while the page was in the background.
 document.addEventListener('visibilitychange', () => {
   if (!document.hidden) fit();

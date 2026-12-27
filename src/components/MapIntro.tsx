@@ -6,7 +6,7 @@ import { Bottle } from './Bottle';
 
 const mark = 'grid h-9 w-9 flex-none place-items-center rounded-full text-sm font-bold';
 
-/** What the map shows and how to use it. Opens by itself on the first visit. */
+/** What the map shows and how to use it. Only opens when asked for. */
 export function MapIntro({ open, onClose }: { open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -85,7 +85,7 @@ export function MapIntro({ open, onClose }: { open: boolean; onClose: () => void
           </div>
           <div className="border-t border-line px-5 py-3 sm:px-7">
             <button className="btn btn-main w-full" onClick={onClose}>
-              Explore the map
+              Close
             </button>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { ArrowLeft, Scales } from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
+import { InfoButton } from '../components/InfoButton';
 import { Bottle } from '../components/Bottle';
 import { FlavourDial, flavourWords } from '../components/Compass';
 import { QuickActions, RatingPanel } from '../components/Rating';
@@ -98,10 +99,16 @@ export function WhiskyPage() {
               </p>
             )}
             {mine != null && (
-              <p className="mt-4 text-lg">
-                <strong className="text-good">{mine}% match for you</strong>
-                {reason && <span className="text-mute">, because you like {reason.name}</span>}
-              </p>
+              <div className="mt-3 flex items-center gap-1 text-lg">
+                <p>
+                  <strong className="text-good">{mine}% match for you</strong>
+                  {reason && <span className="text-mute">, because you like {reason.name}</span>}
+                </p>
+                <InfoButton about="What the match means">
+                  How much we think you'll enjoy this one, going by the stars you gave whiskeys that taste like it. It gets
+                  better as you rate more.
+                </InfoButton>
+              </div>
             )}
             <QuickActions whisky={w}>
               <Link to={`/compare?w=${w.key}`} className="btn">
@@ -191,7 +198,13 @@ export function WhiskyPage() {
               <div className="mt-4 grid grid-cols-1 items-center gap-6 sm:grid-cols-[16rem_1fr] sm:gap-8">
                 <FlavourDial whisky={w} className="w-full max-w-64" />
                 <div>
-                  <p className="font-display text-2xl leading-tight">{flavourWords(w)}</p>
+                  <div className="flex items-center gap-1">
+                    <p className="font-display text-2xl leading-tight">{flavourWords(w)}</p>
+                    <InfoButton about="What smoke and richness mean">
+                      Smoke is the taste of peat fires, strongest in whiskeys from Islay. Rich whiskeys taste fuller and
+                      sweeter, often from sherry casks. Light ones are fresher and easier to sip.
+                    </InfoButton>
+                  </div>
                   <p className="mt-2 text-mute">
                     Smoke {Math.round(here.smoky)} out of 100. Richness {Math.round(here.rich)} out of 100.
                   </p>

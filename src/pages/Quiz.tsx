@@ -44,10 +44,6 @@ export function QuizPage() {
   const navigate = useNavigate();
   // Null shows the results.
   const [draft, setDraft] = useState<Draft | null>(() => {
-    // The home page asks the first question itself.
-    const first: unknown = state?.first;
-    if (QUESTIONS[0].kind === 'one' && QUESTIONS[0].options.some((o) => o.id === first))
-      return { step: 1, answers: { know: first as string } };
     return readDraft() ?? (quiz?.answers && !state?.redo ? null : { step: 0, answers: quiz?.answers ?? {} });
   });
   const title = useRef<HTMLHeadingElement>(null);

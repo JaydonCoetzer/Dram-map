@@ -2,6 +2,7 @@ import { MagnifyingGlassMinus, MagnifyingGlassPlus, X } from '@phosphor-icons/re
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
+import { InfoButton } from '../components/InfoButton';
 import { FlavourWheel } from '../components/FlavourWheel';
 import { Row } from '../components/MyList';
 import { flavour, matched, slug, togglePick, wordsOf, type Flavour } from '../lib/flavours';
@@ -170,7 +171,13 @@ export function Flavours() {
   return (
     <div className="wrap py-6 lg:py-7">
       <title>Flavour wheel | Potstill</title>
-      <h1 className="text-5xl sm:text-6xl">Flavour wheel</h1>
+      <div className="flex items-center gap-1">
+        <h1 className="text-5xl sm:text-6xl">Flavour wheel</h1>
+        <InfoButton about="How the flavour wheel works">
+          The middle has the big flavour families. Each ring outwards is more exact, such as Fruity, then Dried fruit,
+          then raisin. The words come from the tasting notes of our bottles.
+        </InfoButton>
+      </div>
       <p className="mt-2 max-w-prose text-lg">
         Start in the middle and work outwards: each ring is more exact. Tap any flavour to see the whiskeys that have it.
       </p>

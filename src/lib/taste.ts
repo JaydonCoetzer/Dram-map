@@ -89,11 +89,7 @@ export function profileOf(rated: Rated[]) {
           ? 'You rate gentle whiskeys higher than smoky ones.'
           : 'You enjoy smoky and gentle whiskeys about the same.';
 
-  const places = [...new Set(rated.map((r) => region(r.w)))]
-    .map((name) => ({ name, list: rated.filter((r) => region(r.w) === name) }))
-    .filter((p) => p.list.length > 1 && mean(p.list) >= 3.5)
-    .sort((a, b) => mean(b.list) - mean(a.list) || b.list.length - a.list.length);
-  return { enjoys, avoids, smoke, place: places[0]?.name.replace(' and other', '') ?? null };
+  return { enjoys, avoids, smoke };
 }
 
 /* ---------- one after the other ---------- */

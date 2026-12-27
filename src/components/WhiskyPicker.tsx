@@ -28,12 +28,15 @@ export function WhiskyPicker({
   chosen,
   most,
   hide = [],
+  ideas = true,
   onChange,
 }: {
   chosen: string[];
   most: number;
   /** Already named in another question. */
   hide?: string[];
+  /** Well known bottles to tap before anything is typed. */
+  ideas?: boolean;
   onChange: (keys: string[]) => void;
 }) {
   const { all, byKey, likedWhiskies } = useApp();
@@ -73,11 +76,11 @@ export function WhiskyPicker({
       {!full && (
         <>
           <SearchBox id="quiz-search" value={query} onChange={setQuery} placeholder="Type a name" />
-          <p className="mt-5 text-mute" aria-live="polite">
-            {!typed ? 'Or tap one of these' : list.length ? 'Tap yours' : 'We do not have that one. Try the brand name, and pick the closest.'}
+          <p className={ideas || typed ? 'mt-5 text-mute' : ''} aria-live="polite">
+            {!typed ? ideas && 'Or tap one of these' : list.length ? 'Tap yours' : 'We do not have that one. Try the brand name, and pick the closest.'}
           </p>
           <ul className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {list.map((w) => (
+            {(ideas || typed) && list.map((w) => (
               <li key={w.key}>
                 <button
                   className="flex h-full w-full items-center gap-3 rounded-lg border border-line bg-arch p-3 text-left hover:border-ink"

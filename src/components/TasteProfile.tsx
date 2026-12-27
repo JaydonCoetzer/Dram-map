@@ -14,8 +14,13 @@ const Pills = ({ list }: { list: { name: string; slug: string }[] }) => (
 
 /** What someone's ratings say about them, or how far they still have to go. */
 export function TasteProfile() {
-  const { rated } = useApp();
+  const { rated, quiz } = useApp();
   const left = ENOUGH - rated.length;
+  const again = (
+    <Link to="/quiz" state={quiz ? { redo: true } : undefined} className="btn">
+      {quiz ? 'Take the quiz again' : 'Take the quiz'}
+    </Link>
+  );
   if (left > 0)
     return (
       <section className="my-9 rounded-lg bg-tint p-6 sm:p-8">
@@ -24,12 +29,15 @@ export function TasteProfile() {
           Then every bottle shows how well it suits you.
           {rated.length > 0 && <strong> {rated.length} done, {left} to go.</strong>}
         </p>
-        <Link to="/rate" className="btn btn-main mt-5">
-          Rate whiskeys you know
-        </Link>
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link to="/rate" className="btn btn-main">
+            Rate whiskeys you know
+          </Link>
+          {again}
+        </div>
       </section>
     );
-  const { enjoys, avoids, smoke, place } = profileOf(rated);
+  const { enjoys, avoids, smoke } = profileOf(rated);
   return (
     <section className="my-9 rounded-lg bg-tint p-6 sm:p-8">
       <h2 className="text-3xl">What your ratings say</h2>
@@ -47,21 +55,15 @@ export function TasteProfile() {
             </dd>
           </div>
         )}
-        {place && (
-          <div>
-            <dt className="mb-2 font-bold">Best rated so far</dt>
-            <dd className="text-lg">{place}</dd>
-          </div>
-        )}
       </dl>
-      <p className="mt-5 text-mute">From {rated.length} ratings. The more you rate, the better it gets.</p>
-      <div className="mt-4 flex flex-wrap gap-3">
+      <div className="mt-6 flex flex-wrap gap-3">
         <Link to="/map?taste=1" className="btn btn-main">
           See my taste on the map
         </Link>
         <Link to="/rate" className="btn">
           Rate more whiskeys
         </Link>
+        {again}
       </div>
     </section>
   );

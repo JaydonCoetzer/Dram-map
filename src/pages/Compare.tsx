@@ -8,7 +8,6 @@ import { SearchBox, StarRow } from '../components/ui';
 import { compareWords, MOST_COMPARED } from '../lib/compare';
 import { matchesSearch, searchRank } from '../lib/search';
 import { fame, moreLike } from '../lib/taste';
-import { flavoursOf } from '../lib/flavours';
 import { age, isPlaced, rand, region, soldOut, styleWords, toKey, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
@@ -50,7 +49,7 @@ export function Compare() {
     if (seen.length > 1) return ['You looked at these', seen];
     return ['Well known bottles', rest.filter((w) => w.price).sort((a, b) => fame(b) - fame(a))];
   }, [first, rest, seenKeys, byKey, chosen]);
-  const list = (typed ? found : ideas).slice(0, 6);
+  const list = typed ? found.slice(0, 6) : ideas.slice(0, chosen.length > 1 ? 3 : 6);
 
   const rows: { title: string; get: (w: Whisky) => ReactNode }[] = [
     {
@@ -73,15 +72,9 @@ export function Compare() {
           </span>
         ),
     },
-    { title: 'Smoke, out of 100', get: (w) => isPlaced(w) && Math.round(w.smoky) },
-    { title: 'Richness, out of 100', get: (w) => isPlaced(w) && Math.round(w.rich) },
     { title: 'Smell', get: (w) => w.details?.nose },
     { title: 'Taste', get: (w) => w.details?.palate },
     { title: 'Finish', get: (w) => w.details?.finish },
-    {
-      title: 'On the flavour wheel',
-      get: (w) => flavoursOf(w).map(({ type }, i) => (i ? type.name.toLowerCase() : type.name)).join(', '),
-    },
     { title: 'From', get: region },
     { title: 'Age', get: (w) => age(w) && `${age(w)} years` },
     { title: 'Alcohol', get: (w) => w.details?.strength },

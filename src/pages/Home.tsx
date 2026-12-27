@@ -1,66 +1,24 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import casks from '../assets/photos/casks.webp';
 import moor from '../assets/photos/moor.webp';
 import welcome from '../assets/welcome.webp';
 import { Bottle } from '../components/Bottle';
 import { HowTo } from '../components/HowTo';
-import { MyListPeek } from '../components/MyList';
 import { Suggest } from '../components/Suggest';
 import { Rail, SearchBox } from '../components/ui';
-import { COLLECTIONS, fits, type Filters } from '../lib/filters';
+import { COLLECTIONS, type Filters } from '../lib/filters';
 import { bottlePhoto } from '../lib/images';
-import { ENOUGH, fame, oneEach, spend } from '../lib/taste';
-import { isEmptyItem } from '../lib/shelf';
-import { quizPicks, tasteName } from '../lib/quiz';
-import { isPlaced, nearest, region, REGIONS, soldOut, type Whisky } from '../lib/whisky';
+import { fame } from '../lib/taste';
+import { region, REGIONS, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
-const BASICS = [
-  ['What is whisky?', 'A spirit made from grain, water and yeast, then aged in wooden casks. The grain and the cask give it most of its flavour.'],
-  ['Single malt or blend?', 'A single malt is made from malted barley at one distillery. A blend mixes malt and grain whiskeys, often for a softer taste.'],
-  ['How do I taste it?', 'Smell it first, then take a small sip. A few drops of water can open up the flavour. There is no wrong way.'],
-] as const;
-
 export function Home() {
-  const { all, byKey, shelf, quiz, anchors, disliked, seenKeys, startSearch, rated, matchFor } = useApp();
+  const { all, byKey, seenKeys, startSearch } = useApp();
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
-  const [tab, setTab] = useState(0);
   const [asked, setAsked] = useState(0);
 
-  const collection = COLLECTIONS[tab];
-  const inCollection = useMemo(
-    () => all.filter((w) => fits(w, collection.filters, shelf)),
-    [all, collection, shelf],
-  );
-  const best = useMemo(
-    () =>
-      oneEach(
-        inCollection
-          .filter((w) => w.price && !soldOut(w))
-          .sort(
-            (a, b) =>
-              +!!bottlePhoto(b) - +!!bottlePhoto(a) ||
-              nearest(a, anchors) - nearest(b, anchors) ||
-              fame(b) - fame(a),
-          ),
-        10,
-        2,
-      ),
-    [inCollection, anchors],
-  );
-  /** Once someone has rated enough, their own picks take the place of the quiz invitation. */
-  const forYou = useMemo(() => {
-    if (quiz || rated.length < ENOUGH) return [];
-    const limit = spend(shelf, byKey);
-    return oneEach(
-      all
-        .filter((w) => isPlaced(w) && w.price && w.price.rand <= limit && !soldOut(w) && isEmptyItem(shelf[w.key]))
-        .sort((a, b) => matchFor(b)! - matchFor(a)! || a.price!.rand - b.price!.rand),
-      8,
-    );
-  }, [quiz, rated, shelf, byKey, all, matchFor]);
   const seen = seenKeys.map((k) => byKey.get(k)).filter((w): w is Whisky => !!w);
 
   const showHow = () => {
@@ -116,48 +74,7 @@ export function Home() {
 
       <Suggest asked={asked} />
 
-      <MyListPeek />
-
       <HowTo />
-
-      {(quiz || forYou.length > 0) && (
-        <section className="bg-band py-9 lg:py-12">
-          <div className="wrap">
-            {quiz ? (
-              <>
-                <h2 className="text-4xl sm:text-5xl">Your taste: {tasteName(quiz)[0].toLowerCase()}</h2>
-                <p className="mt-3 mb-6 text-lg text-mute">{tasteName(quiz)[1]} These fit your budget.</p>
-                <Rail whiskies={quizPicks(quiz, all, disliked, 8, rated)} label="Bottles that fit your taste" />
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <Link to="/quiz" className="btn">
-                    See all my matches
-                  </Link>
-                  <Link to="/quiz" state={{ redo: true }} className="btn">
-                    Take the quiz again
-                  </Link>
-                  <Link to="/rate" className="btn">
-                    Rate whiskeys you know
-                  </Link>
-                </div>
-              </>
-            ) : (
-              <>
-                <h2 className="text-4xl sm:text-5xl">Picked from your ratings</h2>
-                <p className="mt-3 mb-6 text-lg text-mute">Whiskeys we think you'll enjoy, at prices like the ones you know.</p>
-                <Rail whiskies={forYou} label="Picked from your ratings" />
-                <div className="mt-4 flex flex-wrap gap-3">
-                  <Link to="/map?taste=1" className="btn">
-                    See my taste on the map
-                  </Link>
-                  <Link to="/rate" className="btn">
-                    Rate more whiskeys
-                  </Link>
-                </div>
-              </>
-            )}
-          </div>
-        </section>
-      )}
 
       <section className="wrap py-9 lg:py-12">
         <h2 className="text-4xl sm:text-5xl">Find a bottle</h2>
@@ -165,22 +82,12 @@ export function Home() {
           <SearchBox id="home-search" value={query} onChange={setQuery} onSubmit={() => browse({ query })} />
         </div>
         <div className="-mx-4 mt-5 flex gap-2.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Collections">
-          {COLLECTIONS.map((c, i) => (
-            <button
-              key={c.title}
-              aria-pressed={i === tab}
-              onClick={() => setTab(i)}
-              className={`btn flex-none px-4 ${i === tab ? 'btn-main' : ''}`}
-            >
+          {COLLECTIONS.map((c) => (
+            <button key={c.title} onClick={() => browse({ filters: c.filters })} className="btn flex-none px-4">
               {c.title}
             </button>
           ))}
         </div>
-        <p className="mt-5 mb-4 text-lg text-mute">{collection.about}.</p>
-        <Rail key={tab} whiskies={best} label={collection.title} />
-        <button className="btn btn-main mt-4 w-full sm:w-auto" onClick={() => browse({ filters: collection.filters })}>
-          See all {inCollection.length} bottles
-        </button>
       </section>
 
       <section className="on-dark relative flex min-h-72 items-end overflow-hidden bg-moss text-[#fdf8ee] sm:min-h-80 lg:min-h-104">
@@ -229,31 +136,25 @@ export function Home() {
         )}
       </section>
 
-      <section className="wrap grid gap-x-16 gap-y-6 pb-9 lg:grid-cols-[1fr_1.6fr] lg:pb-12">
-        <div>
+      <section className="wrap pb-9 lg:pb-12">
+        <div className="grid items-center overflow-hidden rounded-lg bg-band sm:grid-cols-2">
           <img
             src={casks}
             alt="Oak casks stacked on wooden racks"
             loading="lazy"
             width="900"
             height="1080"
-            className="mb-6 aspect-2/1 h-auto w-full rounded-lg bg-tile object-cover lg:aspect-4/3"
+            className="aspect-2/1 h-full w-full bg-tile object-cover"
           />
-          <h2 className="text-4xl sm:text-5xl">Whisky, made simple</h2>
-          <Link to="/guide" className="btn mt-6">
-            Read the guide
-          </Link>
+          <div className="p-5 sm:p-9">
+            <h2 className="text-4xl sm:text-5xl">New to whisky?</h2>
+            <p className="mt-3 max-w-prose sm:text-lg">Our short guide explains the types, the regions and how to taste, in plain words.</p>
+            <Link to="/guide" className="btn mt-5">
+              Read the guide
+            </Link>
+          </div>
         </div>
-        <dl className="divide-y divide-line">
-          {BASICS.map(([q, a]) => (
-            <div key={q} className="py-5 first:pt-0">
-              <dt className="font-display text-3xl leading-tight">{q}</dt>
-              <dd className="mt-2 max-w-prose text-lg text-mute">{a}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
-
     </>
   );
 }

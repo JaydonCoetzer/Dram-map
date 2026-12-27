@@ -58,12 +58,13 @@ export function WhiskyCard({
           {whisky.name}
         </span>
         <span className="mt-1 text-sm text-mute">
-          {region(whisky)}
-          {placed && (
-            <span className="mt-1 flex items-center gap-2 text-ink">
-              <MiniDial whisky={whisky} className="h-6 w-6 flex-none" />
+          {placed ? (
+            <span className="flex items-center gap-2">
+              <MiniDial whisky={whisky} className="h-5.5 w-5.5 flex-none" />
               {styleWords(whisky)}
             </span>
+          ) : (
+            region(whisky)
           )}
         </span>
         {!!item?.stars && <StarRow stars={item.stars} className="mt-1" />}

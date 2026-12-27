@@ -39,7 +39,6 @@ it('describes a smoke lover', () => {
   const p = profileOf(ratedOf(smokeLover, byKey));
   expect(p.smoke).toMatch(/smoky whiskeys higher/);
   expect(p.enjoys.map((f) => f.name)).toContain('Smoky');
-  expect(p.place).toBe('Islay and Islands');
 });
 
 describe('badges', () => {

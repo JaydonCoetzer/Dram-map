@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { InfoButton } from '../components/InfoButton';
 import { BadgeShelf } from '../components/Badges';
 import { MyList } from '../components/MyList';
 import { TasteProfile } from '../components/TasteProfile';
@@ -73,7 +74,13 @@ export function ShelfPage() {
     <div className="wrap py-8 lg:py-8">
       <title>My list | Potstill</title>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-5xl">My list</h1>
+        <div className="flex items-center gap-1">
+          <h1 className="text-5xl">My list</h1>
+          <InfoButton about="How My list works">
+            Tap the heart on any bottle to save it here. Open a bottle to give it stars, write a note or mark it as one
+            you own. On your shelf, swipe or tap a bottle to see its name and price.
+          </InfoButton>
+        </div>
         {!empty && (
           <ShareButton
             label="Share my list"

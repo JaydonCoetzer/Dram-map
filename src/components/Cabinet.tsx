@@ -198,7 +198,7 @@ const Standing = ({ whisky, delay = 0 }: { whisky: Whisky; delay?: number }) => 
 );
 
 /** The wood: its top, where the bottles stand, and its front edge. */
-const Board = () => (
+export const Board = () => (
   <div className="board" aria-hidden="true">
     <div className="h-3.5" />
     <div className="h-4" />

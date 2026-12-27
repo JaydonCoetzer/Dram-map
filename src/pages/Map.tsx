@@ -1,4 +1,4 @@
-import { ArrowsIn, ArrowsOut, Crosshair, Minus, Plus, SlidersHorizontal, X } from '@phosphor-icons/react';
+import { ArrowsIn, ArrowsOut, Crosshair, Info, Minus, Plus, SlidersHorizontal, X } from '@phosphor-icons/react';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
@@ -28,7 +28,6 @@ import {
 } from '../lib/whisky';
 import { fame } from '../lib/taste';
 import { pullsOf, tasteIdeas, tasteMap } from '../lib/tasteMap';
-import { readLocal, writeLocal } from '../lib/shelf';
 import { useApp } from '../state/AppState';
 
 type ColourBy = 'region' | 'price' | 'smoke' | 'mine';
@@ -41,8 +40,6 @@ const COLOURS: Record<
   smoke: { title: 'Colour by smoke level', groups: SMOKE_LEVELS, get: smokeLevel },
   mine: { title: 'Colour by my ratings', groups: RATING_GROUPS, get: ratingGroup },
 };
-/** Set once someone has seen the introduction. */
-const SEEN = 'potstill_map_seen';
 const SHORT: Record<string, string> = {
   'Highlands and Lowlands': 'Highlands',
   'Islay and Islands': 'Islay, Islands',
@@ -153,8 +150,7 @@ export function MapPage() {
   const [by, setBy] = useState<ColourBy>('region');
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState(false);
-  // Anyone sent here to see one bottle or their own taste sees that first.
-  const [intro, setIntro] = useState(() => !readLocal(SEEN) && !params.has('bottle') && !params.has('taste'));
+  const [intro, setIntro] = useState(false);
   const [near, setNear] = useState<Placed[]>([]);
   const [size, setSize] = useState<Size>({ w: 0, h: 0 });
   const [view, setView] = useState<View>(WHOLE);
@@ -917,19 +913,19 @@ export function MapPage() {
         )}
       </div>
       {(!full || !wide) && (
-        <div className={`flex flex-none items-center gap-3 ${wide ? 'justify-center [@media(max-height:480px)]:hidden' : 'justify-between'} ${full ? 'px-2 pb-2' : ''}`}>
-          <button className="link min-h-11 text-mute" onClick={() => setIntro(true)}>
-            How the map works
+        <div className={`flex flex-none flex-wrap items-center gap-x-3 gap-y-1 ${wide ? 'justify-center [@media(max-height:480px)]:hidden' : 'justify-between'} ${full ? 'px-2 pb-2' : ''}`}>
+          <button className="-ml-1 flex min-h-11 min-w-0 flex-[0_1_auto] items-center gap-2 text-left max-lg:basis-44 max-lg:grow text-sm leading-tight" onClick={() => setIntro(true)}>
+            <Info size="1.5rem" className="flex-none" aria-hidden />
+            <span>
+              Close together means similar taste. <span className="link">How the map works</span>
+            </span>
           </button>
           {!wide && zoomControl}
         </div>
       )}
       <MapIntro
         open={intro}
-        onClose={() => {
-          writeLocal(SEEN, true);
-          setIntro(false);
-        }}
+        onClose={() => setIntro(false)}
       />
       <FilterDialog
         open={open}

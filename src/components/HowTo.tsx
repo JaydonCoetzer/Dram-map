@@ -1,0 +1,122 @@
+import { Link } from 'react-router-dom';
+import { savedWhiskies } from '../lib/shelf';
+import { fame } from '../lib/taste';
+import { distance, isPlaced, region, REGIONS, type Placed, type Whisky } from '../lib/whisky';
+import { useApp } from '../state/AppState';
+import { Bottle } from './Bottle';
+import { Board } from './Cabinet';
+
+const COLOUR = new Map<string, string>(REGIONS.map((r) => [r.name, r.colour]));
+const at = (w: Placed) => ({ x: 6 + w.rich * 1.88, y: 114 - w.smoky * 1.08 });
+
+/** The real flavour map in small, with one bottle ringed and those that taste most like it picked out. */
+function MapPicture({ all, star }: { all: Whisky[]; star: Placed }) {
+  const placed = all.filter(isPlaced);
+  const near = new Set(
+    placed
+      .filter((w) => w !== star)
+      .sort((a, b) => distance(a, star) - distance(b, star))
+      .slice(0, 8),
+  );
+  const s = at(star);
+  return (
+    <svg viewBox="0 0 200 120" className="block w-full rounded-lg bg-arch" aria-hidden="true">
+      <path d="M100 0v120M0 60h200" stroke="var(--line)" strokeWidth=".5" />
+      {placed.map((w) => (
+        <circle key={w.key} cx={at(w).x} cy={at(w).y} r={near.has(w) ? 2.6 : 1.9} fill={COLOUR.get(region(w))} opacity={near.has(w) ? 1 : 0.28} />
+      ))}
+      <circle cx={s.x} cy={s.y} r="11" fill="none" stroke="var(--color-gold)" strokeWidth="1.6" />
+      <circle cx={s.x} cy={s.y} r="3.4" fill="var(--ink)" />
+      <g className="fill-ink text-[6.5px] font-bold sm:text-[4.6px]" stroke="var(--arch)" strokeWidth="2.4" paintOrder="stroke" strokeLinejoin="round">
+        <text x="5" y="9">Smoky and light</text>
+        <text x="195" y="9" textAnchor="end">Smoky and rich</text>
+        <text x="5" y="116">Gentle and light</text>
+        <text x="195" y="116" textAnchor="end">Gentle and rich</text>
+        <text x={Math.max(40, Math.min(160, s.x))} y={s.y > 34 ? s.y - 14 : s.y + 19} textAnchor="middle" className="text-[8px] sm:text-[6px]">
+          {star.name}
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+/** The three parts of the site worth knowing, each shown with the real thing and one button to start. */
+export function HowTo() {
+  const { all, byKey, shelf, quiz } = useApp();
+  const saved = savedWhiskies(shelf, byKey);
+  const star = [
+    ...saved.filter((w) => (shelf[w.key].stars ?? 0) >= 4).sort((a, b) => fame(b) - fame(a)),
+    byKey.get('jameson'),
+  ].find((w): w is Placed => !!w && isPlaced(w));
+  // Their own bottles, with a few well-known ones beside them until there are enough to fill the shelf.
+  const usual = ['bainscapemountain', 'talisker10', 'jameson', 'macallan12'].flatMap((k) => byKey.get(k) ?? []);
+  const shown = [...new Set([...saved.slice(0, 5), ...(saved.length < 4 ? usual : [])])].slice(0, 5);
+  return (
+    <section className="wrap py-9 lg:py-12" aria-labelledby="how-to">
+      <h2 id="how-to" tabIndex={-1} className="scroll-mt-20 outline-none text-4xl sm:text-5xl">
+        How to use Potstill
+      </h2>
+      <div className="mt-5 grid gap-4 lg:mt-7 lg:grid-cols-[1.25fr_1fr] lg:grid-rows-[1fr_auto]">
+        {star && (
+          <div className="flex flex-col rounded-lg bg-band p-4 sm:p-7 lg:row-span-2">
+            <MapPicture all={all} star={star} />
+            <h3 className="mt-5 text-3xl">The map shows what tastes alike</h3>
+            <p className="mt-2 max-w-prose sm:text-lg">
+              Every dot is a whisky. The closer two dots are, the more alike they taste. Find one you love, then try its
+              neighbours.
+            </p>
+            <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-2 pt-4">
+              <Link to={`/map?bottle=${star.key}`} className="btn btn-main">
+                See what's near {star.name}
+              </Link>
+              <Link to="/map" className="link inline-flex min-h-11 items-center">
+                Open the whole map
+              </Link>
+            </div>
+          </div>
+        )}
+        <div className="flex flex-col rounded-lg bg-tile p-4 sm:p-7">
+          <div className="-mx-1" aria-hidden="true">
+            <div className="relative z-1 -mb-2 flex h-32 items-end justify-center gap-3 overflow-hidden sm:h-36 sm:gap-5">
+              {shown.map((w) => (
+                <Bottle key={w.key} whisky={w} className="h-full w-auto max-w-17 min-w-0 object-contain object-bottom" />
+              ))}
+            </div>
+            <Board />
+          </div>
+          <h3 className="mt-6 text-3xl">My list remembers your whiskeys</h3>
+          <p className="mt-2 max-w-prose sm:text-lg">
+            Tap the heart on a bottle you want to try. Give stars to the ones you've had. They all go on your own shelf.
+          </p>
+          <div className="mt-auto pt-4">
+            <Link to={saved.length ? '/shelf' : '/rate'} className="btn btn-main">
+              {saved.length ? 'Open my list' : 'Rate whiskeys you know'}
+            </Link>
+          </div>
+        </div>
+        <div className="rounded-lg bg-tint p-4 sm:p-7">
+          <h3 className="text-3xl">The quiz learns your taste</h3>
+          <p className="mt-2 max-w-prose sm:text-lg">Ten easy questions, then bottles picked for you and your budget.</p>
+          <Link to="/quiz" className="btn btn-main mt-4">
+            {quiz ? 'See my matches' : 'Take the quiz'}
+          </Link>
+        </div>
+      </div>
+      <p className="mt-5 sm:text-lg">
+        You can also search on the{' '}
+        <Link to="/flavours" className="link">
+          flavour wheel
+        </Link>
+        ,{' '}
+        <Link to="/compare" className="link">
+          compare bottles
+        </Link>{' '}
+        side by side, or read the{' '}
+        <Link to="/guide" className="link">
+          short guide
+        </Link>
+        .
+      </p>
+    </section>
+  );
+}

@@ -1,14 +1,4 @@
-import { useState } from 'react';
 import { bodyLevel, isPlaced, smokeLevel, styleWords, type Whisky } from '../lib/whisky';
-
-/** The four points of the flavour compass match the axes of the flavour map. */
-export const DIRECTIONS = [
-  { name: 'Smoky', angle: 0, filters: { smoke: ['Smoky'] }, place: 'top-0 left-1/2 -translate-x-1/2' },
-  { name: 'Rich', angle: 90, filters: { body: ['Rich'] }, place: 'top-1/2 right-0 -translate-y-1/2' },
-  { name: 'Gentle', angle: 180, filters: { smoke: ['Gentle'] }, place: 'bottom-0 left-1/2 -translate-x-1/2' },
-  { name: 'Light', angle: 270, filters: { body: ['Light'] }, place: 'top-1/2 left-0 -translate-y-1/2' },
-] as const;
-export type Direction = (typeof DIRECTIONS)[number];
 
 /** A ring of bearing marks, a bolder one every 30 degrees. Takes the text colour. */
 export function BearingRing({ className = '' }: { className?: string }) {
@@ -93,39 +83,3 @@ export const flavourWords = (w: Whisky) => {
   const body = bodyLevel(w)?.toLowerCase();
   return `${smokeLevel(w)} and ${body === 'medium' ? 'medium bodied' : body}`;
 };
-
-/** The compass visitors turn themselves. */
-export function PickDirection({ value, onChange }: { value: Direction; onChange: (d: Direction) => void }) {
-  // Kept running past 360, so the needle always takes the short way round.
-  const [angle, setAngle] = useState<number>(value.angle);
-  const turn = (d: Direction) => {
-    const step = ((((d.angle - angle) % 360) + 540) % 360) - 180;
-    setAngle(angle + step);
-    onChange(d);
-  };
-  return (
-    <div role="group" aria-label="Pick a flavour" className="relative mx-auto aspect-square w-full max-w-72 sm:max-w-80">
-      <BearingRing className="absolute inset-6 text-mute" />
-      <svg
-        viewBox="0 0 200 200"
-        className="absolute inset-6 transition-transform duration-500 ease-turn"
-        style={{ transform: `rotate(${angle}deg)` }}
-        aria-hidden="true"
-      >
-        <path d="M100 172 90 104h20Z" fill="var(--line)" />
-        <path d="M100 30C106 62 118 78 118 100a18 18 0 0 1-36 0C82 78 94 62 100 30Z" fill="var(--color-gold)" />
-        <circle cx="100" cy="100" r="6" fill="var(--color-coal)" />
-      </svg>
-      {DIRECTIONS.map((d) => (
-        <button
-          key={d.name}
-          aria-pressed={d === value}
-          onClick={() => turn(d)}
-          className={`btn absolute w-[30%] min-w-fit px-2 ${d.place} ${d === value ? 'btn-main' : ''}`}
-        >
-          {d.name}
-        </button>
-      ))}
-    </div>
-  );
-}

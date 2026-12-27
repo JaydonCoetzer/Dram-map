@@ -1,5 +1,6 @@
+import { ChartDonut, ListChecks, MagnifyingGlass, MapTrifold } from '@phosphor-icons/react';
 import { useEffect } from 'react';
-import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
+import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
 import { useApp } from '../state/AppState';
 import { BottleDefs } from './Bottle';
 import { Wordmark } from './Compass';
@@ -8,22 +9,30 @@ import { SavedNotice } from './MyList';
 const NAV = [
   { to: '/', text: 'Home' },
   { to: '/whiskies', text: 'Browse' },
-  { to: '/quiz', text: 'Quiz' },
   { to: '/flavours', text: 'Flavours' },
-  { to: '/map', text: 'Map' },
   { to: '/shelf', text: 'My list' },
   { to: '/guide', text: 'Guide' },
+];
+
+/** Three ways to choose by taste. They share one place in the menu, and this switch at the top of each. */
+const WAYS = [
+  { to: '/flavours', text: 'Wheel', Icon: ChartDonut },
+  { to: '/map', text: 'Map', Icon: MapTrifold },
+  { to: '/quiz', text: 'Quiz', Icon: ListChecks },
 ];
 
 const menuLink =
   'my-1 grid min-h-11 flex-none place-items-center rounded-pill px-[min(0.6rem,1.9vw)] font-semibold whitespace-nowrap max-[400px]:text-[0.95rem] transition-colors duration-150 hover:bg-band aria-[current=page]:bg-tint sm:px-4 lg:px-3 xl:px-4';
 
 export function Layout() {
-  const { bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver } = useApp();
+  const { bigText, setBigText, user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver, startSearch } = useApp();
   const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const account = accountsOn && authReady ? (user ? 'Account' : 'Sign in') : null;
   const onMap = pathname === '/map';
+  const byTaste = WAYS.some((w) => w.to === pathname);
+  const here = (to: string) =>
+    to === '/' ? pathname === '/' : to === '/flavours' ? byTaste : pathname === to || pathname.startsWith(`${to}/`);
   const fullMap = onMap && new URLSearchParams(search).has('full');
 
   // A "reset my password" link signs the visitor in, then they still need to choose a new one.
@@ -47,7 +56,16 @@ export function Layout() {
           <Link to="/" className="flex h-14 min-w-0 items-center gap-3 justify-self-start">
             <Wordmark className="h-7.5 max-w-full text-[#1c261f]" />
           </Link>
-          <div className="flex gap-3 lg:order-last">
+          <div className="flex gap-2 sm:gap-3 lg:order-last">
+            <Link
+              to="/whiskies"
+              state={{ search: true }}
+              aria-label="Search whiskeys"
+              className="btn w-11 flex-none px-0"
+              onClick={() => pathname !== '/whiskies' && startSearch()}
+            >
+              <MagnifyingGlass size="1.3em" aria-hidden />
+            </Link>
             <button
               className="btn px-4 whitespace-nowrap sm:px-5"
               onClick={() => setBigText(!bigText)}
@@ -65,14 +83,21 @@ export function Layout() {
           </div>
           <nav
             aria-label="Main"
-            className="-mx-4 flex flex-wrap justify-between border-t border-line px-1 max-lg:col-span-2 sm:-mx-6 sm:justify-start sm:px-2 lg:mx-0 lg:border-0 lg:px-0"
+            className="@container -mx-4 border-t border-line px-1 max-lg:col-span-2 sm:-mx-6 sm:px-2 lg:mx-0 lg:border-0 lg:px-0 lg:[container-type:normal]"
           >
-            {/* The Potstill name goes home too, which leaves room for the rest on a phone. */}
+            <div className="flex flex-wrap justify-between sm:justify-start">
+            {/* With large text on a small phone, the Potstill name is the way home. */}
             {NAV.map(({ to, text }) => (
-              <NavLink key={to} to={to} end={to === '/'} className={`${menuLink} ${to === '/' ? 'max-sm:hidden' : ''}`}>
+              <Link
+                key={to}
+                to={to}
+                aria-current={here(to) ? 'page' : undefined}
+                className={`${menuLink} ${to === '/' ? '@max-[21rem]:hidden' : ''}`}
+              >
                 {text}
-              </NavLink>
+              </Link>
             ))}
+            </div>
           </nav>
         </div>
       </header>
@@ -93,6 +118,28 @@ export function Layout() {
       )}
 
       <main id="main" tabIndex={-1} className={`flex-1 outline-none ${onMap ? 'flex min-h-0 flex-col' : ''}`}>
+        {byTaste && !fullMap && (
+          <nav
+            aria-label="Ways to choose by taste"
+            className={`wrap w-full flex-none ${onMap ? 'pt-2.5 [@media(max-height:480px)]:hidden' : 'pt-4'}`}
+          >
+            <div className="@container sm:max-w-sm">
+            <div className="grid grid-cols-3 rounded-pill border border-line bg-arch">
+              {WAYS.map(({ to, text, Icon }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  aria-current={pathname === to ? 'page' : undefined}
+                  className="flex min-h-11 items-center justify-center gap-1.5 rounded-pill font-semibold transition-colors duration-150 hover:bg-band aria-[current=page]:bg-accent aria-[current=page]:text-page"
+                >
+                  <Icon size="1.25em" className="@max-[17rem]:hidden" aria-hidden />
+                  {text}
+                </Link>
+              ))}
+            </div>
+            </div>
+          </nav>
+        )}
         <Outlet />
       </main>
 

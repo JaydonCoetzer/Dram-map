@@ -1,7 +1,7 @@
 import { SlidersHorizontal } from '@phosphor-icons/react';
 import { mended } from '../lib/search';
-import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { ActiveFilters, FilterDialog } from '../components/Filters';
 import { Grid, SearchBox, WhiskyCard } from '../components/ui';
 import { ENOUGH } from '../lib/taste';
@@ -28,6 +28,11 @@ const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 export function Browse() {
   const { shown, query, setQuery, sort, setSort, anchors, matchFor, rated, filters, limit, setLimit, startSearch } = useApp();
   const [open, setOpen] = useState(false);
+  // The search button at the top of every page brings people here, ready to type.
+  const { state, key: visit } = useLocation();
+  useEffect(() => {
+    if (state?.search) document.getElementById('search')?.focus();
+  }, [state, visit]);
   const sorted = useMemo(() => sortWhiskies(shown, sort, anchors, matchFor, query), [shown, sort, anchors, matchFor, query]);
   const active = countFilters(filters);
   const fixed = mended(query);

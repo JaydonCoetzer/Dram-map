@@ -202,13 +202,16 @@ export function spend(shelf: Record<string, ShelfItem>, byKey: Map<string, Whisk
   return Math.max(1000, ...paid.map((p) => p * 1.5));
 }
 
+/** The most that a bottle "at a similar price" may cost. */
+export const similarPrice = (w: Whisky) => (w.price ? Math.max(w.price.rand * 1.6, w.price.rand + 250) : Infinity);
+
 /** Bottles that taste like this one and cost about the same or less. Fills up with dearer ones only if there are too few. */
 export function moreLike(w: Placed, pool: Whisky[], most = 8): Placed[] {
   const near = pool
     .filter(isPlaced)
     .filter((x) => x.key !== w.key)
     .sort((a, b) => distance(a, w) - distance(b, w));
-  const limit = w.price ? Math.max(w.price.rand * 1.6, w.price.rand + 250) : Infinity;
+  const limit = similarPrice(w);
   const fair = oneEach(near.filter((x) => x.price && !soldOut(x) && x.price.rand <= limit && distance(x, w) < 22), most, 2);
   return fair.length >= 4 ? fair : [...new Set([...fair, ...near])].slice(0, most);
 }

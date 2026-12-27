@@ -75,7 +75,7 @@ Ballechin 9 Sherry Butt,Scotch,60,36,1699,Norman Goodfellows,yes
 Balvenie 12 DoubleWood,Scotch,49,25,1349.99,Mothercity Liquor,no
 Balvenie 14 Caribbean Cask,Scotch,56,44,1949,Norman Goodfellows,yes
 Balvenie 15 Single Barrel,Scotch,65,20,,,no
-Balvenie 15 Single Cask,Scotch,86,56,,,no
+Balvenie 15 Single Cask,Scotch,86,24,,,yes
 Balvenie 17 Peated Cask,Scotch,21,57,,,no
 Balvenie 21 Portwood,Scotch,54,46,5250,Picardi Rebel,no
 Balvenie Caribbean Cask,Scotch,69,30,2195,Whisky Brother,no
@@ -85,9 +85,9 @@ Ben Nevis 10 Signatory,Scotch,46,14,1690,Whisky Brother,yes
 Ben Nevis Tartan Army 11 Signatory,Scotch,57,14,995,Whisky Brother,yes
 BenRiach 12,Scotch,72,30,499,Makro,yes
 BenRiach 12 The Smoky Twelve,Scotch,58,27,749,Norman Goodfellows,yes
-BenRiach 16,Scotch,50,70,,,no
-BenRiach 16 Cape of Storms,Scotch,57,36,10500,Whisky Brother,yes
-BenRiach 27 Rum Cask,Scotch,57,36,13700,Whisky Brother,yes
+BenRiach 16,Scotch,50,24,,,yes
+BenRiach 16 Cape of Storms,Scotch,57,26,10500,Whisky Brother,yes
+BenRiach 27 Rum Cask,Scotch,57,26,13700,Whisky Brother,yes
 BenRiach 30,Scotch,95,27,,,no
 BenRiach Heart of Speyside,Scotch,26,39,,,no
 BenRiach Smoke Season,Scotch,55,69,899,Norman Goodfellows,yes
@@ -117,20 +117,20 @@ Bowmore 12,Scotch,39,78,779.99,Whisky Twins,no
 Bowmore 18,Scotch,66,85,,,no
 Bowmore Darkest,Scotch,87,73,,,no
 Brora 30,Scotch,53,79,,,no
-Bruichladdich 18 Tears of the Queen,Scotch,34,59,5490,Whisky Brother,yes
-Bruichladdich Cuvee A Lafite,Scotch,40,41,,,no
-Bruichladdich Cuvee C Margaux,Scotch,36,67,,,no
-Bruichladdich Cuvee E d'Yquem,Scotch,74,62,,,no
-Bruichladdich Laddie Classic,Scotch,9,64,1327,Bar Keeper,no
-Bruichladdich Laddie Ten,Scotch,24,50,,,no
+Bruichladdich 18 Tears of the Queen,Scotch,34,26,5490,Whisky Brother,yes
+Bruichladdich Cuvee A Lafite,Scotch,40,28,,,yes
+Bruichladdich Cuvee C Margaux,Scotch,36,28,,,yes
+Bruichladdich Cuvee E d'Yquem,Scotch,74,26,,,yes
+Bruichladdich Laddie Classic,Scotch,9,26,1327,Bar Keeper,yes
+Bruichladdich Laddie Ten,Scotch,24,26,,,yes
 Bruichladdich Peat,Scotch,30,87,,,no
 Bruichladdich Rocks,Scotch,27,43,,,no
 Buffalo Trace,American,60,20,349.9,Johnny's,yes
 Bulleit Bourbon,American,54,28,329,Norman Goodfellows,yes
-Bunnahabhain 12,Scotch,65,73,949,Norman Goodfellows,no
-Bunnahabhain 18,Scotch,77,77,3390,Whisky Brother,no
-Bunnahabhain 25,Scotch,71,75,7900,Whisky Brother,yes
-Bunnahabhain Stiùireadair,Scotch,82,41,779,Norman Goodfellows,yes
+Bunnahabhain 12,Scotch,65,24,949,Norman Goodfellows,yes
+Bunnahabhain 18,Scotch,77,26,3390,Whisky Brother,yes
+Bunnahabhain 25,Scotch,71,24,7900,Whisky Brother,yes
+Bunnahabhain Stiùireadair,Scotch,82,28,779,Norman Goodfellows,yes
 Bushmills 10,Irish,40,8,539,Norman Goodfellows,yes
 Bushmills 12,Irish,43,8,840,Whisky Brother,yes
 Bushmills 14,Irish,43,8,889,Norman Goodfellows,yes
@@ -246,7 +246,7 @@ Glendalough Double Barrel,Irish,70,14,630,Whisky Brother,yes
 Glendalough Pot Still,Irish,49,16,980,Whisky Brother,yes
 GlenDronach 11 PX Cask WhiskyBrother Exclusive,Scotch,91,38,2990,Whisky Brother,yes
 GlenDronach 12,Scotch,75,24,869,Norman Goodfellows,no
-GlenDronach 15,Scotch,87,56,,,no
+GlenDronach 15,Scotch,87,28,,,yes
 GlenDronach 18,Scotch,92,45,,,no
 Glenfarclas 10,Scotch,83,34,950,Whisky Brother,yes
 Glenfarclas 105 Cask Strength 1L,Scotch,83,34,1590,Whisky Brother,yes
@@ -320,8 +320,8 @@ Hazelburn 21,Scotch,63,16,7500,Whisky Brother,yes
 Helden 3 Year Single Malt 500ml,South African,40,20,695,Whisky Brother,yes
 Helden Cherrywood Malt Spirit 500ml,South African,42,48,499.99,Mothercity Liquor,yes
 Helden Hickory Malt Spirit 500ml,South African,40,55,450,Whisky Brother,yes
-Hibiki 17,Japanese,65,65,,,no
-Hibiki 21,Japanese,89,58,,,no
+Hibiki 17,Japanese,65,30,,,yes
+Hibiki 21,Japanese,89,30,,,yes
 Hibiki Harmony,Japanese,64,18,1599.99,Whisky Emporium,yes
 Highland Malt 2008 Sherry Butt Single & Single,Scotch,57,14,2090,Whisky Brother,yes
 Highland Park 12,Scotch,56,66,849.99,Woodstock Liquors,no
@@ -557,11 +557,11 @@ Scottish Leader Supreme,Blend,52,14,299,Norman Goodfellows,yes
 Sexton Single Malt,Irish,63,19,699,Norman Goodfellows,yes
 Shamrock Gold Whiskey Liqueur,Liqueur,NaN,NaN,259,Norman Goodfellows,no
 Shanky's Whip,Liqueur,NaN,NaN,390,Whisky Brother,no
-Singleton 12,Scotch,58,55,519,Norman Goodfellows,no
-Singleton 15,Scotch,67,53,1030,Whisky Brother,no
-Singleton 18,Scotch,83,71,,,no
-Singleton 35,Scotch,92,61,,,no
-Singleton of Dufftown 15,Scotch,75,60,999,Norman Goodfellows,yes
+Singleton 12,Scotch,58,18,519,Norman Goodfellows,yes
+Singleton 15,Scotch,67,18,1030,Whisky Brother,yes
+Singleton 18,Scotch,83,20,,,yes
+Singleton 35,Scotch,92,22,,,yes
+Singleton of Dufftown 15,Scotch,75,18,999,Norman Goodfellows,yes
 Skibbereen Eagle Single Cask,Irish,58,18,1290,Whisky Brother,yes
 Smokehead,Scotch,37,72,695,Whisky Brother,no
 Smokehead 15,Scotch,37,72,1395,Whisky Brother,yes

@@ -169,7 +169,7 @@ export function Flavours() {
   };
 
   return (
-    <div className="wrap py-6 lg:py-7">
+    <div className="wrap py-5">
       <title>Flavour wheel | Potstill</title>
       <div className="flex items-center gap-1">
         <h1 className="text-5xl sm:text-6xl">Flavour wheel</h1>

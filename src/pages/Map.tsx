@@ -10,7 +10,6 @@ import { matchesSearch, searchRank } from '../lib/search';
 import { brandEmblem } from '../lib/images';
 import {
   badge,
-  distance,
   isPlaced,
   matchPercent,
   PRICE_BANDS,
@@ -26,7 +25,7 @@ import {
   type Point,
   type Whisky,
 } from '../lib/whisky';
-import { fame } from '../lib/taste';
+import { fame, moreLike, similarPrice } from '../lib/taste';
 import { pullsOf, tasteIdeas, tasteMap } from '../lib/tasteMap';
 import { useApp } from '../state/AppState';
 
@@ -193,14 +192,12 @@ export function MapPage() {
             (w) => (matchFor(w) ?? 0) + zones.at(w),
             NEIGHBOURS,
           )
-        : middle
-        ? points
-            .filter((w) => w.key !== focus?.key && !disliked(w))
-            .sort((a, b) => distance(a, middle) - distance(b, middle))
-            .slice(0, NEIGHBOURS)
-        : NONE,
-    [zones, middle, points, focus, disliked, shelf, quiz, matchFor],
+        : focus
+          ? moreLike(focus, points.filter((w) => !disliked(w)), NEIGHBOURS)
+          : NONE,
+    [zones, points, focus, disliked, shelf, quiz, matchFor],
   );
+  const alikePrice = !!focus?.price && neighbours.length > 0 && neighbours.every((w) => w.price && w.price.rand <= similarPrice(focus));
   const hits = useMemo(() => (middle ? NONE : matches.filter(isPlaced)), [middle, matches]);
   /** These stand out, and the rest of the map fades behind them. */
   const lit = useMemo(
@@ -587,18 +584,21 @@ export function MapPage() {
         const spots: [number, number][] = [
           [x, y + off],
           [x, y - off],
-          [x + R + half + 5, y],
-          [x - R - half - 5, y],
+          [x + (chosen ? starSize : R) + half + 5, y],
+          [x - (chosen ? starSize : R) - half - 5, y],
         ];
-        for (const [sx, sy] of spots) {
+        const boxAt = (sx: number, sy: number) => {
           const tx = Math.max(from + half + 6, Math.min(size.w - half - 6, sx));
-          const b = [tx - half, sy - rem * 0.5, tx + half, sy + rem * 0.5];
-          if (!chosen && (b[1] < 0 || b[3] > floor || x < from)) continue;
-          if (!chosen && boxes.some((a) => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1])) continue;
-          boxes.push(b);
-          outlined(w.name, tx, sy, ink, 4);
-          break;
-        }
+          return [tx - half, sy - rem * 0.5, tx + half, sy + rem * 0.5];
+        };
+        const taken = (b: number[]) =>
+          b[1] < 0 || b[3] > floor || x < from || boxes.some((a) => b[0] < a[2] && b[2] > a[0] && b[1] < a[3] && b[3] > a[1]);
+        // The chosen bottle is always named, even where there is no free place for it.
+        const spot = spots.find(([sx, sy]) => !taken(boxAt(sx, sy))) ?? (chosen ? spots[0] : null);
+        if (!spot) continue;
+        const b = boxAt(...spot);
+        boxes.push(b);
+        outlined(w.name, (b[0] + b[2]) / 2, spot[1], ink, 4);
       }
     }
 
@@ -880,7 +880,7 @@ export function MapPage() {
             </div>
             {!several && (
               <h3 className="border-t border-line px-4 pt-1.5 font-sans text-sm font-semibold">
-                {zones ? 'Try these next' : 'Closest in taste'}{active || hidden.size ? ', with your filters' : ''}
+                {zones ? 'Try these next' : alikePrice ? 'Close in taste and price' : 'Closest in taste'}{active || hidden.size ? ', with your filters' : ''}
               </h3>
             )}
             {!several && !neighbours.length && (

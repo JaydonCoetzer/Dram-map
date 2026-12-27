@@ -7,7 +7,7 @@ import { brandFamily, matchesSearch, mended, searchRank } from './search';
 import { fame, moreLike } from './taste';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
 import { compareWords } from './compare';
-import { QUESTIONS, quizMatches, quizPicks, scoreQuiz, STYLES } from './quiz';
+import { questionsFor, quizMatches, quizPicks, scoreQuiz, STYLES } from './quiz';
 import details from '../data/details.json';
 import { brand, CATALOGUE, distillery, forLess, isLiqueur, isPlaced, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
 
@@ -46,8 +46,11 @@ test('bottles without a price sort last both ways', () => {
 const KEYS = new Map(CATALOGUE.map((w) => [w.key, w]));
 const nobody = () => false;
 
-test('the quiz has no more than ten questions, and every whisky fits a style', () => {
-  expect(QUESTIONS.length).toBeLessThanOrEqual(10);
+test('the quiz has five questions, each with a way to skip, and every whisky fits a style', () => {
+  for (const likes of [true, false]) {
+    expect(questionsFor(likes)).toHaveLength(5);
+    expect(questionsFor(likes).every((q) => q.skip)).toBe(true);
+  }
   for (const w of CATALOGUE.filter((x) => !isLiqueur(x))) expect([w.name, STYLES.filter((s) => s.test(w)).length]).toEqual([w.name, 1]);
 });
 
@@ -87,6 +90,17 @@ test('ratings steer the quiz matches, and rated bottles are not suggested again'
 test('no smoke means no smoke, even with a smoky favourite', () => {
   const m = quizMatches(scoreQuiz({ loves: ['laphroaig10'], wild: ['ardbeg10'], smoke: 'none' }, KEYS), CATALOGUE, nobody);
   for (const p of [...m.close, ...m.curious, ...(m.wild ? [m.wild] : [])]) expect(p.w.smoky).toBeLessThanOrEqual(30);
+});
+
+test('someone with no favourites gets gentle bottles that sound like what they chose', () => {
+  const rich = (sound: string) => {
+    const { close } = quizMatches(scoreQuiz({ sound, budget: '1' }, KEYS), CATALOGUE, nobody);
+    expect(close).toHaveLength(8);
+    expect(close.every((p) => p.w.smoky <= 45)).toBe(true);
+    return close.reduce((t, p) => t + p.w.rich, 0) / 8;
+  };
+  expect(rich('light')).toBeLessThan(rich('sweet'));
+  expect(rich('sweet')).toBeLessThan(rich('rich'));
 });
 
 test('a skipped quiz and results saved by the first quiz still give bottles', () => {

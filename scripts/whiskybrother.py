@@ -257,11 +257,29 @@ BOLD = r'spice|pepper|oak|leather|tobacco|salt|brine|earth|clove|walnut|coffee|e
 SMOKY = r'smoke|peat|\bash\b|embers|bonfire|campfire|charcoal|soot|\btar\b|iodine|medicinal|barbecue|smoked'
 
 
+# [rich, smoky] for bottles that no shop has tasting notes for, judged by hand from what they are known for.
+JUDGED = {
+    'Black & White': (32, 16), 'J&B Rare': (22, 8), 'Vat 69': (28, 10), 'White Horse': (38, 34), "William Lawson's": (36, 12),
+    "Dewar's 15": (46, 10), "Grant's Triple Wood": (42, 12), "Grant's Triple Wood 12": (48, 14), 'King Robert II': (36, 12),
+    'Scottish Leader Original': (44, 22), 'Scottish Leader Supreme': (46, 20), 'Scottish Leader 12': (48, 20),
+    'Scottish Collie': (34, 14), 'High Commissioner': (38, 12), 'Glenbrynth 3': (36, 12), 'Harrier': (38, 14), 'Firstwatch': (36, 14),
+    'The Gladstone Axe Black Axe': (52, 38), "Crabbie's Yardhead": (34, 10), 'Three Ships Mash Tun': (40, 16),
+    'Boplaas Single Grain Brandy Cask Finish': (52, 10), 'Boplaas Framed Single Cask Edition 2': (42, 9),
+    'Paddy': (24, 7), 'Proper No. Twelve': (36, 8), 'Teeling Single Grain': (58, 8), 'Yellow Spot 12': (66, 9), "Writers' Tears Red Head": (72, 10),
+    'Longrow 21': (62, 66), 'Kilkerran Heavily Peated Batch 13': (44, 70), 'Mortlach 23 Rare Malts': (76, 26), 'Mortlach 10 100 Proof Signatory': (84, 26),
+    'Clynelish 13 Thompson Bros. Exclusive': (44, 22), 'Mannochmore 12 James Eadie': (28, 10), "Aultmore 11 Maggie's Collection Exclusive": (26, 10),
+    'Tullibardine 225 Sauternes Finish': (50, 10), 'FEW Bourbon': (68, 16), 'Old Rip Van Winkle 10': (72, 14),
+    "Parker's Heritage 10 2013": (74, 18), "Parker's Heritage 11 2017": (75, 17), "Parker's Heritage 13 2014": (64, 12),
+}
+# Where bottles with nothing to go on used to be put, all on top of each other. They stay off the map now.
+GUESSES = {(52, 14), (57, 14), (52, 36), (55, 36), (60, 36)}
+
+
 def place(d, tags, siblings):
     """A judged [rich, smoky] position, from the brand's other bottles, the shop's style tag and the notes. Or None."""
     text = plain(' '.join(d.get(k, '') for k in ('nose', 'palate', 'finish')))
     tag = next((LEAN[t] for t in LEAN if t in tags), None)
-    if not (tag or siblings or text):
+    if not (siblings or text):
         return None
     base = [(mean(s[0] for s in siblings), mean(s[1] for s in siblings))] * 2 if siblings else []
     base += [tag] * (2 if tag else 0)
@@ -341,6 +359,12 @@ def finish(catalogue, known, tags):
     for w in catalogue:
         if w['rich'] is not None and w.get('charts'):
             placed[brand(w['name'])].append((w['rich'], w['smoky']))
+    for w in catalogue:
+        noted = any(known.get(w['key'], {}).get(k) for k in ('nose', 'palate', 'finish'))
+        if w['name'] in JUDGED and not w.get('charts'):
+            w['rich'], w['smoky'], w['estimated'] = *JUDGED[w['name']], True
+        elif w['estimated'] and not noted and (w['rich'], w['smoky']) in GUESSES and not placed.get(brand(w['name'])):
+            w['rich'], w['smoky'], w['estimated'] = None, None, False
     for w in catalogue:
         if w['rich'] is None and w['key'] in tags and w['type'] != 'Liqueur':
             at = place(known[w['key']], tags[w['key']], placed.get(brand(w['name'])))

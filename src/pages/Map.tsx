@@ -421,25 +421,28 @@ export function MapPage() {
     g.lineTo(size.w, my);
     g.stroke();
 
-    if (zones) {
-      const trace = (loops: Point[][]) => {
-        g.beginPath();
-        for (const loop of loops) {
-          loop.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...toScreen(p, view, size)));
-          g.closePath();
-        }
-      };
-      trace(zones.outlines);
-      g.fillStyle = '#44524733';
+    const trace = (loops: Point[][]) => {
+      g.beginPath();
+      for (const loop of loops) {
+        loop.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](...toScreen(p, view, size)));
+        g.closePath();
+      }
+    };
+    // The visitor's taste is always outlined. Opening it shades the areas as well.
+    if (mine) {
+      trace(mine.outlines);
+      g.fillStyle = zones ? '#44524733' : '#6b8a5a24';
       g.fill('evenodd');
       g.lineWidth = 2.5;
       g.lineJoin = 'round';
       g.strokeStyle = '#445247';
       g.stroke();
       // Darker where several favourites meet.
-      trace(zones.cores);
-      g.fillStyle = '#4452472e';
-      g.fill('evenodd');
+      if (zones) {
+        trace(zones.cores);
+        g.fillStyle = '#4452472e';
+        g.fill('evenodd');
+      }
     }
 
     let current = true;
@@ -564,8 +567,35 @@ export function MapPage() {
       const w = g.measureText(text).width + rem * 0.7;
       return { text, w, y, x: side < 0 ? from + 4 + w / 2 : size.w - 4 - w / 2 };
     });
+    // Drawn again over the badges, so a crowd never hides it.
+    if (mine && !zones) {
+      trace(mine.outlines);
+      g.strokeStyle = page;
+      g.lineWidth = 5;
+      g.stroke();
+      g.strokeStyle = '#445247';
+      g.lineWidth = 2.5;
+      g.stroke();
+    }
+    // Its name sits on the upper edge that is on the screen, off the corner names and, if possible, off the badges.
+    g.font = `700 ${rem * 0.8}px ${sans}`;
+    const tagWide = g.measureText('My taste').width / 2 + rem * 0.45;
+    const edge =
+      mine && !zones
+        ? mine.areas[0].outline
+            .map((p) => toScreen(p, view, size))
+            .sort((a, b) => a[1] - b[1])
+            .filter(
+              ([x, y]) =>
+                x - tagWide > from + 4 && x + tagWide < size.w - 4 && y > rem && y < floor - rem &&
+                !corners.some((c) => Math.abs(c.x - x) < c.w / 2 + tagWide && Math.abs(c.y - y) < rem * 1.5),
+            )
+        : [];
+    const tag =
+      edge.find(([x, y]) => !placed.some((p) => Math.abs(p.x - x) < tagWide + R && Math.abs(p.y - y) < rem * 0.65 + R)) ?? edge[0];
     if (view.z >= 1.2 || lit.length) {
       const boxes: number[][] = [];
+      if (tag) boxes.push([tag[0] - tagWide, tag[1] - rem * 0.65, tag[0] + tagWide, tag[1] + rem * 0.65]);
       const star = focus && placed.find((p) => p.w === focus);
       const starSize = R * 1.45 + rem * 0.5;
       for (const e of corners) boxes.push([e.x - e.w / 2, e.y - rem * 0.8, e.x + e.w / 2, e.y + rem * 0.8]);
@@ -602,6 +632,16 @@ export function MapPage() {
       }
     }
 
+    if (tag) {
+      g.font = `700 ${rem * 0.8}px ${sans}`;
+      g.beginPath();
+      g.roundRect(tag[0] - tagWide, tag[1] - rem * 0.65, tagWide * 2, rem * 1.3, rem * 0.65);
+      g.fillStyle = '#445247';
+      g.fill();
+      g.fillStyle = page;
+      g.fillText('My taste', tag[0], tag[1] + 0.5);
+    }
+
     g.font = `700 ${labelSize}px ${sans}`;
     for (const e of corners) {
       g.beginPath();
@@ -616,7 +656,7 @@ export function MapPage() {
     return () => {
       current = false;
     };
-  }, [emblemsLoaded, drawn, lit, middle, zones, neighbours, focus, near, view, size, wide, by, groups, get, shelf, liked, fontsReady]);
+  }, [emblemsLoaded, drawn, lit, middle, mine, zones, neighbours, focus, near, view, size, wide, by, groups, get, shelf, liked, fontsReady]);
 
   /* ---------- fingers, mouse and wheel ---------- */
   const spots = useRef<Spot[]>([]);

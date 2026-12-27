@@ -11,7 +11,7 @@ import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto } from '../lib/images';
 import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, shops,
-  soldOut, tasteNotes, toKey } from '../lib/whisky';
+  pricedAt, soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { brandFamily } from '../lib/search';
 import { because, moreLike } from '../lib/taste';
 import { useApp } from '../state/AppState';
@@ -172,6 +172,12 @@ export function WhiskyPage() {
                   </li>
                 ))}
               </ul>
+            )}
+            {w.checkers && !pricedAt(w).includes('Checkers') && (
+              <p className="mt-3 flex flex-wrap items-center gap-x-1.5">
+                <span>Also listed at</span>
+                <Shop name="Checkers" search={search} />
+              </p>
             )}
             {others.length > 0 && (
               <p className="mt-4 flex flex-wrap items-center gap-x-4">

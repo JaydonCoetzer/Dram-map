@@ -31,8 +31,8 @@ export function MapIntro({ open, onClose }: { open: boolean; onClose: () => void
               How the map works
             </h2>
             <p className="mt-2">
-              Each badge is a whisky, placed by how it tastes. Higher up is smokier. Further right is richer. Bottles close
-              together taste alike.
+              Each badge is a whisky, placed by how it tastes. Higher up is smokier. Further left is lighter and more
+              delicate, further right is fuller and richer. Price plays no part.
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-line">
               {CORNERS.map(([name, key]) => {
@@ -72,7 +72,7 @@ export function MapIntro({ open, onClose }: { open: boolean; onClose: () => void
                   <Crosshair size="1.25rem" aria-hidden />
                 </span>
                 <span>
-                  <strong>Tap My taste</strong> to shade the areas you enjoy. It changes as you rate.
+                  <strong>The green outline</strong> is your taste, once you rate a few. Tap <strong>My taste</strong> for bottles to try.
                 </span>
               </li>
               <li className="flex items-center gap-3">

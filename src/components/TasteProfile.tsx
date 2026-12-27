@@ -42,6 +42,7 @@ export function TasteProfile() {
     <section className="my-9 rounded-lg bg-tint p-6 sm:p-8">
       <h2 className="text-3xl">What your ratings say</h2>
       <p className="mt-2 text-lg">{smoke}</p>
+      <p className="mt-1 text-mute">From {rated.length} ratings. The more you rate, the better we know your taste.</p>
       <dl className="mt-5 grid gap-x-12 gap-y-5 sm:grid-cols-2">
         <div>
           <dt className="mb-2 font-bold">Flavours you enjoy</dt>

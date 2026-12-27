@@ -7,7 +7,7 @@ import { brandFamily, matchesSearch, mended, searchRank } from './search';
 import { fame, moreLike } from './taste';
 import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavours';
 import { compareWords } from './compare';
-import { questionsFor, quizMatches, quizPicks, scoreQuiz, STYLES } from './quiz';
+import { asked, questionsFor, quizMatches, quizPicks, scoreQuiz, STYLES } from './quiz';
 import details from '../data/details.json';
 import { brand, CATALOGUE, distillery, forLess, isLiqueur, isPlaced, matchPercent, region, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
 
@@ -46,11 +46,15 @@ test('bottles without a price sort last both ways', () => {
 const KEYS = new Map(CATALOGUE.map((w) => [w.key, w]));
 const nobody = () => false;
 
-test('the quiz has five questions, each with a way to skip, and every whisky fits a style', () => {
-  for (const likes of [true, false]) {
-    expect(questionsFor(likes)).toHaveLength(5);
-    expect(questionsFor(likes).every((q) => q.skip)).toBe(true);
+test('the quiz fits how well someone knows whisky, each question can be skipped, and every whisky fits a style', () => {
+  for (const know of [undefined, 'new', 'some', 'well']) {
+    const list = questionsFor(know);
+    expect(list.length).toBeLessThanOrEqual(8);
+    expect(list.every((q) => q.skip)).toBe(true);
+    // Someone new is never asked to name a whisky.
+    expect(list.some((q) => q.id === 'loves')).toBe(know !== 'new');
   }
+  expect(asked({ know: 'new', loves: ['jameson'], pudding: 'cake' })).toEqual({ know: 'new', pudding: 'cake' });
   for (const w of CATALOGUE.filter((x) => !isLiqueur(x))) expect([w.name, STYLES.filter((s) => s.test(w)).length]).toEqual([w.name, 1]);
 });
 
@@ -92,15 +96,20 @@ test('no smoke means no smoke, even with a smoky favourite', () => {
   for (const p of [...m.close, ...m.curious, ...(m.wild ? [m.wild] : [])]) expect(p.w.smoky).toBeLessThanOrEqual(30);
 });
 
-test('someone with no favourites gets gentle bottles that sound like what they chose', () => {
-  const rich = (sound: string) => {
-    const { close } = quizMatches(scoreQuiz({ sound, budget: '1' }, KEYS), CATALOGUE, nobody);
+test('a pudding steers someone new, gently, and explains the pick', () => {
+  const pick = (pudding: string) => quizMatches(scoreQuiz({ know: 'new', pudding, budget: '1' }, KEYS), CATALOGUE, nobody).close;
+  const rich = (pudding: string) => {
+    const close = pick(pudding);
     expect(close).toHaveLength(8);
     expect(close.every((p) => p.w.smoky <= 45)).toBe(true);
     return close.reduce((t, p) => t + p.w.rich, 0) / 8;
   };
-  expect(rich('light')).toBeLessThan(rich('sweet'));
-  expect(rich('sweet')).toBeLessThan(rich('rich'));
+  expect(rich('light')).toBeLessThan(rich('middle'));
+  expect(rich('middle')).toBeLessThan(rich('cake'));
+  expect(pick('cake').map((p) => p.why)).toContain('Dried fruit, like the pudding you chose');
+  // With a favourite to go by, the favourite leads.
+  const near = scoreQuiz({ loves: ['glenlivet12'], pudding: 'cake' }, KEYS).r;
+  expect(Math.abs(near - scoreQuiz({ loves: ['glenlivet12'] }, KEYS).r)).toBeLessThan(25);
 });
 
 test('a skipped quiz and results saved by the first quiz still give bottles', () => {

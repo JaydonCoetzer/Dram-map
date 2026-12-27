@@ -12,7 +12,7 @@ const SECTIONS: Page[] = [
   { path: 'map', file: 'map.html', title: 'Flavour map', about: 'Every bottle on one map, from gentle to smoky and light to rich. Find a whisky you love, then try its neighbours.' },
   { path: 'compare', file: 'compare.html', title: 'Compare whiskeys', about: 'Put two or three whiskeys side by side: price, smoke, richness and tasting notes.' },
   { path: 'guide', file: 'guide.html', title: 'A short guide to whisky', about: 'Whisky types, Scotch regions, smoke, casks and how to taste, in plain words.' },
-  { path: 'quiz', file: 'quiz.html', title: 'Taste quiz', about: 'Name your favourite whiskeys, rate a few more, and get bottles picked for your taste and budget.' },
+  { path: 'quiz', file: 'quiz.html', title: 'Taste quiz', about: 'A few quick questions about the whiskeys, puddings and smells you like, then bottles picked for your taste and budget.' },
   { path: 'rate', file: 'rate.html', title: 'Rate whiskeys you know', about: 'Rate a few whiskeys you have tasted and get bottles matched to your taste.' },
   { path: 'shelf', file: 'shelf.html', title: 'My list', about: 'The whiskeys you want to try, have rated or own, in one place.' },
   { path: 'credits', file: 'credits.html', title: 'Picture credits', about: 'Where the bottle photos and brand marks on Potstill come from.' },

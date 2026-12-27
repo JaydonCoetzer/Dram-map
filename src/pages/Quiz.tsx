@@ -1,4 +1,7 @@
-import { ArrowLeft, Check } from '@phosphor-icons/react';
+import {
+  ArrowLeft, BeerBottle, BowlSteam, Bread, Cake, Campfire, Check, Coffee, Flower, IceCream, OrangeSlice, PintGlass,
+  TeaBag, Tree, Waves, type Icon,
+} from '@phosphor-icons/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
@@ -7,13 +10,20 @@ import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, WhiskyCard } from '../components/ui';
 import { WhiskyPicker } from '../components/WhiskyPicker';
-import { enjoyed, questionsFor, quizMatches, scoreQuiz, startFrom, tasteName, type Answers, type Pick, type Quiz } from '../lib/quiz';
+import { asked, enjoyed, questionsFor, quizMatches, scoreQuiz, startFrom, tasteName, type Answers, type Pick, type Quiz } from '../lib/quiz';
 import { ENOUGH, nextRound } from '../lib/taste';
 import { rand, region } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
+/** Pictures for the everyday questions. */
+const ICONS: Record<string, Icon | undefined> = {
+  'pudding light': OrangeSlice, 'pudding middle': IceCream, 'pudding rich': BowlSteam, 'pudding cake': Cake,
+  'drink crisp': PintGlass, 'drink tea': TeaBag, 'drink ginger': BeerBottle, 'drink coffee': Coffee,
+  'smell garden': Flower, 'smell baking': Bread, 'smell sea': Waves, 'smell fire': Campfire, 'smell wood': Tree,
+};
+
 /** Answers so far, so looking something up halfway does not lose them. */
-const DRAFT = 'potstill_quiz5';
+const DRAFT = 'potstill_quiz8';
 type Draft = {
   step: number;
   answers: Answers;
@@ -24,7 +34,7 @@ type Draft = {
 function readDraft(): Draft | null {
   try {
     const d = JSON.parse(sessionStorage.getItem(DRAFT) ?? 'null') as Draft | null;
-    return d && questionsFor(true)[d.step] && d.answers ? d : null;
+    return d?.answers && questionsFor(d.answers.know)[d.step] ? d : null;
   } catch {
     return null;
   }
@@ -66,15 +76,15 @@ export function QuizPage() {
     window.scrollTo(0, 0);
   }, [page]);
 
-  const questions = questionsFor(!!draft?.answers.loves?.length || rated.some((r) => r.stars >= 4));
+  const questions = questionsFor(draft?.answers.know);
   // Their favourites, then well known bottles. Never one with stars already, so doing the quiz again teaches us more.
   const needsRound = !!draft && questions[draft.step].kind === 'rate' && canEdit && !draft.round;
   useEffect(() => {
     if (!needsRound) return;
-    const loves = draft.answers.loves ?? [];
+    const loves = asked(draft.answers).loves ?? [];
     const mine = loves.filter((k) => byKey.has(k) && !shelf[k]?.stars);
     const done = (k: string) => !!shelf[k]?.stars || notHad.includes(k) || loves.includes(k);
-    const fresh = nextRound(whiskeys, done, (loves.length ? 6 : 5) - mine.length);
+    const fresh = nextRound(whiskeys, done, (draft.answers.know === 'new' ? 5 : 6) - mine.length);
     setDraft({ ...draft, round: [...mine, ...fresh.map((w) => w.key)], at: 0 });
   });
 
@@ -89,8 +99,10 @@ export function QuizPage() {
     setDraft({ step, answers: { ...answers, [q.id]: v }, ...(q.kind !== 'whisky' && { round: keys, at }) });
   const next = (v?: string) => {
     const all = q.kind === 'rate' ? answers : { ...answers, [q.id]: v ?? value ?? (q.kind === 'one' ? undefined : []) };
-    if (step + 1 < questions.length) return setDraft({ ...draft, step: step + 1, answers: all });
-    setQuiz(scoreQuiz(all, byKey, rated));
+    if (step + 1 < questions.length)
+      // How well they know whisky decides which bottles to rate.
+      return setDraft({ step: step + 1, answers: all, ...(q.id !== 'know' && { round: keys, at }) });
+    setQuiz(scoreQuiz(asked(all), byKey, rated));
     setDraft(null);
   };
 
@@ -120,7 +132,8 @@ export function QuizPage() {
           </Link>
         )}
         <p className="text-right text-mute">
-          Question {step + 1} of {questions.length}
+          {/* The first answer decides how many there are. */}
+          Question {step + 1} {step > 0 && `of ${questions.length}`}
         </p>
       </div>
       <div className="mt-3 flex gap-1.5" aria-hidden="true">
@@ -158,6 +171,7 @@ export function QuizPage() {
           <div className={`grid gap-3 ${q.kind === 'many' ? 'grid-cols-1 gap-2.5 min-[360px]:grid-cols-2' : 'grid-cols-1'}`} role="group" aria-label={q.title}>
             {q.options.map((o) => {
               const on = picked.includes(o.id);
+              const Icon = ICONS[`${q.id} ${o.id}`];
               return (
                 <button
                   key={o.id}
@@ -168,6 +182,7 @@ export function QuizPage() {
                   }
                   className={`${row} ${q.kind === 'many' ? 'rounded-lg px-3.5' : ''} ${on ? 'btn-on' : ''}`}
                 >
+                  {Icon && <Icon size="1.7em" className="flex-none" aria-hidden />}
                   <span className="min-w-0 flex-1">
                     <span className="block leading-tight">{o.label}</span>
                     {o.hint && <span className={`mt-0.5 block text-sm font-normal ${on ? '' : 'text-mute'}`}>{o.hint}</span>}

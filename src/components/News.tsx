@@ -25,7 +25,7 @@ export function News() {
       {(close) => (
         <>
           <p className="mt-2">
-            The taste quiz is new and shorter: five questions about the whiskeys you like. Start it again for better
+            The taste quiz is new: a few quick questions about the whiskeys and flavours you like. Start it again for better
             suggestions.
           </p>
           <p className="mt-2">Your saved whiskeys, stars and notes stay as they are.</p>

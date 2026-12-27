@@ -134,13 +134,13 @@ export const fame = (w: Whisky) =>
 export const known = (w: Whisky) => (RANK.has(w.key) ? 2 : KNOWN_BRANDS.has(brand(w.name)) ? 1 : 0);
 
 /** The next bottles to ask about: common ones first, then those sold by the most shops. */
-export function nextRound(all: Whisky[], done: (key: string) => boolean): Whisky[] {
+export function nextRound(all: Whisky[], done: (key: string) => boolean, count = ROUND): Whisky[] {
   const rank = new Map(COMMON.map((k, i) => [k, i]));
   const place = (w: Whisky) => rank.get(w.key) ?? 1000 - w.chains.length * 100 + (w.price ? Math.min(w.price.rand / 100, 99) : 99);
   return all
     .filter((w) => !done(w.key) && !w.imported && !isLiqueur(w))
     .sort((a, b) => place(a) - place(b))
-    .slice(0, ROUND);
+    .slice(0, count);
 }
 
 /* ---------- badges ---------- */

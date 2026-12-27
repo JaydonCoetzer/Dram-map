@@ -284,10 +284,13 @@ export function Home() {
             <>
               <h2 className="text-4xl sm:text-5xl">Your taste: {tasteName(quiz)[0].toLowerCase()}</h2>
               <p className="mt-3 mb-6 text-lg text-mute">{tasteName(quiz)[1]} These fit your budget.</p>
-              <Rail whiskies={quizPicks(quiz, all, disliked, 8)} label="Bottles that fit your taste" />
+              <Rail whiskies={quizPicks(quiz, all, disliked, 8, rated)} label="Bottles that fit your taste" />
               <div className="mt-4 flex flex-wrap gap-3">
                 <Link to="/quiz" className="btn">
                   See all my matches
+                </Link>
+                <Link to="/quiz" state={{ redo: true }} className="btn">
+                  Take the quiz again
                 </Link>
                 <Link to="/rate" className="btn">
                   Rate whiskeys you know
@@ -313,7 +316,7 @@ export function Home() {
               <div>
                 <h2 className="text-4xl sm:text-5xl">Not sure what you like?</h2>
                 <p className="mt-3 max-w-prose text-lg">
-                  Name a few whiskeys you enjoy, or start fresh. Ten easy questions, then bottles picked for you.
+                  Rate a few whiskeys you know, or start fresh. Ten easy questions, then bottles picked for you.
                 </p>
                 <p className="mt-4 max-w-prose text-lg">
                   Know a few already?{' '}

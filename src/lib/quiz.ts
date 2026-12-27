@@ -1,12 +1,16 @@
 import { hasFlavour, TYPES } from './flavours';
-import { known } from './taste';
+import { known, type Rated } from './taste';
 import { brand, distance, isPlaced, soldOut, type Placed, type Point, type Whisky } from './whisky';
 
 type Option = { id: string; label: string; hint?: string };
-export type Question = { id: keyof Answers; title: string; help?: string } & (
-  | { kind: 'one'; options: Option[] }
-  | { kind: 'many'; options: Option[]; most?: number }
-  | { kind: 'whisky'; most: number; skip: string }
+export type Question = { title: string; help?: string } & (
+  | { id: keyof Answers; kind: 'one'; options: Option[] }
+  | { id: keyof Answers; kind: 'many'; options: Option[]; most?: number }
+  | { id: 'loves' | 'wild'; kind: 'whisky'; most: number; skip: string }
+  /** Star ratings for well known bottles. They are saved with the rest of the ratings, not with the quiz. */
+  | { id: 'rate'; kind: 'rate' }
+  /** Fills in both `enjoy` and `curious`. */
+  | { id: 'styles'; kind: 'styles' }
 );
 
 export type Answers = {
@@ -83,10 +87,16 @@ export const QUESTIONS: Question[] = [
     ],
   },
   {
+    id: 'rate',
+    kind: 'rate',
+    title: 'Which of these have you had?',
+    help: 'Tap the stars for the ones you know. They tell us more about your taste than any question.',
+  },
+  {
     id: 'loves',
     kind: 'whisky',
     title: 'Name three whiskeys you enjoy',
-    help: 'One or two is fine too. We look for bottles that taste close to them.',
+    help: 'One or two is fine, and you can pick ones you just rated. We look for bottles that taste close to them.',
     most: 3,
     skip: "I can't think of any",
   },
@@ -99,18 +109,10 @@ export const QUESTIONS: Question[] = [
     skip: 'Not yet',
   },
   {
-    id: 'enjoy',
-    kind: 'many',
-    title: 'Which styles do you enjoy?',
-    help: 'Pick as many as you like.',
-    options: STYLES,
-  },
-  {
-    id: 'curious',
-    kind: 'many',
-    title: 'Which are you curious to try?',
-    help: 'We find you a few good places to start.',
-    options: STYLES,
+    id: 'styles',
+    kind: 'styles',
+    title: 'Which styles do you enjoy, or want to try?',
+    help: 'Leave out any you are not sure about.',
   },
   {
     id: 'smoke',
@@ -180,8 +182,14 @@ const mean = (n: number[]) => n.reduce((a, b) => a + b, 0) / n.length;
 const placedOf = (keys: string[] = [], byKey: Map<string, Whisky>) =>
   keys.map((k) => byKey.get(k)).filter((w): w is Placed => !!w && isPlaced(w));
 
-export function scoreQuiz(a: Answers, byKey: Map<string, Whisky>): Quiz {
-  const loves = placedOf(a.loves, byKey);
+/** What someone enjoys: the ones they named, then those they gave 4 or 5 stars, best first. */
+export function enjoyed(a: Answers | undefined, byKey: Map<string, Whisky>, rated: Rated[] = []): Placed[] {
+  const high = rated.filter((r) => r.stars >= 4).sort((x, y) => y.stars - x.stars);
+  return placedOf([...new Set([...(a?.loves ?? []), ...high.map((r) => r.w.key)])], byKey);
+}
+
+export function scoreQuiz(a: Answers, byKey: Map<string, Whisky>, rated: Rated[] = []): Quiz {
+  const loves = enjoyed(a, byKey, rated);
   // What they say counts for a little more than what they drink.
   const blend = (said: number | undefined, drinks: number[], fallback: number) =>
     Math.round(
@@ -232,13 +240,21 @@ export type Matches = {
   wild: Pick | null;
 };
 
-/** Everything the results page shows. No bottle is in two places, and none is one they named themselves. */
-export function quizMatches(quiz: Quiz, all: Whisky[], disliked: (w: Whisky) => boolean, count = 8): Matches {
+/** Everything the results page shows. No bottle is in two places, and none is one they named or rated themselves. */
+export function quizMatches(
+  quiz: Quiz,
+  all: Whisky[],
+  disliked: (w: Whisky) => boolean,
+  count = 8,
+  rated: Rated[] = [],
+): Matches {
   const a: Answers = quiz.answers ?? { curious: OLD_STYLES[quiz.go ?? ''] };
   const byKey = new Map(all.map((w) => [w.key, w]));
-  const loves = placedOf(a.loves, byKey);
+  // A handful, so that each still gets a bottle or two of its own.
+  const loves = enjoyed(a, byKey, rated).slice(0, 6);
+  const lows = rated.filter((r) => r.stars <= 2).map((r) => r.w).filter(isPlaced);
   const surprise = placedOf(a.wild, byKey)[0];
-  const named = new Set([...(a.loves ?? []), ...(a.wild ?? [])]);
+  const named = new Set([...(a.loves ?? []), ...(a.wild ?? []), ...rated.map((r) => r.w.key)]);
   const max = [600, 1200, 2500, Infinity][quiz.budget];
   const min = [0, 0, 600, 0][quiz.budget];
   // "No smoke" means none at all, whatever else fits.
@@ -265,7 +281,10 @@ export function quizMatches(quiz: Quiz, all: Whisky[], disliked: (w: Whisky) => 
     const dear = Math.max(0, Math.log2(w.price!.rand / 2500)) * 5;
     // Between two that suit them equally, name the one they can find. Not for someone who wants something different.
     const easy = known(w) * (a.mood === 'new' ? 0 : 3);
-    return (love ? distance(w, love) * 0.6 + said * 0.4 : said) - shared(w).length * 5 + dear - easy;
+    // Close to one they did not like, and closer to that than to one they do.
+    const low = Math.min(Infinity, ...lows.map((l) => distance(w, l)));
+    const wary = low < NEAR && !(love && distance(w, love) <= low) ? NEAR - low : 0;
+    return (love ? distance(w, love) * 0.6 + said * 0.4 : said) - shared(w).length * 5 + dear - easy + wary;
   };
   const cost = new Map(
     pool.map((w) => [w, taste(w) - (inStyle(w, a.enjoy) ? 12 : 0) - (!quiz.answers && inStyle(w, a.curious) ? 12 : 0)]),
@@ -338,5 +357,5 @@ export function quizMatches(quiz: Quiz, all: Whisky[], disliked: (w: Whisky) => 
 }
 
 /** A short list for the home page and the shelf. */
-export const quizPicks = (quiz: Quiz, all: Whisky[], disliked: (w: Whisky) => boolean, count: number): Whisky[] =>
-  quizMatches(quiz, all, disliked, count).close.map((p) => p.w);
+export const quizPicks = (quiz: Quiz, all: Whisky[], disliked: (w: Whisky) => boolean, count: number, rated: Rated[] = []): Whisky[] =>
+  quizMatches(quiz, all, disliked, count, rated).close.map((p) => p.w);

@@ -69,6 +69,21 @@ test('quiz matches start from the whiskeys named, within budget, and skip dislik
   expect(quizPicks(quiz, CATALOGUE, (w) => w === gone, 8)).not.toContain(gone);
 });
 
+test('ratings steer the quiz matches, and rated bottles are not suggested again', () => {
+  const give = (stars: Record<string, number>) =>
+    Object.entries(stars).map(([k, n]) => ({ w: KEYS.get(k)!, stars: n, tastes: [] }));
+  const smoky = give({ laphroaig10: 5, ardbeg10: 5, jameson: 1 });
+  const light = give({ laphroaig10: 1, ardbeg10: 1, jameson: 5 });
+  const smoke = (rated: typeof smoky) => {
+    const shown = quizMatches(scoreQuiz({}, KEYS, rated), CATALOGUE, nobody, 8, rated).close.map((p) => p.w);
+    expect(shown).toHaveLength(8);
+    expect(shown.some((w) => rated.some((r) => r.w === w))).toBe(false);
+    return shown.reduce((t, w) => t + w.smoky, 0) / 8;
+  };
+  expect(smoke(smoky)).toBeGreaterThan(55);
+  expect(smoke(light)).toBeLessThan(30);
+});
+
 test('no smoke means no smoke, even with a smoky favourite', () => {
   const m = quizMatches(scoreQuiz({ loves: ['laphroaig10'], wild: ['ardbeg10'], smoke: 'none' }, KEYS), CATALOGUE, nobody);
   for (const p of [...m.close, ...m.curious, ...(m.wild ? [m.wild] : [])]) expect(p.w.smoky).toBeLessThanOrEqual(30);

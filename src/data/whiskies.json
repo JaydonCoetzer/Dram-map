@@ -1254,8 +1254,8 @@
   "name": "Balvenie 15 Single Cask",
   "type": "Scotch",
   "rich": 85.65776458951532,
-  "smoky": 56.37982195845698,
-  "estimated": false,
+  "smoky": 24.0,
+  "estimated": true,
   "charts": {
    "a": null,
    "b": [
@@ -1425,8 +1425,8 @@
   "name": "BenRiach 16",
   "type": "Scotch",
   "rich": 49.90583804143126,
-  "smoky": 70.18867924528301,
-  "estimated": false,
+  "smoky": 24.0,
+  "estimated": true,
   "charts": {
    "a": [
     49.90583804143126,
@@ -1442,7 +1442,7 @@
   "name": "BenRiach 16 Cape of Storms",
   "type": "Scotch",
   "rich": 57.1,
-  "smoky": 36.0,
+  "smoky": 26.0,
   "estimated": true,
   "price": {
    "rand": 10500,
@@ -1456,7 +1456,7 @@
   "name": "BenRiach 27 Rum Cask",
   "type": "Scotch",
   "rich": 57.1,
-  "smoky": 36.0,
+  "smoky": 26.0,
   "estimated": true,
   "price": {
    "rand": 13700,
@@ -1912,7 +1912,7 @@
   "name": "Bruichladdich 18 Tears of the Queen",
   "type": "Scotch",
   "rich": 34.33474715977356,
-  "smoky": 58.971022259192004,
+  "smoky": 26.0,
   "estimated": true,
   "price": {
    "rand": 5490,
@@ -1925,8 +1925,8 @@
   "name": "Bruichladdich Cuvee A Lafite",
   "type": "Scotch",
   "rich": 40.48964218455744,
-  "smoky": 40.75471698113208,
-  "estimated": false,
+  "smoky": 28.0,
+  "estimated": true,
   "charts": {
    "a": [
     40.48964218455744,
@@ -1942,8 +1942,8 @@
   "name": "Bruichladdich Cuvee C Margaux",
   "type": "Scotch",
   "rich": 35.59322033898305,
-  "smoky": 66.79245283018868,
-  "estimated": false,
+  "smoky": 28.0,
+  "estimated": true,
   "charts": {
    "a": [
     35.59322033898305,
@@ -1959,8 +1959,8 @@
   "name": "Bruichladdich Cuvee E d'Yquem",
   "type": "Scotch",
   "rich": 74.3879472693032,
-  "smoky": 61.698113207547166,
-  "estimated": false,
+  "smoky": 26.0,
+  "estimated": true,
   "charts": {
    "a": [
     74.3879472693032,
@@ -1976,8 +1976,8 @@
   "name": "Bruichladdich Laddie Classic",
   "type": "Scotch",
   "rich": 9.227871939736348,
-  "smoky": 64.15094339622641,
-  "estimated": false,
+  "smoky": 26.0,
+  "estimated": true,
   "charts": {
    "a": [
     9.227871939736348,
@@ -2005,8 +2005,8 @@
   "name": "Bruichladdich Laddie Ten",
   "type": "Scotch",
   "rich": 23.837784371909002,
-  "smoky": 49.554896142433236,
-  "estimated": false,
+  "smoky": 26.0,
+  "estimated": true,
   "charts": {
    "a": null,
    "b": [
@@ -2095,8 +2095,8 @@
   "name": "Bunnahabhain 12",
   "type": "Scotch",
   "rich": 64.5895153313551,
-  "smoky": 72.99703264094956,
-  "estimated": false,
+  "smoky": 24.0,
+  "estimated": true,
   "charts": {
    "a": null,
    "b": [
@@ -2115,8 +2115,8 @@
   "name": "Bunnahabhain 18",
   "type": "Scotch",
   "rich": 76.75568743818002,
-  "smoky": 76.75568743818002,
-  "estimated": false,
+  "smoky": 26.0,
+  "estimated": true,
   "charts": {
    "a": null,
    "b": [
@@ -2135,7 +2135,7 @@
   "name": "Bunnahabhain 25",
   "type": "Scotch",
   "rich": 70.67260138476756,
-  "smoky": 74.87636003956479,
+  "smoky": 24.0,
   "estimated": true,
   "price": {
    "rand": 7900,
@@ -2148,7 +2148,7 @@
   "name": "Bunnahabhain Stiùireadair",
   "type": "Scotch",
   "rich": 82.1,
-  "smoky": 41.4,
+  "smoky": 28.0,
   "estimated": true,
   "price": {
    "rand": 779,
@@ -3930,8 +3930,8 @@
   "name": "GlenDronach 15",
   "type": "Scotch",
   "rich": 86.62900188323917,
-  "smoky": 55.660377358490564,
-  "estimated": false,
+  "smoky": 28.0,
+  "estimated": true,
   "charts": {
    "a": [
     86.62900188323917,
@@ -5298,8 +5298,8 @@
   "name": "Hibiki 17",
   "type": "Japanese",
   "rich": 64.7834274952919,
-  "smoky": 64.90566037735849,
-  "estimated": false,
+  "smoky": 30.0,
+  "estimated": true,
   "charts": {
    "a": [
     64.7834274952919,
@@ -5315,8 +5315,8 @@
   "name": "Hibiki 21",
   "type": "Japanese",
   "rich": 89.45386064030131,
-  "smoky": 57.92452830188679,
-  "estimated": false,
+  "smoky": 30.0,
+  "estimated": true,
   "charts": {
    "a": [
     89.45386064030131,
@@ -9195,8 +9195,8 @@
   "name": "Singleton 12",
   "type": "Scotch",
   "rich": 58.00376647834275,
-  "smoky": 55.283018867924525,
-  "estimated": false,
+  "smoky": 18.0,
+  "estimated": true,
   "charts": {
    "a": [
     58.00376647834275,
@@ -9220,8 +9220,8 @@
   "name": "Singleton 15",
   "type": "Scotch",
   "rich": 66.66666666666666,
-  "smoky": 53.20754716981132,
-  "estimated": false,
+  "smoky": 18.0,
+  "estimated": true,
   "charts": {
    "a": [
     66.66666666666666,
@@ -9240,8 +9240,8 @@
   "name": "Singleton 18",
   "type": "Scotch",
   "rich": 82.86252354048965,
-  "smoky": 71.1320754716981,
-  "estimated": false,
+  "smoky": 20.0,
+  "estimated": true,
   "charts": {
    "a": [
     82.86252354048965,
@@ -9257,8 +9257,8 @@
   "name": "Singleton 35",
   "type": "Scotch",
   "rich": 92.46704331450094,
-  "smoky": 60.56603773584905,
-  "estimated": false,
+  "smoky": 22.0,
+  "estimated": true,
   "charts": {
    "a": [
     92.46704331450094,
@@ -9274,7 +9274,7 @@
   "name": "Singleton of Dufftown 15",
   "type": "Scotch",
   "rich": 75,
-  "smoky": 60.04716981132076,
+  "smoky": 18.0,
   "estimated": true,
   "price": {
    "rand": 999,

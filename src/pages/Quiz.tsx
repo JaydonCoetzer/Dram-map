@@ -270,7 +270,7 @@ function Results({
   );
 
   return (
-    <div className="wrap py-7 lg:py-9">
+    <div className="wrap py-5">
       <title>Your taste | Potstill</title>
       <h1 ref={title} tabIndex={-1} className="text-[min(2rem,10vw)] outline-none sm:text-5xl">
         Your taste: {name.toLowerCase()}

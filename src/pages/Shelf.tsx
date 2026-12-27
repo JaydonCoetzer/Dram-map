@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { InfoButton } from '../components/InfoButton';
 import { BadgeShelf } from '../components/Badges';
+import { AddCopy, KeepCopy } from '../components/ListCopy';
 import { MyList } from '../components/MyList';
 import { TasteProfile } from '../components/TasteProfile';
 import { SaveStatus } from '../components/Rating';
@@ -90,7 +91,11 @@ export function ShelfPage() {
           />
         )}
       </div>
-      <SaveStatus />
+      <AddCopy />
+      <div className="flex flex-wrap items-center gap-x-6">
+        <SaveStatus />
+        {!empty && <KeepCopy />}
+      </div>
 
       {empty ? (
         <section className="mt-2 pb-7">

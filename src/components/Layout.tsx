@@ -6,6 +6,7 @@ import { BottleDefs } from './Bottle';
 import { Wordmark } from './Compass';
 import { Menu } from './Menu';
 import { SavedNotice } from './MyList';
+import { News } from './News';
 
 const NAV = [
   { to: '/', text: 'Home' },
@@ -170,6 +171,7 @@ export function Layout() {
       )}
 
       <SavedNotice />
+      <News />
       <ScrollRestoration />
     </div>
   );

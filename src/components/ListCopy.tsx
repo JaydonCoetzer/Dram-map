@@ -8,19 +8,26 @@ import { pageUrl, ShareButton } from './Share';
 
 const TASTES = new Set(TYPES.map(({ type }) => slug(type.name)));
 
+export function CopyButton({ label = 'Keep a copy', className }: { label?: string; className?: string }) {
+  const { shelf } = useApp();
+  return (
+    <ShareButton
+      label={label}
+      className={className}
+      title="A copy of my Potstill list"
+      text="A copy of my Potstill list. Open this link to get it back, or to have it on another phone."
+      url={pageUrl(`shelf${packList(shelf)}`)}
+    />
+  );
+}
+
 /** For lists that live on one device: a link that brings the list back, there or on another phone. */
 export function KeepCopy() {
-  const { shelf, sync } = useApp();
+  const { sync } = useApp();
   if (sync !== 'device') return null;
   return (
     <span className="flex items-center">
-      <ShareButton
-        label="Keep a copy"
-        className="btn-quiet mt-1.5 text-accent underline decoration-1 underline-offset-4"
-        title="A copy of my Potstill list"
-        text="A copy of my Potstill list. Open this link to get it back, or to have it on another phone."
-        url={pageUrl(`shelf${packList(shelf)}`)}
-      />
+      <CopyButton className="btn-quiet mt-1.5 text-accent underline decoration-1 underline-offset-4" />
       <InfoButton about="What a copy is for" className="mt-1.5 -ml-3">
         Your list is kept in this browser only. Send yourself this link by WhatsApp or email. Opening it brings back your
         whiskeys, stars and notes, on this phone or a new one. Make a new copy when your list has changed.

@@ -4,6 +4,7 @@ import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react
 import { useApp } from '../state/AppState';
 import { BottleDefs } from './Bottle';
 import { Wordmark } from './Compass';
+import { Menu } from './Menu';
 import { SavedNotice } from './MyList';
 
 const NAV = [
@@ -20,8 +21,9 @@ const WAYS = [
   { to: '/quiz', text: 'Quiz', Icon: ListChecks },
 ];
 
+/** On phones the tabs share the row between the page's margins. Wider screens set them side by side. */
 const menuLink =
-  'my-1 grid min-h-11 flex-none place-items-center rounded-pill px-[min(0.6rem,1.9vw)] font-semibold whitespace-nowrap max-[400px]:text-[0.95rem] transition-colors duration-150 hover:bg-band aria-[current=page]:bg-tint sm:px-4 lg:px-3 xl:px-4';
+  'my-1 grid min-h-11 flex-auto place-items-center rounded-pill px-[min(0.6rem,1.4vw)] sm:flex-none font-semibold whitespace-nowrap max-[400px]:text-[0.95rem] transition-colors duration-150 hover:bg-band aria-[current=page]:bg-tint sm:px-4 lg:px-3 xl:px-4';
 
 export function Layout() {
   const { user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver, startSearch } = useApp();
@@ -71,12 +73,13 @@ export function Layout() {
                 {account}
               </Link>
             )}
+            <Menu short={!!account} />
           </div>
           <nav
             aria-label="Main"
-            className="-mx-4 border-t border-line px-1 max-lg:col-span-2 sm:-mx-6 sm:px-2 lg:mx-0 lg:border-0 lg:px-0"
+            className="-mx-4 border-t border-line px-4 max-[359px]:px-2 max-lg:col-span-2 sm:-mx-6 sm:px-2 lg:mx-0 lg:border-0 lg:px-0"
           >
-            <div className="flex flex-wrap justify-between sm:justify-start">
+            <div className="flex flex-wrap sm:justify-start">
             {NAV.map(({ to, text }) => (
               <Link
                 key={to}

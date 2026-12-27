@@ -44,6 +44,8 @@ export function QuizPage() {
   const navigate = useNavigate();
   // Null shows the results.
   const [draft, setDraft] = useState<Draft | null>(() => {
+    // Starting over: nothing filled in. Their old matches stay until they finish.
+    if (state?.fresh) return { step: 0, answers: {} };
     return readDraft() ?? (quiz?.answers && !state?.redo ? null : { step: 0, answers: startFrom(quiz?.answers) });
   });
   const title = useRef<HTMLHeadingElement>(null);

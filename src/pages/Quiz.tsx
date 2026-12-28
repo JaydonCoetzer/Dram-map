@@ -8,9 +8,11 @@ import { Bottle } from '../components/Bottle';
 import { RateRound } from '../components/Versus';
 import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
+import { FlavourProfile } from '../components/FlavourProfile';
 import { Grid, WhiskyCard } from '../components/ui';
 import { WhiskyPicker } from '../components/WhiskyPicker';
 import { asked, enjoyed, questionsFor, quizMatches, scoreQuiz, startFrom, tasteName, type Answers, type Pick, type Quiz } from '../lib/quiz';
+import { myProfile } from '../lib/profile';
 import { ENOUGH, nextRound } from '../lib/taste';
 import { rand, region } from '../lib/whisky';
 import { useApp } from '../state/AppState';
@@ -235,6 +237,7 @@ function Results({
   const [name, about] = tasteName(quiz);
   const loves = enjoyed(quiz.answers, byKey, rated).slice(0, 3).map((w) => w.name);
   const left = ENOUGH - rated.length;
+  const shape = myProfile(rated, quiz);
   const newFirst = quiz.answers?.mood === 'new';
 
   const closeSection = (
@@ -262,6 +265,8 @@ function Results({
   return (
     <div className="wrap py-5">
       <title>Your taste | Potstill</title>
+      <div className={shape ? 'grid items-center gap-x-12 gap-y-4 md:grid-cols-[minmax(0,1fr)_18rem]' : ''}>
+      <div>
       <h1 ref={title} tabIndex={-1} className="text-[min(2rem,10vw)] outline-none sm:text-5xl">
         Your taste: {name.toLowerCase()}
       </h1>
@@ -269,6 +274,9 @@ function Results({
         {about}
         {loves.length > 0 && ` We started from ${new Intl.ListFormat('en-GB', { type: 'conjunction' }).format(loves)}.`}
       </p>
+      </div>
+      {shape && <FlavourProfile shape={shape} about="Your taste" className="mx-auto w-full max-w-72" />}
+      </div>
       <div className="mt-6 flex flex-wrap gap-3">
         <button className="btn btn-main" onClick={onRedo}>
           Take the quiz again

@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { InfoButton } from '../components/InfoButton';
 import { Bottle } from '../components/Bottle';
 import { FlavourDial, flavourWords } from '../components/Compass';
+import { FlavourProfile } from '../components/FlavourProfile';
 import { QuickActions, RatingPanel } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, Rail, RegionName, WhiskyCard } from '../components/ui';
@@ -13,6 +14,7 @@ import { bottlePhoto } from '../lib/images';
 import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, shops,
   pricedAt, soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { brandFamily } from '../lib/search';
+import { myProfile, profile } from '../lib/profile';
 import { because, moreLike } from '../lib/taste';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
@@ -45,7 +47,7 @@ function Shop({ name, search }: { name: string; search: string }) {
 
 export function WhiskyPage() {
   const key = toKey(useParams().key ?? '');
-  const { all, byKey, filters, shelf, startSearch, query, markSeen, matchFor, rated } = useApp();
+  const { all, byKey, filters, shelf, startSearch, query, markSeen, matchFor, rated, quiz } = useApp();
   const navigate = useNavigate();
   const location = useLocation();
   const w = byKey.get(key);
@@ -70,6 +72,8 @@ export function WhiskyPage() {
     ? moreLike(here, all.filter(isPlaced).filter((x) => !cheaper.includes(x) && fits(x, filters, shelf)))
     : [];
   const mine = shelf[w.key]?.stars ? null : matchFor(w);
+  const shape = profile(w);
+  const myShape = myProfile(rated, quiz);
   const reason = mine != null && mine >= 60 ? because(w, rated) : null;
   const search = encodeURIComponent(w.name);
   const listed = shops(w);
@@ -221,12 +225,17 @@ export function WhiskyPage() {
               </>
             )}
             {here ? (
-              <div className="mt-4 grid grid-cols-1 items-center gap-4 @[20em]:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-8 sm:@[20em]:grid-cols-[13rem_minmax(0,1fr)]">
-                <FlavourDial whisky={w} className="w-full max-w-52" />
+              <div className={`mt-4 grid grid-cols-1 items-center gap-4 sm:gap-8 ${shape ? '@[30em]:grid-cols-[18rem_minmax(0,1fr)]' : '@[20em]:grid-cols-[9.5rem_minmax(0,1fr)] sm:@[20em]:grid-cols-[13rem_minmax(0,1fr)]'}`}>
+                {shape ? (
+                  <FlavourProfile shape={shape} mine={myShape} about={`How ${w.name} tastes`} className="mx-auto w-full max-w-72" />
+                ) : (
+                  <FlavourDial whisky={w} className="w-full max-w-52" />
+                )}
                 <div>
                   <div className="flex items-center gap-1">
                     <p className="font-display text-2xl leading-tight">{flavourWords(w)}</p>
-                    <InfoButton about="What smoke and richness mean">
+                    <InfoButton about="How to read the flavours">
+                      {shape && 'The further a colour reaches, the stronger that flavour is next to other whiskeys. '}
                       Smoke is the taste of peat fires, strongest in whiskeys from Islay. Rich whiskeys taste fuller and
                       sweeter, often from sherry casks. Light ones are fresher and easier to sip.
                     </InfoButton>

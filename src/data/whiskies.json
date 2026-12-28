@@ -27,6 +27,20 @@
   "chains": []
  },
  {
+  "key": "aberfeldy18napavalleyredwinecask",
+  "name": "Aberfeldy 18 Napa Valley Red Wine Cask",
+  "type": "Scotch",
+  "rich": 44.6,
+  "smoky": 14.2,
+  "estimated": true,
+  "price": {
+   "rand": 3499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "aberlour10",
   "name": "Aberlour 10",
   "type": "Scotch",
@@ -42,6 +56,34 @@
   },
   "price": null,
   "chains": []
+ },
+ {
+  "key": "aberlour10forest",
+  "name": "Aberlour 10 Forest",
+  "type": "Scotch",
+  "rich": 84.7,
+  "smoky": 20.0,
+  "estimated": true,
+  "price": {
+   "rand": 1599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "aberlour10oldparticular",
+  "name": "Aberlour 10 Old Particular",
+  "type": "Scotch",
+  "rich": 82.9,
+  "smoky": 14.4,
+  "estimated": true,
+  "price": {
+   "rand": 1399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "aberlour12",
@@ -70,6 +112,10 @@
    {
     "rand": 995,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 999.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
@@ -88,8 +134,40 @@
     20.375865479723046
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 1300,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
+ },
+ {
+  "key": "aberlour13",
+  "name": "Aberlour 13",
+  "type": "Scotch",
+  "rich": 83.7,
+  "smoky": 20.0,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "aberlour14doublecask",
+  "name": "Aberlour 14 Double Cask",
+  "type": "Scotch",
+  "rich": 83.7,
+  "smoky": 16.4,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "aberlour16",
@@ -102,7 +180,12 @@
    "rand": 1499,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1799.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -113,10 +196,15 @@
   "smoky": 19.383367859209077,
   "estimated": true,
   "price": {
-   "rand": 2895,
-   "shop": "Whisky Brother"
+   "rand": 2449.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2895,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "aberlourabunadh",
@@ -138,6 +226,10 @@
   },
   "chains": [
    {
+    "rand": 1999.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 2049,
     "shop": "Norman Goodfellows"
    },
@@ -146,6 +238,62 @@
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "aberlourabunadhalba",
+  "name": "Aberlour A'bunadh Alba",
+  "type": "Scotch",
+  "rich": 64.5,
+  "smoky": 10,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "aberloursuthainn",
+  "name": "Aberlour Suthainn",
+  "type": "Scotch",
+  "rich": 94,
+  "smoky": 16.2,
+  "estimated": true,
+  "price": {
+   "rand": 2899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "aberlourtriplecask",
+  "name": "Aberlour Triple Cask",
+  "type": "Scotch",
+  "rich": 89.9,
+  "smoky": 14.4,
+  "estimated": true,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "aberlourwhiteoak",
+  "name": "Aberlour White Oak",
+  "type": "Scotch",
+  "rich": 84.7,
+  "smoky": 12.6,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "aerotudefynbosity",
@@ -189,6 +337,10 @@
    {
     "rand": 495,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 559.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "region": "Highlands and Lowlands"
@@ -208,9 +360,91 @@
    {
     "rand": 495,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 559.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "akashiredblended",
+  "name": "Akashi Red Blended",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 329.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "akashisakecask",
+  "name": "Akashi Sake Cask",
+  "type": "Japanese",
+  "rich": 55.2,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "akashitakumi",
+  "name": "Akashi Takumi",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "akashiwhiteoak",
+  "name": "Akashi White Oak",
+  "type": "Japanese",
+  "rich": 55.8,
+  "smoky": 14.8,
+  "estimated": true,
+  "price": {
+   "rand": 1299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "akashiwhiteoakshin",
+  "name": "Akashi White Oak Shin",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "akashiwhiteoaksinglemalt",
+  "name": "Akashi White Oak Single Malt",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "amrutcaskstrength",
@@ -292,6 +526,10 @@
    {
     "rand": 779,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 779.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -320,6 +558,10 @@
    {
     "rand": 890,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -331,10 +573,15 @@
   "smoky": 36.0,
   "estimated": true,
   "price": {
-   "rand": 2699,
-   "shop": "Norman Goodfellows"
+   "rand": 2659.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 2699,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -348,7 +595,12 @@
    "rand": 2699,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 2799.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -361,6 +613,25 @@
   "price": {
    "rand": 2399,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 2999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "ardbeg19traighbhan",
+  "name": "Ardbeg 19 Traigh Bhan",
+  "type": "Scotch",
+  "rich": 55.5,
+  "smoky": 91,
+  "estimated": true,
+  "price": {
+   "rand": 9399.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Islay and Islands"
@@ -380,6 +651,10 @@
    {
     "rand": 22690,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 24999.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "region": "Islay and Islands"
@@ -399,6 +674,10 @@
    {
     "rand": 890,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "region": "Islay and Islands"
@@ -411,10 +690,57 @@
   "smoky": 92.78207018395138,
   "estimated": true,
   "price": {
-   "rand": 2990,
-   "shop": "Whisky Brother"
+   "rand": 2899.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2990,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "ardbegarrrrrrrdbeg",
+  "name": "Ardbeg Arrrrrrrdbeg",
+  "type": "Scotch",
+  "rich": 53.5,
+  "smoky": 92,
+  "estimated": true,
+  "price": {
+   "rand": 14999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "ardbegauriverdes",
+  "name": "Ardbeg Auriverdes",
+  "type": "Scotch",
+  "rich": 47.3,
+  "smoky": 90,
+  "estimated": true,
+  "price": {
+   "rand": 5599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "ardbegblaaack",
+  "name": "Ardbeg Blaaack",
+  "type": "Scotch",
+  "rich": 54.7,
+  "smoky": 90,
+  "estimated": true,
+  "price": {
+   "rand": 8999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "ardbegcorryvreckan",
@@ -441,6 +767,10 @@
    {
     "rand": 1529,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 1649.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -455,7 +785,12 @@
    "rand": 1999,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 2099.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -483,6 +818,25 @@
    "rand": 2699,
    "shop": "Norman Goodfellows"
   },
+  "chains": [
+   {
+    "rand": 2799.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "ardbegkildalton",
+  "name": "Ardbeg Kildalton",
+  "type": "Scotch",
+  "rich": 53.5,
+  "smoky": 90,
+  "estimated": true,
+  "price": {
+   "rand": 8999.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": [],
   "region": "Islay and Islands"
  },
@@ -497,7 +851,12 @@
    "rand": 2900,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 5999.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "ardbegsmoketrailsnapavalley",
@@ -523,7 +882,12 @@
    "rand": 2499,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 2499.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -534,10 +898,15 @@
   "smoky": 92,
   "estimated": true,
   "price": {
-   "rand": 2799,
-   "shop": "Norman Goodfellows"
+   "rand": 2699.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 2799,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -563,6 +932,10 @@
   },
   "chains": [
    {
+    "rand": 1399.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 1420,
     "shop": "Whisky Brother"
    }
@@ -583,6 +956,10 @@
    {
     "rand": 699,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 699.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -701,8 +1078,40 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 1400,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
+ },
+ {
+  "key": "arran10barleybatch001",
+  "name": "Arran 10 Barley Batch 001",
+  "type": "Scotch",
+  "rich": 25.7,
+  "smoky": 33.4,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "arran10privatecask",
+  "name": "Arran 10 Private Cask",
+  "type": "Scotch",
+  "rich": 39.9,
+  "smoky": 35.0,
+  "estimated": true,
+  "price": {
+   "rand": 3499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "arran14",
@@ -735,7 +1144,11 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 3000,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -765,7 +1178,11 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 1400,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -824,7 +1241,12 @@
    "rand": 1690,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 2499.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -866,8 +1288,26 @@
    {
     "rand": 639,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 639.99,
+    "shop": "Decanter Liquor"
    }
   ]
+ },
+ {
+  "key": "auchentoshan21oldparticular",
+  "name": "Auchentoshan 21 Old Particular",
+  "type": "Scotch",
+  "rich": 36.9,
+  "smoky": 17.9,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "auchentoshanamericanoak",
@@ -889,6 +1329,20 @@
   "checkers": true
  },
  {
+  "key": "auchentoshanbloodoak",
+  "name": "Auchentoshan Blood Oak",
+  "type": "Scotch",
+  "rich": 40.9,
+  "smoky": 17.5,
+  "estimated": true,
+  "price": {
+   "rand": 1599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "auchentoshanclassic",
   "name": "Auchentoshan Classic",
   "type": "Scotch",
@@ -904,6 +1358,20 @@
   },
   "price": null,
   "chains": []
+ },
+ {
+  "key": "auchentoshanheartwood",
+  "name": "Auchentoshan Heartwood",
+  "type": "Scotch",
+  "rich": 52.3,
+  "smoky": 14.9,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "auchentoshanthreewood",
@@ -1124,7 +1592,12 @@
    "rand": 259,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 359.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
  },
  {
@@ -1142,6 +1615,10 @@
    {
     "rand": 989,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 999.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "region": "Highlands and Lowlands"
@@ -1170,7 +1647,12 @@
    "rand": 1899,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1899.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -1232,6 +1714,76 @@
   "checkers": true
  },
  {
+  "key": "ballantines15glenburgie",
+  "name": "Ballantine's 15 Glenburgie",
+  "type": "Blend",
+  "rich": 49.8,
+  "smoky": 17.8,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "ballantines15miltonduff",
+  "name": "Ballantine's 15 Miltonduff",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "ballantines17",
+  "name": "Ballantine's 17",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "ballantines21",
+  "name": "Ballantine's 21",
+  "type": "Blend",
+  "rich": 54,
+  "smoky": 20,
+  "estimated": true,
+  "price": {
+   "rand": 4199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "ballantines30",
+  "name": "Ballantine's 30",
+  "type": "Blend",
+  "rich": 60,
+  "smoky": 22,
+  "estimated": true,
+  "price": {
+   "rand": 10899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "ballantines7americanbarrel",
   "name": "Ballantine's 7 American Barrel",
   "type": "Blend",
@@ -1243,6 +1795,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 359.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 360,
     "shop": "Whisky Brother"
@@ -1263,12 +1819,44 @@
   },
   "chains": [
    {
+    "rand": 279.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 280,
     "shop": "Whisky Brother"
    }
   ],
   "region": "Blends and other",
   "checkers": true
+ },
+ {
+  "key": "ballantinestruemusiciconsgorillazedition",
+  "name": "Ballantine's True Music Icons Gorillaz Edition",
+  "type": "Blend",
+  "rich": 44.6,
+  "smoky": 37.8,
+  "estimated": true,
+  "price": {
+   "rand": 1699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "ballantinestruemusiciconskissedition",
+  "name": "Ballantine's True Music Icons Kiss Edition",
+  "type": "Blend",
+  "rich": 41.4,
+  "smoky": 11,
+  "estimated": true,
+  "price": {
+   "rand": 1699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "ballechin9sherrybutt",
@@ -1311,11 +1899,43 @@
     "shop": "Norman Goodfellows"
    },
    {
+    "rand": 1499.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 1550,
     "shop": "Whisky Brother"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "balvenie12goldencask",
+  "name": "Balvenie 12 Golden Cask",
+  "type": "Scotch",
+  "rich": 63.9,
+  "smoky": 34.9,
+  "estimated": true,
+  "price": {
+   "rand": 2949.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "balvenie12homemaltedbarley",
+  "name": "Balvenie 12 Home Malted Barley",
+  "type": "Scotch",
+  "rich": 63.5,
+  "smoky": 38.3,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "balvenie14caribbeancask",
@@ -1330,10 +1950,56 @@
   },
   "chains": [
    {
+    "rand": 1999.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 2195,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "balvenie14caribbeancaskvictongaiedition",
+  "name": "Balvenie 14 Caribbean Cask Victo Ngai Edition",
+  "type": "Scotch",
+  "rich": 58.3,
+  "smoky": 42.6,
+  "estimated": true,
+  "price": {
+   "rand": 3699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "balvenie14curiouscasks",
+  "name": "Balvenie 14 Curious Casks",
+  "type": "Scotch",
+  "rich": 52.1,
+  "smoky": 35.1,
+  "estimated": true,
+  "price": {
+   "rand": 3399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "balvenie15madeiracask",
+  "name": "Balvenie 15 Madeira Cask",
+  "type": "Scotch",
+  "rich": 55.1,
+  "smoky": 36.7,
+  "estimated": true,
+  "price": {
+   "rand": 3399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "balvenie15singlebarrel",
@@ -1370,6 +2036,34 @@
   "chains": []
  },
  {
+  "key": "balvenie16triplecask",
+  "name": "Balvenie 16 Triple Cask",
+  "type": "Scotch",
+  "rich": 63.3,
+  "smoky": 35.9,
+  "estimated": true,
+  "price": {
+   "rand": 5799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "balvenie17doublewood",
+  "name": "Balvenie 17 DoubleWood",
+  "type": "Scotch",
+  "rich": 52.7,
+  "smoky": 34.7,
+  "estimated": true,
+  "price": {
+   "rand": 4999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "balvenie17peatedcask",
   "name": "Balvenie 17 Peated Cask",
   "type": "Scotch",
@@ -1385,6 +2079,20 @@
   },
   "price": null,
   "chains": []
+ },
+ {
+  "key": "balvenie18curiouscasks",
+  "name": "Balvenie 18 Curious Casks",
+  "type": "Scotch",
+  "rich": 55.3,
+  "smoky": 34.9,
+  "estimated": true,
+  "price": {
+   "rand": 9499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "balvenie21portwood",
@@ -1415,6 +2123,48 @@
   ]
  },
  {
+  "key": "balvenie30",
+  "name": "Balvenie 30",
+  "type": "Scotch",
+  "rich": 65.7,
+  "smoky": 38.5,
+  "estimated": true,
+  "price": {
+   "rand": 25499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "balvenie40",
+  "name": "Balvenie 40",
+  "type": "Scotch",
+  "rich": 69.7,
+  "smoky": 41.3,
+  "estimated": true,
+  "price": {
+   "rand": 169999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "balvenie50",
+  "name": "Balvenie 50",
+  "type": "Scotch",
+  "rich": 60.5,
+  "smoky": 36.5,
+  "estimated": true,
+  "price": {
+   "rand": 669999,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "balveniecaribbeancask",
   "name": "Balvenie Caribbean Cask",
   "type": "Scotch",
@@ -1433,6 +2183,20 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "balveniecreationofaclassic",
+  "name": "Balvenie Creation of a Classic",
+  "type": "Scotch",
+  "rich": 61.3,
+  "smoky": 39.3,
+  "estimated": true,
+  "price": {
+   "rand": 2249.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "balveniepeated",
@@ -1464,6 +2228,20 @@
   },
   "chains": [],
   "checkers": true
+ },
+ {
+  "key": "bellsroyalvat12",
+  "name": "Bell's Royal Vat 12",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 7999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "bellsspecialreserve",
@@ -1509,6 +2287,34 @@
   "region": "Blends and other"
  },
  {
+  "key": "benriach10",
+  "name": "BenRiach 10",
+  "type": "Scotch",
+  "rich": 64.1,
+  "smoky": 29.4,
+  "estimated": true,
+  "price": {
+   "rand": 699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "benriach10curiositas",
+  "name": "BenRiach 10 Curiositas",
+  "type": "Scotch",
+  "rich": 44,
+  "smoky": 73,
+  "estimated": true,
+  "price": {
+   "rand": 999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "benriach12",
   "name": "BenRiach 12",
   "type": "Scotch",
@@ -1525,6 +2331,34 @@
     "shop": "Norman Goodfellows"
    }
   ]
+ },
+ {
+  "key": "benriach12darkrum",
+  "name": "BenRiach 12 Dark Rum",
+  "type": "Scotch",
+  "rich": 58.1,
+  "smoky": 25.8,
+  "estimated": true,
+  "price": {
+   "rand": 4299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "benriach12tawnyportcask",
+  "name": "BenRiach 12 Tawny Port Cask",
+  "type": "Scotch",
+  "rich": 64.1,
+  "smoky": 26.8,
+  "estimated": true,
+  "price": {
+   "rand": 2299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "benriach12thesmokytwelve",
@@ -1572,6 +2406,34 @@
   "region": "Speyside"
  },
  {
+  "key": "benriach20gajabarolo1988",
+  "name": "BenRiach 20 Gaja Barolo 1988",
+  "type": "Scotch",
+  "rich": 52.9,
+  "smoky": 22.0,
+  "estimated": true,
+  "price": {
+   "rand": 5899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "benriach21",
+  "name": "BenRiach 21",
+  "type": "Scotch",
+  "rich": 66.3,
+  "smoky": 23.0,
+  "estimated": true,
+  "price": {
+   "rand": 5499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "benriach27rumcask",
   "name": "BenRiach 27 Rum Cask",
   "type": "Scotch",
@@ -1603,6 +2465,20 @@
   "chains": []
  },
  {
+  "key": "benriachbirniemoss",
+  "name": "BenRiach Birnie Moss",
+  "type": "Scotch",
+  "rich": 28,
+  "smoky": 74,
+  "estimated": true,
+  "price": {
+   "rand": 1699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "benriachheartofspeyside",
   "name": "BenRiach Heart of Speyside",
   "type": "Scotch",
@@ -1616,7 +2492,11 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 2500,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -1627,8 +2507,27 @@
   "smoky": 69.4,
   "estimated": true,
   "price": {
-   "rand": 899,
-   "shop": "Norman Goodfellows"
+   "rand": 849.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [
+   {
+    "rand": 899,
+    "shop": "Norman Goodfellows"
+   }
+  ],
+  "region": "Speyside"
+ },
+ {
+  "key": "benriachsmokyquartercask",
+  "name": "BenRiach Smoky Quarter Cask",
+  "type": "Scotch",
+  "rich": 48,
+  "smoky": 66,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -1643,6 +2542,34 @@
   "price": {
    "rand": 2390,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "benromach10caskstrengthbatch2",
+  "name": "Benromach 10 Cask Strength Batch 2",
+  "type": "Scotch",
+  "rich": 60.2,
+  "smoky": 72.5,
+  "estimated": true,
+  "price": {
+   "rand": 2699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "benromach12contrastshighenzyme",
+  "name": "Benromach 12 Contrasts High Enzyme",
+  "type": "Scotch",
+  "rich": 34.6,
+  "smoky": 28.0,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -1688,6 +2615,20 @@
   "chains": []
  },
  {
+  "key": "benromach9contrastsunpeated",
+  "name": "Benromach 9 Contrasts Unpeated",
+  "type": "Scotch",
+  "rich": 43.8,
+  "smoky": 28.6,
+  "estimated": true,
+  "price": {
+   "rand": 2299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "benromachpeatsmoke",
   "name": "Benromach Peat Smoke",
   "type": "Scotch",
@@ -1706,6 +2647,48 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "benromachwoodfinish",
+  "name": "Benromach Wood Finish",
+  "type": "Scotch",
+  "rich": 55.8,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 1299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "bigpeat15thanniversary",
+  "name": "Big Peat 15th Anniversary",
+  "type": "Blend",
+  "rich": 47,
+  "smoky": 84,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "bigpeatchristmas2023",
+  "name": "Big Peat Christmas 2023",
+  "type": "Blend",
+  "rich": 45,
+  "smoky": 88,
+  "estimated": true,
+  "price": {
+   "rand": 3499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "bigpeatsmallbatch",
@@ -1757,6 +2740,20 @@
   "chains": []
  },
  {
+  "key": "blackbull21",
+  "name": "Black Bull 21",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "blairathol12adelphi",
   "name": "Blair Athol 12 Adelphi",
   "type": "Scotch",
@@ -1771,6 +2768,20 @@
   "region": "Blends and other"
  },
  {
+  "key": "blairathol23",
+  "name": "Blair Athol 23",
+  "type": "Scotch",
+  "rich": 53.8,
+  "smoky": 17.6,
+  "estimated": true,
+  "price": {
+   "rand": 8499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "blantonsgoldedition",
   "name": "Blanton's Gold Edition",
   "type": "American",
@@ -1781,7 +2792,12 @@
    "rand": 1699,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1699.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "blantonsoriginal",
@@ -1794,7 +2810,12 @@
    "rand": 1189,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1499.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "bluespot7",
@@ -1834,7 +2855,12 @@
    "rand": 1500,
    "shop": "Boplaas"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1599.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "boplaas12yearrumcask",
@@ -1858,10 +2884,15 @@
   "smoky": 14,
   "estimated": true,
   "price": {
-   "rand": 1150,
-   "shop": "Whisky Brother"
+   "rand": 1149.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1150,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "boplaas15yearbourboncask",
@@ -2063,6 +3094,19 @@
   "chains": []
  },
  {
+  "key": "boulderamericansinglemalt",
+  "name": "Boulder American Single Malt",
+  "type": "American",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1149.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "bowmore10unchillfilteredsignatory",
   "name": "Bowmore 10 Un-Chillfiltered Signatory",
   "type": "Scotch",
@@ -2109,6 +3153,20 @@
   ]
  },
  {
+  "key": "bowmore17whitesands",
+  "name": "Bowmore 17 White Sands",
+  "type": "Scotch",
+  "rich": 59.7,
+  "smoky": 78.0,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "bowmore18",
   "name": "Bowmore 18",
   "type": "Scotch",
@@ -2126,6 +3184,48 @@
   "chains": []
  },
  {
+  "key": "bowmore18astonmartin",
+  "name": "Bowmore 18 Aston Martin",
+  "type": "Scotch",
+  "rich": 89.3,
+  "smoky": 88.4,
+  "estimated": true,
+  "price": {
+   "rand": 8999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "bowmore33",
+  "name": "Bowmore 33",
+  "type": "Scotch",
+  "rich": 62,
+  "smoky": 46,
+  "estimated": true,
+  "price": {
+   "rand": 79999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "bowmore36no1vaults",
+  "name": "Bowmore 36 No. 1 Vaults",
+  "type": "Scotch",
+  "rich": 58,
+  "smoky": 48,
+  "estimated": true,
+  "price": {
+   "rand": 109999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "bowmoredarkest",
   "name": "Bowmore Darkest",
   "type": "Scotch",
@@ -2139,7 +3239,11 @@
     73.29376854599407
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 2000,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -2160,6 +3264,19 @@
   "chains": []
  },
  {
+  "key": "brothersbondrye",
+  "name": "Brother's Bond Rye",
+  "type": "American",
+  "rich": 48.6,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 1549.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "bruichladdich18tearsofthequeen",
   "name": "Bruichladdich 18 Tears of the Queen",
   "type": "Scotch",
@@ -2171,6 +3288,20 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "bruichladdichblackart",
+  "name": "Bruichladdich Black Art",
+  "type": "Scotch",
+  "rich": 66,
+  "smoky": 17,
+  "estimated": true,
+  "price": {
+   "rand": 11999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "bruichladdichcuveealafite",
@@ -2345,6 +3476,19 @@
   "checkers": true
  },
  {
+  "key": "bulleitrye12",
+  "name": "Bulleit Rye 12",
+  "type": "American",
+  "rich": 56.4,
+  "smoky": 21.2,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "bunnahabhain12",
   "name": "Bunnahabhain 12",
   "type": "Scotch",
@@ -2362,7 +3506,12 @@
    "rand": 949,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1199.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "bunnahabhain18",
@@ -2382,7 +3531,12 @@
    "rand": 3390,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 4299.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "bunnahabhain25",
@@ -2396,6 +3550,62 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "bunnahabhain7duncantaylor",
+  "name": "Bunnahabhain 7 Duncan Taylor",
+  "type": "Scotch",
+  "rich": 69.7,
+  "smoky": 23.0,
+  "estimated": true,
+  "price": {
+   "rand": 1599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "bunnahabhainancladach",
+  "name": "Bunnahabhain An Cladach",
+  "type": "Scotch",
+  "rich": 75.1,
+  "smoky": 20.8,
+  "estimated": true,
+  "price": {
+   "rand": 1449.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "bunnahabhaincruachmhona",
+  "name": "Bunnahabhain Cruach-Mhona",
+  "type": "Scotch",
+  "rich": 54,
+  "smoky": 64,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "bunnahabhainstiuireadair",
+  "name": "Bunnahabhain Stiuireadair",
+  "type": "Scotch",
+  "rich": 78.9,
+  "smoky": 19.0,
+  "estimated": true,
+  "price": {
+   "rand": 1099.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "bunnahabhainstiireadair",
@@ -2417,6 +3627,20 @@
   "region": "Islay and Islands"
  },
  {
+  "key": "bunnahabhaintoiteachadh",
+  "name": "Bunnahabhain Toiteach A Dhà",
+  "type": "Scotch",
+  "rich": 62,
+  "smoky": 68,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "bushmills10",
   "name": "Bushmills 10",
   "type": "Irish",
@@ -2428,6 +3652,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 649.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 660,
     "shop": "Whisky Brother"
@@ -2448,6 +3676,19 @@
   "chains": []
  },
  {
+  "key": "bushmills12wdoconnell",
+  "name": "Bushmills 12 W.D. O'Connell",
+  "type": "Irish",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 3499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "bushmills14",
   "name": "Bushmills 14",
   "type": "Irish",
@@ -2459,6 +3700,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 1149.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1180,
     "shop": "Whisky Brother"
@@ -2478,6 +3723,10 @@
   },
   "chains": [
    {
+    "rand": 1639.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 1650,
     "shop": "Whisky Brother"
    }
@@ -2495,6 +3744,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 3999.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 4400,
     "shop": "Whisky Brother"
@@ -2525,6 +3778,37 @@
    "rand": 439,
    "shop": "Norman Goodfellows"
   },
+  "chains": [
+   {
+    "rand": 489.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
+ },
+ {
+  "key": "bushmillsblackbushpxsherrycask",
+  "name": "Bushmills Black Bush PX Sherry Cask",
+  "type": "Irish",
+  "rich": 71.8,
+  "smoky": 15.6,
+  "estimated": true,
+  "price": {
+   "rand": 799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "bushmillscharbourboncask",
+  "name": "Bushmills Char Bourbon Cask",
+  "type": "Irish",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
  },
  {
@@ -2538,8 +3822,26 @@
    "rand": 329,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 349.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
+ },
+ {
+  "key": "bushmillsrumcask",
+  "name": "Bushmills Rum Cask",
+  "type": "Irish",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1849.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "cambridgecircus32singlesingle",
@@ -2589,6 +3891,20 @@
   "checkers": true
  },
  {
+  "key": "caolila18",
+  "name": "Caol Ila 18",
+  "type": "Scotch",
+  "rich": 26.8,
+  "smoky": 91,
+  "estimated": true,
+  "price": {
+   "rand": 3499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "caolila7privatebarrelco",
   "name": "Caol Ila 7 Private Barrel Co.",
   "type": "Scotch",
@@ -2601,16 +3917,146 @@
   "checkers": true
  },
  {
+  "key": "caolila8oldparticular",
+  "name": "Caol Ila 8 Old Particular",
+  "type": "Scotch",
+  "rich": 35.2,
+  "smoky": 89.1,
+  "estimated": true,
+  "price": {
+   "rand": 1399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "caoliladistillersedition",
+  "name": "Caol Ila Distillers Edition",
+  "type": "Scotch",
+  "rich": 38.4,
+  "smoky": 91,
+  "estimated": true,
+  "price": {
+   "rand": 2599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "cardhu11",
+  "name": "Cardhu 11",
+  "type": "Scotch",
+  "rich": 39.2,
+  "smoky": 11.4,
+  "estimated": true,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "cardhu12",
   "name": "Cardhu 12",
   "type": "Scotch",
   "rich": 36,
   "smoky": 18,
   "estimated": true,
-  "price": null,
+  "price": {
+   "rand": 850,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": [],
   "region": "Speyside",
   "checkers": true
+ },
+ {
+  "key": "cardhu12200thanniversary",
+  "name": "Cardhu 12 200th Anniversary",
+  "type": "Scotch",
+  "rich": 39,
+  "smoky": 18,
+  "estimated": true,
+  "price": {
+   "rand": 1199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "cardhu14",
+  "name": "Cardhu 14",
+  "type": "Scotch",
+  "rich": 49.6,
+  "smoky": 13.2,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "cardhu15",
+  "name": "Cardhu 15",
+  "type": "Scotch",
+  "rich": 45,
+  "smoky": 13,
+  "estimated": true,
+  "price": {
+   "rand": 2249.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "cardhu18",
+  "name": "Cardhu 18",
+  "type": "Scotch",
+  "rich": 59.4,
+  "smoky": 16.0,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "cardhuamberrock",
+  "name": "Cardhu Amber Rock",
+  "type": "Scotch",
+  "rich": 47.8,
+  "smoky": 11.2,
+  "estimated": true,
+  "price": {
+   "rand": 2299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "cardhugoldreserve",
+  "name": "Cardhu Gold Reserve",
+  "type": "Scotch",
+  "rich": 56.2,
+  "smoky": 13.8,
+  "estimated": true,
+  "price": {
+   "rand": 1699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "chivasregal12",
@@ -2623,8 +4069,27 @@
    "rand": 349,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 469.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
+ },
+ {
+  "key": "chivasregal13irishcask",
+  "name": "Chivas Regal 13 Irish Cask",
+  "type": "Blend",
+  "rich": 49.8,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "chivasregal15xv",
@@ -2637,7 +4102,12 @@
    "rand": 749,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 799.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -2655,8 +4125,40 @@
    {
     "rand": 1695,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1749.99,
+    "shop": "Decanter Liquor"
    }
   ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "chivasregal18japaneseoak",
+  "name": "Chivas Regal 18 Japanese Oak",
+  "type": "Blend",
+  "rich": 55.2,
+  "smoky": 20.4,
+  "estimated": true,
+  "price": {
+   "rand": 3799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "chivasregal25",
+  "name": "Chivas Regal 25",
+  "type": "Blend",
+  "rich": 57.2,
+  "smoky": 16.0,
+  "estimated": true,
+  "price": {
+   "rand": 7999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
   "region": "Blends and other"
  },
  {
@@ -2667,10 +4169,14 @@
   "smoky": 14.0,
   "estimated": true,
   "price": {
-   "rand": 3299,
-   "shop": "Norman Goodfellows"
+   "rand": 3149.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 3299,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 3495,
     "shop": "Whisky Brother"
@@ -2691,6 +4197,20 @@
   },
   "chains": [],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "coachbuilt",
+  "name": "Coachbuilt",
+  "type": "Blend",
+  "rich": 62,
+  "smoky": 38,
+  "estimated": true,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "compassboxartistblend",
@@ -2717,6 +4237,25 @@
    "rand": 2549,
    "shop": "Norman Goodfellows"
   },
+  "chains": [
+   {
+    "rand": 3049.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxcanvas",
+  "name": "Compass Box Canvas",
+  "type": "Blend",
+  "rich": 54.0,
+  "smoky": 12.2,
+  "estimated": true,
+  "price": {
+   "rand": 2599.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": [],
   "region": "Blends and other"
  },
@@ -2728,10 +4267,15 @@
   "smoky": 68.2,
   "estimated": true,
   "price": {
-   "rand": 6950,
-   "shop": "Whisky Brother"
+   "rand": 6499.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 6950,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -2794,12 +4338,73 @@
   "key": "compassboxduality",
   "name": "Compass Box Duality",
   "type": "Blend",
+  "rich": 50.6,
+  "smoky": 66.4,
+  "estimated": true,
+  "price": {
+   "rand": 5199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [
+   {
+    "rand": 6180,
+    "shop": "Whisky Brother"
+   }
+  ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxexperimentalgrain",
+  "name": "Compass Box Experimental Grain",
+  "type": "Blend",
+  "rich": 54.0,
+  "smoky": 69.2,
+  "estimated": true,
+  "price": {
+   "rand": 2599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxflamingheart",
+  "name": "Compass Box Flaming Heart",
+  "type": "Blend",
+  "rich": 57.0,
+  "smoky": 60.8,
+  "estimated": true,
+  "price": {
+   "rand": 3999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxglasgowblend",
+  "name": "Compass Box Glasgow Blend",
+  "type": "Blend",
+  "rich": 68.6,
+  "smoky": 64.8,
+  "estimated": true,
+  "price": {
+   "rand": 799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxgreatkingstreet",
+  "name": "Compass Box Great King Street",
+  "type": "Blend",
   "rich": null,
   "smoky": null,
   "estimated": false,
   "price": {
-   "rand": 6180,
-   "shop": "Whisky Brother"
+   "rand": 699.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Blends and other"
@@ -2814,6 +4419,25 @@
   "price": {
    "rand": 1949,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 1999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "compassboxjuveniles",
+  "name": "Compass Box Juveniles",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2799.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Blends and other"
@@ -2876,7 +4500,12 @@
    "rand": 949,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 949.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -2901,10 +4530,15 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 1219,
-   "shop": "Norman Goodfellows"
+   "rand": 1199.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1219,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -2918,7 +4552,12 @@
    "rand": 1049,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1049.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -2973,6 +4612,20 @@
   "chains": []
  },
  {
+  "key": "crabbiecree",
+  "name": "Crabbie & Cree",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 849.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "crabbiesyardhead",
   "name": "Crabbie's Yardhead",
   "type": "Scotch",
@@ -3007,6 +4660,20 @@
   "chains": []
  },
  {
+  "key": "cragganmoredistillersedition",
+  "name": "Cragganmore Distillers Edition",
+  "type": "Scotch",
+  "rich": 57.9,
+  "smoky": 35.0,
+  "estimated": true,
+  "price": {
+   "rand": 1649.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "craigellachie13",
   "name": "Craigellachie 13",
   "type": "Scotch",
@@ -3014,10 +4681,15 @@
   "smoky": 43.0,
   "estimated": true,
   "price": {
-   "rand": 1269,
-   "shop": "Norman Goodfellows"
+   "rand": 1199,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1269,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -3031,7 +4703,12 @@
    "rand": 3099,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 3399.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -3042,10 +4719,15 @@
   "smoky": 10.4,
   "estimated": true,
   "price": {
-   "rand": 17990,
-   "shop": "Whisky Brother"
+   "rand": 10499.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 17990,
+    "shop": "Whisky Brother"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -3061,6 +4743,20 @@
   },
   "chains": [],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dailuaine16",
+  "name": "Dailuaine 16",
+  "type": "Scotch",
+  "rich": 59.2,
+  "smoky": 16.8,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "dalmore12",
@@ -3084,6 +4780,10 @@
    {
     "rand": 1280,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1499.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -3099,6 +4799,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 2199.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 2250,
     "shop": "Whisky Brother"
@@ -3120,8 +4824,26 @@
    {
     "rand": 5500,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 6599.99,
+    "shop": "Decanter Liquor"
    }
   ]
+ },
+ {
+  "key": "dalmore21",
+  "name": "Dalmore 21",
+  "type": "Scotch",
+  "rich": 91,
+  "smoky": 38.8,
+  "estimated": true,
+  "price": {
+   "rand": 20999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "dalmore25",
@@ -3131,8 +4853,55 @@
   "smoky": 37.8,
   "estimated": true,
   "price": {
-   "rand": 36999,
-   "shop": "Norman Goodfellows"
+   "rand": 35999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [
+   {
+    "rand": 36999,
+    "shop": "Norman Goodfellows"
+   }
+  ],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dalmore30",
+  "name": "Dalmore 30",
+  "type": "Scotch",
+  "rich": 90,
+  "smoky": 37.0,
+  "estimated": true,
+  "price": {
+   "rand": 119999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dalmore40",
+  "name": "Dalmore 40",
+  "type": "Scotch",
+  "rich": 93,
+  "smoky": 45.2,
+  "estimated": true,
+  "price": {
+   "rand": 269999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dalmore45",
+  "name": "Dalmore 45",
+  "type": "Scotch",
+  "rich": 93,
+  "smoky": 38.8,
+  "estimated": true,
+  "price": {
+   "rand": 469999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Highlands and Lowlands"
@@ -3147,6 +4916,81 @@
   "price": {
    "rand": 2329,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 2649.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dalmorekingalexanderiii",
+  "name": "Dalmore King Alexander III",
+  "type": "Scotch",
+  "rich": 83.2,
+  "smoky": 35.2,
+  "estimated": true,
+  "price": {
+   "rand": 6999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dalmoreportwood",
+  "name": "Dalmore Port Wood",
+  "type": "Scotch",
+  "rich": 91,
+  "smoky": 37.8,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dalmorequartet",
+  "name": "Dalmore Quartet",
+  "type": "Scotch",
+  "rich": 90,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 3999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dalmorequintet",
+  "name": "Dalmore Quintet",
+  "type": "Scotch",
+  "rich": 91,
+  "smoky": 34.4,
+  "estimated": true,
+  "price": {
+   "rand": 4499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "dalmoretrio",
+  "name": "Dalmore Trio",
+  "type": "Scotch",
+  "rich": 90,
+  "smoky": 34.0,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Highlands and Lowlands"
@@ -3178,11 +5022,29 @@
     "shop": "Norman Goodfellows"
    },
    {
+    "rand": 1649.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 1720,
     "shop": "Whisky Brother"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "dalwhinniedistillersedition",
+  "name": "Dalwhinnie Distillers Edition",
+  "type": "Scotch",
+  "rich": 22.1,
+  "smoky": 32.7,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "deanston12",
@@ -3218,6 +5080,34 @@
   "chains": []
  },
  {
+  "key": "deanston60thanniversary",
+  "name": "Deanston 60th Anniversary",
+  "type": "Scotch",
+  "rich": 26.5,
+  "smoky": 29.5,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "deanston9oldparticular",
+  "name": "Deanston 9 Old Particular",
+  "type": "Scotch",
+  "rich": 36.3,
+  "smoky": 33.5,
+  "estimated": true,
+  "price": {
+   "rand": 1079.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "deanstonvirginoak",
   "name": "Deanston Virgin Oak",
   "type": "Scotch",
@@ -3228,7 +5118,12 @@
    "rand": 600,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 719.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -3257,6 +5152,25 @@
   "price": {
    "rand": 749,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "dimplegoldenselection",
+  "name": "Dimple Golden Selection",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1099.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Blends and other"
@@ -3336,7 +5250,12 @@
    "rand": 1449,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1599.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "dunvilles12exclusive",
@@ -3384,6 +5303,10 @@
    {
     "rand": 510,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 599.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -3428,8 +5351,51 @@
    {
     "rand": 875,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 949.99,
+    "shop": "Decanter Liquor"
    }
   ]
+ },
+ {
+  "key": "dunvillesthreecrownssherryfinish",
+  "name": "Dunville's Three Crowns Sherry Finish",
+  "type": "Irish",
+  "rich": 64.6,
+  "smoky": 17.8,
+  "estimated": true,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "eaglerare10",
+  "name": "Eagle Rare 10",
+  "type": "American",
+  "rich": 65.8,
+  "smoky": 18.6,
+  "estimated": true,
+  "price": {
+   "rand": 929.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "eagleraresinglebarrel",
+  "name": "Eagle Rare Single Barrel",
+  "type": "American",
+  "rich": 63.6,
+  "smoky": 19.4,
+  "estimated": true,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "edradour10",
@@ -3473,7 +5439,12 @@
    "rand": 249,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 314.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
  },
  {
@@ -3530,6 +5501,34 @@
   "chains": []
  },
  {
+  "key": "fettercairn16",
+  "name": "Fettercairn 16",
+  "type": "Scotch",
+  "rich": 49.4,
+  "smoky": 11.2,
+  "estimated": true,
+  "price": {
+   "rand": 2549.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "fettercairn17",
+  "name": "Fettercairn 17",
+  "type": "Scotch",
+  "rich": 48.8,
+  "smoky": 16.0,
+  "estimated": true,
+  "price": {
+   "rand": 4699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "fewbourbon",
   "name": "FEW Bourbon",
   "type": "American",
@@ -3537,10 +5536,15 @@
   "smoky": 16,
   "estimated": true,
   "price": {
-   "rand": 1549,
-   "shop": "Norman Goodfellows"
+   "rand": 1349.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1549,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "fewrye",
@@ -3604,12 +5608,43 @@
   "smoky": 14,
   "estimated": true,
   "price": {
-   "rand": 209,
-   "shop": "Norman Goodfellows"
+   "rand": 204.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 209,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Blends and other",
   "checkers": true
+ },
+ {
+  "key": "fourrosessinglebarrel",
+  "name": "Four Roses Single Barrel",
+  "type": "American",
+  "rich": 62.2,
+  "smoky": 12.0,
+  "estimated": true,
+  "price": {
+   "rand": 1199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "fourrosessmallbatch",
+  "name": "Four Roses Small Batch",
+  "type": "American",
+  "rich": 51.0,
+  "smoky": 19.6,
+  "estimated": true,
+  "price": {
+   "rand": 1449.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "foxesbow",
@@ -3621,6 +5656,19 @@
   "price": {
    "rand": 495,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "gelstons25",
+  "name": "Gelston's 25",
+  "type": "Irish",
+  "rich": 46.8,
+  "smoky": 11.2,
+  "estimated": true,
+  "price": {
+   "rand": 9999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": []
  },
@@ -3656,6 +5704,10 @@
    {
     "rand": 399,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 429.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
@@ -3672,6 +5724,34 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "glenelgin12",
+  "name": "Glen Elgin 12",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenelgin18",
+  "name": "Glen Elgin 18",
+  "type": "Scotch",
+  "rich": 48.8,
+  "smoky": 14.2,
+  "estimated": true,
+  "price": {
+   "rand": 7999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glengarioch14oldmaltcask",
@@ -3732,8 +5812,40 @@
    {
     "rand": 850,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
    }
   ]
+ },
+ {
+  "key": "glengrant16",
+  "name": "Glen Grant 16",
+  "type": "Scotch",
+  "rich": 22,
+  "smoky": 8,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glengrant18",
+  "name": "Glen Grant 18",
+  "type": "Scotch",
+  "rich": 28,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 6799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glengrantarboralis",
@@ -3746,8 +5858,41 @@
    "rand": 499,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 589.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
+ },
+ {
+  "key": "glenmoray12",
+  "name": "Glen Moray 12",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenmoray15",
+  "name": "Glen Moray 15",
+  "type": "Scotch",
+  "rich": 81.4,
+  "smoky": 23.8,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenmoray2007berrybrosruddwhiskybrotherexclusive",
@@ -4035,6 +6180,34 @@
   "region": "Speyside"
  },
  {
+  "key": "glenallachie10caskstrengthbatch10",
+  "name": "GlenAllachie 10 Cask Strength Batch 10",
+  "type": "Scotch",
+  "rich": 62.4,
+  "smoky": 12.0,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenallachie10caskstrengthbatch9",
+  "name": "GlenAllachie 10 Cask Strength Batch 9",
+  "type": "Scotch",
+  "rich": 74.0,
+  "smoky": 19.6,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "glenallachie11marsalafinish",
   "name": "GlenAllachie 11 Marsala Finish",
   "type": "Scotch",
@@ -4044,6 +6217,20 @@
   "price": {
    "rand": 995,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenallachie11palocortadofinish",
+  "name": "GlenAllachie 11 Palo Cortado Finish",
+  "type": "Scotch",
+  "rich": 77.2,
+  "smoky": 15.6,
+  "estimated": true,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -4059,7 +6246,12 @@
    "rand": 989,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1049.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -4074,6 +6266,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 1549.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1550,
     "shop": "Whisky Brother",
@@ -4095,6 +6291,34 @@
   "chains": []
  },
  {
+  "key": "glenallachie8",
+  "name": "GlenAllachie 8",
+  "type": "Scotch",
+  "rich": 64.4,
+  "smoky": 13.8,
+  "estimated": true,
+  "price": {
+   "rand": 1599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenallachie9cuvecask",
+  "name": "GlenAllachie 9 Cuvée Cask",
+  "type": "Scotch",
+  "rich": 70.0,
+  "smoky": 20.2,
+  "estimated": true,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "glenbrynth12",
   "name": "Glenbrynth 12",
   "type": "Blend",
@@ -4106,6 +6330,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 989.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1020,
     "shop": "Whisky Brother"
@@ -4124,9 +6352,28 @@
    "rand": 249,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 249.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other",
   "checkers": true
+ },
+ {
+  "key": "glenbrynth40ruby",
+  "name": "Glenbrynth 40 Ruby",
+  "type": "Blend",
+  "rich": 78.4,
+  "smoky": 19.6,
+  "estimated": true,
+  "price": {
+   "rand": 8999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "glenbrynthbluelabel",
@@ -4188,6 +6435,34 @@
   "chains": []
  },
  {
+  "key": "glenbrynthsinglemalt",
+  "name": "Glenbrynth Single Malt",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 549.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenburgie10distillersart",
+  "name": "Glenburgie 10 Distiller's Art",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "glendaloughdoublebarrel",
   "name": "Glendalough Double Barrel",
   "type": "Irish",
@@ -4198,7 +6473,12 @@
    "rand": 630,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 649.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "glendaloughpotstill",
@@ -4208,10 +6488,29 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 980,
-   "shop": "Whisky Brother"
+   "rand": 979.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 980,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "glendronach10forgue",
+  "name": "GlenDronach 10 Forgue",
+  "type": "Scotch",
+  "rich": 90,
+  "smoky": 29.4,
+  "estimated": true,
+  "price": {
+   "rand": 1699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "glendronach11pxcaskwhiskybrotherexclusive",
@@ -4248,7 +6547,40 @@
    "rand": 869,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
+ },
+ {
+  "key": "glendronach14boynsmillhouse",
+  "name": "GlenDronach 14 Boynsmill House",
+  "type": "Scotch",
+  "rich": 90,
+  "smoky": 30.0,
+  "estimated": true,
+  "price": {
+   "rand": 3199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glendronach14olorosocaskstrength2011",
+  "name": "GlenDronach 14 Oloroso Cask Strength 2011",
+  "type": "Scotch",
+  "rich": 93,
+  "smoky": 28.2,
+  "estimated": true,
+  "price": {
+   "rand": 5999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "glendronach15",
@@ -4264,7 +6596,10 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
  },
  {
@@ -4281,8 +6616,54 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 5900,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
+ },
+ {
+  "key": "glendronach21",
+  "name": "GlenDronach 21",
+  "type": "Scotch",
+  "rich": 92,
+  "smoky": 35.8,
+  "estimated": true,
+  "price": {
+   "rand": 7499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glendronachcaskstrengthbatch12",
+  "name": "GlenDronach Cask Strength Batch 12",
+  "type": "Scotch",
+  "rich": 93,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 2749.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glendronachportwood",
+  "name": "GlenDronach Portwood",
+  "type": "Scotch",
+  "rich": 89.7,
+  "smoky": 30.4,
+  "estimated": true,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "glenfarclas10",
@@ -4346,8 +6727,39 @@
     34.619188921859546
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
+ },
+ {
+  "key": "glenfarclas8",
+  "name": "Glenfarclas 8",
+  "type": "Scotch",
+  "rich": 93,
+  "smoky": 34.0,
+  "estimated": true,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfarclaschristmasedition2010",
+  "name": "Glenfarclas Christmas Edition 2010",
+  "type": "Scotch",
+  "rich": 90,
+  "smoky": 31.0,
+  "estimated": true,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenfarclasfamilycasks1974",
@@ -4359,6 +6771,20 @@
   "price": {
    "rand": 55000,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfarclasheritage",
+  "name": "Glenfarclas Heritage",
+  "type": "Scotch",
+  "rich": 75.5,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -4396,9 +6822,27 @@
    {
     "rand": 695,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 799.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "glenfiddich12rumcask",
+  "name": "Glenfiddich 12 Rum Cask",
+  "type": "Scotch",
+  "rich": 71.5,
+  "smoky": 25.8,
+  "estimated": true,
+  "price": {
+   "rand": 2099.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenfiddich15",
@@ -4421,8 +6865,27 @@
    "rand": 949,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1149.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
+ },
+ {
+  "key": "glenfiddich15distillersedition",
+  "name": "Glenfiddich 15 Distillers Edition",
+  "type": "Scotch",
+  "rich": 69.5,
+  "smoky": 29.4,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenfiddich16astonmartin",
@@ -4432,10 +6895,15 @@
   "smoky": 28.80131758206894,
   "estimated": true,
   "price": {
-   "rand": 1520,
-   "shop": "Whisky Brother"
+   "rand": 1289.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1520,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "glenfiddich16astonmartinreleaseno2",
@@ -4478,11 +6946,57 @@
     "shop": "Norman Goodfellows"
    },
    {
+    "rand": 1899.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 1995,
     "shop": "Whisky Brother"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "glenfiddich19bourboncask",
+  "name": "Glenfiddich 19 Bourbon Cask",
+  "type": "Scotch",
+  "rich": 59.9,
+  "smoky": 23.8,
+  "estimated": true,
+  "price": {
+   "rand": 8899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddich19madeiracask",
+  "name": "Glenfiddich 19 Madeira Cask",
+  "type": "Scotch",
+  "rich": 68.5,
+  "smoky": 23.8,
+  "estimated": true,
+  "price": {
+   "rand": 7899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddich19redwinecask",
+  "name": "Glenfiddich 19 Red Wine Cask",
+  "type": "Scotch",
+  "rich": 68.5,
+  "smoky": 26.8,
+  "estimated": true,
+  "price": {
+   "rand": 9999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenfiddich21",
@@ -4508,6 +7022,10 @@
     "shop": "Norman Goodfellows"
    },
    {
+    "rand": 4399.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 4450,
     "shop": "Whisky Brother"
    }
@@ -4525,7 +7043,12 @@
    "rand": 6499,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 6799.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -4536,10 +7059,15 @@
   "smoky": 22.8,
   "estimated": true,
   "price": {
-   "rand": 13999,
-   "shop": "Norman Goodfellows"
+   "rand": 12999.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 13999,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -4553,7 +7081,12 @@
    "rand": 34999,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 34999.9,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -4570,7 +7103,11 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 25000,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -4614,10 +7151,14 @@
   "smoky": 24.8,
   "estimated": true,
   "price": {
-   "rand": 39500,
-   "shop": "Whisky Brother"
+   "rand": 38999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 39500,
+    "shop": "Whisky Brother"
+   },
    {
     "rand": 39999,
     "shop": "Norman Goodfellows"
@@ -4638,6 +7179,202 @@
   },
   "chains": [],
   "region": "Speyside"
+ },
+ {
+  "key": "glenfiddich50",
+  "name": "Glenfiddich 50",
+  "type": "Scotch",
+  "rich": 69.5,
+  "smoky": 25.8,
+  "estimated": true,
+  "price": {
+   "rand": 589999,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichfireandcane",
+  "name": "Glenfiddich Fire and Cane",
+  "type": "Scotch",
+  "rich": 66.3,
+  "smoky": 41.6,
+  "estimated": true,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichipaexperiment",
+  "name": "Glenfiddich IPA Experiment",
+  "type": "Scotch",
+  "rich": 65.1,
+  "smoky": 21.0,
+  "estimated": true,
+  "price": {
+   "rand": 3649.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichmaltmasteredition",
+  "name": "Glenfiddich Malt Master Edition",
+  "type": "Scotch",
+  "rich": 75.5,
+  "smoky": 31.8,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichperpetualcollectionvat1",
+  "name": "Glenfiddich Perpetual Collection Vat 1",
+  "type": "Scotch",
+  "rich": 72.5,
+  "smoky": 22.8,
+  "estimated": true,
+  "price": {
+   "rand": 2799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichperpetualcollectionvat2",
+  "name": "Glenfiddich Perpetual Collection Vat 2",
+  "type": "Scotch",
+  "rich": 79.7,
+  "smoky": 28.4,
+  "estimated": true,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichperpetualcollectionvat3",
+  "name": "Glenfiddich Perpetual Collection Vat 3",
+  "type": "Scotch",
+  "rich": 78.7,
+  "smoky": 30.4,
+  "estimated": true,
+  "price": {
+   "rand": 2599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichperpetualcollectionvat4",
+  "name": "Glenfiddich Perpetual Collection Vat 4",
+  "type": "Scotch",
+  "rich": 71.3,
+  "smoky": 25.6,
+  "estimated": true,
+  "price": {
+   "rand": 3999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichprojectxx",
+  "name": "Glenfiddich Project XX",
+  "type": "Scotch",
+  "rich": 76.5,
+  "smoky": 25.8,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichsnowphoenix",
+  "name": "Glenfiddich Snow Phoenix",
+  "type": "Scotch",
+  "rich": 78.7,
+  "smoky": 24.6,
+  "estimated": true,
+  "price": {
+   "rand": 22999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichsolerawarehouseeight",
+  "name": "Glenfiddich Solera Warehouse Eight",
+  "type": "Scotch",
+  "rich": 60.7,
+  "smoky": 19.4,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenfiddichwinterstorm",
+  "name": "Glenfiddich Winter Storm",
+  "type": "Scotch",
+  "rich": 72.5,
+  "smoky": 25.8,
+  "estimated": true,
+  "price": {
+   "rand": 15949.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenglassaughportsoy",
+  "name": "Glenglassaugh Portsoy",
+  "type": "Scotch",
+  "rich": 60.2,
+  "smoky": 42.0,
+  "estimated": true,
+  "price": {
+   "rand": 1599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenglassaughtorfa",
+  "name": "Glenglassaugh Torfa",
+  "type": "Scotch",
+  "rich": 48,
+  "smoky": 61,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "glengoyne10",
@@ -4664,6 +7401,10 @@
    {
     "rand": 829,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -4679,6 +7420,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 989.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1050,
     "shop": "Whisky Brother"
@@ -4698,6 +7443,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 1699.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1690,
     "shop": "Whisky Brother",
@@ -4750,8 +7499,26 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 6000,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
+ },
+ {
+  "key": "glengoynebalbaina",
+  "name": "Glengoyne Balbaina",
+  "type": "Scotch",
+  "rich": 85.2,
+  "smoky": 20.9,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "glengoynelegacychaptertwo",
@@ -4805,6 +7572,34 @@
   "chains": []
  },
  {
+  "key": "glenkinchie24",
+  "name": "Glenkinchie 24",
+  "type": "Scotch",
+  "rich": 9.4,
+  "smoky": 19.3,
+  "estimated": true,
+  "price": {
+   "rand": 10999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenkinchiedistillersedition",
+  "name": "Glenkinchie Distillers Edition",
+  "type": "Scotch",
+  "rich": 16.4,
+  "smoky": 21.3,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "glenlivet12",
   "name": "Glenlivet 12",
   "type": "Scotch",
@@ -4835,6 +7630,10 @@
     "shop": "Whisky Brother"
    },
    {
+    "rand": 729.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "shop": "Takealot",
     "rand": 735
    }
@@ -4849,15 +7648,33 @@
   "smoky": 18.78518506669226,
   "estimated": true,
   "price": {
-   "rand": 795,
-   "shop": "Whisky Brother"
+   "rand": 789.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 795,
+    "shop": "Whisky Brother"
+   },
    {
     "rand": 799,
     "shop": "Norman Goodfellows"
    }
   ]
+ },
+ {
+  "key": "glenlivet13",
+  "name": "Glenlivet 13",
+  "type": "Scotch",
+  "rich": 57.5,
+  "smoky": 12.3,
+  "estimated": true,
+  "price": {
+   "rand": 2299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenlivet15",
@@ -4884,6 +7701,10 @@
    {
     "rand": 899,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 1099.99,
+    "shop": "Decanter Liquor"
    },
    {
     "rand": 1195,
@@ -4957,7 +7778,12 @@
    "rand": 3619,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 3999.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "glenlivet21sampleroom",
@@ -4991,7 +7817,12 @@
    "rand": 7919,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 9499.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "glenlivet25thesampleroomcollection",
@@ -5003,6 +7834,76 @@
   "price": {
    "rand": 10400,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenlivet55winchestercollection",
+  "name": "Glenlivet 55 Winchester Collection",
+  "type": "Scotch",
+  "rich": 66.1,
+  "smoky": 16.9,
+  "estimated": true,
+  "price": {
+   "rand": 1299999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenlivetcaptainsreserve",
+  "name": "Glenlivet Captains Reserve",
+  "type": "Scotch",
+  "rich": 66.1,
+  "smoky": 14.9,
+  "estimated": true,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenlivetcipher",
+  "name": "Glenlivet Cipher",
+  "type": "Scotch",
+  "rich": 66.1,
+  "smoky": 13.9,
+  "estimated": true,
+  "price": {
+   "rand": 7999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenlivetcode",
+  "name": "Glenlivet Code",
+  "type": "Scotch",
+  "rich": 70.1,
+  "smoky": 14.9,
+  "estimated": true,
+  "price": {
+   "rand": 3799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenlivetdistillersreserve",
+  "name": "Glenlivet Distillers Reserve",
+  "type": "Scotch",
+  "rich": 72.1,
+  "smoky": 16.9,
+  "estimated": true,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -5029,6 +7930,10 @@
     "shop": "Norman Goodfellows"
    },
    {
+    "rand": 649.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 650,
     "shop": "Whisky Brother"
    }
@@ -5045,6 +7950,20 @@
   "price": {
    "rand": 999,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenlivetgroundbreaker",
+  "name": "Glenlivet Groundbreaker",
+  "type": "Scotch",
+  "rich": 65.9,
+  "smoky": 14.3,
+  "estimated": true,
+  "price": {
+   "rand": 2799.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -5079,6 +7998,20 @@
   },
   "chains": [],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenlossie10",
+  "name": "Glenlossie 10",
+  "type": "Scotch",
+  "rich": 43.4,
+  "smoky": 9,
+  "estimated": true,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenmorangie10original",
@@ -5140,7 +8073,12 @@
    "rand": 949,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1249.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -5175,8 +8113,26 @@
    {
     "rand": 999,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 1595,
+    "shop": "Decanter Liquor"
    }
   ]
+ },
+ {
+  "key": "glenmorangie16tribute",
+  "name": "Glenmorangie 16 Tribute",
+  "type": "Scotch",
+  "rich": 53.9,
+  "smoky": 33.6,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "glenmorangie18",
@@ -5197,6 +8153,10 @@
    "shop": "Johnny's"
   },
   "chains": [
+   {
+    "rand": 1999.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 2149,
     "shop": "Norman Goodfellows"
@@ -5220,6 +8180,20 @@
     "shop": "Whisky Brother"
    }
   ],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangie19",
+  "name": "Glenmorangie 19",
+  "type": "Scotch",
+  "rich": 44.3,
+  "smoky": 23.6,
+  "estimated": true,
+  "price": {
+   "rand": 3499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
   "region": "Highlands and Lowlands"
  },
  {
@@ -5253,6 +8227,25 @@
    "rand": 13999,
    "shop": "Norman Goodfellows"
   },
+  "chains": [
+   {
+    "rand": 14999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangieataleofcake",
+  "name": "Glenmorangie A Tale of Cake",
+  "type": "Scotch",
+  "rich": 60.3,
+  "smoky": 35.4,
+  "estimated": true,
+  "price": {
+   "rand": 9699.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": [],
   "region": "Highlands and Lowlands"
  },
@@ -5271,6 +8264,10 @@
    {
     "rand": 1795,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1799.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "region": "Speyside"
@@ -5290,8 +8287,180 @@
    {
     "rand": 1695,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1699.99,
+    "shop": "Decanter Liquor"
    }
   ],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangieataleoftheforest",
+  "name": "Glenmorangie A Tale of the Forest",
+  "type": "Scotch",
+  "rich": 53.1,
+  "smoky": 37.6,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangieataleoftokyo",
+  "name": "Glenmorangie A Tale of Tokyo",
+  "type": "Scotch",
+  "rich": 61.5,
+  "smoky": 37.8,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangieataleofwinter",
+  "name": "Glenmorangie A Tale of Winter",
+  "type": "Scotch",
+  "rich": 63.3,
+  "smoky": 31.4,
+  "estimated": true,
+  "price": {
+   "rand": 2899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangieaccord",
+  "name": "Glenmorangie Accord",
+  "type": "Scotch",
+  "rich": 70.9,
+  "smoky": 34.2,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangieallta",
+  "name": "Glenmorangie Allta",
+  "type": "Scotch",
+  "rich": 55.1,
+  "smoky": 30.6,
+  "estimated": true,
+  "price": {
+   "rand": 3999,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangiecadbolllegends",
+  "name": "Glenmorangie Cadboll Legends",
+  "type": "Scotch",
+  "rich": 56.3,
+  "smoky": 28.8,
+  "estimated": true,
+  "price": {
+   "rand": 2299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangieduthac",
+  "name": "Glenmorangie Duthac",
+  "type": "Scotch",
+  "rich": 72.9,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangieelementa",
+  "name": "Glenmorangie Elementa",
+  "type": "Scotch",
+  "rich": 74.9,
+  "smoky": 37.8,
+  "estimated": true,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangiegrandvintage1995",
+  "name": "Glenmorangie Grand Vintage 1995",
+  "type": "Scotch",
+  "rich": 57.3,
+  "smoky": 35.4,
+  "estimated": true,
+  "price": {
+   "rand": 24999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangiegrandvintage1996",
+  "name": "Glenmorangie Grand Vintage 1996",
+  "type": "Scotch",
+  "rich": 57.1,
+  "smoky": 35.4,
+  "estimated": true,
+  "price": {
+   "rand": 27999,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangiegrandvintage1997",
+  "name": "Glenmorangie Grand Vintage 1997",
+  "type": "Scotch",
+  "rich": 55.1,
+  "smoky": 31.4,
+  "estimated": true,
+  "price": {
+   "rand": 24999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangiegrandvintage1998",
+  "name": "Glenmorangie Grand Vintage 1998",
+  "type": "Scotch",
+  "rich": 67.7,
+  "smoky": 32.4,
+  "estimated": true,
+  "price": {
+   "rand": 29999,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
   "region": "Highlands and Lowlands"
  },
  {
@@ -5324,6 +8493,10 @@
    {
     "rand": 995,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1199.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -5344,7 +8517,10 @@
     26.706231454005934
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
  },
  {
@@ -5364,7 +8540,10 @@
     41.938674579624134
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
  },
  {
@@ -5387,10 +8566,42 @@
   },
   "chains": [
    {
+    "rand": 3299.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 3500,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "glenmorangiespios",
+  "name": "Glenmorangie Spios",
+  "type": "Scotch",
+  "rich": 59.3,
+  "smoky": 31.4,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "glenmorangietayne",
+  "name": "Glenmorangie Tayne",
+  "type": "Scotch",
+  "rich": 72.9,
+  "smoky": 36.2,
+  "estimated": true,
+  "price": {
+   "rand": 2699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "glenmorangietriplecaskreserve",
@@ -5407,9 +8618,27 @@
    {
     "rand": 530,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 599.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "glenrothes14oldparticular",
+  "name": "Glenrothes 14 Old Particular",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "glenrothes1975vintage",
@@ -5424,6 +8653,74 @@
   },
   "chains": [],
   "region": "Speyside"
+ },
+ {
+  "key": "glenrothesmansereserve",
+  "name": "Glenrothes Manse Reserve",
+  "type": "Scotch",
+  "rich": 46.2,
+  "smoky": 7,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenrothesselectreserve",
+  "name": "Glenrothes Select Reserve",
+  "type": "Scotch",
+  "rich": 44.6,
+  "smoky": 12.2,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "glenturret33provenancelalique",
+  "name": "Glenturret 33 Provenance Lalique",
+  "type": "Scotch",
+  "rich": 64,
+  "smoky": 21,
+  "estimated": true,
+  "price": {
+   "rand": 299999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "goalongvigorous",
+  "name": "Goalong Vigorous",
+  "type": "Chinese",
+  "rich": 46.6,
+  "smoky": 12.4,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "goldspot13generationsedition",
+  "name": "Gold Spot 13 Generations Edition",
+  "type": "Irish",
+  "rich": 61.2,
+  "smoky": 17.6,
+  "estimated": true,
+  "price": {
+   "rand": 5999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "grantssummerorange",
@@ -5450,7 +8747,12 @@
    "rand": 229,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 279.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other",
   "checkers": true
  },
@@ -5465,7 +8767,12 @@
    "rand": 339,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 479.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -5510,10 +8817,40 @@
   },
   "chains": [
    {
+    "rand": 1099.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 1139,
     "shop": "Norman Goodfellows"
    }
   ]
+ },
+ {
+  "key": "greenspotchateaumontelena",
+  "name": "Green Spot Chateau Montelena",
+  "type": "Irish",
+  "rich": 57.0,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "greenspotleovillebarton",
+  "name": "Green Spot Leoville Barton",
+  "type": "Irish",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 3299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "haigclubclubman",
@@ -5537,6 +8874,19 @@
   "price": {
    "rand": 59000,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "hakushudistillersreserve",
+  "name": "Hakushu Distiller's Reserve",
+  "type": "Japanese",
+  "rich": 26,
+  "smoky": 27,
+  "estimated": true,
+  "price": {
+   "rand": 2899.99,
+   "shop": "Decanter Liquor"
   },
   "chains": []
  },
@@ -5592,8 +8942,26 @@
    "rand": 7500,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 9499.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "heavensdoortennesseebourbon",
+  "name": "Heaven's Door Tennessee Bourbon",
+  "type": "American",
+  "rich": 61.4,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "heimerwhisky",
@@ -5730,6 +9098,19 @@
   "chains": []
  },
  {
+  "key": "hibiki40",
+  "name": "Hibiki 40",
+  "type": "Japanese",
+  "rich": 72,
+  "smoky": 20,
+  "estimated": true,
+  "price": {
+   "rand": 899999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "hibikiharmony",
   "name": "Hibiki Harmony",
   "type": "Japanese",
@@ -5744,6 +9125,10 @@
    {
     "rand": 1950,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 2199.99,
+    "shop": "Decanter Liquor"
    },
    {
     "rand": 2249,
@@ -5765,6 +9150,20 @@
   "checkers": true
  },
  {
+  "key": "highlandjourney",
+  "name": "Highland Journey",
+  "type": "Blend",
+  "rich": 46.2,
+  "smoky": 8,
+  "estimated": true,
+  "price": {
+   "rand": 649.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "highlandmalt2008sherrybuttsinglesingle",
   "name": "Highland Malt 2008 Sherry Butt Single & Single",
   "type": "Scotch",
@@ -5777,6 +9176,20 @@
   },
   "chains": [],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "highlandpark10",
+  "name": "Highland Park 10",
+  "type": "Scotch",
+  "rich": 70.0,
+  "smoky": 68.9,
+  "estimated": true,
+  "price": {
+   "rand": 699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "highlandpark12",
@@ -5803,6 +9216,10 @@
    {
     "rand": 889,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
    },
    {
     "rand": 950,
@@ -5859,6 +9276,10 @@
    {
     "rand": 1750,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1999.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -5870,10 +9291,29 @@
   "smoky": 60.47132486049679,
   "estimated": true,
   "price": {
-   "rand": 2450,
-   "shop": "Whisky Brother"
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2450,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "highlandpark16wingsoftheeagle",
+  "name": "Highland Park 16 Wings of the Eagle",
+  "type": "Scotch",
+  "rich": 74.0,
+  "smoky": 62.5,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "highlandpark18",
@@ -5902,6 +9342,10 @@
     "shop": "Whisky Brother"
    },
    {
+    "rand": 2699.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 2899,
     "shop": "Norman Goodfellows"
    }
@@ -5918,7 +9362,12 @@
    "rand": 6799,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 6899.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -5967,6 +9416,62 @@
   ]
  },
  {
+  "key": "highlandpark40",
+  "name": "Highland Park 40",
+  "type": "Scotch",
+  "rich": 74.0,
+  "smoky": 39.8,
+  "estimated": true,
+  "price": {
+   "rand": 149999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "highlandparkfireedition",
+  "name": "Highland Park Fire Edition",
+  "type": "Scotch",
+  "rich": 80.2,
+  "smoky": 63.9,
+  "estimated": true,
+  "price": {
+   "rand": 5499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "highlandparkharald",
+  "name": "Highland Park Harald",
+  "type": "Scotch",
+  "rich": 59.4,
+  "smoky": 59.9,
+  "estimated": true,
+  "price": {
+   "rand": 1599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "highlandparkiceedition",
+  "name": "Highland Park Ice Edition",
+  "type": "Scotch",
+  "rich": 68.4,
+  "smoky": 70.5,
+  "estimated": true,
+  "price": {
+   "rand": 11499,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "hinch5doublewood",
   "name": "Hinch 5 Double Wood",
   "type": "Irish",
@@ -5978,6 +9483,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 799.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 800,
     "shop": "Whisky Brother"
@@ -6012,6 +9521,10 @@
    {
     "rand": 849,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 849.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -6041,10 +9554,14 @@
   "smoky": 12.2,
   "estimated": true,
   "price": {
-   "rand": 730,
-   "shop": "Whisky Brother"
+   "rand": 699.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 730,
+    "shop": "Whisky Brother"
+   },
    {
     "rand": 759,
     "shop": "Norman Goodfellows"
@@ -6061,6 +9578,19 @@
   "price": {
    "rand": 1590,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "hydeno6specialreserve",
+  "name": "Hyde No. 6 Special Reserve",
+  "type": "Irish",
+  "rich": 58.2,
+  "smoky": 15.6,
+  "estimated": true,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
   },
   "chains": []
  },
@@ -6089,6 +9619,20 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "inchgower27",
+  "name": "Inchgower 27",
+  "type": "Scotch",
+  "rich": 57.4,
+  "smoky": 16.8,
+  "estimated": true,
+  "price": {
+   "rand": 5899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "inchmurrin12",
@@ -6121,6 +9665,34 @@
   },
   "chains": [],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "invergordon21oldparticular",
+  "name": "Invergordon 21 Old Particular",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "islayjourney",
+  "name": "Islay Journey",
+  "type": "Blend",
+  "rich": 50.0,
+  "smoky": 72.8,
+  "estimated": true,
+  "price": {
+   "rand": 649.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "isleofraasayduncana",
@@ -6191,6 +9763,20 @@
   "region": "Islay and Islands"
  },
  {
+  "key": "isleofraasaywhilewewait",
+  "name": "Isle of Raasay While We Wait",
+  "type": "Scotch",
+  "rich": 48,
+  "smoky": 42,
+  "estimated": true,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "jbrare",
   "name": "J&B Rare",
   "type": "Blend",
@@ -6220,9 +9806,130 @@
    {
     "shop": "Makro",
     "rand": 329
+   },
+   {
+    "rand": 349.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "jackdanielsboldandspicy",
+  "name": "Jack Daniel's Bold and Spicy",
+  "type": "American",
+  "rich": 46.8,
+  "smoky": 16.8,
+  "estimated": true,
+  "price": {
+   "rand": 1299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielsbondedrye",
+  "name": "Jack Daniel's Bonded Rye",
+  "type": "American",
+  "rich": 55.2,
+  "smoky": 20.4,
+  "estimated": true,
+  "price": {
+   "rand": 2799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielsbottledinbond",
+  "name": "Jack Daniel's Bottled in Bond",
+  "type": "American",
+  "rich": 54.0,
+  "smoky": 17.8,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielslegacyedition1",
+  "name": "Jack Daniel's Legacy Edition 1",
+  "type": "American",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1249.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielslegacyedition2",
+  "name": "Jack Daniel's Legacy Edition 2",
+  "type": "American",
+  "rich": 50.0,
+  "smoky": 12.0,
+  "estimated": true,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielslegacyedition3",
+  "name": "Jack Daniel's Legacy Edition 3",
+  "type": "American",
+  "rich": 46.8,
+  "smoky": 12.0,
+  "estimated": true,
+  "price": {
+   "rand": 1599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielsmclarenedition",
+  "name": "Jack Daniel's McLaren Edition",
+  "type": "American",
+  "rich": 50,
+  "smoky": 17,
+  "estimated": true,
+  "price": {
+   "rand": 1599,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielsmclarenedition2026",
+  "name": "Jack Daniel's McLaren Edition 2026",
+  "type": "American",
+  "rich": 47.8,
+  "smoky": 16.0,
+  "estimated": true,
+  "price": {
+   "rand": 1199,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielsno27gold",
+  "name": "Jack Daniel's No. 27 Gold",
+  "type": "American",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 3349.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "jackdanielssinglebarrel",
@@ -6237,11 +9944,41 @@
   },
   "chains": [
    {
+    "rand": 699.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 710,
     "shop": "Whisky Brother"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "jackdanielssinglebarrel100proof",
+  "name": "Jack Daniel's Single Barrel 100 Proof",
+  "type": "American",
+  "rich": 60.4,
+  "smoky": 13.0,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielssweetandoaky",
+  "name": "Jack Daniel's Sweet and Oaky",
+  "type": "American",
+  "rich": 59.2,
+  "smoky": 18.4,
+  "estimated": true,
+  "price": {
+   "rand": 1299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "jackdanielstennesseeapple",
@@ -6255,7 +9992,12 @@
    "rand": 299,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 349.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
  },
  {
@@ -6270,7 +10012,12 @@
    "rand": 299,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 349.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "jackdanielstennesseehoney",
@@ -6284,8 +10031,39 @@
    "rand": 299,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 349.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
+ },
+ {
+  "key": "jackdanielstriplemash",
+  "name": "Jack Daniel's Triple Mash",
+  "type": "American",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jackdanielswhiterabbitsaloon",
+  "name": "Jack Daniel's White Rabbit Saloon",
+  "type": "American",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "jameson",
@@ -6307,6 +10085,10 @@
     "shop": "Checkers",
     "rand": 349.99,
     "note": "deal dated to 13 Dec, may have ended"
+   },
+   {
+    "rand": 419.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
@@ -6328,6 +10110,32 @@
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "jamesonandersonpaakedition",
+  "name": "Jameson Anderson .Paak Edition",
+  "type": "Irish",
+  "rich": 59.0,
+  "smoky": 13.0,
+  "estimated": true,
+  "price": {
+   "rand": 919.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "jamesonblackbarrel",
+  "name": "Jameson Black Barrel",
+  "type": "Irish",
+  "rich": 54.8,
+  "smoky": 11.4,
+  "estimated": true,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "jamesoncaskmatesipa",
@@ -6374,6 +10182,10 @@
    {
     "rand": 595,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 599.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
@@ -6389,7 +10201,12 @@
    "rand": 899,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "jamesontripletriple",
@@ -6402,7 +10219,12 @@
    "rand": 399,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 499.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
  },
  {
@@ -6415,6 +10237,19 @@
   "price": {
    "rand": 495,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "jamesontripletriplemarsala",
+  "name": "Jameson Triple Triple Marsala",
+  "type": "Irish",
+  "rich": 64.4,
+  "smoky": 21.2,
+  "estimated": true,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
   },
   "chains": []
  },
@@ -6442,6 +10277,20 @@
   "checkers": true
  },
  {
+  "key": "jimbeamhoney",
+  "name": "Jim Beam Honey",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Liqueurs and flavoured"
+ },
+ {
   "key": "johnwalkersonskinggeorgev",
   "name": "John Walker & Sons King George V",
   "type": "Blend",
@@ -6466,7 +10315,12 @@
    "rand": 1589,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1699.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other",
   "checkers": true
  },
@@ -6493,6 +10347,10 @@
    {
     "rand": 450,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 479.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "charts": {
@@ -6505,6 +10363,62 @@
   "checkers": true
  },
  {
+  "key": "johnniewalkerblacklabel200years",
+  "name": "Johnnie Walker Black Label 200 Years",
+  "type": "Blend",
+  "rich": 23.9,
+  "smoky": 61.3,
+  "estimated": true,
+  "price": {
+   "rand": 699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerblacklabelartdeco",
+  "name": "Johnnie Walker Black Label Art Deco",
+  "type": "Blend",
+  "rich": 28.9,
+  "smoky": 62.3,
+  "estimated": true,
+  "price": {
+   "rand": 5999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerblacklabelsherryfinish",
+  "name": "Johnnie Walker Black Label Sherry Finish",
+  "type": "Blend",
+  "rich": 26.9,
+  "smoky": 60.3,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerblacklabeltriplecask",
+  "name": "Johnnie Walker Black Label Triple Cask",
+  "type": "Blend",
+  "rich": 28.9,
+  "smoky": 61.3,
+  "estimated": true,
+  "price": {
+   "rand": 1399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "johnniewalkerblackruby",
   "name": "Johnnie Walker Black Ruby",
   "type": "Blend",
@@ -6515,7 +10429,12 @@
    "rand": 495,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 499.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other",
   "checkers": true
  },
@@ -6545,9 +10464,70 @@
    "rand": 2699,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 3599.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other",
   "checkers": true
+ },
+ {
+  "key": "johnniewalkerbluelabelcitiesofthefutureberlin",
+  "name": "Johnnie Walker Blue Label Cities of the Future Berlin",
+  "type": "Blend",
+  "rich": 32.3,
+  "smoky": 65.5,
+  "estimated": true,
+  "price": {
+   "rand": 7999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerbluelabelcitiesofthefuturelondon",
+  "name": "Johnnie Walker Blue Label Cities of the Future London",
+  "type": "Blend",
+  "rich": 32.3,
+  "smoky": 60.5,
+  "estimated": true,
+  "price": {
+   "rand": 8999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerbluelabelcitiesofthefuturemars",
+  "name": "Johnnie Walker Blue Label Cities of the Future Mars",
+  "type": "Blend",
+  "rich": 34.3,
+  "smoky": 64.5,
+  "estimated": true,
+  "price": {
+   "rand": 7999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerbluelabelcitiesofthefuturesydney",
+  "name": "Johnnie Walker Blue Label Cities of the Future Sydney",
+  "type": "Blend",
+  "rich": 36.3,
+  "smoky": 62.5,
+  "estimated": true,
+  "price": {
+   "rand": 9999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "johnniewalkerbluelabelelusiveumami",
@@ -6559,6 +10539,20 @@
   "price": {
    "rand": 4999,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerbluelabelheritageedition",
+  "name": "Johnnie Walker Blue Label Heritage Edition",
+  "type": "Blend",
+  "rich": 31.3,
+  "smoky": 62.5,
+  "estimated": true,
+  "price": {
+   "rand": 4999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Blends and other"
@@ -6578,6 +10572,34 @@
   "region": "Blends and other"
  },
  {
+  "key": "johnniewalkerbluelabelicons",
+  "name": "Johnnie Walker Blue Label Icons",
+  "type": "Blend",
+  "rich": 32.3,
+  "smoky": 66.5,
+  "estimated": true,
+  "price": {
+   "rand": 3899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerbourboncask",
+  "name": "Johnnie Walker Bourbon Cask",
+  "type": "Blend",
+  "rich": 25.7,
+  "smoky": 36.0,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "johnniewalkerdoubleblack",
   "name": "Johnnie Walker Double Black",
   "type": "Blend",
@@ -6592,9 +10614,41 @@
    {
     "rand": 509,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 649.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "johnniewalkerespressoroast",
+  "name": "Johnnie Walker Espresso Roast",
+  "type": "Blend",
+  "rich": 35.5,
+  "smoky": 37.6,
+  "estimated": true,
+  "price": {
+   "rand": 4599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerexplorersgoldroute",
+  "name": "Johnnie Walker Explorers Gold Route",
+  "type": "Blend",
+  "rich": 25.9,
+  "smoky": 72.5,
+  "estimated": true,
+  "price": {
+   "rand": 3699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "johnniewalkergoldlabelreserve",
@@ -6607,7 +10661,12 @@
    "rand": 729,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 779.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -6621,9 +10680,28 @@
    "rand": 1029,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1179.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other",
   "checkers": true
+ },
+ {
+  "key": "johnniewalkerislandgreen",
+  "name": "Johnnie Walker Island Green",
+  "type": "Blend",
+  "rich": 35.3,
+  "smoky": 65.7,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "johnniewalkerredlabel",
@@ -6645,17 +10723,91 @@
   "checkers": true
  },
  {
+  "key": "johnniewalkerredsoul",
+  "name": "Johnnie Walker Red Soul",
+  "type": "Blend",
+  "rich": 21.7,
+  "smoky": 37.0,
+  "estimated": true,
+  "price": {
+   "rand": 1399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerroyalroute",
+  "name": "Johnnie Walker Royal Route",
+  "type": "Blend",
+  "rich": 29.1,
+  "smoky": 32.2,
+  "estimated": true,
+  "price": {
+   "rand": 4999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerrumcask",
+  "name": "Johnnie Walker Rum Cask",
+  "type": "Blend",
+  "rich": 20.5,
+  "smoky": 35.2,
+  "estimated": true,
+  "price": {
+   "rand": 3499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkertriplegrain",
+  "name": "Johnnie Walker Triple Grain",
+  "type": "Blend",
+  "rich": 23.7,
+  "smoky": 35.2,
+  "estimated": true,
+  "price": {
+   "rand": 3999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "johnniewalkerxr21",
+  "name": "Johnnie Walker XR 21",
+  "type": "Blend",
+  "rich": 25.9,
+  "smoky": 37.0,
+  "estimated": true,
+  "price": {
+   "rand": 4899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
   "key": "jura10",
   "name": "Jura 10",
   "type": "Scotch",
-  "rich": 96.83481701285855,
-  "smoky": 56.676557863501486,
+  "rich": 46,
+  "smoky": 22,
   "estimated": true,
   "price": {
-   "rand": 689,
-   "shop": "Norman Goodfellows"
+   "rand": 649.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 689,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 740,
     "shop": "Whisky Brother"
@@ -6666,8 +10818,8 @@
   "key": "jura12",
   "name": "Jura 12",
   "type": "Scotch",
-  "rich": 92,
-  "smoky": 36.0,
+  "rich": 58,
+  "smoky": 28,
   "estimated": true,
   "price": {
    "rand": 799,
@@ -6677,11 +10829,53 @@
   "region": "Islay and Islands"
  },
  {
+  "key": "jura12hunterlaing",
+  "name": "Jura 12 Hunter Laing",
+  "type": "Scotch",
+  "rich": 56,
+  "smoky": 27,
+  "estimated": true,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "jura16diurachsown",
+  "name": "Jura 16 Diurachs' Own",
+  "type": "Scotch",
+  "rich": 58,
+  "smoky": 17,
+  "estimated": true,
+  "price": {
+   "rand": 1599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "jura21",
+  "name": "Jura 21",
+  "type": "Scotch",
+  "rich": 63,
+  "smoky": 18,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "jurajourney",
   "name": "Jura Journey",
   "type": "Scotch",
-  "rich": 96.83481701285855,
-  "smoky": 56.676557863501486,
+  "rich": 44,
+  "smoky": 24,
   "estimated": true,
   "price": {
    "rand": 569,
@@ -6695,15 +10889,90 @@
   ]
  },
  {
+  "key": "juraloch",
+  "name": "Jura Loch",
+  "type": "Scotch",
+  "rich": 58,
+  "smoky": 30,
+  "estimated": true,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "jurapaps",
+  "name": "Jura Paps",
+  "type": "Scotch",
+  "rich": 66,
+  "smoky": 19,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "juraprophecy",
+  "name": "Jura Prophecy",
+  "type": "Scotch",
+  "rich": 50,
+  "smoky": 66,
+  "estimated": true,
+  "price": {
+   "rand": 1299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "juraroad",
+  "name": "Jura Road",
+  "type": "Scotch",
+  "rich": 60,
+  "smoky": 21,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "jurasevenwood",
   "name": "Jura Seven Wood",
   "type": "Scotch",
-  "rich": 92,
-  "smoky": 36.0,
+  "rich": 62,
+  "smoky": 28,
   "estimated": true,
   "price": {
    "rand": 949,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "jurasound",
+  "name": "Jura Sound",
+  "type": "Scotch",
+  "rich": 68,
+  "smoky": 16,
+  "estimated": true,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Islay and Islands"
@@ -6722,7 +10991,23 @@
     56.676557863501486
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "kaiyomizunara",
+  "name": "Kaiyo Mizunara",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
  },
  {
@@ -6739,21 +11024,28 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 1139.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
  },
  {
   "key": "kamikiblendedmalt",
   "name": "Kamiki Blended Malt",
   "type": "Japanese",
-  "rich": null,
-  "smoky": null,
-  "estimated": false,
+  "rich": 55.2,
+  "smoky": 46.6,
+  "estimated": true,
   "price": {
    "rand": 1199,
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 1199.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1200,
     "shop": "Whisky Brother"
@@ -6764,9 +11056,9 @@
   "key": "kamikiintensewood",
   "name": "Kamiki Intense Wood",
   "type": "Japanese",
-  "rich": null,
-  "smoky": null,
-  "estimated": false,
+  "rich": 55.2,
+  "smoky": 23.0,
+  "estimated": true,
   "price": {
    "rand": 1309,
    "shop": "Norman Goodfellows"
@@ -6775,6 +11067,10 @@
    {
     "rand": 1320,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1349.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -6793,8 +11089,38 @@
    {
     "rand": 1320,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1399.99,
+    "shop": "Decanter Liquor"
    }
   ]
+ },
+ {
+  "key": "kavalan15thanniversarybourboncask",
+  "name": "Kavalan 15th Anniversary Bourbon Cask",
+  "type": "Taiwanese",
+  "rich": 47.6,
+  "smoky": 11.4,
+  "estimated": true,
+  "price": {
+   "rand": 9499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "kavalan15thanniversaryolorosocask",
+  "name": "Kavalan 15th Anniversary Oloroso Cask",
+  "type": "Taiwanese",
+  "rich": 77.2,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 9499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "kavalanconcertmaster",
@@ -6811,6 +11137,10 @@
    {
     "rand": 1300,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1399.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -6822,15 +11152,32 @@
   "smoky": 10.4,
   "estimated": true,
   "price": {
-   "rand": 880,
-   "shop": "Whisky Brother"
+   "rand": 869.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 880,
+    "shop": "Whisky Brother"
+   },
    {
     "rand": 899,
     "shop": "Norman Goodfellows"
    }
   ]
+ },
+ {
+  "key": "kavalankingcarconductor",
+  "name": "Kavalan King Car Conductor",
+  "type": "Taiwanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "kavalanln",
@@ -6847,8 +11194,25 @@
    {
     "rand": 1499,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 1499.99,
+    "shop": "Decanter Liquor"
    }
   ]
+ },
+ {
+  "key": "kavalansherryoak",
+  "name": "Kavalan Sherry Oak",
+  "type": "Taiwanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "kavalansolistamontillado",
@@ -6860,6 +11224,24 @@
   "price": {
    "rand": 6800,
    "shop": "Whisky Brother"
+  },
+  "chains": [
+   {
+    "rand": 7499.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
+ },
+ {
+  "key": "kavalansolistbourboncask",
+  "name": "Kavalan Solist Bourbon Cask",
+  "type": "Taiwanese",
+  "rich": 49.8,
+  "smoky": 16.0,
+  "estimated": true,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
   },
   "chains": []
  },
@@ -6874,7 +11256,12 @@
    "rand": 6800,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 7499.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "kavalansolistmoscatel",
@@ -6887,7 +11274,12 @@
    "rand": 6800,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 7499.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "kavalansolistolorososherry",
@@ -6916,6 +11308,19 @@
   "chains": []
  },
  {
+  "key": "kavalansolistpxsherry",
+  "name": "Kavalan Solist PX Sherry",
+  "type": "Taiwanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 8999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "kavalansolistvinhobarrique",
   "name": "Kavalan Solist Vinho Barrique",
   "type": "Taiwanese",
@@ -6923,10 +11328,15 @@
   "smoky": 12.2,
   "estimated": true,
   "price": {
-   "rand": 3350,
-   "shop": "Whisky Brother"
+   "rand": 3299.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 3350,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "kavalantriplesherrycask",
@@ -6943,6 +11353,10 @@
    {
     "rand": 1499,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 1599.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -7008,6 +11422,34 @@
   "chains": []
  },
  {
+  "key": "kilchomansanaig",
+  "name": "Kilchoman Sanaig",
+  "type": "Scotch",
+  "rich": 34.1,
+  "smoky": 93,
+  "estimated": true,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "kilchomansmallbatch",
+  "name": "Kilchoman Small Batch",
+  "type": "Scotch",
+  "rich": 22.5,
+  "smoky": 91,
+  "estimated": true,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "kilkerran12",
   "name": "Kilkerran 12",
   "type": "Scotch",
@@ -7017,6 +11459,39 @@
   "price": {
    "rand": 1179,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 1299.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "kilkerran16",
+  "name": "Kilkerran 16",
+  "type": "Scotch",
+  "rich": 50,
+  "smoky": 37,
+  "estimated": true,
+  "price": {
+   "rand": 3249.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "kilkerran8",
+  "name": "Kilkerran 8",
+  "type": "Scotch",
+  "rich": 46,
+  "smoky": 41,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Highlands and Lowlands"
@@ -7070,10 +11545,15 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 1269,
-   "shop": "Norman Goodfellows"
+   "rand": 1229.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1269,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -7084,11 +11564,29 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 1269,
-   "shop": "Norman Goodfellows"
+   "rand": 1189.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1269,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "knappoguecastle14",
+  "name": "Knappogue Castle 14",
+  "type": "Irish",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "knobcreek",
@@ -7098,15 +11596,111 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 729,
-   "shop": "Norman Goodfellows"
+   "rand": 699.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 729,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 750,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "kurapuremalt",
+  "name": "Kura Pure Malt",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "kurarumcask",
+  "name": "Kura Rum Cask",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "kurayoshi12",
+  "name": "Kurayoshi 12",
+  "type": "Japanese",
+  "rich": 50.8,
+  "smoky": 14.0,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "kurayoshi18",
+  "name": "Kurayoshi 18",
+  "type": "Japanese",
+  "rich": 50.0,
+  "smoky": 40.2,
+  "estimated": true,
+  "price": {
+   "rand": 5499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "kurayoshi8",
+  "name": "Kurayoshi 8",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "kurayoshipuremalt",
+  "name": "Kurayoshi Pure Malt",
+  "type": "Japanese",
+  "rich": 40.2,
+  "smoky": 11.4,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "lagavulin11offermaneditioncharredoak",
+  "name": "Lagavulin 11 Offerman Edition Charred Oak",
+  "type": "Scotch",
+  "rich": 71.8,
+  "smoky": 90,
+  "estimated": true,
+  "price": {
+   "rand": 5999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "lagavulin12",
@@ -7126,7 +11720,68 @@
    "rand": 1889,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1999.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
+ },
+ {
+  "key": "lagavulin122020release",
+  "name": "Lagavulin 12 2020 Release",
+  "type": "Scotch",
+  "rich": 67.6,
+  "smoky": 93,
+  "estimated": true,
+  "price": {
+   "rand": 4499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "lagavulin122022release",
+  "name": "Lagavulin 12 2022 Release",
+  "type": "Scotch",
+  "rich": 72.6,
+  "smoky": 93.1,
+  "estimated": true,
+  "price": {
+   "rand": 4999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "lagavulin122023release",
+  "name": "Lagavulin 12 2023 Release",
+  "type": "Scotch",
+  "rich": 77.2,
+  "smoky": 92,
+  "estimated": true,
+  "price": {
+   "rand": 5499,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "lagavulin13fisle",
+  "name": "Lagavulin 13 Fèis Ìle",
+  "type": "Scotch",
+  "rich": 71.8,
+  "smoky": 92,
+  "estimated": true,
+  "price": {
+   "rand": 9499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "lagavulin16",
@@ -7157,9 +11812,27 @@
    {
     "rand": 1869,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 1899.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "lagavulin8",
+  "name": "Lagavulin 8",
+  "type": "Scotch",
+  "rich": 67.6,
+  "smoky": 92,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "lagavulindistillersedition",
@@ -7233,6 +11906,10 @@
     "shop": "Norman Goodfellows"
    },
    {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 910,
     "shop": "Whisky Brother"
    }
@@ -7255,6 +11932,20 @@
   },
   "price": null,
   "chains": []
+ },
+ {
+  "key": "laphroaig10sherryoak",
+  "name": "Laphroaig 10 Sherry Oak",
+  "type": "Scotch",
+  "rich": 54.7,
+  "smoky": 94,
+  "estimated": true,
+  "price": {
+   "rand": 2299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "laphroaig10signatoryunchillfiltered",
@@ -7283,7 +11974,10 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
  },
  {
@@ -7307,6 +12001,34 @@
   "chains": []
  },
  {
+  "key": "laphroaig1815legacyedition",
+  "name": "Laphroaig 1815 Legacy Edition",
+  "type": "Scotch",
+  "rich": 46.5,
+  "smoky": 90,
+  "estimated": true,
+  "price": {
+   "rand": 4299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "laphroaig231991",
+  "name": "Laphroaig 23 1991",
+  "type": "Scotch",
+  "rich": 53.5,
+  "smoky": 88.6,
+  "estimated": true,
+  "price": {
+   "rand": 17999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "laphroaig25",
   "name": "Laphroaig 25",
   "type": "Scotch",
@@ -7320,8 +12042,25 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 18999.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
+ },
+ {
+  "key": "laphroaig30",
+  "name": "Laphroaig 30",
+  "type": "Scotch",
+  "rich": 53.5,
+  "smoky": 94,
+  "estimated": true,
+  "price": {
+   "rand": 48999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "laphroaig33ianhunterbook3",
@@ -7334,7 +12073,12 @@
    "rand": 26900,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 34999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Islay and Islands"
  },
  {
@@ -7352,6 +12096,34 @@
   "region": "Islay and Islands"
  },
  {
+  "key": "laphroaigfouroak",
+  "name": "Laphroaig Four Oak",
+  "type": "Scotch",
+  "rich": 50.3,
+  "smoky": 91,
+  "estimated": true,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "laphroaiglore",
+  "name": "Laphroaig Lore",
+  "type": "Scotch",
+  "rich": 52.5,
+  "smoky": 93,
+  "estimated": true,
+  "price": {
+   "rand": 3199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "laphroaigoakselect",
   "name": "Laphroaig Oak Select",
   "type": "Scotch",
@@ -7364,10 +12136,28 @@
   },
   "chains": [
    {
+    "rand": 669.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 695,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "laphroaigpxcask",
+  "name": "Laphroaig PX Cask",
+  "type": "Scotch",
+  "rich": 49.5,
+  "smoky": 92.8,
+  "estimated": true,
+  "price": {
+   "rand": 2299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "laphroaigquartercask",
@@ -7394,6 +12184,10 @@
    {
     "rand": 919,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 999.99,
+    "shop": "Decanter Liquor"
    },
    {
     "rand": 1050,
@@ -7438,10 +12232,62 @@
   },
   "chains": [
    {
+    "rand": 999.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 1060,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "ledaig17oldparticular",
+  "name": "Ledaig 17 Old Particular",
+  "type": "Scotch",
+  "rich": 42,
+  "smoky": 82,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "ledaigsinclairseriesriojafinish",
+  "name": "Ledaig Sinclair Series Rioja Finish",
+  "type": "Scotch",
+  "rich": 50,
+  "smoky": 74,
+  "estimated": true,
+  "price": {
+   "rand": 949.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "lexiconpicnicintheforest",
+  "name": "Lexicon Picnic in the Forest",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
+ },
+ {
+  "key": "lexiconpicnicintheforestcaskstrength",
+  "name": "Lexicon Picnic in the Forest Cask Strength",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
  },
  {
   "key": "lexiconshivermetimbers",
@@ -7450,6 +12296,16 @@
   "rich": 54,
   "smoky": 10,
   "estimated": true,
+  "price": null,
+  "chains": []
+ },
+ {
+  "key": "lexicontropicalrumspice",
+  "name": "Lexicon Tropical Rum Spice",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
   "price": null,
   "chains": []
  },
@@ -7507,6 +12363,20 @@
   "chains": []
  },
  {
+  "key": "linkwood12",
+  "name": "Linkwood 12",
+  "type": "Scotch",
+  "rich": 34,
+  "smoky": 13,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "linkwood14northstarwhiskybrotherexclusive",
   "name": "Linkwood 14 North Star WhiskyBrother Exclusive",
   "type": "Scotch",
@@ -7548,6 +12418,20 @@
   "chains": []
  },
  {
+  "key": "littlemill25",
+  "name": "Littlemill 25",
+  "type": "Scotch",
+  "rich": 48.8,
+  "smoky": 11.4,
+  "estimated": true,
+  "price": {
+   "rand": 74999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "littlemill32",
   "name": "Littlemill 32",
   "type": "Scotch",
@@ -7569,10 +12453,15 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 849,
-   "shop": "Norman Goodfellows"
+   "rand": 819.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 849,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Highlands and Lowlands"
  },
  {
@@ -7587,6 +12476,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 979.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 995,
     "shop": "Whisky Brother"
@@ -7605,6 +12498,20 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "lochlomond150thopen",
+  "name": "Loch Lomond 150th Open",
+  "type": "Scotch",
+  "rich": 35.0,
+  "smoky": 46.6,
+  "estimated": true,
+  "price": {
+   "rand": 5999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "lochlomond18",
@@ -7733,6 +12640,10 @@
   },
   "chains": [
    {
+    "rand": 849.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 870,
     "shop": "Whisky Brother"
    }
@@ -7791,6 +12702,20 @@
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "lochlomondopenedition",
+  "name": "Loch Lomond Open Edition",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "lochlomondoriginal",
@@ -7865,16 +12790,34 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 479,
-   "shop": "Norman Goodfellows"
+   "rand": 449.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 479,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 550,
     "shop": "Whisky Brother"
    }
   ],
   "region": "Blends and other"
+ },
+ {
+  "key": "lochlomondsouthafricacask",
+  "name": "Loch Lomond South Africa Cask",
+  "type": "Scotch",
+  "rich": 38.2,
+  "smoky": 37.6,
+  "estimated": true,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "lochlomondsteamandfire",
@@ -7976,6 +12919,25 @@
    "rand": 6999,
    "shop": "Norman Goodfellows"
   },
+  "chains": [
+   {
+    "rand": 6999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "longrowpeated",
+  "name": "Longrow Peated",
+  "type": "Scotch",
+  "rich": 50.8,
+  "smoky": 62.6,
+  "estimated": true,
+  "price": {
+   "rand": 1349.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": [],
   "region": "Highlands and Lowlands"
  },
@@ -7993,7 +12955,11 @@
     29.87141444114738
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 4900,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -8021,6 +12987,20 @@
   "chains": []
  },
  {
+  "key": "macallan12colourcollection",
+  "name": "Macallan 12 Colour Collection",
+  "type": "Scotch",
+  "rich": 75.4,
+  "smoky": 32.2,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "macallan12doublecask",
   "name": "Macallan 12 Double Cask",
   "type": "Scotch",
@@ -8031,9 +13011,42 @@
    "rand": 1449,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1549.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Speyside",
   "checkers": true
+ },
+ {
+  "key": "macallan12sherryoak",
+  "name": "Macallan 12 Sherry Oak",
+  "type": "Scotch",
+  "rich": 71.4,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallan12triplecask",
+  "name": "Macallan 12 Triple Cask",
+  "type": "Scotch",
+  "rich": 68.0,
+  "smoky": 33.0,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "macallan15",
@@ -8069,6 +13082,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 2799.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 2900,
     "shop": "Whisky Brother"
@@ -8134,6 +13151,34 @@
   "chains": []
  },
  {
+  "key": "macallan18colourcollection",
+  "name": "Macallan 18 Colour Collection",
+  "type": "Scotch",
+  "rich": 72.2,
+  "smoky": 29.2,
+  "estimated": true,
+  "price": {
+   "rand": 10849.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallan18doublecask",
+  "name": "Macallan 18 Double Cask",
+  "type": "Scotch",
+  "rich": 82.0,
+  "smoky": 31.8,
+  "estimated": true,
+  "price": {
+   "rand": 5899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "macallan18doublecask2026",
   "name": "Macallan 18 Double Cask 2026",
   "type": "Scotch",
@@ -8147,6 +13192,20 @@
   "chains": []
  },
  {
+  "key": "macallan18fineoak",
+  "name": "Macallan 18 Fine Oak",
+  "type": "Scotch",
+  "rich": 74.4,
+  "smoky": 32.2,
+  "estimated": true,
+  "price": {
+   "rand": 10999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "macallan18sherryoak",
   "name": "Macallan 18 Sherry Oak",
   "type": "Scotch",
@@ -8156,6 +13215,25 @@
   "price": {
    "rand": 6899,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 7499.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallan1997fineandrare",
+  "name": "Macallan 1997 Fine and Rare",
+  "type": "Scotch",
+  "rich": 74.8,
+  "smoky": 32.2,
+  "estimated": true,
+  "price": {
+   "rand": 369999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -8223,8 +13301,69 @@
   "smoky": 30.2,
   "estimated": true,
   "price": {
-   "rand": 86999,
-   "shop": "Norman Goodfellows"
+   "rand": 84999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [
+   {
+    "rand": 86999,
+    "shop": "Norman Goodfellows"
+   }
+  ],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallan40redcollection",
+  "name": "Macallan 40 Red Collection",
+  "type": "Scotch",
+  "rich": 71.4,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 459999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallan50redcollection",
+  "name": "Macallan 50 Red Collection",
+  "type": "Scotch",
+  "rich": 94,
+  "smoky": 40.2,
+  "estimated": true,
+  "price": {
+   "rand": 1399999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallan77redcollection",
+  "name": "Macallan 77 Red Collection",
+  "type": "Scotch",
+  "rich": 68.4,
+  "smoky": 29.2,
+  "estimated": true,
+  "price": {
+   "rand": 2149999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallan81thereach",
+  "name": "Macallan 81 The Reach",
+  "type": "Scotch",
+  "rich": 91.4,
+  "smoky": 40.8,
+  "estimated": true,
+  "price": {
+   "rand": 3999999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -8239,6 +13378,109 @@
   "price": {
    "rand": 2995,
    "shop": "Whisky Brother"
+  },
+  "chains": [
+   {
+    "rand": 2999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanamber",
+  "name": "Macallan Amber",
+  "type": "Scotch",
+  "rich": 60.0,
+  "smoky": 32.2,
+  "estimated": true,
+  "price": {
+   "rand": 4999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanarchivalseriesfolio5",
+  "name": "Macallan Archival Series Folio 5",
+  "type": "Scotch",
+  "rich": 77.0,
+  "smoky": 35.8,
+  "estimated": true,
+  "price": {
+   "rand": 29999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanarchivalseriesfolio6",
+  "name": "Macallan Archival Series Folio 6",
+  "type": "Scotch",
+  "rich": 70.4,
+  "smoky": 35.8,
+  "estimated": true,
+  "price": {
+   "rand": 29999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanarchivalseriesfolio7",
+  "name": "Macallan Archival Series Folio 7",
+  "type": "Scotch",
+  "rich": 83.0,
+  "smoky": 28.2,
+  "estimated": true,
+  "price": {
+   "rand": 27999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanarchivalseriesfolio8",
+  "name": "Macallan Archival Series Folio 8",
+  "type": "Scotch",
+  "rich": 66.4,
+  "smoky": 32.8,
+  "estimated": true,
+  "price": {
+   "rand": 27999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanartistheflower",
+  "name": "Macallan Art is the Flower",
+  "type": "Scotch",
+  "rich": 71.4,
+  "smoky": 28.2,
+  "estimated": true,
+  "price": {
+   "rand": 29999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanboutiquecollection2020",
+  "name": "Macallan Boutique Collection 2020",
+  "type": "Scotch",
+  "rich": 74.4,
+  "smoky": 32.2,
+  "estimated": true,
+  "price": {
+   "rand": 14499.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -8261,6 +13503,20 @@
   "chains": []
  },
  {
+  "key": "macallanclassiccut2020",
+  "name": "Macallan Classic Cut 2020",
+  "type": "Scotch",
+  "rich": 74.6,
+  "smoky": 31.0,
+  "estimated": true,
+  "price": {
+   "rand": 3999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "macallanclassiccut2021",
   "name": "Macallan Classic Cut 2021",
   "type": "Scotch",
@@ -8271,7 +13527,12 @@
    "rand": 2559,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 2999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -8284,6 +13545,95 @@
   "price": {
    "rand": 2549,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 2999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanconceptnumber3",
+  "name": "Macallan Concept Number 3",
+  "type": "Scotch",
+  "rich": 70.4,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 9999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallaneditionno4",
+  "name": "Macallan Edition No. 4",
+  "type": "Scotch",
+  "rich": 71.2,
+  "smoky": 33.0,
+  "estimated": true,
+  "price": {
+   "rand": 12999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallaneditionno5",
+  "name": "Macallan Edition No. 5",
+  "type": "Scotch",
+  "rich": 61.0,
+  "smoky": 32.0,
+  "estimated": true,
+  "price": {
+   "rand": 11499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallaneditionno6",
+  "name": "Macallan Edition No. 6",
+  "type": "Scotch",
+  "rich": 85.0,
+  "smoky": 31.8,
+  "estimated": true,
+  "price": {
+   "rand": 9999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanenigma",
+  "name": "Macallan Enigma",
+  "type": "Scotch",
+  "rich": 71.4,
+  "smoky": 35.6,
+  "estimated": true,
+  "price": {
+   "rand": 7699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallangolddoublecask",
+  "name": "Macallan Gold Double Cask",
+  "type": "Scotch",
+  "rich": 75.6,
+  "smoky": 32.8,
+  "estimated": true,
+  "price": {
+   "rand": 4499.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -8298,6 +13648,53 @@
   "price": {
    "rand": 3799,
    "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 3999.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanharmonyfreshcoconut",
+  "name": "Macallan Harmony Fresh Coconut",
+  "type": "Scotch",
+  "rich": 60.0,
+  "smoky": 31.2,
+  "estimated": true,
+  "price": {
+   "rand": 4299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanharmonygreenmeadow",
+  "name": "Macallan Harmony Green Meadow",
+  "type": "Scotch",
+  "rich": 66.4,
+  "smoky": 30.2,
+  "estimated": true,
+  "price": {
+   "rand": 6999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanharmonyguardianoak",
+  "name": "Macallan Harmony Guardian Oak",
+  "type": "Scotch",
+  "rich": 90,
+  "smoky": 36.6,
+  "estimated": true,
+  "price": {
+   "rand": 7999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -8315,10 +13712,112 @@
   },
   "chains": [
    {
+    "rand": 3999.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 4150,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "macallanharmonyjinglapsangtea",
+  "name": "Macallan Harmony Jing Lapsang Tea",
+  "type": "Scotch",
+  "rich": 81.8,
+  "smoky": 34.0,
+  "estimated": true,
+  "price": {
+   "rand": 6499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanharmonysmootharabica",
+  "name": "Macallan Harmony Smooth Arabica",
+  "type": "Scotch",
+  "rich": 72.6,
+  "smoky": 29.2,
+  "estimated": true,
+  "price": {
+   "rand": 8999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanharmonytoastedcoconut",
+  "name": "Macallan Harmony Toasted Coconut",
+  "type": "Scotch",
+  "rich": 71.2,
+  "smoky": 26.4,
+  "estimated": true,
+  "price": {
+   "rand": 5999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanhomecollectionriverspey",
+  "name": "Macallan Home Collection River Spey",
+  "type": "Scotch",
+  "rich": 66.4,
+  "smoky": 29.2,
+  "estimated": true,
+  "price": {
+   "rand": 11999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanno6",
+  "name": "Macallan No. 6",
+  "type": "Scotch",
+  "rich": 86,
+  "smoky": 27,
+  "estimated": true,
+  "price": {
+   "rand": 79999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanquest",
+  "name": "Macallan Quest",
+  "type": "Scotch",
+  "rich": 62.8,
+  "smoky": 30.4,
+  "estimated": true,
+  "price": {
+   "rand": 2299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanrarecask2022",
+  "name": "Macallan Rare Cask 2022",
+  "type": "Scotch",
+  "rich": 64.8,
+  "smoky": 24.0,
+  "estimated": true,
+  "price": {
+   "rand": 5999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "macallanrarecask2023",
@@ -8335,8 +13834,82 @@
    {
     "rand": 5950,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 5999.99,
+    "shop": "Decanter Liquor"
    }
   ]
+ },
+ {
+  "key": "macallanruby",
+  "name": "Macallan Ruby",
+  "type": "Scotch",
+  "rich": 88.4,
+  "smoky": 37.4,
+  "estimated": true,
+  "price": {
+   "rand": 21999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallansienna",
+  "name": "Macallan Sienna",
+  "type": "Scotch",
+  "rich": 75.4,
+  "smoky": 24.8,
+  "estimated": true,
+  "price": {
+   "rand": 6949.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanspeymalt2006gordonmacphail",
+  "name": "Macallan Speymalt 2006 Gordon & MacPhail",
+  "type": "Scotch",
+  "rich": 76.6,
+  "smoky": 31.8,
+  "estimated": true,
+  "price": {
+   "rand": 5499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallantalesofthemacallanvolume2",
+  "name": "Macallan Tales of The Macallan Volume 2",
+  "type": "Scotch",
+  "rich": 68.4,
+  "smoky": 28.2,
+  "estimated": true,
+  "price": {
+   "rand": 1999999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "macallanterra",
+  "name": "Macallan Terra",
+  "type": "Scotch",
+  "rich": 73.4,
+  "smoky": 34.0,
+  "estimated": true,
+  "price": {
+   "rand": 6999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "macleansnose",
@@ -8351,6 +13924,34 @@
   },
   "chains": [],
   "region": "Blends and other"
+ },
+ {
+  "key": "macnairslumreek12",
+  "name": "MacNair's Lum Reek 12",
+  "type": "Blend",
+  "rich": 58.0,
+  "smoky": 72.0,
+  "estimated": true,
+  "price": {
+   "rand": 1349.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "macphailsspeyside12",
+  "name": "MacPhail's Speyside 12",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "magnumcreamliqueur",
@@ -8401,15 +14002,33 @@
   "smoky": 17.6,
   "estimated": true,
   "price": {
-   "rand": 759,
-   "shop": "Norman Goodfellows"
+   "rand": 699.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 759,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 795,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "mannochmore12",
+  "name": "Mannochmore 12",
+  "type": "Scotch",
+  "rich": 40.4,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1559.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "mannochmore12jameseadie",
@@ -8435,6 +14054,19 @@
   "price": {
    "rand": 439,
    "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
+  "key": "marskasei",
+  "name": "Mars Kasei",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": []
  },
@@ -8611,6 +14243,10 @@
    {
     "rand": 899,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 899.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -8626,6 +14262,10 @@
    "shop": "Whisky Brother"
   },
   "chains": [
+   {
+    "rand": 949.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1099,
     "shop": "Norman Goodfellows"
@@ -8706,6 +14346,10 @@
     "shop": "Norman Goodfellows"
    },
    {
+    "rand": 469.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 495,
     "shop": "Whisky Brother"
    }
@@ -8722,6 +14366,20 @@
   "price": {
    "rand": 1290,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
+  "key": "mortlach14",
+  "name": "Mortlach 14",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Speyside"
@@ -8751,6 +14409,71 @@
   "chains": []
  },
  {
+  "key": "nikka12",
+  "name": "Nikka 12",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 4999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "nikkablackclear",
+  "name": "Nikka Black Clear",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "nikkacoffeygrainwhisky",
+  "name": "Nikka Coffey Grain Whisky",
+  "type": "Japanese",
+  "rich": 43.6,
+  "smoky": 10.4,
+  "estimated": true,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "nikkacoffeymalt",
+  "name": "Nikka Coffey Malt",
+  "type": "Japanese",
+  "rich": 44.6,
+  "smoky": 12.4,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "nikkadays",
+  "name": "Nikka Days",
+  "type": "Japanese",
+  "rich": 44.6,
+  "smoky": 10.4,
+  "estimated": true,
+  "price": {
+   "rand": 999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "nikkafromthebarrel",
   "name": "Nikka from the Barrel",
   "type": "Japanese",
@@ -8758,11 +14481,29 @@
   "smoky": 17.6,
   "estimated": true,
   "price": {
-   "rand": 1069,
-   "shop": "Norman Goodfellows"
+   "rand": 999.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1069,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "checkers": true
+ },
+ {
+  "key": "nikkamiyagikyo",
+  "name": "Nikka Miyagikyo",
+  "type": "Japanese",
+  "rich": 53.2,
+  "smoky": 16.6,
+  "estimated": true,
+  "price": {
+   "rand": 2099.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "nikkaninedecades",
@@ -8778,6 +14519,98 @@
   "chains": []
  },
  {
+  "key": "nikkasession",
+  "name": "Nikka Session",
+  "type": "Japanese",
+  "rich": 42,
+  "smoky": 27,
+  "estimated": true,
+  "price": {
+   "rand": 1799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "nikkasuperrareold",
+  "name": "Nikka Super Rare Old",
+  "type": "Japanese",
+  "rich": 46.8,
+  "smoky": 42.2,
+  "estimated": true,
+  "price": {
+   "rand": 1399,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "nikkatailored",
+  "name": "Nikka Tailored",
+  "type": "Japanese",
+  "rich": 55.2,
+  "smoky": 18.6,
+  "estimated": true,
+  "price": {
+   "rand": 2599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "nikkataketsurupuremalt",
+  "name": "Nikka Taketsuru Pure Malt",
+  "type": "Japanese",
+  "rich": 56,
+  "smoky": 28,
+  "estimated": true,
+  "price": {
+   "rand": 1699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "nikkataketsurupuremaltolderlabel",
+  "name": "Nikka Taketsuru Pure Malt Older Label",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "nikkayoichi",
+  "name": "Nikka Yoichi",
+  "type": "Japanese",
+  "rich": 53.0,
+  "smoky": 52.8,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "oban112023release",
+  "name": "Oban 11 2023 Release",
+  "type": "Scotch",
+  "rich": 48.2,
+  "smoky": 36.1,
+  "estimated": true,
+  "price": {
+   "rand": 5299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "oban12heartoftheharbour",
   "name": "Oban 12 Heart of the Harbour",
   "type": "Scotch",
@@ -8788,7 +14621,12 @@
    "rand": 2895,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 2999.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "oban14",
@@ -8815,6 +14653,10 @@
    {
     "rand": 1539,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 1549.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -8836,6 +14678,20 @@
   "chains": []
  },
  {
+  "key": "oban21",
+  "name": "Oban 21",
+  "type": "Scotch",
+  "rich": 51.4,
+  "smoky": 34.1,
+  "estimated": true,
+  "price": {
+   "rand": 9999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "octomore",
   "name": "Octomore",
   "type": "Scotch",
@@ -8849,7 +14705,11 @@
     95.74678536102869
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 5000,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -8883,6 +14743,20 @@
    "note": "sold out when we checked"
   },
   "chains": []
+ },
+ {
+  "key": "oldpulteney10",
+  "name": "Old Pulteney 10",
+  "type": "Scotch",
+  "rich": 40.2,
+  "smoky": 17.2,
+  "estimated": true,
+  "price": {
+   "rand": 1199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "oldpulteney12",
@@ -8932,6 +14806,20 @@
   ]
  },
  {
+  "key": "oldpulteney16",
+  "name": "Old Pulteney 16",
+  "type": "Scotch",
+  "rich": 48.2,
+  "smoky": 22.6,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "oldpulteney18",
   "name": "Old Pulteney 18",
   "type": "Scotch",
@@ -8964,6 +14852,34 @@
   "region": "Highlands and Lowlands"
  },
  {
+  "key": "oldpulteney2006vintage",
+  "name": "Old Pulteney 2006 Vintage",
+  "type": "Scotch",
+  "rich": 44.4,
+  "smoky": 17.2,
+  "estimated": true,
+  "price": {
+   "rand": 1299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "oldpulteneyhuddart",
+  "name": "Old Pulteney Huddart",
+  "type": "Scotch",
+  "rich": 40.2,
+  "smoky": 20.4,
+  "estimated": true,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
   "key": "oldripvanwinkle10",
   "name": "Old Rip Van Winkle 10",
   "type": "American",
@@ -8987,7 +14903,12 @@
    "rand": 249,
    "shop": "Norman Goodfellows"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 279.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
  },
  {
@@ -9030,6 +14951,45 @@
   "chains": []
  },
  {
+  "key": "pauljohnbold",
+  "name": "Paul John Bold",
+  "type": "Indian",
+  "rich": 56.2,
+  "smoky": 68.4,
+  "estimated": true,
+  "price": {
+   "rand": 799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "pauljohnbrilliance",
+  "name": "Paul John Brilliance",
+  "type": "Indian",
+  "rich": 54.2,
+  "smoky": 14.8,
+  "estimated": true,
+  "price": {
+   "rand": 749.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "pauljohnedited",
+  "name": "Paul John Edited",
+  "type": "Indian",
+  "rich": 52.0,
+  "smoky": 59.2,
+  "estimated": true,
+  "price": {
+   "rand": 749.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "peakyblinder",
   "name": "Peaky Blinder",
   "type": "Irish",
@@ -9068,10 +15028,27 @@
   },
   "chains": [
    {
+    "rand": 879.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 890,
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "penderynnine",
+  "name": "Penderyn Nine",
+  "type": "Welsh",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1599.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "penderynpeated",
@@ -9088,6 +15065,10 @@
    {
     "rand": 879,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 879.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -9103,6 +15084,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 1399.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1450,
     "shop": "Whisky Brother"
@@ -9121,6 +15106,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 979.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 995,
     "shop": "Whisky Brother"
@@ -9181,7 +15170,11 @@
     83.38278931750742
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 1600,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -9227,6 +15220,19 @@
   },
   "chains": [],
   "region": "Islay and Islands"
+ },
+ {
+  "key": "powersjohnslane12",
+  "name": "Powers John's Lane 12",
+  "type": "Irish",
+  "rich": 60.2,
+  "smoky": 18.4,
+  "estimated": true,
+  "price": {
+   "rand": 1199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "privatebarrelco10year",
@@ -9299,10 +15305,15 @@
   "smoky": 8,
   "estimated": true,
   "price": {
-   "rand": 449,
-   "shop": "Norman Goodfellows"
+   "rand": 399.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 449,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "checkers": true
  },
  {
@@ -9313,10 +15324,14 @@
   "smoky": 24.8,
   "estimated": true,
   "price": {
-   "rand": 2029,
-   "shop": "Norman Goodfellows"
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 2029,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 2120,
     "shop": "Whisky Brother"
@@ -9335,6 +15350,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 1399.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1570,
     "shop": "Whisky Brother"
@@ -9367,6 +15386,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 2599.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 2830,
     "shop": "Whisky Brother"
@@ -9404,6 +15427,10 @@
   },
   "chains": [
    {
+    "rand": 5499.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 5750,
     "shop": "Whisky Brother"
    }
@@ -9421,6 +15448,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 11999.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 12295,
     "shop": "Whisky Brother"
@@ -9457,6 +15488,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 1749.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1780,
     "shop": "Whisky Brother"
@@ -9518,6 +15553,10 @@
   },
   "chains": [
    {
+    "rand": 549.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 590,
     "shop": "Whisky Brother"
    }
@@ -9578,6 +15617,76 @@
   },
   "chains": [],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "royalbrackla24exceptionalcask",
+  "name": "Royal Brackla 24 Exceptional Cask",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 12499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "royalsalute21emeraldflagon",
+  "name": "Royal Salute 21 Emerald Flagon",
+  "type": "Blend",
+  "rich": 43.4,
+  "smoky": 39.2,
+  "estimated": true,
+  "price": {
+   "rand": 4899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "royalsalute21rubyflagon",
+  "name": "Royal Salute 21 Ruby Flagon",
+  "type": "Blend",
+  "rich": 46.8,
+  "smoky": 41.2,
+  "estimated": true,
+  "price": {
+   "rand": 4899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "royalsalute53timechamber",
+  "name": "Royal Salute 53 Time Chamber",
+  "type": "Blend",
+  "rich": 56.4,
+  "smoky": 14.2,
+  "estimated": true,
+  "price": {
+   "rand": 2699999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
+ },
+ {
+  "key": "royalsalutecoronationedition",
+  "name": "Royal Salute Coronation Edition",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 499999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "sailorshomecaravelle10",
@@ -9648,6 +15757,10 @@
    {
     "rand": 619,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 749.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -9670,6 +15783,19 @@
   ]
  },
  {
+  "key": "sanmiittai",
+  "name": "Sanmi Ittai",
+  "type": "Japanese",
+  "rich": 56.2,
+  "smoky": 16.8,
+  "estimated": true,
+  "price": {
+   "rand": 1769.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "sazeracrye",
   "name": "Sazerac Rye",
   "type": "American",
@@ -9677,10 +15803,15 @@
   "smoky": 17.6,
   "estimated": true,
   "price": {
-   "rand": 659,
-   "shop": "Norman Goodfellows"
+   "rand": 569.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 659,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "checkers": true
  },
  {
@@ -9707,7 +15838,12 @@
    "rand": 790,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 989.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "region": "Blends and other"
  },
  {
@@ -9826,7 +15962,12 @@
    "rand": 699,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 749.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "shamrockgoldwhiskeyliqueur",
@@ -9854,6 +15995,19 @@
    "rand": 390,
    "shop": "Whisky Brother",
    "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "shinobublendedlight",
+  "name": "Shinobu Blended Light",
+  "type": "Japanese",
+  "rich": 43.2,
+  "smoky": 8,
+  "estimated": true,
+  "price": {
+   "rand": 999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": []
  },
@@ -9901,8 +16055,27 @@
    "rand": 1030,
    "shop": "Whisky Brother"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1049.99,
+    "shop": "Decanter Liquor"
+   }
+  ],
   "checkers": true
+ },
+ {
+  "key": "singleton17",
+  "name": "Singleton 17",
+  "type": "Scotch",
+  "rich": 76.0,
+  "smoky": 17.5,
+  "estimated": true,
+  "price": {
+   "rand": 4199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "singleton18",
@@ -9918,7 +16091,11 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 1300,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -9939,6 +16116,20 @@
   "chains": []
  },
  {
+  "key": "singletonmastersart",
+  "name": "Singleton Master's Art",
+  "type": "Scotch",
+  "rich": 65.4,
+  "smoky": 12.9,
+  "estimated": true,
+  "price": {
+   "rand": 4999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
+ },
+ {
   "key": "singletonofdufftown15",
   "name": "Singleton of Dufftown 15",
   "type": "Scotch",
@@ -9955,6 +16146,20 @@
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "singletonofglendullandoublematured",
+  "name": "Singleton of Glendullan Double Matured",
+  "type": "Scotch",
+  "rich": 77.8,
+  "smoky": 15.7,
+  "estimated": true,
+  "price": {
+   "rand": 2399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Speyside"
  },
  {
   "key": "skibbereeneaglesinglecask",
@@ -9988,6 +16193,10 @@
    "shop": "Whisky Brother"
   },
   "chains": [
+   {
+    "rand": 814.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 849,
     "shop": "Norman Goodfellows"
@@ -10028,6 +16237,10 @@
    {
     "rand": 1295,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 1299.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -10044,10 +16257,28 @@
   },
   "chains": [
    {
+    "rand": 1199.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 1439,
     "shop": "Norman Goodfellows"
    }
   ]
+ },
+ {
+  "key": "smokeheadsherrybomb",
+  "name": "Smokehead Sherry Bomb",
+  "type": "Scotch",
+  "rich": 66.6,
+  "smoky": 91,
+  "estimated": true,
+  "price": {
+   "rand": 1399.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "smokeheadsherrycaskblast",
@@ -10078,6 +16309,10 @@
    {
     "rand": 995,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 999.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "region": "Islay and Islands",
@@ -10157,6 +16392,10 @@
    {
     "rand": 599,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 599.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -10168,10 +16407,15 @@
   "smoky": 21.6,
   "estimated": true,
   "price": {
-   "rand": 1569,
-   "shop": "Norman Goodfellows"
+   "rand": 1409.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 1569,
+    "shop": "Norman Goodfellows"
+   }
+  ],
   "region": "Speyside"
  },
  {
@@ -10182,10 +16426,14 @@
   "smoky": 29.8,
   "estimated": true,
   "price": {
-   "rand": 2749,
-   "shop": "Norman Goodfellows"
+   "rand": 2649.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 2749,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 2795,
     "shop": "Whisky Brother"
@@ -10207,6 +16455,10 @@
    {
     "rand": 495,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 499.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -10224,7 +16476,11 @@
     44.80712166172107
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 2700,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -10237,6 +16493,20 @@
   "price": {
    "rand": 7500,
    "shop": "Whisky Brother"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "springbank10amontilladocask",
+  "name": "Springbank 10 Amontillado Cask",
+  "type": "Scotch",
+  "rich": 53.2,
+  "smoky": 37.8,
+  "estimated": true,
+  "price": {
+   "rand": 6999.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Highlands and Lowlands"
@@ -10267,6 +16537,48 @@
    "shop": "Whisky Brother"
   },
   "chains": []
+ },
+ {
+  "key": "springbank10sherrycask",
+  "name": "Springbank 10 Sherry Cask",
+  "type": "Scotch",
+  "rich": 72.4,
+  "smoky": 54.0,
+  "estimated": true,
+  "price": {
+   "rand": 8999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "springbank12caskstrength",
+  "name": "Springbank 12 Cask Strength",
+  "type": "Scotch",
+  "rich": 50.4,
+  "smoky": 35.0,
+  "estimated": true,
+  "price": {
+   "rand": 5999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "springbank21",
+  "name": "Springbank 21",
+  "type": "Scotch",
+  "rich": 61.6,
+  "smoky": 37.6,
+  "estimated": true,
+  "price": {
+   "rand": 15999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
  },
  {
   "key": "springbank23privatebarrel",
@@ -10352,6 +16664,19 @@
   "region": "Blends and other"
  },
  {
+  "key": "suntoryao",
+  "name": "Suntory Ao",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "suntorytoki",
   "name": "Suntory Toki",
   "type": "Japanese",
@@ -10366,6 +16691,10 @@
    {
     "rand": 519,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 599.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
@@ -10393,6 +16722,10 @@
   },
   "chains": [
    {
+    "rand": 999.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 1099,
     "shop": "Norman Goodfellows"
    },
@@ -10402,6 +16735,20 @@
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "talisker14",
+  "name": "Talisker 14",
+  "type": "Scotch",
+  "rich": 65.1,
+  "smoky": 35.8,
+  "estimated": true,
+  "price": {
+   "rand": 3499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "talisker18",
@@ -10417,7 +16764,11 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 4700,
+   "shop": "Decanter Liquor",
+   "note": "sold out when we checked"
+  },
   "chains": []
  },
  {
@@ -10442,6 +16793,20 @@
   "chains": []
  },
  {
+  "key": "taliskerdarkstorm",
+  "name": "Talisker Dark Storm",
+  "type": "Scotch",
+  "rich": 68.1,
+  "smoky": 86.0,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
   "key": "taliskerdistillersedition",
   "name": "Talisker Distillers Edition",
   "type": "Scotch",
@@ -10455,8 +16820,53 @@
     78.73392680514341
    ]
   },
-  "price": null,
+  "price": {
+   "rand": 3199.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
+ },
+ {
+  "key": "taliskerskye",
+  "name": "Talisker Skye",
+  "type": "Scotch",
+  "rich": 60.7,
+  "smoky": 89.6,
+  "estimated": true,
+  "price": {
+   "rand": 1699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "taliskersurge",
+  "name": "Talisker Surge",
+  "type": "Scotch",
+  "rich": 62,
+  "smoky": 60,
+  "estimated": true,
+  "price": {
+   "rand": 2799.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
+ },
+ {
+  "key": "taliskerwilderseas",
+  "name": "Talisker Wilder Seas",
+  "type": "Scotch",
+  "rich": 76.7,
+  "smoky": 88.4,
+  "estimated": true,
+  "price": {
+   "rand": 1739.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Islay and Islands"
  },
  {
   "key": "tamdhu12",
@@ -10466,10 +16876,14 @@
   "smoky": 21.8,
   "estimated": true,
   "price": {
-   "rand": 1149,
-   "shop": "Norman Goodfellows"
+   "rand": 1049.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 1149,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 1190,
     "shop": "Whisky Brother"
@@ -10501,6 +16915,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 3899.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 4250,
     "shop": "Whisky Brother"
@@ -10547,6 +16965,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [
+   {
+    "rand": 1799.99,
+    "shop": "Decanter Liquor"
+   },
    {
     "rand": 1850,
     "shop": "Whisky Brother"
@@ -10631,6 +17053,10 @@
   },
   "chains": [
    {
+    "rand": 549.99,
+    "shop": "Decanter Liquor"
+   },
+   {
     "rand": 560,
     "shop": "Whisky Brother"
    }
@@ -10657,9 +17083,40 @@
    {
     "rand": 495,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 549.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "teaninich17",
+  "name": "Teaninich 17",
+  "type": "Scotch",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 6299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "teeling12explorersedition",
+  "name": "Teeling 12 Explorers Edition",
+  "type": "Irish",
+  "rich": 45.6,
+  "smoky": 17.8,
+  "estimated": true,
+  "price": {
+   "rand": 1899.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "teelingsinglegrain",
@@ -10721,11 +17178,16 @@
   "smoky": 26,
   "estimated": true,
   "price": {
-   "rand": 640,
-   "shop": "Whisky Brother",
-   "note": "sold out when we checked"
+   "rand": 699.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 640,
+    "shop": "Whisky Brother",
+    "note": "sold out when we checked"
+   }
+  ],
   "checkers": true
  },
  {
@@ -10736,12 +17198,45 @@
   "smoky": 24,
   "estimated": true,
   "price": {
-   "rand": 560,
-   "shop": "Whisky Brother",
-   "note": "sold out when we checked"
+   "rand": 699.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [
+   {
+    "rand": 560,
+    "shop": "Whisky Brother",
+    "note": "sold out when we checked"
+   }
+  ],
+  "checkers": true
+ },
+ {
+  "key": "deacon",
+  "name": "The Deacon",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 899.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
-  "checkers": true
+  "region": "Blends and other"
+ },
+ {
+  "key": "epicurean",
+  "name": "The Epicurean",
+  "type": "Blend",
+  "rich": 33.8,
+  "smoky": 7,
+  "estimated": true,
+  "price": {
+   "rand": 1299.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "falklandcollection",
@@ -10867,6 +17362,10 @@
    {
     "rand": 930,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 949.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -11031,6 +17530,16 @@
   ]
  },
  {
+  "key": "threeships10singlemaltvintage2007",
+  "name": "Three Ships 10 Single Malt Vintage 2007",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
+ },
+ {
   "key": "threeships100scotchmalt1980s",
   "name": "Three Ships 100% Scotch Malt 1980s",
   "type": "South African",
@@ -11052,10 +17561,15 @@
   "smoky": 28,
   "estimated": true,
   "price": {
-   "rand": 1195,
-   "shop": "Whisky Brother"
+   "rand": 1099.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1195,
+    "shop": "Whisky Brother"
+   }
+  ]
  },
  {
   "key": "threeships11whiskybrotherexclusive",
@@ -11078,11 +17592,16 @@
   "smoky": 10.4,
   "estimated": true,
   "price": {
-   "rand": 1190,
-   "shop": "Whisky Brother",
-   "note": "sold out when we checked"
+   "rand": 1399.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1190,
+    "shop": "Whisky Brother",
+    "note": "sold out when we checked"
+   }
+  ]
  },
  {
   "key": "threeships12masterdistillersprivatecollection",
@@ -11349,8 +17868,26 @@
    {
     "rand": 690,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 899,
+    "shop": "Decanter Liquor"
    }
   ],
+  "region": "Blends and other"
+ },
+ {
+  "key": "timorousbeastielimitededition",
+  "name": "Timorous Beastie Limited Edition",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
   "region": "Blends and other"
  },
  {
@@ -11399,6 +17936,32 @@
   "region": "Islay and Islands"
  },
  {
+  "key": "togouchi15",
+  "name": "Togouchi 15",
+  "type": "Japanese",
+  "rich": 50.8,
+  "smoky": 38.4,
+  "estimated": true,
+  "price": {
+   "rand": 4999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "togouchikiwami",
+  "name": "Togouchi Kiwami",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1099.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "tomatin12",
   "name": "Tomatin 12",
   "type": "Scotch",
@@ -11429,7 +17992,12 @@
    "rand": 1720,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1999.99,
+    "shop": "Decanter Liquor"
+   }
+  ]
  },
  {
   "key": "tomatin18",
@@ -11471,8 +18039,27 @@
   "smoky": 9,
   "estimated": true,
   "price": {
-   "rand": 4320,
-   "shop": "Whisky Brother"
+   "rand": 4199.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [
+   {
+    "rand": 4320,
+    "shop": "Whisky Brother"
+   }
+  ],
+  "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "tomatin8",
+  "name": "Tomatin 8",
+  "type": "Scotch",
+  "rich": 69.9,
+  "smoky": 8,
+  "estimated": true,
+  "price": {
+   "rand": 1199.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [],
   "region": "Highlands and Lowlands"
@@ -11485,10 +18072,14 @@
   "smoky": 10.187932739861523,
   "estimated": true,
   "price": {
-   "rand": 699,
-   "shop": "Norman Goodfellows"
+   "rand": 679.99,
+   "shop": "Decanter Liquor"
   },
   "chains": [
+   {
+    "rand": 699,
+    "shop": "Norman Goodfellows"
+   },
    {
     "rand": 720,
     "shop": "Whisky Brother"
@@ -11558,6 +18149,10 @@
    {
     "rand": 299,
     "shop": "Norman Goodfellows"
+   },
+   {
+    "rand": 349.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
@@ -11582,6 +18177,19 @@
   "checkers": true
  },
  {
+  "key": "tullamoredewphoenix",
+  "name": "Tullamore DEW Phoenix",
+  "type": "Irish",
+  "rich": 51.8,
+  "smoky": 15.0,
+  "estimated": true,
+  "price": {
+   "rand": 1549.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
   "key": "tullamoredewrumcask",
   "name": "Tullamore DEW Rum Cask",
   "type": "Irish",
@@ -11596,6 +18204,10 @@
    {
     "rand": 420,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 429.99,
+    "shop": "Decanter Liquor"
    }
   ]
  },
@@ -11612,6 +18224,20 @@
   },
   "chains": [],
   "region": "Highlands and Lowlands"
+ },
+ {
+  "key": "tweeddalegrainoftruth",
+  "name": "Tweeddale Grain of Truth",
+  "type": "Blend",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 744.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": [],
+  "region": "Blends and other"
  },
  {
   "key": "twostacksblenderscutcaskstrength",
@@ -11686,10 +18312,15 @@
   "smoky": 12.2,
   "estimated": true,
   "price": {
-   "rand": 1059,
-   "shop": "Norman Goodfellows"
+   "rand": 1049.99,
+   "shop": "Decanter Liquor"
   },
-  "chains": []
+  "chains": [
+   {
+    "rand": 1059,
+    "shop": "Norman Goodfellows"
+   }
+  ]
  },
  {
   "key": "vat69",
@@ -11705,6 +18336,32 @@
   "chains": [],
   "region": "Blends and other",
   "checkers": true
+ },
+ {
+  "key": "wdoconnellbillphil",
+  "name": "W.D. O'Connell Bill Phil",
+  "type": "Irish",
+  "rich": 40.4,
+  "smoky": 48.6,
+  "estimated": true,
+  "price": {
+   "rand": 999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "waterfordballymorgan",
+  "name": "Waterford Ballymorgan",
+  "type": "Irish",
+  "rich": 53.0,
+  "smoky": 12.4,
+  "estimated": true,
+  "price": {
+   "rand": 1999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
  },
  {
   "key": "waterfordbiodynamicluna11",
@@ -11916,6 +18573,10 @@
    {
     "rand": 560,
     "shop": "Whisky Brother"
+   },
+   {
+    "rand": 599.99,
+    "shop": "Decanter Liquor"
    }
   ],
   "checkers": true
@@ -12019,7 +18680,10 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 5699.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
  },
  {
@@ -12036,7 +18700,49 @@
    ],
    "b": null
   },
-  "price": null,
+  "price": {
+   "rand": 26999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "yamazakidistillersreserve",
+  "name": "Yamazaki Distillers Reserve",
+  "type": "Japanese",
+  "rich": 54,
+  "smoky": 15,
+  "estimated": true,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "yamazakikogeipeatedmalt2024",
+  "name": "Yamazaki Kogei Peated Malt 2024",
+  "type": "Japanese",
+  "rich": 64,
+  "smoky": 56,
+  "estimated": true,
+  "price": {
+   "rand": 7499.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "yamazakilimitededition2016",
+  "name": "Yamazaki Limited Edition 2016",
+  "type": "Japanese",
+  "rich": 80,
+  "smoky": 20,
+  "estimated": true,
+  "price": {
+   "rand": 13999.99,
+   "shop": "Decanter Liquor"
+  },
   "chains": []
  },
  {
@@ -12062,6 +18768,32 @@
   "price": {
    "rand": 96000,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "yamazakura",
+  "name": "Yamazakura",
+  "type": "Japanese",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2999.99,
+   "shop": "Decanter Liquor"
+  },
+  "chains": []
+ },
+ {
+  "key": "yellowrosepremiumamerican",
+  "name": "Yellow Rose Premium American",
+  "type": "American",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 1499.99,
+   "shop": "Decanter Liquor"
   },
   "chains": []
  },

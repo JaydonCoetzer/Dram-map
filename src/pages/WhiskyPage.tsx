@@ -20,6 +20,7 @@ import { NotFound } from './NotFound';
 const SHOPS = [
   ['Whisky Brother', 'https://www.whiskybrother.com/search?q='],
   ['Norman Goodfellows', 'https://ngf.co.za/search?q='],
+  ['Decanter Liquor', 'https://decanterliquor.co.za/?post_type=product&s='],
   ['Takealot', 'https://www.takealot.com/all?qsearch='],
   ['Makro', 'https://www.makro.co.za/search?q='],
   ['Checkers', 'https://www.checkers.co.za/search?q='],

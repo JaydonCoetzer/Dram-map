@@ -109,7 +109,7 @@ const HIGHLANDS =
 export function region(w: Whisky): string {
   if (w.region) return w.region;
   if (['Irish', 'American', 'South African', 'Japanese'].includes(w.type)) return w.type;
-  if (['Taiwanese', 'Indian', 'Israeli', 'Welsh', 'English'].includes(w.type)) return 'Rest of the world';
+  if (['Taiwanese', 'Chinese', 'Indian', 'Israeli', 'Welsh', 'English'].includes(w.type)) return 'Rest of the world';
   const name = bareName(w.name);
   if (SPEYSIDE.test(name)) return 'Speyside';
   if (ISLANDS.test(name)) return 'Islay and Islands';

@@ -176,7 +176,7 @@ test('flavour picks add up, and a type and its family replace each other', () =>
   expect(ids(pick('sweet', 'dried-fruit', 'fruity'))).toEqual(['fruity']);
   expect(ids(pick('fruity', 'sweet', 'dried-fruit'))).toEqual(['sweet', 'dried-fruit']);
   expect(ids(pick('sweet', 'sweet', 'nonsense'))).toEqual([]);
-  const highlandPark = CATALOGUE.find((w) => w.name.startsWith('Highland Park'))!;
+  const highlandPark = CATALOGUE.find((w) => w.name === 'Highland Park 12')!;
   expect(ids(matched(highlandPark, pick('sweet', 'smoky', 'vanilla')))).toEqual(['sweet', 'smoky']);
 });
 

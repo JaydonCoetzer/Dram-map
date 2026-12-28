@@ -8,7 +8,7 @@
 Adds every whisky that is in stock, and fills in notes and photos for bottles already listed.
 Descriptions are put together from facts. Tasting notes are cut down to the flavours they name.
 """
-import collections, csv, glob, html, io, json, os, re, sys, time, urllib.request
+import collections, csv, glob, html, io, json, os, re, sys, time, urllib.parse, urllib.request
 from statistics import mean
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -379,23 +379,27 @@ def offer(w, shop, now):
     w['price'], w['chains'] = (offers[0], offers[1:]) if offers else (None, [])
 
 
+def family(n):
+    """The brand, as far as map positions go."""
+    return ' '.join(re.sub('^The ', '', n).lower().split()[:2 if re.match(r'(glen|loch|old|port|isle|big|highland|three|johnnie|ben|milk|compass|jack|jim|wild|woodford|buffalo|black|chivas|famous|monkey) ', re.sub('^The ', '', n), re.I) else 1])
+
+
 def finish(catalogue, known, tags):
     """Estimate missing map positions, then write the data files. `tags`: the shop's tags for each whisky to place."""
     # Positions read from the charts, or judged by hand, are what new ones are judged against.
-    brand = lambda n: ' '.join(re.sub('^The ', '', n).lower().split()[:2 if re.match(r'(glen|loch|old|port|isle|big|highland|three|johnnie|ben|milk|compass|jack|jim|wild|woodford|buffalo|black|chivas|famous|monkey) ', re.sub('^The ', '', n), re.I) else 1])
     placed = collections.defaultdict(list)
     for w in catalogue:
         if w['rich'] is not None and w.get('charts'):
-            placed[brand(w['name'])].append((w['rich'], w['smoky']))
+            placed[family(w['name'])].append((w['rich'], w['smoky']))
     for w in catalogue:
         noted = any(known.get(w['key'], {}).get(k) for k in ('nose', 'palate', 'finish'))
         if w['name'] in JUDGED and not w.get('charts'):
             w['rich'], w['smoky'], w['estimated'] = *JUDGED[w['name']], True
-        elif w['estimated'] and not noted and (w['rich'], w['smoky']) in GUESSES and not placed.get(brand(w['name'])):
+        elif w['estimated'] and not noted and (w['rich'], w['smoky']) in GUESSES and not placed.get(family(w['name'])):
             w['rich'], w['smoky'], w['estimated'] = None, None, False
     for w in catalogue:
         if w['rich'] is None and w['key'] in tags and w['type'] != 'Liqueur':
-            at = place(known[w['key']], tags[w['key']], placed.get(brand(w['name'])))
+            at = place(known[w['key']], tags[w['key']], placed.get(family(w['name'])))
             if at:
                 w['rich'], w['smoky'], w['estimated'] = *at, True
     catalogue.sort(key=lambda w: w['name'].lower())
@@ -586,7 +590,7 @@ def photo(job):
     from PIL import Image
     key, url = job
     try:
-        with urllib.request.urlopen(url + '&width=900', timeout=30) as r:
+        with urllib.request.urlopen(url + '&width=900' if '?' in url else urllib.request.Request(urllib.parse.quote(url, safe=':/%'), headers={'User-Agent': 'whisky-list-refresh (automated script)'}), timeout=30) as r:
             im = Image.open(io.BytesIO(r.read())).convert('RGBA')
         im = Image.alpha_composite(Image.new('RGBA', im.size, 'white'), im).convert('RGB')
         if key in PAIRS:

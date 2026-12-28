@@ -13,7 +13,7 @@ type Answer = (winner: Whisky, loser: Whisky, won: 0 | 1) => void;
 type Two = [Whisky, Whisky];
 
 /** The two bottles as buttons. */
-export function Pair({ pair, onAnswer, small }: { pair: Two; onAnswer: Answer; small?: boolean }) {
+function Pair({ pair, onAnswer }: { pair: Two; onAnswer: Answer }) {
   const { canEdit } = useApp();
   const id = pair.map((w) => w.key).join();
   // A second tap by accident should not answer the next pair.
@@ -30,9 +30,9 @@ export function Pair({ pair, onAnswer, small }: { pair: Two; onAnswer: Answer; s
           onClick={() => Date.now() >= ready.current && onAnswer(w, pair[1 - i], 1)}
           className="group flex min-w-0 flex-col rounded-lg border border-line bg-page p-3 text-center transition-[scale,border-color] duration-150 ease-out hover:border-accent active:scale-[0.98] sm:p-4"
         >
-          <span className={`flex w-full items-end justify-center rounded-lg bg-tile p-3 ${small ? 'h-32 sm:h-44' : 'h-40 sm:h-60'}`}>
+          <span className="flex h-40 w-full items-end justify-center rounded-lg bg-tile p-3 sm:h-60">
             <span className="set-down flex h-full items-end">
-              <Bottle whisky={w} className={`h-full w-auto max-w-full object-contain object-bottom ${small ? 'max-h-26 sm:max-h-38' : 'max-h-34 sm:max-h-54'}`} />
+              <Bottle whisky={w} className="h-full max-h-34 w-auto max-w-full object-contain object-bottom sm:max-h-54" />
             </span>
           </span>
           <span className="grid flex-1 place-items-center self-center pt-3 leading-snug font-semibold wrap-anywhere sm:text-lg">{w.name}</span>
@@ -42,7 +42,7 @@ export function Pair({ pair, onAnswer, small }: { pair: Two; onAnswer: Answer; s
   );
 }
 
-export const Close = ({ pair, onAnswer }: { pair: Two; onAnswer: Answer }) => (
+const Close = ({ pair, onAnswer }: { pair: Two; onAnswer: Answer }) => (
   <button className="btn px-4" disabled={!useApp().canEdit} onClick={() => onAnswer(pair[0], pair[1], 0)}>
     Too close to call
   </button>

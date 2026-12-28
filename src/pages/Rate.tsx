@@ -83,7 +83,7 @@ export function RatePage() {
       <NewBadge />
       <SaveStatus quiet />
 
-      <section id="find" className="mt-8 scroll-mt-28 border-t border-line pt-8">
+      <section className="mt-8 border-t border-line pt-8">
         <h2 className="text-3xl">Looking for another one?</h2>
         <div className="mt-4">
           <WhiskyPicker

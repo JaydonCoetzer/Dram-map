@@ -5,6 +5,7 @@ import moor from '../assets/photos/moor.webp';
 import welcome from '../assets/welcome.webp';
 import { Bottle } from '../components/Bottle';
 import { HowTo } from '../components/HowTo';
+import { Nudge } from '../components/Nudge';
 import { Suggest } from '../components/Suggest';
 import { Rail, SearchBox } from '../components/ui';
 import { COLLECTIONS, type Filters } from '../lib/filters';
@@ -71,6 +72,8 @@ export function Home() {
           </div>
         </div>
       </section>
+
+      <Nudge />
 
       <Suggest asked={asked} />
 

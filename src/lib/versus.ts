@@ -46,9 +46,9 @@ export function answer(shelf: Shelf, winner: string, loser: string, won: 0 | 1):
  * The next two to choose between: about as well liked as each other, but different in taste, because that says most.
  * Leaves out pairs already answered, and those that follow from other answers.
  */
-export function nextPair(rated: Rated[], shelf: Shelf): [Whisky, Whisky] | null {
+export function nextPair(rated: Rated[], shelf: Shelf, least = MANY): [Whisky, Whisky] | null {
   const list = rated.filter((r) => r.stars >= 4);
-  if (list.length < MANY) return null;
+  if (list.length < least) return null;
   const duels = duelsOf(shelf);
   const asked = new Map<string, number>();
   const met = new Set<string>();

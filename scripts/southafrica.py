@@ -59,6 +59,10 @@ Three Ships Virgin Oak Cask|South African|||60,30|48.6%||A South African single 
 Three Ships 6 Boutique-y Whisky Company|South African||||53.7%|500ml|A 6 year old South African single malt. Bottled by an independent company, not the distillery.||||
 Three Ships 7 Private Barrel Co.|South African|||54,28|63.8%|750ml|A 7 year old South African single malt. Aged in bourbon casks and bottled for Checkers. 186 bottles were made.|Vanilla, toffee, fruit, a little smoke.|Honey, pear, pepper, oak.|Long and warm, with spice and a hint of smoke.|
 Lexicon Shiver Me Timbers|South African|||54,10|43%|750ml|A South African whisky made from barley and wheat at Incendo Distillery. Aged in bourbon and rum casks. 320 bottles were made.|Toffee, custard, spice, citrus.||Long, with a rum character.|
+Lexicon Picnic in the Forest|South African||||46%||A South African whisky from Lexicon, sold in small numbers.||||
+Lexicon Picnic in the Forest Cask Strength|South African||||60%||A stronger bottling of Lexicon's Picnic in the Forest, sold in small numbers.||||
+Lexicon Tropical Rum Spice|South African||||43%||A South African whisky from Lexicon, sold in small numbers.||||
+Three Ships 10 Single Malt Vintage 2007|South African||||||A 10 year old South African single malt, made in 2007.||||
 Helden The Enigma|South African||||||A South African whisky from Parys in the Free State. From a single cask, released in 2025.||||
 Drayman's Solera|South African||||||A whisky from Drayman's in Pretoria, first sold in 2009. Older and younger whiskies are mixed in stages, as sherry makers do.||||
 Pienaar & Son Tiny Batch Six|South African||||46.4%|500ml|A 6 year old whiskey from Cape Town, made in the style of an American bourbon. Aged in a heavily charred barrel.||||

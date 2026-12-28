@@ -59,7 +59,7 @@ export const STYLES: (Option & { test: (w: Whisky) => boolean })[] = [
     id: 'world',
     label: 'Rest of the world',
     hint: 'Taiwan, India, Israel, Wales',
-    test: (w) => ['Taiwanese', 'Indian', 'Israeli', 'Welsh'].includes(w.type),
+    test: (w) => ['Taiwanese', 'Chinese', 'Indian', 'Israeli', 'Welsh', 'English'].includes(w.type),
   },
 ];
 

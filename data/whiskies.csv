@@ -1,16 +1,31 @@
 Whisky,Type,Rich,Smoky,Price ZAR,Shop,Position estimated
 1792 Small Batch,American,52,16,559,Norman Goodfellows,yes
 Aberargie Inaugural Release,Scotch,35,9,1790,Whisky Brother,yes
+Aberfeldy 18 Napa Valley Red Wine Cask,Scotch,45,14,3499.99,Decanter Liquor,yes
 Aberlour 10,Scotch,74,24,,,no
+Aberlour 10 Forest,Scotch,85,20,1599.99,Decanter Liquor,yes
+Aberlour 10 Old Particular,Scotch,83,14,1399.99,Decanter Liquor,yes
 Aberlour 12,Scotch,77,12,799,Makro,no
-Aberlour 12 Non Chill-Filtered,Scotch,88,20,,,no
+Aberlour 12 Non Chill-Filtered,Scotch,88,20,1300,Decanter Liquor,no
+Aberlour 13,Scotch,84,20,2499.99,Decanter Liquor,yes
+Aberlour 14 Double Cask,Scotch,84,16,1999.99,Decanter Liquor,yes
 Aberlour 16,Scotch,87,21,1499,Norman Goodfellows,yes
-Aberlour 18 Double Sherry Cask,Scotch,84,19,2895,Whisky Brother,yes
+Aberlour 18 Double Sherry Cask,Scotch,84,19,2449.99,Decanter Liquor,yes
 Aberlour A'bunadh,Scotch,96,22,1899.9,Johnny's,yes
+Aberlour A'bunadh Alba,Scotch,64,10,1999.99,Decanter Liquor,yes
+Aberlour Suthainn,Scotch,94,16,2899.99,Decanter Liquor,yes
+Aberlour Triple Cask,Scotch,90,14,1499.99,Decanter Liquor,yes
+Aberlour White Oak,Scotch,85,13,1799.99,Decanter Liquor,yes
 Aerotude Fynbosity,Liqueur,NaN,NaN,559,Norman Goodfellows,no
 Aerotude The Original Flyer,South African,56,12,559,Norman Goodfellows,yes
 Aerstone 10 Land Cask,Scotch,52,92,385,Norman Goodfellows,yes
 Aerstone 10 Sea Cask,Scotch,17,9,385,Norman Goodfellows,yes
+Akashi Red Blended,Japanese,NaN,NaN,329.99,Decanter Liquor,no
+Akashi Sake Cask,Japanese,55,14,1999.99,Decanter Liquor,yes
+Akashi Takumi,Japanese,NaN,NaN,2999.99,Decanter Liquor,no
+Akashi White Oak,Japanese,56,15,1299.99,Decanter Liquor,yes
+Akashi White Oak Shin,Japanese,NaN,NaN,2999.99,Decanter Liquor,no
+Akashi White Oak Single Malt,Japanese,NaN,NaN,2499.99,Decanter Liquor,no
 Amrut Cask Strength,Indian,52,18,1200,Whisky Brother,yes
 Amrut Fusion,Indian,46,12,1090,Whisky Brother,yes
 Amrut Intermediate Sherry,Indian,70,19,2100,Whisky Brother,yes
@@ -18,20 +33,25 @@ Amrut Peated,Indian,52,59,1030,Whisky Brother,yes
 Amrut Single Malt,Indian,58,18,850,Whisky Brother,yes
 anCnoc 12,Scotch,54,20,730,Whisky Brother,yes
 Ardbeg 10,Scotch,16,91,769,Wild About Whisky,no
-Ardbeg 13 Anthology,Scotch,52,36,2699,Norman Goodfellows,yes
+Ardbeg 13 Anthology,Scotch,52,36,2659.99,Decanter Liquor,yes
 Ardbeg 14 The Unicorn's Tale,Scotch,56,87,2699,Norman Goodfellows,yes
 Ardbeg 15 The Beithir's Tale,Scotch,52,86,2399,Norman Goodfellows,yes
+Ardbeg 19 Traigh Bhan,Scotch,56,91,9399.99,Decanter Liquor,yes
 Ardbeg 25,Scotch,46,82,21449,Norman Goodfellows,yes
 Ardbeg An Oa,Scotch,67,82,789,Norman Goodfellows,yes
-Ardbeg Ardcore,Scotch,50,93,2990,Whisky Brother,yes
+Ardbeg Ardcore,Scotch,50,93,2899.99,Decanter Liquor,yes
+Ardbeg Arrrrrrrdbeg,Scotch,54,92,14999.99,Decanter Liquor,yes
+Ardbeg Auriverdes,Scotch,47,90,5599.99,Decanter Liquor,yes
+Ardbeg Blaaack,Scotch,55,90,8999.99,Decanter Liquor,yes
 Ardbeg Corryvreckan,Scotch,65,91,1499.9,Johnny's,no
 Ardbeg Dolce,Scotch,76,92,1999,Norman Goodfellows,yes
 Ardbeg Guaranteed 30,Scotch,52,36,39000,Whisky Brother,yes
 Ardbeg Heavy Vapours,Scotch,68,92,2699,Norman Goodfellows,yes
+Ardbeg Kildalton,Scotch,54,90,8999.99,Decanter Liquor,yes
 Ardbeg Scorch,Scotch,50,93,2900,Whisky Brother,yes
 Ardbeg Smoketrails Napa Valley,Scotch,50,93,1590,Whisky Brother,yes
 Ardbeg Smokiverse,Scotch,56,92,2499,Norman Goodfellows,yes
-Ardbeg Spectacular,Scotch,67,92,2799,Norman Goodfellows,yes
+Ardbeg Spectacular,Scotch,67,92,2699.99,Decanter Liquor,yes
 Ardbeg Uigeadail,Scotch,67,96,1199,Norman Goodfellows,no
 Ardbeg Wee Beastie 5,Scotch,50,93,690,Whisky Brother,yes
 Ardmore Traditional Peated,Scotch,42,68,,,no
@@ -41,19 +61,24 @@ Ardnamurchan Paul Launois 2026 Edition,Scotch,46,10,1590,Whisky Brother,yes
 Ardnamurchan Sherry Cask,Scotch,60,74,1390,Whisky Brother,yes
 Ardnamurchan The Midgie 2026 Edition,Scotch,54,76,995,Whisky Brother,yes
 Ardnamurchan Tokaji Cask,Scotch,36,14,1390,Whisky Brother,yes
-Arran 10,Scotch,32,36,,,no
+Arran 10,Scotch,32,36,1400,Decanter Liquor,no
+Arran 10 Barley Batch 001,Scotch,26,33,2999.99,Decanter Liquor,yes
+Arran 10 Private Cask,Scotch,40,35,3499.99,Decanter Liquor,yes
 Arran 14,Scotch,48,43,,,no
-Arran Amarone Finish,Scotch,64,32,,,no
+Arran Amarone Finish,Scotch,64,32,3000,Decanter Liquor,no
 Arran Barrel Reserve,Scotch,38,45,995,Whisky Brother,yes
-Arran Machrie Moor,Scotch,25,80,,,no
+Arran Machrie Moor,Scotch,25,80,1400,Decanter Liquor,no
 Arran Port Cask Finish,Scotch,55,29,1450,Whisky Brother,yes
 Arran Quarter Cask The Bothy,Scotch,28,31,1390,Whisky Brother,yes
 Arran Sauternes Finish,Scotch,36,43,,,no
 Arran Sherry Cask,Scotch,62,35,1690,Whisky Brother,yes
 Arran Single Cask,Scotch,21,36,,,no
 Auchentoshan 12,Scotch,42,12,619.99,Whisky Emporium,no
+Auchentoshan 21 Old Particular,Scotch,37,18,2399.99,Decanter Liquor,yes
 Auchentoshan American Oak,Scotch,39,20,549,Norman Goodfellows,yes
+Auchentoshan Blood Oak,Scotch,41,18,1599.99,Decanter Liquor,yes
 Auchentoshan Classic,Scotch,10,9,,,no
+Auchentoshan Heartwood,Scotch,52,15,1999.99,Decanter Liquor,yes
 Auchentoshan Three Wood,Scotch,64,39,899.99,Decanter Liquor,no
 Auchroisk 30 Signatory,Scotch,NaN,NaN,5500,Whisky Brother,no
 Aultmore 11 Maggie's Collection Exclusive,Scotch,26,10,2290,Whisky Brother,yes
@@ -77,45 +102,81 @@ Balblair 18,Scotch,60,20,3250,Whisky Brother,yes
 Balblair 25,Scotch,58,16,12995,Whisky Brother,yes
 Balblair 43 1969 Vintage,Scotch,NaN,NaN,19900,Whisky Brother,no
 Ballantine's 12,Blend,42,14,,,yes
+Ballantine's 15 Glenburgie,Blend,50,18,1999.99,Decanter Liquor,yes
+Ballantine's 15 Miltonduff,Blend,NaN,NaN,2299.99,Decanter Liquor,no
+Ballantine's 17,Blend,NaN,NaN,2499.99,Decanter Liquor,no
+Ballantine's 21,Blend,54,20,4199.99,Decanter Liquor,yes
+Ballantine's 30,Blend,60,22,10899.99,Decanter Liquor,yes
 Ballantine's 7 American Barrel,Blend,39,9,309,Norman Goodfellows,yes
 Ballantine's Finest,Blend,42,9,209,Norman Goodfellows,yes
+Ballantine's True Music Icons Gorillaz Edition,Blend,45,38,1699.99,Decanter Liquor,yes
+Ballantine's True Music Icons Kiss Edition,Blend,41,11,1699.99,Decanter Liquor,yes
 Ballechin 9 Sherry Butt,Scotch,NaN,NaN,1699,Norman Goodfellows,no
 Balvenie 12 DoubleWood,Scotch,49,25,1349.99,Mothercity Liquor,no
+Balvenie 12 Golden Cask,Scotch,64,35,2949.99,Decanter Liquor,yes
+Balvenie 12 Home Malted Barley,Scotch,64,38,2399.99,Decanter Liquor,yes
 Balvenie 14 Caribbean Cask,Scotch,56,44,1949,Norman Goodfellows,yes
+Balvenie 14 Caribbean Cask Victo Ngai Edition,Scotch,58,43,3699.99,Decanter Liquor,yes
+Balvenie 14 Curious Casks,Scotch,52,35,3399.99,Decanter Liquor,yes
+Balvenie 15 Madeira Cask,Scotch,55,37,3399.99,Decanter Liquor,yes
 Balvenie 15 Single Barrel,Scotch,65,20,,,no
 Balvenie 15 Single Cask,Scotch,86,24,,,yes
+Balvenie 16 Triple Cask,Scotch,63,36,5799.99,Decanter Liquor,yes
+Balvenie 17 DoubleWood,Scotch,53,35,4999.99,Decanter Liquor,yes
 Balvenie 17 Peated Cask,Scotch,21,57,,,no
+Balvenie 18 Curious Casks,Scotch,55,35,9499.99,Decanter Liquor,yes
 Balvenie 21 Portwood,Scotch,54,46,5250,Picardi Rebel,no
+Balvenie 30,Scotch,66,38,25499.99,Decanter Liquor,yes
+Balvenie 40,Scotch,70,41,169999.99,Decanter Liquor,yes
+Balvenie 50,Scotch,60,36,669999,Decanter Liquor,yes
 Balvenie Caribbean Cask,Scotch,69,30,2195,Whisky Brother,no
+Balvenie Creation of a Classic,Scotch,61,39,2249.99,Decanter Liquor,yes
 Balvenie Peated,Scotch,50,71,,,no
 Bell's,Blend,34,32,209,Norman Goodfellows,yes
+Bell's Royal Vat 12,Blend,NaN,NaN,7999.99,Decanter Liquor,no
 Bell's Special Reserve,Blend,44,38,430,Whisky Brother,yes
 Ben Nevis 10 Signatory,Scotch,46,14,1690,Whisky Brother,yes
 Ben Nevis Tartan Army 11 Signatory,Scotch,NaN,NaN,995,Whisky Brother,no
+BenRiach 10,Scotch,64,29,699.99,Decanter Liquor,yes
+BenRiach 10 Curiositas,Scotch,44,73,999.99,Decanter Liquor,yes
 BenRiach 12,Scotch,72,30,499,Makro,yes
+BenRiach 12 Dark Rum,Scotch,58,26,4299.99,Decanter Liquor,yes
+BenRiach 12 Tawny Port Cask,Scotch,64,27,2299.99,Decanter Liquor,yes
 BenRiach 12 The Smoky Twelve,Scotch,58,27,749,Norman Goodfellows,yes
 BenRiach 16,Scotch,50,24,,,yes
 BenRiach 16 Cape of Storms,Scotch,57,26,10500,Whisky Brother,yes
+BenRiach 20 Gaja Barolo 1988,Scotch,53,22,5899.99,Decanter Liquor,yes
+BenRiach 21,Scotch,66,23,5499.99,Decanter Liquor,yes
 BenRiach 27 Rum Cask,Scotch,57,26,13700,Whisky Brother,yes
 BenRiach 30,Scotch,95,27,,,no
-BenRiach Heart of Speyside,Scotch,26,39,,,no
-BenRiach Smoke Season,Scotch,55,69,899,Norman Goodfellows,yes
+BenRiach Birnie Moss,Scotch,28,74,1699.99,Decanter Liquor,yes
+BenRiach Heart of Speyside,Scotch,26,39,2500,Decanter Liquor,no
+BenRiach Smoke Season,Scotch,55,69,849.99,Decanter Liquor,yes
+BenRiach Smoky Quarter Cask,Scotch,48,66,2999.99,Decanter Liquor,yes
 Benrinnes 16 First Editions,Scotch,57,20,2390,Whisky Brother,yes
+Benromach 10 Cask Strength Batch 2,Scotch,60,72,2699.99,Decanter Liquor,yes
+Benromach 12 Contrasts High Enzyme,Scotch,35,28,2499.99,Decanter Liquor,yes
 Benromach 15,Scotch,75,88,2290,Whisky Brother,yes
 Benromach 2014 Single Cask,Scotch,54,71,1990,Whisky Brother,yes
 Benromach 21,Scotch,54,71,4390,Whisky Brother,yes
+Benromach 9 Contrasts Unpeated,Scotch,44,29,2299.99,Decanter Liquor,yes
 Benromach Peat Smoke,Scotch,54,71,1490,Whisky Brother,no
+Benromach Wood Finish,Scotch,56,36,1299.99,Decanter Liquor,yes
+Big Peat 15th Anniversary,Blend,47,84,2399.99,Decanter Liquor,yes
+Big Peat Christmas 2023,Blend,45,88,3499.99,Decanter Liquor,yes
 Big Peat Small Batch,Blend,55,74,1030,Whisky Brother,yes
 Black & White,Blend,32,16,189,Norman Goodfellows,yes
 Black Bottle,Blend,29,73,349,Norman Goodfellows,no
+Black Bull 21,Blend,NaN,NaN,2199.99,Decanter Liquor,no
 Blair Athol 12 Adelphi,Scotch,52,12,1750,Whisky Brother,yes
+Blair Athol 23,Scotch,54,18,8499.99,Decanter Liquor,yes
 Blanton's Gold Edition,American,55,14,1699,Norman Goodfellows,yes
 Blanton's Original,American,49,16,1189,Norman Goodfellows,yes
 Blue Spot 7,Irish,47,16,1499,Norman Goodfellows,yes
 Boplaas 10 Year Rum Cask,South African,58,21,990,Whisky Brother,yes
 Boplaas 10 Year Single Malt Port Cask,South African,68,26,1500,Boplaas,yes
 Boplaas 12 Year Rum Cask,South African,62,19,990,Whisky Brother,yes
-Boplaas 13 Year Christmas Cask,South African,76,14,1150,Whisky Brother,yes
+Boplaas 13 Year Christmas Cask,South African,76,14,1149.99,Decanter Liquor,yes
 Boplaas 15 Year Bourbon Cask,South African,58,16,1350,Whisky Brother,yes
 Boplaas 6 Year Single Malt,South African,46,48,1440,Whisky Brother,yes
 Boplaas 6 Year Tawny Port Finish,South African,62,14,595,Boplaas,yes
@@ -130,12 +191,19 @@ Boplaas 9 Year Single Malt Noble Late Harvest,South African,NaN,NaN,,,no
 Boplaas Framed Single Cask Edition 2,South African,42,9,1690,Whisky Brother,yes
 Boplaas Single Grain,South African,44,12,360,Boplaas,yes
 Boplaas Single Grain Brandy Cask Finish,South African,52,10,399.99,Mothercity Liquor,yes
+Boulder American Single Malt,American,NaN,NaN,1149.99,Decanter Liquor,no
 Bowmore 10 Un-Chillfiltered Signatory,Scotch,69,36,1690,Whisky Brother,yes
 Bowmore 12,Scotch,39,78,779.99,Whisky Twins,no
+Bowmore 17 White Sands,Scotch,60,78,2999.99,Decanter Liquor,yes
 Bowmore 18,Scotch,66,85,,,no
-Bowmore Darkest,Scotch,87,73,,,no
+Bowmore 18 Aston Martin,Scotch,89,88,8999.99,Decanter Liquor,yes
+Bowmore 33,Scotch,62,46,79999.99,Decanter Liquor,yes
+Bowmore 36 No. 1 Vaults,Scotch,58,48,109999.99,Decanter Liquor,yes
+Bowmore Darkest,Scotch,87,73,2000,Decanter Liquor,no
 Brora 30,Scotch,53,79,,,no
+Brother's Bond Rye,American,49,9,1549.99,Decanter Liquor,yes
 Bruichladdich 18 Tears of the Queen,Scotch,34,26,5490,Whisky Brother,yes
+Bruichladdich Black Art,Scotch,66,17,11999.99,Decanter Liquor,yes
 Bruichladdich Cuvee A Lafite,Scotch,40,28,,,yes
 Bruichladdich Cuvee C Margaux,Scotch,36,28,,,yes
 Bruichladdich Cuvee E d'Yquem,Scotch,74,26,,,yes
@@ -145,64 +213,110 @@ Bruichladdich Peat,Scotch,30,87,,,no
 Bruichladdich Rocks,Scotch,27,43,,,no
 Buffalo Trace,American,60,20,349.9,Johnny's,yes
 Bulleit Bourbon,American,54,28,329,Norman Goodfellows,yes
+Bulleit Rye 12,American,56,21,1999.99,Decanter Liquor,yes
 Bunnahabhain 12,Scotch,65,24,949,Norman Goodfellows,yes
 Bunnahabhain 18,Scotch,77,26,3390,Whisky Brother,yes
 Bunnahabhain 25,Scotch,71,24,7900,Whisky Brother,yes
+Bunnahabhain 7 Duncan Taylor,Scotch,70,23,1599.99,Decanter Liquor,yes
+Bunnahabhain An Cladach,Scotch,75,21,1449.99,Decanter Liquor,yes
+Bunnahabhain Cruach-Mhona,Scotch,54,64,1999.99,Decanter Liquor,yes
+Bunnahabhain Stiuireadair,Scotch,79,19,1099.99,Decanter Liquor,yes
 Bunnahabhain Stiùireadair,Scotch,82,28,779,Norman Goodfellows,yes
+Bunnahabhain Toiteach A Dhà,Scotch,62,68,1799.99,Decanter Liquor,yes
 Bushmills 10,Irish,40,8,539,Norman Goodfellows,yes
 Bushmills 12,Irish,43,8,840,Whisky Brother,yes
+Bushmills 12 W.D. O'Connell,Irish,NaN,NaN,3499.99,Decanter Liquor,no
 Bushmills 14,Irish,43,8,889,Norman Goodfellows,yes
 Bushmills 16,Irish,43,8,1449,Norman Goodfellows,yes
 Bushmills 21,Irish,43,8,3849,Norman Goodfellows,yes
 Bushmills 25,Irish,70,21,19499,Norman Goodfellows,yes
 Bushmills Black Bush,Irish,64,9,439,Norman Goodfellows,yes
+Bushmills Black Bush PX Sherry Cask,Irish,72,16,799.99,Decanter Liquor,yes
+Bushmills Char Bourbon Cask,Irish,NaN,NaN,2499.99,Decanter Liquor,no
 Bushmills Original,Irish,26,8,329,Norman Goodfellows,yes
+Bushmills Rum Cask,Irish,NaN,NaN,1849.99,Decanter Liquor,no
 Cambridge Circus 32 Single & Single,Blend,57,45,7950,Whisky Brother,yes
 Caol Ila 12,Scotch,34,86,1049.99,Woodstock Liquors,no
+Caol Ila 18,Scotch,27,91,3499.99,Decanter Liquor,yes
 Caol Ila 7 Private Barrel Co.,Scotch,34,72,,,yes
-Cardhu 12,Scotch,36,18,,,yes
+Caol Ila 8 Old Particular,Scotch,35,89,1399.99,Decanter Liquor,yes
+Caol Ila Distillers Edition,Scotch,38,91,2599.99,Decanter Liquor,yes
+Cardhu 11,Scotch,39,11,2199.99,Decanter Liquor,yes
+Cardhu 12,Scotch,36,18,850,Decanter Liquor,yes
+Cardhu 12 200th Anniversary,Scotch,39,18,1199.99,Decanter Liquor,yes
+Cardhu 14,Scotch,50,13,2999.99,Decanter Liquor,yes
+Cardhu 15,Scotch,45,13,2249.99,Decanter Liquor,yes
+Cardhu 18,Scotch,59,16,2399.99,Decanter Liquor,yes
+Cardhu Amber Rock,Scotch,48,11,2299.99,Decanter Liquor,yes
+Cardhu Gold Reserve,Scotch,56,14,1699.99,Decanter Liquor,yes
 Chivas Regal 12,Blend,50,16,349,Norman Goodfellows,yes
+Chivas Regal 13 Irish Cask,Blend,50,14,1799.99,Decanter Liquor,yes
 Chivas Regal 15 XV,Blend,49,9,749,Norman Goodfellows,yes
 Chivas Regal 18,Blend,90,26,1299,Norman Goodfellows,yes
-Chivas Regal Ultis,Blend,49,14,3299,Norman Goodfellows,yes
+Chivas Regal 18 Japanese Oak,Blend,55,20,3799.99,Decanter Liquor,yes
+Chivas Regal 25,Blend,57,16,7999.99,Decanter Liquor,yes
+Chivas Regal Ultis,Blend,49,14,3149.99,Decanter Liquor,yes
 Clynelish 13 Thompson Bros. Exclusive,Scotch,44,22,1590,Whisky Brother,yes
+Coachbuilt,Blend,62,38,899.99,Decanter Liquor,yes
 Compass Box Artist Blend,Blend,31,9,749,Norman Goodfellows,yes
 Compass Box Brûlée Royale,Blend,46,39,2549,Norman Goodfellows,yes
-Compass Box Celestial,Blend,51,68,6950,Whisky Brother,yes
+Compass Box Canvas,Blend,54,12,2599.99,Decanter Liquor,yes
+Compass Box Celestial,Blend,51,68,6499.99,Decanter Liquor,yes
 Compass Box Circus,Blend,NaN,NaN,17000,Whisky Brother,no
 Compass Box Crimson Casks,Blend,76,18,1299,Norman Goodfellows,yes
 Compass Box Delilah's 20th Anniversary,Blend,NaN,NaN,5900,Whisky Brother,no
 Compass Box Delilah's XXV,Blend,63,18,4900,Whisky Brother,yes
-Compass Box Duality,Blend,NaN,NaN,6180,Whisky Brother,no
+Compass Box Duality,Blend,51,66,5199.99,Decanter Liquor,yes
+Compass Box Experimental Grain,Blend,54,69,2599.99,Decanter Liquor,yes
+Compass Box Flaming Heart,Blend,57,61,3999.99,Decanter Liquor,yes
+Compass Box Glasgow Blend,Blend,69,65,799.99,Decanter Liquor,yes
+Compass Box Great King Street,Blend,NaN,NaN,699.99,Decanter Liquor,no
 Compass Box Hedonism,Blend,55,12,1949,Norman Goodfellows,yes
+Compass Box Juveniles,Blend,NaN,NaN,2799.99,Decanter Liquor,no
 Compass Box Last Vatted Malt,Blend,NaN,NaN,25000,Whisky Brother,no
 Compass Box Metropolis,Blend,57,39,7250,Whisky Brother,yes
 Compass Box Nectarosity,Blend,51,9,1059,Norman Goodfellows,yes
 Compass Box Orchard House,Blend,44,32,949,Norman Goodfellows,yes
 Compass Box Peat Monster,Blend,42,72,1059,Norman Goodfellows,yes
-Compass Box Spice Tree,Blend,49,16,1219,Norman Goodfellows,yes
+Compass Box Spice Tree,Blend,49,16,1199.99,Decanter Liquor,yes
 Compass Box The Spaniard,Blend,38,9,1049,Norman Goodfellows,yes
 Compass Box Tobias & The Angel,Blend,NaN,NaN,15900,Whisky Brother,no
 Connemara Peated,Irish,46,79,1200,Whisky Brother,yes
 Convalmore 32 Special Releases 2017,Scotch,36,10,24000,Whisky Brother,yes
 Copper Republic Single Grain,South African,NaN,NaN,,,no
+Crabbie & Cree,Blend,NaN,NaN,849.99,Decanter Liquor,no
 Crabbie's Yardhead,Scotch,34,10,355,Norman Goodfellows,yes
 Cragganmore 12,Scotch,53,52,,,no
-Craigellachie 13,Scotch,57,43,1269,Norman Goodfellows,yes
+Cragganmore Distillers Edition,Scotch,58,35,1649.99,Decanter Liquor,yes
+Craigellachie 13,Scotch,57,43,1199,Decanter Liquor,yes
 Craigellachie 17,Scotch,54,50,3099,Norman Goodfellows,yes
-Craigellachie 27 Exceptional Cask Series,Scotch,46,10,17990,Whisky Brother,yes
+Craigellachie 27 Exceptional Cask Series,Scotch,46,10,10499.99,Decanter Liquor,yes
 Daftmill 2011 Winter Release,Scotch,33,9,2995,Whisky Brother,yes
+Dailuaine 16,Scotch,59,17,2399.99,Decanter Liquor,yes
 Dalmore 12,Scotch,93,48,1099,Norman Goodfellows,no
 Dalmore 15,Scotch,93,48,1899,Norman Goodfellows,yes
 Dalmore 18,Scotch,93,48,4399,Norman Goodfellows,yes
-Dalmore 25,Scotch,92,38,36999,Norman Goodfellows,yes
+Dalmore 21,Scotch,91,39,20999.99,Decanter Liquor,yes
+Dalmore 25,Scotch,92,38,35999.99,Decanter Liquor,yes
+Dalmore 30,Scotch,90,37,119999.99,Decanter Liquor,yes
+Dalmore 40,Scotch,93,45,269999.99,Decanter Liquor,yes
+Dalmore 45,Scotch,93,39,469999.99,Decanter Liquor,yes
 Dalmore Cigar Malt Reserve,Scotch,92,30,2329,Norman Goodfellows,yes
+Dalmore King Alexander III,Scotch,83,35,6999.99,Decanter Liquor,yes
+Dalmore Port Wood,Scotch,91,38,2499.99,Decanter Liquor,yes
+Dalmore Quartet,Scotch,90,36,3999.99,Decanter Liquor,yes
+Dalmore Quintet,Scotch,91,34,4499.99,Decanter Liquor,yes
+Dalmore Trio,Scotch,90,34,2999.99,Decanter Liquor,yes
 Dalwhinnie 15,Scotch,17,35,1500,Picardi Rebel,no
+Dalwhinnie Distillers Edition,Scotch,22,33,2399.99,Decanter Liquor,yes
 Deanston 12,Scotch,36,36,990,Whisky Brother,no
 Deanston 14 Maggie's Collection,Scotch,36,36,2390,Whisky Brother,yes
+Deanston 60th Anniversary,Scotch,26,30,1799.99,Decanter Liquor,yes
+Deanston 9 Old Particular,Scotch,36,34,1079.99,Decanter Liquor,yes
 Deanston Virgin Oak,Scotch,35,20,600,Whisky Brother,yes
 Dewar's 12,Blend,46,10,440,Whisky Brother,yes
 Dewar's 15,Blend,46,10,749,Norman Goodfellows,yes
+Dimple Golden Selection,Blend,NaN,NaN,1099.99,Decanter Liquor,no
 Drambuie,Liqueur,NaN,NaN,479,Norman Goodfellows,no
 Drayman's Highveld Single Malt,South African,48,18,500,Drayman's,yes
 Drayman's Protea Smoked,South African,42,58,365,Drayman's,yes
@@ -215,6 +329,9 @@ Dunville's 1808,Irish,26,32,499,Norman Goodfellows,yes
 Dunville's 21 Palo Cortado,Irish,NaN,NaN,5219,Norman Goodfellows,no
 Dunville's Three Crowns,Irish,51,10,875,Whisky Brother,yes
 Dunville's Three Crowns Peated,Irish,55,52,849,Norman Goodfellows,yes
+Dunville's Three Crowns Sherry Finish,Irish,65,18,899.99,Decanter Liquor,yes
+Eagle Rare 10,American,66,19,929.99,Decanter Liquor,yes
+Eagle Rare Single Barrel,American,64,19,899.99,Decanter Liquor,yes
 Edradour 10,Scotch,85,25,1390,Whisky Brother,yes
 Elector 12 Blended Irish,Irish,57,18,1199,Norman Goodfellows,yes
 Famous Grouse,Blend,40,26,249,Norman Goodfellows,yes
@@ -222,21 +339,32 @@ Famous Grouse Smoky Black,Blend,58,65,349,Norman Goodfellows,yes
 Fercullen 20 Oloroso Cask,Irish,NaN,NaN,4799,Norman Goodfellows,no
 Fercullen 21 Bourbon Cask,Irish,NaN,NaN,4899,Norman Goodfellows,no
 Fercullen Falls,Irish,NaN,NaN,659,Norman Goodfellows,no
-FEW Bourbon,American,68,16,1549,Norman Goodfellows,yes
+Fettercairn 16,Scotch,49,11,2549.99,Decanter Liquor,yes
+Fettercairn 17,Scotch,49,16,4699.99,Decanter Liquor,yes
+FEW Bourbon,American,68,16,1349.99,Decanter Liquor,yes
 FEW Rye,American,52,16,1669,Norman Goodfellows,yes
 Finvara The King's Gambit,Irish,55,19,499,Norman Goodfellows,yes
 Fireball,Liqueur,NaN,NaN,269,Norman Goodfellows,no
 Fireball Salted Caramel,Liqueur,NaN,NaN,269,Norman Goodfellows,no
-Firstwatch,Blend,36,14,209,Norman Goodfellows,yes
+Firstwatch,Blend,36,14,204.99,Decanter Liquor,yes
+Four Roses Single Barrel,American,62,12,1199.99,Decanter Liquor,yes
+Four Roses Small Batch,American,51,20,1449.99,Decanter Liquor,yes
 Foxes Bow,Irish,47,9,495,Whisky Brother,yes
+Gelston's 25,Irish,47,11,9999.99,Decanter Liquor,yes
 Gelston's Blended Whiskey,Irish,52,18,319,Norman Goodfellows,yes
 Gentleman Jack,American,42,20,369,The Drink Shop,yes
 George T. Stagg 2018,American,55,25,19990,Whisky Brother,yes
+Glen Elgin 12,Scotch,NaN,NaN,1299.99,Decanter Liquor,no
+Glen Elgin 18,Scotch,49,14,7999.99,Decanter Liquor,yes
 Glen Garioch 14 Old Malt Cask,Scotch,52,19,2090,Whisky Brother,yes
 Glen Garioch 2012 Single and Single,Scotch,52,14,1995,Whisky Brother,yes
 Glen Grant,Scotch,12,10,,,no
 Glen Grant 12,Scotch,23,10,819,Norman Goodfellows,yes
+Glen Grant 16,Scotch,22,8,1999.99,Decanter Liquor,yes
+Glen Grant 18,Scotch,28,9,6799.99,Decanter Liquor,yes
 Glen Grant Arboralis,Scotch,34,10,499,Norman Goodfellows,yes
+Glen Moray 12,Scotch,NaN,NaN,1999.99,Decanter Liquor,no
+Glen Moray 15,Scotch,81,24,2999.99,Decanter Liquor,yes
 Glen Moray 2007 Berry Bros. & Rudd WhiskyBrother Exclusive,Scotch,52,14,1890,Whisky Brother,yes
 Glen Ord 14,Scotch,49,18,2359,Norman Goodfellows,yes
 Glen Rothes 1978,Scotch,92,31,,,no
@@ -255,52 +383,92 @@ Glen Scotia Double Cask Rum Finish,Scotch,60,20,889,Norman Goodfellows,yes
 Glen Scotia Malts Festival 2026,Scotch,57,83,1450,Whisky Brother,yes
 Glen Scotia Victoriana Cask Strength,Scotch,92,25,2099,Norman Goodfellows,yes
 GlenAllachie 10 Cask Strength (Batch 13),Scotch,70,25,1390,Whisky Brother,yes
+GlenAllachie 10 Cask Strength Batch 10,Scotch,62,12,2399.99,Decanter Liquor,yes
+GlenAllachie 10 Cask Strength Batch 9,Scotch,74,20,2399.99,Decanter Liquor,yes
 GlenAllachie 11 Marsala Finish,Scotch,57,10,995,Whisky Brother,yes
+GlenAllachie 11 Palo Cortado Finish,Scotch,77,16,2199.99,Decanter Liquor,yes
 GlenAllachie 12,Scotch,75,20,989,Norman Goodfellows,yes
 GlenAllachie 15,Scotch,72,20,1499,Norman Goodfellows,yes
 GlenAllachie 2017 Single Cask,Scotch,63,18,1890,Whisky Brother,yes
+GlenAllachie 8,Scotch,64,14,1599.99,Decanter Liquor,yes
+GlenAllachie 9 Cuvée Cask,Scotch,70,20,2199.99,Decanter Liquor,yes
 Glenbrynth 12,Blend,46,16,959,Norman Goodfellows,yes
 Glenbrynth 3,Blend,36,12,249,Norman Goodfellows,yes
+Glenbrynth 40 Ruby,Blend,78,20,8999.99,Decanter Liquor,yes
 Glenbrynth Blue Label,Blend,39,9,240,Whisky Brother,yes
 Glenbrynth Double Oak Bourbon Cask,Scotch,44,18,560,Whisky Brother,yes
 Glenbrynth Rum Cask,Scotch,46,10,559,Norman Goodfellows,yes
 Glenbrynth Sherry Cask,Scotch,57,14,595,Whisky Brother,yes
+Glenbrynth Single Malt,Scotch,NaN,NaN,549.99,Decanter Liquor,no
+Glenburgie 10 Distiller's Art,Scotch,NaN,NaN,1499.99,Decanter Liquor,no
 Glendalough Double Barrel,Irish,70,14,630,Whisky Brother,yes
-Glendalough Pot Still,Irish,49,16,980,Whisky Brother,yes
+Glendalough Pot Still,Irish,49,16,979.99,Decanter Liquor,yes
+GlenDronach 10 Forgue,Scotch,90,29,1699.99,Decanter Liquor,yes
 GlenDronach 11 PX Cask WhiskyBrother Exclusive,Scotch,91,38,2990,Whisky Brother,yes
 GlenDronach 12,Scotch,75,24,869,Norman Goodfellows,no
-GlenDronach 15,Scotch,87,28,,,yes
-GlenDronach 18,Scotch,92,45,,,no
+GlenDronach 14 Boynsmill House,Scotch,90,30,3199.99,Decanter Liquor,yes
+GlenDronach 14 Oloroso Cask Strength 2011,Scotch,93,28,5999.99,Decanter Liquor,yes
+GlenDronach 15,Scotch,87,28,2999.99,Decanter Liquor,yes
+GlenDronach 18,Scotch,92,45,5900,Decanter Liquor,no
+GlenDronach 21,Scotch,92,36,7499.99,Decanter Liquor,yes
+GlenDronach Cask Strength Batch 12,Scotch,93,30,2749.99,Decanter Liquor,yes
+GlenDronach Portwood,Scotch,90,30,1899.99,Decanter Liquor,yes
 Glenfarclas 10,Scotch,83,34,950,Whisky Brother,yes
 Glenfarclas 105 Cask Strength 1L,Scotch,83,34,1590,Whisky Brother,yes
 Glenfarclas 12,Scotch,78,34,999.99,Whisky Twins,no
-Glenfarclas 17,Scotch,88,35,,,no
+Glenfarclas 17,Scotch,88,35,2199.99,Decanter Liquor,no
+Glenfarclas 8,Scotch,93,34,899.99,Decanter Liquor,yes
+Glenfarclas Christmas Edition 2010,Scotch,90,31,2199.99,Decanter Liquor,yes
 Glenfarclas Family Casks 1974,Scotch,83,30,55000,Whisky Brother,yes
+Glenfarclas Heritage,Scotch,76,30,899.99,Decanter Liquor,yes
 Glenfiddich 12,Scotch,43,17,589,Makro,no
+Glenfiddich 12 Rum Cask,Scotch,72,26,2099.99,Decanter Liquor,yes
 Glenfiddich 15,Scotch,75,17,949,Norman Goodfellows,no
-Glenfiddich 16 Aston Martin,Scotch,71,29,1520,Whisky Brother,yes
+Glenfiddich 15 Distillers Edition,Scotch,70,29,2499.99,Decanter Liquor,yes
+Glenfiddich 16 Aston Martin,Scotch,71,29,1289.99,Decanter Liquor,yes
 Glenfiddich 16 Aston Martin Release No.2,Scotch,72,27,1295,Whisky Brother,yes
 Glenfiddich 18,Scotch,54,40,1749.9,Johnny's,no
+Glenfiddich 19 Bourbon Cask,Scotch,60,24,8899.99,Decanter Liquor,yes
+Glenfiddich 19 Madeira Cask,Scotch,68,24,7899.99,Decanter Liquor,yes
+Glenfiddich 19 Red Wine Cask,Scotch,68,27,9999.99,Decanter Liquor,yes
 Glenfiddich 21,Scotch,85,34,3699.9,Johnny's,no
 Glenfiddich 23 Grand Cru,Scotch,34,10,6499,Norman Goodfellows,yes
-Glenfiddich 26 Grande Couronne,Scotch,54,23,13999,Norman Goodfellows,yes
+Glenfiddich 26 Grande Couronne,Scotch,54,23,12999.99,Decanter Liquor,yes
 Glenfiddich 29 Grand Yozakura,Scotch,44,19,34999,Norman Goodfellows,yes
-Glenfiddich 30,Scotch,95,36,,,no
+Glenfiddich 30,Scotch,95,36,25000,Decanter Liquor,no
 Glenfiddich 30 2000s,Scotch,55,17,20000,Whisky Brother,yes
 Glenfiddich 30 Suspended Time,Scotch,50,17,25500,Whisky Brother,yes
-Glenfiddich 31 Grand Chateau,Scotch,64,25,39500,Whisky Brother,yes
+Glenfiddich 31 Grand Chateau,Scotch,64,25,38999.99,Decanter Liquor,yes
 Glenfiddich 40 Cumulative Time,Scotch,92,38,115900,Whisky Brother,yes
+Glenfiddich 50,Scotch,70,26,589999,Decanter Liquor,yes
+Glenfiddich Fire and Cane,Scotch,66,42,1499.99,Decanter Liquor,yes
+Glenfiddich IPA Experiment,Scotch,65,21,3649.99,Decanter Liquor,yes
+Glenfiddich Malt Master Edition,Scotch,76,32,1999.99,Decanter Liquor,yes
+Glenfiddich Perpetual Collection Vat 1,Scotch,72,23,2799.99,Decanter Liquor,yes
+Glenfiddich Perpetual Collection Vat 2,Scotch,80,28,2199.99,Decanter Liquor,yes
+Glenfiddich Perpetual Collection Vat 3,Scotch,79,30,2599.99,Decanter Liquor,yes
+Glenfiddich Perpetual Collection Vat 4,Scotch,71,26,3999.99,Decanter Liquor,yes
+Glenfiddich Project XX,Scotch,76,26,2999.99,Decanter Liquor,yes
+Glenfiddich Snow Phoenix,Scotch,79,25,22999.99,Decanter Liquor,yes
+Glenfiddich Solera Warehouse Eight,Scotch,61,19,1999.99,Decanter Liquor,yes
+Glenfiddich Winter Storm,Scotch,72,26,15949.99,Decanter Liquor,yes
+Glenglassaugh Portsoy,Scotch,60,42,1599.99,Decanter Liquor,yes
+Glenglassaugh Torfa,Scotch,48,61,1799.99,Decanter Liquor,yes
 Glengoyne 10,Scotch,48,27,749.99,Whisky Twins,no
 Glengoyne 12,Scotch,62,21,989,Norman Goodfellows,yes
 Glengoyne 15,Scotch,73,23,1629,Norman Goodfellows,yes
 Glengoyne 16 Mizunara Oak,Scotch,68,14,6700,Whisky Brother,yes
 Glengoyne 17,Scotch,82,22,,,no
-Glengoyne 21,Scotch,88,20,,,no
+Glengoyne 21,Scotch,88,20,6000,Decanter Liquor,no
+Glengoyne Balbaina,Scotch,85,21,1799.99,Decanter Liquor,yes
 Glengoyne Legacy Chapter Two,Scotch,73,23,1520,Whisky Brother,yes
 Glengoyne White Oak,Scotch,73,23,1039,Norman Goodfellows,yes
 Glenkinchie 12,Scotch,9,23,,,no
+Glenkinchie 24,Scotch,9,19,10999.99,Decanter Liquor,yes
+Glenkinchie Distillers Edition,Scotch,16,21,2499.99,Decanter Liquor,yes
 Glenlivet 12,Scotch,36,19,579,Makro,no
-Glenlivet 12 Provence Edition,Scotch,65,19,795,Whisky Brother,yes
+Glenlivet 12 Provence Edition,Scotch,65,19,789.99,Decanter Liquor,yes
+Glenlivet 13,Scotch,58,12,2299.99,Decanter Liquor,yes
 Glenlivet 15,Scotch,65,13,899,Makro,no
 Glenlivet 18,Scotch,69,27,1749.99,Liquor.co.za,no
 Glenlivet 1973 Cellar Collection,Scotch,67,18,87000,Whisky Brother,yes
@@ -308,39 +476,73 @@ Glenlivet 21,Scotch,85,19,3619,Norman Goodfellows,no
 Glenlivet 21 Sample Room,Scotch,65,19,4700,Whisky Brother,yes
 Glenlivet 25,Scotch,92,25,7919,Norman Goodfellows,no
 Glenlivet 25 The Sample Room Collection,Scotch,71,19,10400,Whisky Brother,yes
+Glenlivet 55 Winchester Collection,Scotch,66,17,1299999.99,Decanter Liquor,yes
+Glenlivet Captains Reserve,Scotch,66,15,2199.99,Decanter Liquor,yes
+Glenlivet Cipher,Scotch,66,14,7999.99,Decanter Liquor,yes
+Glenlivet Code,Scotch,70,15,3799.99,Decanter Liquor,yes
+Glenlivet Distillers Reserve,Scotch,72,17,1899.99,Decanter Liquor,yes
 Glenlivet Founders Reserve,Scotch,46,12,449.9,Johnny's,yes
 Glenlivet Fusion Cask,Scotch,56,13,999,Norman Goodfellows,yes
+Glenlivet Groundbreaker,Scotch,66,14,2799.99,Decanter Liquor,yes
 Glenlivet Nadurra,Scotch,62,17,,,no
 Glenlochy 26 Rare Malts,Scotch,NaN,NaN,30000,Whisky Brother,no
+Glenlossie 10,Scotch,43,9,1899.99,Decanter Liquor,yes
 Glenmorangie 10 Original,Scotch,32,20,579.99,Solly Kramers Parkhurst,no
 Glenmorangie 12,Scotch,57,35,599,Norman Goodfellows,yes
 Glenmorangie 12 Palo Cortado,Scotch,90,36,949,Norman Goodfellows,yes
 Glenmorangie 15,Scotch,55,36,,,no
 Glenmorangie 15 Cadboll Estate,Scotch,57,35,995,Whisky Brother,yes
+Glenmorangie 16 Tribute,Scotch,54,34,2999.99,Decanter Liquor,yes
 Glenmorangie 18,Scotch,72,50,1849.9,Johnny's,no
 Glenmorangie 18 The Infinita,Scotch,73,36,1899,Norman Goodfellows,yes
+Glenmorangie 19,Scotch,44,24,3499.99,Decanter Liquor,yes
 Glenmorangie 25,Scotch,78,40,13999,Norman Goodfellows,no
 Glenmorangie 25 The Altus,Scotch,46,30,13999,Norman Goodfellows,yes
+Glenmorangie A Tale of Cake,Scotch,60,35,9699.99,Decanter Liquor,yes
 Glenmorangie A Tale of Ice Cream,Scotch,52,20,1699,Norman Goodfellows,yes
 Glenmorangie A Tale of Spices,Scotch,63,35,1099,Norman Goodfellows,yes
+Glenmorangie A Tale of the Forest,Scotch,53,38,2399.99,Decanter Liquor,yes
+Glenmorangie A Tale of Tokyo,Scotch,62,38,1799.99,Decanter Liquor,yes
+Glenmorangie A Tale of Winter,Scotch,63,31,2899.99,Decanter Liquor,yes
+Glenmorangie Accord,Scotch,71,34,1999.99,Decanter Liquor,yes
+Glenmorangie Allta,Scotch,55,31,3999,Decanter Liquor,yes
+Glenmorangie Cadboll Legends,Scotch,56,29,2299.99,Decanter Liquor,yes
+Glenmorangie Duthac,Scotch,73,36,2499.99,Decanter Liquor,yes
+Glenmorangie Elementa,Scotch,75,38,1899.99,Decanter Liquor,yes
+Glenmorangie Grand Vintage 1995,Scotch,57,35,24999.99,Decanter Liquor,yes
+Glenmorangie Grand Vintage 1996,Scotch,57,35,27999,Decanter Liquor,yes
+Glenmorangie Grand Vintage 1997,Scotch,55,31,24999.99,Decanter Liquor,yes
+Glenmorangie Grand Vintage 1998,Scotch,68,32,29999,Decanter Liquor,yes
 Glenmorangie Lasanta,Scotch,71,30,849.9,Johnny's,no
-Glenmorangie Nectar D'Or,Scotch,43,39,,,no
-Glenmorangie Quinta Ruban,Scotch,58,36,,,no
+Glenmorangie Nectar D'Or,Scotch,43,39,1999.99,Decanter Liquor,no
+Glenmorangie Quinta Ruban,Scotch,58,36,2999.99,Decanter Liquor,no
 Glenmorangie Signet,Scotch,59,48,2999,Norman Goodfellows,no
+Glenmorangie Spios,Scotch,59,31,2499.99,Decanter Liquor,yes
+Glenmorangie Tayne,Scotch,73,36,2699.99,Decanter Liquor,yes
 Glenmorangie Triple Cask Reserve,Scotch,48,16,479,Norman Goodfellows,yes
+Glenrothes 14 Old Particular,Scotch,NaN,NaN,1899.99,Decanter Liquor,no
 Glenrothes 1975 Vintage,Scotch,52,18,13000,Whisky Brother,yes
+Glenrothes Manse Reserve,Scotch,46,7,1799.99,Decanter Liquor,yes
+Glenrothes Select Reserve,Scotch,45,12,1999.99,Decanter Liquor,yes
+Glenturret 33 Provenance Lalique,Scotch,64,21,299999.99,Decanter Liquor,yes
+Goalong Vigorous,Chinese,47,12,2399.99,Decanter Liquor,yes
+Gold Spot 13 Generations Edition,Irish,61,18,5999.99,Decanter Liquor,yes
 Grant's Summer Orange,Liqueur,NaN,NaN,219,Norman Goodfellows,no
 Grant's Triple Wood,Blend,42,12,229,Norman Goodfellows,yes
 Grant's Triple Wood 12,Blend,48,14,339,Norman Goodfellows,yes
 Grant's Tropical Fiesta,Liqueur,NaN,NaN,219,Norman Goodfellows,no
 Great King St. Glasgow Blend,Blend,60,66,735,Norman Goodfellows,yes
 Green Spot,Irish,54,10,999.9,Johnny's,yes
+Green Spot Chateau Montelena,Irish,57,16,1999.99,Decanter Liquor,yes
+Green Spot Leoville Barton,Irish,NaN,NaN,3299.99,Decanter Liquor,no
 Haig Club Clubman,Blend,32,8,,,yes
 Hakushu 18 Scotch Malt Whisky Society,Japanese,NaN,NaN,59000,Whisky Brother,no
+Hakushu Distiller's Reserve,Japanese,26,27,2899.99,Decanter Liquor,yes
 Hanyu 2000 #359,Japanese,NaN,NaN,49500,Whisky Brother,no
 Hanyu Her Eyebrow,Japanese,NaN,NaN,60000,Whisky Brother,no
 Harrier,Blend,38,14,209,Norman Goodfellows,yes
 Hazelburn 21,Scotch,63,16,7500,Whisky Brother,yes
+Heaven's Door Tennessee Bourbon,American,61,16,1999.99,Decanter Liquor,yes
 Heimer Whisky,South African,56,10,460,Qualito,yes
 Helden 3 Year Single Malt 500ml,South African,40,20,695,Whisky Brother,yes
 Helden African Bonfire,South African,56,34,1200,Whisky Brother,yes
@@ -350,119 +552,215 @@ Helden Malt Spirit WhiskyBrother Exclusive,South African,NaN,NaN,450,Whisky Brot
 Helden The Enigma,South African,NaN,NaN,,,no
 Hibiki 17,Japanese,65,30,,,yes
 Hibiki 21,Japanese,89,30,,,yes
+Hibiki 40,Japanese,72,20,899999.99,Decanter Liquor,yes
 Hibiki Harmony,Japanese,64,18,1599.99,Whisky Emporium,yes
 High Commissioner,Blend,38,12,,,yes
+Highland Journey,Blend,46,8,649.99,Decanter Liquor,yes
 Highland Malt 2008 Sherry Butt Single & Single,Scotch,NaN,NaN,2090,Whisky Brother,no
+Highland Park 10,Scotch,70,69,699.99,Decanter Liquor,yes
 Highland Park 12,Scotch,56,66,849.99,Woodstock Liquors,no
 Highland Park 12 WhiskyBrother Exclusive,Scotch,68,60,950,Whisky Brother,yes
 Highland Park 13 WhiskyBrother Exclusive,Scotch,76,50,4500,Whisky Brother,yes
 Highland Park 15,Scotch,53,42,1399,Norman Goodfellows,no
-Highland Park 15 Viking Heart,Scotch,68,60,2450,Whisky Brother,yes
+Highland Park 15 Viking Heart,Scotch,68,60,1999.99,Decanter Liquor,yes
+Highland Park 16 Wings of the Eagle,Scotch,74,62,2499.99,Decanter Liquor,yes
 Highland Park 18,Scotch,72,66,2299.99,Woodstock Liquors,no
 Highland Park 21,Scotch,73,36,6799,Norman Goodfellows,yes
 Highland Park 25,Scotch,72,61,,,no
 Highland Park 30,Scotch,86,68,26999.99,Decanter Liquor,no
+Highland Park 40,Scotch,74,40,149999.99,Decanter Liquor,yes
+Highland Park Fire Edition,Scotch,80,64,5499.99,Decanter Liquor,yes
+Highland Park Harald,Scotch,59,60,1599.99,Decanter Liquor,yes
+Highland Park Ice Edition,Scotch,68,70,11499,Decanter Liquor,yes
 Hinch 5 Double Wood,Irish,54,14,799,Norman Goodfellows,yes
 Hinch Peated Single Malt,Irish,63,83,815,Whisky Brother,yes
 Hinch Peated Small Batch,Irish,60,43,815,Whisky Brother,yes
 Hinch Single Malt,Irish,47,10,799,Norman Goodfellows,yes
-Hinch Small Batch Bourbon Cask,Irish,52,12,730,Whisky Brother,yes
+Hinch Small Batch Bourbon Cask,Irish,52,12,699.99,Decanter Liquor,yes
 Holyrood 2021 Duncan Taylor,Scotch,68,20,1590,Whisky Brother,yes
+Hyde No. 6 Special Reserve,Irish,58,16,899.99,Decanter Liquor,yes
 Ichiro's Malt & Grain Limited Edition,Japanese,51,19,5990,Whisky Brother,yes
 Iconic Speyside 13 Octave,Scotch,NaN,NaN,2250,Whisky Brother,no
+Inchgower 27,Scotch,57,17,5899.99,Decanter Liquor,yes
 Inchmurrin 12,Scotch,20,9,819,Norman Goodfellows,yes
 Inchmurrin 18,Scotch,47,20,1879,Norman Goodfellows,yes
+Invergordon 21 Old Particular,Blend,NaN,NaN,1399.99,Decanter Liquor,no
+Islay Journey,Blend,50,73,649.99,Decanter Liquor,yes
 Isle of Raasay Dun Cana,Scotch,85,31,1690,Whisky Brother,yes
 Isle of Raasay Hungarian Oak Cask,Scotch,70,23,1790,Whisky Brother,yes
 Isle of Raasay Marsala Cask,Scotch,85,32,1890,Whisky Brother,yes
 Isle of Raasay The Chinkapin,Scotch,49,75,1790,Whisky Brother,yes
 Isle of Raasay Unpeated Rye Cask,Scotch,NaN,NaN,1890,Whisky Brother,no
+Isle of Raasay While We Wait,Scotch,48,42,899.99,Decanter Liquor,yes
 J&B Rare,Blend,22,8,199,Norman Goodfellows,yes
 Jack Daniel's,American,52,30,299,Norman Goodfellows,yes
+Jack Daniel's Bold and Spicy,American,47,17,1299.99,Decanter Liquor,yes
+Jack Daniel's Bonded Rye,American,55,20,2799.99,Decanter Liquor,yes
+Jack Daniel's Bottled in Bond,American,54,18,1999.99,Decanter Liquor,yes
+Jack Daniel's Legacy Edition 1,American,NaN,NaN,1249.99,Decanter Liquor,no
+Jack Daniel's Legacy Edition 2,American,50,12,1499.99,Decanter Liquor,yes
+Jack Daniel's Legacy Edition 3,American,47,12,1599.99,Decanter Liquor,yes
+Jack Daniel's McLaren Edition,American,50,17,1599,Decanter Liquor,yes
+Jack Daniel's McLaren Edition 2026,American,48,16,1199,Decanter Liquor,yes
+Jack Daniel's No. 27 Gold,American,NaN,NaN,3349.99,Decanter Liquor,no
 Jack Daniel's Single Barrel,American,52,30,649,Norman Goodfellows,yes
+Jack Daniel's Single Barrel 100 Proof,American,60,13,1999.99,Decanter Liquor,yes
+Jack Daniel's Sweet and Oaky,American,59,18,1299.99,Decanter Liquor,yes
 Jack Daniel's Tennessee Apple,Liqueur,NaN,NaN,299,Norman Goodfellows,no
 Jack Daniel's Tennessee Fire,Liqueur,NaN,NaN,299,Norman Goodfellows,no
 Jack Daniel's Tennessee Honey,Liqueur,NaN,NaN,299,Norman Goodfellows,no
+Jack Daniel's Triple Mash,American,NaN,NaN,1499.99,Decanter Liquor,no
+Jack Daniel's White Rabbit Saloon,American,NaN,NaN,1899.99,Decanter Liquor,no
 Jameson,Irish,34,8,338.99,Solly Kramers Parkhurst,yes
 Jameson 18,Irish,45,9,1999,Norman Goodfellows,yes
+Jameson Anderson .Paak Edition,Irish,59,13,919.99,Decanter Liquor,yes
+Jameson Black Barrel,Irish,55,11,899.99,Decanter Liquor,yes
 Jameson Caskmates IPA,Irish,32,10,,,yes
 Jameson Caskmates Stout,Irish,48,14,,,yes
 Jameson Select Reserve,Irish,56,10,478.99,Solly Kramers Parkhurst,yes
 Jameson Single Pot Still,Irish,67,30,899,Norman Goodfellows,yes
 Jameson Triple Triple,Irish,67,21,399,Norman Goodfellows,yes
 Jameson Triple Triple Chestnut Edition,Irish,51,12,495,Whisky Brother,yes
+Jameson Triple Triple Marsala,Irish,64,21,1499.99,Decanter Liquor,yes
 Jim Beam,American,44,24,269.99,Solly Kramers Parkhurst,yes
+Jim Beam Honey,Liqueur,NaN,NaN,1299.99,Decanter Liquor,no
 John Walker & Sons King George V,Blend,68,54,12499,Norman Goodfellows,yes
 Johnnie Walker 18,Blend,27,58,1589,Norman Goodfellows,yes
 Johnnie Walker Black Label,Blend,27,61,359.9,Johnny's,no
+Johnnie Walker Black Label 200 Years,Blend,24,61,699.99,Decanter Liquor,yes
+Johnnie Walker Black Label Art Deco,Blend,29,62,5999.99,Decanter Liquor,yes
+Johnnie Walker Black Label Sherry Finish,Blend,27,60,2499.99,Decanter Liquor,yes
+Johnnie Walker Black Label Triple Cask,Blend,29,61,1399.99,Decanter Liquor,yes
 Johnnie Walker Black Ruby,Blend,29,38,495,Whisky Brother,yes
 Johnnie Walker Blonde,Blend,24,32,299,Norman Goodfellows,yes
 Johnnie Walker Blue Label,Blend,33,64,2699,Norman Goodfellows,yes
+Johnnie Walker Blue Label Cities of the Future Berlin,Blend,32,66,7999.99,Decanter Liquor,yes
+Johnnie Walker Blue Label Cities of the Future London,Blend,32,60,8999.99,Decanter Liquor,yes
+Johnnie Walker Blue Label Cities of the Future Mars,Blend,34,64,7999.99,Decanter Liquor,yes
+Johnnie Walker Blue Label Cities of the Future Sydney,Blend,36,62,9999.99,Decanter Liquor,yes
 Johnnie Walker Blue Label Elusive Umami,Blend,36,65,4999,Norman Goodfellows,yes
+Johnnie Walker Blue Label Heritage Edition,Blend,31,62,4999.99,Decanter Liquor,yes
 Johnnie Walker Blue Label Ice Chalet,Blend,20,68,5399,Norman Goodfellows,yes
+Johnnie Walker Blue Label Icons,Blend,32,66,3899.99,Decanter Liquor,yes
+Johnnie Walker Bourbon Cask,Blend,26,36,2499.99,Decanter Liquor,yes
 Johnnie Walker Double Black,Blend,62,70,469.9,Johnny's,yes
+Johnnie Walker Espresso Roast,Blend,36,38,4599.99,Decanter Liquor,yes
+Johnnie Walker Explorers Gold Route,Blend,26,72,3699.99,Decanter Liquor,yes
 Johnnie Walker Gold Label Reserve,Blend,24,34,729,Norman Goodfellows,yes
 Johnnie Walker Green Label,Blend,27,36,1029,Norman Goodfellows,yes
+Johnnie Walker Island Green,Blend,35,66,2999.99,Decanter Liquor,yes
 Johnnie Walker Red Label,Blend,34,48,239.99,Liquor City,yes
-Jura 10,Scotch,97,57,689,Norman Goodfellows,yes
-Jura 12,Scotch,92,36,799,Norman Goodfellows,yes
-Jura Journey,Scotch,97,57,569,Norman Goodfellows,yes
-Jura Seven Wood,Scotch,92,36,949,Norman Goodfellows,yes
-Jura Superstition,Scotch,97,57,,,no
-Kakubin,Japanese,19,19,,,no
-Kamiki Blended Malt,Japanese,NaN,NaN,1199,Norman Goodfellows,no
-Kamiki Intense Wood,Japanese,NaN,NaN,1309,Norman Goodfellows,no
+Johnnie Walker Red Soul,Blend,22,37,1399.99,Decanter Liquor,yes
+Johnnie Walker Royal Route,Blend,29,32,4999.99,Decanter Liquor,yes
+Johnnie Walker Rum Cask,Blend,20,35,3499.99,Decanter Liquor,yes
+Johnnie Walker Triple Grain,Blend,24,35,3999.99,Decanter Liquor,yes
+Johnnie Walker XR 21,Blend,26,37,4899.99,Decanter Liquor,yes
+Jura 10,Scotch,46,22,649.99,Decanter Liquor,yes
+Jura 12,Scotch,58,28,799,Norman Goodfellows,yes
+Jura 12 Hunter Laing,Scotch,56,27,1499.99,Decanter Liquor,yes
+Jura 16 Diurachs' Own,Scotch,58,17,1599.99,Decanter Liquor,yes
+Jura 21,Scotch,63,18,2999.99,Decanter Liquor,yes
+Jura Journey,Scotch,44,24,569,Norman Goodfellows,yes
+Jura Loch,Scotch,58,30,1499.99,Decanter Liquor,yes
+Jura Paps,Scotch,66,19,2499.99,Decanter Liquor,yes
+Jura Prophecy,Scotch,50,66,1299.99,Decanter Liquor,yes
+Jura Road,Scotch,60,21,1799.99,Decanter Liquor,yes
+Jura Seven Wood,Scotch,62,28,949,Norman Goodfellows,yes
+Jura Sound,Scotch,68,16,1899.99,Decanter Liquor,yes
+Jura Superstition,Scotch,97,57,1799.99,Decanter Liquor,no
+Kaiyo Mizunara,Japanese,NaN,NaN,2199.99,Decanter Liquor,no
+Kakubin,Japanese,19,19,1139.99,Decanter Liquor,no
+Kamiki Blended Malt,Japanese,55,47,1199,Norman Goodfellows,yes
+Kamiki Intense Wood,Japanese,55,23,1309,Norman Goodfellows,yes
 Kamiki Sakura Wood,Japanese,49,16,1309,Norman Goodfellows,yes
+Kavalan 15th Anniversary Bourbon Cask,Taiwanese,48,11,9499.99,Decanter Liquor,yes
+Kavalan 15th Anniversary Oloroso Cask,Taiwanese,77,16,9499.99,Decanter Liquor,yes
 Kavalan Concertmaster,Taiwanese,54,12,1299,Norman Goodfellows,yes
-Kavalan Distillery Select,Taiwanese,49,10,880,Whisky Brother,yes
+Kavalan Distillery Select,Taiwanese,49,10,869.99,Decanter Liquor,yes
+Kavalan King Car Conductor,Taiwanese,NaN,NaN,1799.99,Decanter Liquor,no
 Kavalan LÁN,Taiwanese,51,9,1490,Whisky Brother,yes
+Kavalan Sherry Oak,Taiwanese,NaN,NaN,2399.99,Decanter Liquor,no
 Kavalan Solist Amontillado,Taiwanese,63,18,6800,Whisky Brother,yes
+Kavalan Solist Bourbon Cask,Taiwanese,50,16,2499.99,Decanter Liquor,yes
 Kavalan Solist Manzanilla,Taiwanese,51,10,6800,Whisky Brother,yes
 Kavalan Solist Moscatel,Taiwanese,70,14,6800,Whisky Brother,yes
 Kavalan Solist Oloroso Sherry,Taiwanese,63,18,2900,Whisky Brother,yes
 Kavalan Solist Pedro Ximénez,Taiwanese,70,14,8350,Whisky Brother,yes
-Kavalan Solist Vinho Barrique,Taiwanese,49,12,3350,Whisky Brother,yes
+Kavalan Solist PX Sherry,Taiwanese,NaN,NaN,8999.99,Decanter Liquor,no
+Kavalan Solist Vinho Barrique,Taiwanese,49,12,3299.99,Decanter Liquor,yes
 Kavalan Triple Sherry Cask,Taiwanese,70,14,1490,Whisky Brother,yes
 Kavalan Triple Sherry Cask Year of the Horse Glass Pack,Taiwanese,70,14,3995,Whisky Brother,yes
 Kentucky Owl The Wiseman,American,49,19,819,Norman Goodfellows,yes
 Kilbeggan,Irish,26,9,339,Norman Goodfellows,yes
 Kilchoman Peated,Scotch,21,90,,,no
+Kilchoman Sanaig,Scotch,34,93,1499.99,Decanter Liquor,yes
+Kilchoman Small Batch,Scotch,22,91,1899.99,Decanter Liquor,yes
 Kilkerran 12,Scotch,54,92,1179,Norman Goodfellows,yes
+Kilkerran 16,Scotch,50,37,3249.99,Decanter Liquor,yes
+Kilkerran 8,Scotch,46,41,2999.99,Decanter Liquor,yes
 Kilkerran Heavily Peated Batch 13,Scotch,44,70,1159,Norman Goodfellows,yes
 Killowen 5 Rum and Raisin,Irish,NaN,NaN,1499,Norman Goodfellows,no
 King Robert II,Blend,36,12,239,Norman Goodfellows,yes
-Kingsbarns Balcomie,Scotch,67,16,1269,Norman Goodfellows,yes
-Kingsbarns Doocot,Scotch,46,9,1269,Norman Goodfellows,yes
-Knob Creek,American,52,16,729,Norman Goodfellows,yes
+Kingsbarns Balcomie,Scotch,67,16,1229.99,Decanter Liquor,yes
+Kingsbarns Doocot,Scotch,46,9,1189.99,Decanter Liquor,yes
+Knappogue Castle 14,Irish,NaN,NaN,1699.99,Decanter Liquor,no
+Knob Creek,American,52,16,699.99,Decanter Liquor,yes
+Kura Pure Malt,Japanese,NaN,NaN,2499.99,Decanter Liquor,no
+Kura Rum Cask,Japanese,NaN,NaN,2499.99,Decanter Liquor,no
+Kurayoshi 12,Japanese,51,14,2999.99,Decanter Liquor,yes
+Kurayoshi 18,Japanese,50,40,5499.99,Decanter Liquor,yes
+Kurayoshi 8,Japanese,NaN,NaN,2999.99,Decanter Liquor,no
+Kurayoshi Pure Malt,Japanese,40,11,2999.99,Decanter Liquor,yes
+Lagavulin 11 Offerman Edition Charred Oak,Scotch,72,90,5999.99,Decanter Liquor,yes
 Lagavulin 12,Scotch,63,96,1889,Norman Goodfellows,no
+Lagavulin 12 2020 Release,Scotch,68,93,4499.99,Decanter Liquor,yes
+Lagavulin 12 2022 Release,Scotch,73,93,4999.99,Decanter Liquor,yes
+Lagavulin 12 2023 Release,Scotch,77,92,5499,Decanter Liquor,yes
+Lagavulin 13 Fèis Ìle,Scotch,72,92,9499.99,Decanter Liquor,yes
 Lagavulin 16,Scotch,78,86,1709,The Drink Shop,no
+Lagavulin 8,Scotch,68,92,1999.99,Decanter Liquor,yes
 Lagavulin Distillers Edition,Scotch,71,86,,,no
 Lagg Corriecravie,Scotch,70,59,1450,Whisky Brother,yes
 Lagg Kilmory,Scotch,39,63,1190,Whisky Brother,yes
 Laphroaig 10,Scotch,26,93,759.99,Solly Kramers Parkhurst,no
 Laphroaig 10 Cask Strength,Scotch,29,96,,,no
+Laphroaig 10 Sherry Oak,Scotch,55,94,2299.99,Decanter Liquor,yes
 Laphroaig 10 Signatory Un-chillfiltered,Scotch,46,88,1690,Whisky Brother,yes
-Laphroaig 15,Scotch,80,91,,,no
+Laphroaig 15,Scotch,80,91,2399.99,Decanter Liquor,no
 Laphroaig 18,Scotch,31,83,,,no
-Laphroaig 25,Scotch,40,74,,,no
+Laphroaig 1815 Legacy Edition,Scotch,46,90,4299.99,Decanter Liquor,yes
+Laphroaig 23 1991,Scotch,54,89,17999.99,Decanter Liquor,yes
+Laphroaig 25,Scotch,40,74,18999.99,Decanter Liquor,no
+Laphroaig 30,Scotch,54,94,48999.99,Decanter Liquor,yes
 Laphroaig 33 Ian Hunter Book 3,Scotch,44,81,26900,Whisky Brother,yes
 Laphroaig 34 Ian Hunter Book 5,Scotch,49,92,28900,Whisky Brother,yes
+Laphroaig Four Oak,Scotch,50,91,1499.99,Decanter Liquor,yes
+Laphroaig Lore,Scotch,52,93,3199.99,Decanter Liquor,yes
 Laphroaig Oak Select,Scotch,46,88,619,Norman Goodfellows,yes
+Laphroaig PX Cask,Scotch,50,93,2299.99,Decanter Liquor,yes
 Laphroaig Quarter Cask,Scotch,37,94,879.99,Solly Kramers Parkhurst,no
 Laphroaig Triplewood,Scotch,81,84,,,no
 Ledaig 10,Scotch,7,62,949.99,Whisky Twins,no
+Ledaig 17 Old Particular,Scotch,42,82,1999.99,Decanter Liquor,yes
+Ledaig Sinclair Series Rioja Finish,Scotch,50,74,949.99,Decanter Liquor,yes
+Lexicon Picnic in the Forest,South African,NaN,NaN,,,no
+Lexicon Picnic in the Forest Cask Strength,South African,NaN,NaN,,,no
 Lexicon Shiver Me Timbers,South African,54,10,,,yes
+Lexicon Tropical Rum Spice,South African,NaN,NaN,,,no
 Limpopo Reserve 10,South African,66,14,1440,Qualito,yes
 Limpopo Reserve 12,South African,NaN,NaN,2500,Qualito,no
 Limpopo Reserve 3,South African,52,12,470,Whisky Brother,yes
 Limpopo Reserve 5,South African,58,12,580,Qualito,yes
+Linkwood 12,Scotch,34,13,1799.99,Decanter Liquor,yes
 Linkwood 14 North Star WhiskyBrother Exclusive,Scotch,51,20,1750,Whisky Brother,yes
 Linkwood 1961 Gordon & MacPhail,Scotch,NaN,NaN,48000,Whisky Brother,no
 Linkwood 2011 Berry Bros,Scotch,39,41,1895,Whisky Brother,yes
+Littlemill 25,Scotch,49,11,74999.99,Decanter Liquor,yes
 Littlemill 32,Scotch,NaN,NaN,69900,Whisky Brother,no
-Loch Lomond 12,Scotch,9,9,849,Norman Goodfellows,yes
+Loch Lomond 12,Scotch,9,9,819.99,Decanter Liquor,yes
 Loch Lomond 12 Louis Oosthuizen,Scotch,42,38,939,Norman Goodfellows,yes
 Loch Lomond 14,Scotch,42,43,1350,Whisky Brother,yes
+Loch Lomond 150th Open,Scotch,35,47,5999.99,Decanter Liquor,yes
 Loch Lomond 18,Scotch,71,34,1890,Whisky Brother,yes
 Loch Lomond 2011 Limousin Oak,Scotch,60,23,1470,Whisky Brother,yes
 Loch Lomond 30,Scotch,44,9,12995,Whisky Brother,yes
@@ -474,11 +772,13 @@ Loch Lomond Inchmoan 12,Scotch,52,92,819,Norman Goodfellows,yes
 Loch Lomond Oloroso Sherry Cask,Scotch,67,43,585,Norman Goodfellows,yes
 Loch Lomond Open 2022,Scotch,35,13,899,Norman Goodfellows,yes
 Loch Lomond Open 2023,Scotch,46,38,969,Norman Goodfellows,yes
+Loch Lomond Open Edition,Scotch,NaN,NaN,999.99,Decanter Liquor,no
 Loch Lomond Original,Scotch,39,12,495,Whisky Brother,yes
 Loch Lomond Original Triple Oak,Scotch,39,36,495,Whisky Brother,yes
 Loch Lomond Peated Grainstorm,Blend,42,56,439,Norman Goodfellows,yes
 Loch Lomond Peated Rioja Finish,Scotch,49,48,585,Norman Goodfellows,yes
-Loch Lomond Single Grain,Blend,33,9,479,Norman Goodfellows,yes
+Loch Lomond Single Grain,Blend,33,9,449.99,Decanter Liquor,yes
+Loch Lomond South Africa Cask,Scotch,38,38,1499.99,Decanter Liquor,yes
 Loch Lomond Steam and Fire,Scotch,62,43,890,Whisky Brother,yes
 Loch Lomond The Open Special Edition 2026,Scotch,49,43,909,Norman Goodfellows,yes
 Loch Lomond Unpeated Grainstorm,Blend,33,9,439,Norman Goodfellows,yes
@@ -486,33 +786,78 @@ Lochlea Cask Strength,Scotch,51,10,1495,Whisky Brother,yes
 Lochlea Fallow Edition,Scotch,60,18,1295,Whisky Brother,yes
 Lochlea Orchard & Oak,Scotch,38,12,1295,Whisky Brother,yes
 Longrow 21,Scotch,62,66,6999,Norman Goodfellows,yes
-Macallan 10 Fine Oak,Scotch,22,30,,,no
+Longrow Peated,Scotch,51,63,1349.99,Decanter Liquor,yes
+Macallan 10 Fine Oak,Scotch,22,30,4900,Decanter Liquor,no
 Macallan 12,Scotch,81,30,1349.9,Johnny's,no
+Macallan 12 Colour Collection,Scotch,75,32,2999.99,Decanter Liquor,yes
 Macallan 12 Double Cask,Scotch,73,27,1449,Norman Goodfellows,yes
+Macallan 12 Sherry Oak,Scotch,71,30,1999.99,Decanter Liquor,yes
+Macallan 12 Triple Cask,Scotch,68,33,2399.99,Decanter Liquor,yes
 Macallan 15,Scotch,53,48,2599.9,Johnny's,no
 Macallan 15 Double Cask,Scotch,68,34,2799,Norman Goodfellows,yes
 Macallan 17 Fine Oak,Scotch,29,36,,,no
 Macallan 1700,Scotch,56,29,,,no
 Macallan 18,Scotch,89,23,5399.9,Johnny's,no
+Macallan 18 Colour Collection,Scotch,72,29,10849.99,Decanter Liquor,yes
+Macallan 18 Double Cask,Scotch,82,32,5899.99,Decanter Liquor,yes
 Macallan 18 Double Cask 2026,Scotch,68,34,6490,Whisky Brother,yes
+Macallan 18 Fine Oak,Scotch,74,32,10999.99,Decanter Liquor,yes
 Macallan 18 Sherry Oak,Scotch,73,30,6899,Norman Goodfellows,yes
+Macallan 1997 Fine and Rare,Scotch,75,32,369999.99,Decanter Liquor,yes
 Macallan 21,Scotch,69,45,,,no
 Macallan 25,Scotch,93,41,,,no
 Macallan 30,Scotch,96,48,78999.9,Johnny's,no
-Macallan 30 Double Cask,Scotch,73,30,86999,Norman Goodfellows,yes
+Macallan 30 Double Cask,Scotch,73,30,84999.99,Decanter Liquor,yes
+Macallan 40 Red Collection,Scotch,71,30,459999.99,Decanter Liquor,yes
+Macallan 50 Red Collection,Scotch,94,40,1399999.99,Decanter Liquor,yes
+Macallan 77 Red Collection,Scotch,68,29,2149999.99,Decanter Liquor,yes
+Macallan 81 The Reach,Scotch,91,41,3999999.99,Decanter Liquor,yes
 Macallan A Night on Earth,Scotch,64,21,2995,Whisky Brother,yes
+Macallan Amber,Scotch,60,32,4999.99,Decanter Liquor,yes
+Macallan Archival Series Folio 5,Scotch,77,36,29999.99,Decanter Liquor,yes
+Macallan Archival Series Folio 6,Scotch,70,36,29999.99,Decanter Liquor,yes
+Macallan Archival Series Folio 7,Scotch,83,28,27999.99,Decanter Liquor,yes
+Macallan Archival Series Folio 8,Scotch,66,33,27999.99,Decanter Liquor,yes
+Macallan Art is the Flower,Scotch,71,28,29999.99,Decanter Liquor,yes
+Macallan Boutique Collection 2020,Scotch,74,32,14499.99,Decanter Liquor,yes
 Macallan Cask Strength,Scotch,96,12,,,no
+Macallan Classic Cut 2020,Scotch,75,31,3999.99,Decanter Liquor,yes
 Macallan Classic Cut 2021,Scotch,68,30,2559,Norman Goodfellows,yes
 Macallan Classic Cut 2022,Scotch,68,30,2549,Norman Goodfellows,yes
+Macallan Concept Number 3,Scotch,70,30,9999.99,Decanter Liquor,yes
+Macallan Edition No. 4,Scotch,71,33,12999.99,Decanter Liquor,yes
+Macallan Edition No. 5,Scotch,61,32,11499.99,Decanter Liquor,yes
+Macallan Edition No. 6,Scotch,85,32,9999.99,Decanter Liquor,yes
+Macallan Enigma,Scotch,71,36,7699.99,Decanter Liquor,yes
+Macallan Gold Double Cask,Scotch,76,33,4499.99,Decanter Liquor,yes
 Macallan Harmony Collection Amber Meadow,Scotch,61,25,3799,Norman Goodfellows,yes
+Macallan Harmony Fresh Coconut,Scotch,60,31,4299.99,Decanter Liquor,yes
+Macallan Harmony Green Meadow,Scotch,66,30,6999.99,Decanter Liquor,yes
+Macallan Harmony Guardian Oak,Scotch,90,37,7999.99,Decanter Liquor,yes
 Macallan Harmony Jing Edition,Scotch,68,34,3999,Norman Goodfellows,yes
+Macallan Harmony Jing Lapsang Tea,Scotch,82,34,6499.99,Decanter Liquor,yes
+Macallan Harmony Smooth Arabica,Scotch,73,29,8999.99,Decanter Liquor,yes
+Macallan Harmony Toasted Coconut,Scotch,71,26,5999.99,Decanter Liquor,yes
+Macallan Home Collection River Spey,Scotch,66,29,11999.99,Decanter Liquor,yes
+Macallan No. 6,Scotch,86,27,79999.99,Decanter Liquor,yes
+Macallan Quest,Scotch,63,30,2299.99,Decanter Liquor,yes
+Macallan Rare Cask 2022,Scotch,65,24,5999.99,Decanter Liquor,yes
 Macallan Rare Cask 2023,Scotch,68,34,5669,Norman Goodfellows,yes
+Macallan Ruby,Scotch,88,37,21999.99,Decanter Liquor,yes
+Macallan Sienna,Scotch,75,25,6949.99,Decanter Liquor,yes
+Macallan Speymalt 2006 Gordon & MacPhail,Scotch,77,32,5499.99,Decanter Liquor,yes
+Macallan Tales of The Macallan Volume 2,Scotch,68,28,1999999.99,Decanter Liquor,yes
+Macallan Terra,Scotch,73,34,6999.99,Decanter Liquor,yes
 Maclean's Nose,Blend,44,36,490,Whisky Brother,yes
+MacNair's Lum Reek 12,Blend,58,72,1349.99,Decanter Liquor,yes
+MacPhail's Speyside 12,Scotch,NaN,NaN,1899.99,Decanter Liquor,no
 Magnum Cream Liqueur,Liqueur,NaN,NaN,450,Whisky Brother,no
 Maker's Mark,American,64,12,409.99,Solly Kramers Parkhurst,yes
-Maker's Mark No 46 French Oaked,American,49,18,759,Norman Goodfellows,yes
+Maker's Mark No 46 French Oaked,American,49,18,699.99,Decanter Liquor,yes
+Mannochmore 12,Scotch,40,16,1559.99,Decanter Liquor,yes
 Mannochmore 12 James Eadie,Scotch,28,10,1490,Whisky Brother,yes
 Mansas African Whisky,South African,55,43,439,Norman Goodfellows,yes
+Mars Kasei,Japanese,NaN,NaN,999.99,Decanter Liquor,no
 McConnell's 5,Irish,42,19,635,Norman Goodfellows,yes
 McConnell's 5 Sherry Cask,Irish,NaN,NaN,769,Norman Goodfellows,no
 Meikle Toir 5 Chinquapin One,Scotch,60,74,1090,Whisky Brother,yes
@@ -531,44 +876,68 @@ Milk & Honey Elements Sherry,Israeli,73,23,1159,Norman Goodfellows,yes
 Milk & Honey Stout Beer Cask,Israeli,55,16,1650,Whisky Brother,yes
 Monkey Shoulder,Blend,56,16,399.9,Johnny's,yes
 Mortlach 10 100 Proof Signatory,Scotch,84,26,1290,Whisky Brother,yes
+Mortlach 14,Scotch,NaN,NaN,2199.99,Decanter Liquor,no
 Mortlach 23 Rare Malts,Scotch,76,26,20000,Whisky Brother,yes
 New Harbour Bushveldt,South African,NaN,NaN,,,no
-Nikka from the Barrel,Japanese,49,18,1069,Norman Goodfellows,yes
+Nikka 12,Japanese,NaN,NaN,4999.99,Decanter Liquor,no
+Nikka Black Clear,Japanese,NaN,NaN,899.99,Decanter Liquor,no
+Nikka Coffey Grain Whisky,Japanese,44,10,1899.99,Decanter Liquor,yes
+Nikka Coffey Malt,Japanese,45,12,1999.99,Decanter Liquor,yes
+Nikka Days,Japanese,45,10,999.99,Decanter Liquor,yes
+Nikka from the Barrel,Japanese,49,18,999.99,Decanter Liquor,yes
+Nikka Miyagikyo,Japanese,53,17,2099.99,Decanter Liquor,yes
 Nikka Nine Decades,Japanese,58,65,52500,Whisky Brother,yes
+Nikka Session,Japanese,42,27,1799.99,Decanter Liquor,yes
+Nikka Super Rare Old,Japanese,47,42,1399,Decanter Liquor,yes
+Nikka Tailored,Japanese,55,19,2599.99,Decanter Liquor,yes
+Nikka Taketsuru Pure Malt,Japanese,56,28,1699.99,Decanter Liquor,yes
+Nikka Taketsuru Pure Malt Older Label,Japanese,NaN,NaN,1999.99,Decanter Liquor,no
+Nikka Yoichi,Japanese,53,53,1999.99,Decanter Liquor,yes
+Oban 11 2023 Release,Scotch,48,36,5299.99,Decanter Liquor,yes
 Oban 12 Heart of the Harbour,Scotch,51,37,2895,Whisky Brother,yes
 Oban 14,Scotch,48,44,1499,Mothercity Liquor,no
 Oban 18,Scotch,55,30,,,no
-Octomore,Scotch,6,96,,,no
+Oban 21,Scotch,51,34,9999.99,Decanter Liquor,yes
+Octomore,Scotch,6,96,5000,Decanter Liquor,no
 Octomore 3.152,Scotch,14,99,,,no
 Odd Ball Peanut Butter Whisky Liqueur,Liqueur,NaN,NaN,209,Norman Goodfellows,no
+Old Pulteney 10,Scotch,40,17,1199.99,Decanter Liquor,yes
 Old Pulteney 12,Scotch,44,19,605,The Drink Shop,no
 Old Pulteney 15,Scotch,44,19,1790,Whisky Brother,yes
+Old Pulteney 16,Scotch,48,23,1999.99,Decanter Liquor,yes
 Old Pulteney 18,Scotch,44,19,2990,Whisky Brother,yes
 Old Pulteney 2006 Single Cask WhiskyBrother Exclusive,Scotch,48,18,2295,Whisky Brother,yes
+Old Pulteney 2006 Vintage,Scotch,44,17,1299.99,Decanter Liquor,yes
+Old Pulteney Huddart,Scotch,40,20,899.99,Decanter Liquor,yes
 Old Rip Van Winkle 10,American,72,14,20000,Whisky Brother,yes
 Paddy,Irish,24,7,249,Norman Goodfellows,yes
 Parker's Heritage 10 2013,American,74,18,30000,Whisky Brother,yes
 Parker's Heritage 11 2017,American,75,17,16900,Whisky Brother,yes
 Parker's Heritage 13 2014,American,64,12,23900,Whisky Brother,yes
+Paul John Bold,Indian,56,68,799.99,Decanter Liquor,yes
+Paul John Brilliance,Indian,54,15,749.99,Decanter Liquor,yes
+Paul John Edited,Indian,52,59,749.99,Decanter Liquor,yes
 Peaky Blinder,Irish,58,50,345,Norman Goodfellows,yes
 Penderyn Legend,Welsh,55,10,550,Whisky Brother,yes
 Penderyn Madeira Finish,Welsh,58,12,879,Norman Goodfellows,yes
+Penderyn Nine,Welsh,NaN,NaN,1599.99,Decanter Liquor,no
 Penderyn Peated,Welsh,39,45,820,Whisky Brother,yes
 Penderyn Portwood,Welsh,67,19,1399,Norman Goodfellows,yes
 Penderyn Sherrywood,Welsh,67,12,979,Norman Goodfellows,yes
 Pienaar & Son Tiny Batch Medium Char,South African,NaN,NaN,,,no
 Pienaar & Son Tiny Batch Six,South African,NaN,NaN,,,no
 Pig's Nose,Blend,66,5,,,no
-Port Charlotte,Scotch,14,87,,,no
+Port Charlotte,Scotch,14,87,1600,Decanter Liquor,no
 Port Charlotte 10,Scotch,14,87,1890,Whisky Brother,yes
 Port Ellen 31,Scotch,68,88,,,no
 Port Ellen 37 2017,Scotch,62,36,96000,Whisky Brother,yes
+Powers John's Lane 12,Irish,60,18,1199.99,Decanter Liquor,yes
 Private Barrel Co. 10 Year (No. 71),Scotch,NaN,NaN,499.99,Checkers,no
 Private Barrel Co. 12 Year (No. 62),Scotch,NaN,NaN,429.99,Checkers,no
 Private Barrel Co. 8 Year (No. 104),Scotch,NaN,NaN,399.99,Checkers,no
 Private Barrel Co. Irish (No. 127),Irish,NaN,NaN,349.99,Checkers,no
-Proper No. Twelve,Irish,36,8,449,Norman Goodfellows,yes
-Red Spot 15,Irish,57,25,2029,Norman Goodfellows,yes
+Proper No. Twelve,Irish,36,8,399.99,Decanter Liquor,yes
+Red Spot 15,Irish,57,25,1999.99,Decanter Liquor,yes
 Redbreast 12,Irish,80,11,1299,Norman Goodfellows,yes
 Redbreast 12 Cask Strength,Irish,80,11,2390,Whisky Brother,yes
 Redbreast 15,Irish,46,10,2369,Norman Goodfellows,yes
@@ -585,12 +954,18 @@ Rosebank 21 2014 Release,Scotch,42,10,25000,Whisky Brother,yes
 Rosebank 30,Scotch,44,9,35000,Whisky Brother,yes
 Rosebank 31,Scotch,51,12,36990,Whisky Brother,yes
 Rosebank 32,Scotch,51,19,42500,Whisky Brother,yes
+Royal Brackla 24 Exceptional Cask,Scotch,NaN,NaN,12499.99,Decanter Liquor,no
+Royal Salute 21 Emerald Flagon,Blend,43,39,4899.99,Decanter Liquor,yes
+Royal Salute 21 Ruby Flagon,Blend,47,41,4899.99,Decanter Liquor,yes
+Royal Salute 53 Time Chamber,Blend,56,14,2699999.99,Decanter Liquor,yes
+Royal Salute Coronation Edition,Blend,NaN,NaN,499999.99,Decanter Liquor,no
 Sailor's Home Caravelle 10,Irish,52,10,980,Whisky Brother,yes
 Sailor's Home Haven,Irish,57,18,745,Whisky Brother,yes
 Sailor's Home Horizon 10,Irish,49,14,980,Whisky Brother,yes
 Sailor's Home Journey,Irish,58,14,590,Whisky Brother,yes
 Sailor's Home Stormchaser,Irish,73,18,830,Whisky Brother,yes
-Sazerac Rye,American,49,18,659,Norman Goodfellows,yes
+Sanmi Ittai,Japanese,56,17,1769.99,Decanter Liquor,yes
+Sazerac Rye,American,49,18,569.99,Decanter Liquor,yes
 Sazerac Rye 18 2018,American,52,18,30000,Whisky Brother,yes
 Scallywag Small Batch,Blend,92,24,790,Whisky Brother,yes
 Scapa 16,Scotch,34,17,,,no
@@ -603,16 +978,21 @@ Scottish Leader Supreme,Blend,46,20,299,Norman Goodfellows,yes
 Sexton Single Malt,Irish,63,19,699,Norman Goodfellows,yes
 Shamrock Gold Whiskey Liqueur,Liqueur,NaN,NaN,259,Norman Goodfellows,no
 Shanky's Whip,Liqueur,NaN,NaN,390,Whisky Brother,no
+Shinobu Blended Light,Japanese,43,8,999.99,Decanter Liquor,yes
 Singleton 12,Scotch,58,18,519,Norman Goodfellows,yes
 Singleton 15,Scotch,67,18,1030,Whisky Brother,yes
-Singleton 18,Scotch,83,20,,,yes
+Singleton 17,Scotch,76,18,4199.99,Decanter Liquor,yes
+Singleton 18,Scotch,83,20,1300,Decanter Liquor,yes
 Singleton 35,Scotch,92,22,,,yes
+Singleton Master's Art,Scotch,65,13,4999.99,Decanter Liquor,yes
 Singleton of Dufftown 15,Scotch,75,18,999,Norman Goodfellows,yes
+Singleton of Glendullan Double Matured,Scotch,78,16,2399.99,Decanter Liquor,yes
 Skibbereen Eagle Single Cask,Irish,58,18,1290,Whisky Brother,yes
 Smokehead,Scotch,37,72,695,Whisky Brother,no
 Smokehead 15,Scotch,37,72,1395,Whisky Brother,yes
 Smokehead High Voltage,Scotch,37,72,1229,Norman Goodfellows,yes
 Smokehead Rum Rebel,Scotch,37,72,1190,Whisky Brother,yes
+Smokehead Sherry Bomb,Scotch,67,91,1399.99,Decanter Liquor,yes
 Smokehead Sherry Cask Blast,Scotch,37,72,995,Whisky Brother,yes
 Smokehead Terminado Tequila Cask,Scotch,36,80,969,Norman Goodfellows,yes
 Smokehead Twisted Stout,Scotch,59,87,979,Norman Goodfellows,yes
@@ -620,25 +1000,35 @@ Southern Comfort,Liqueur,NaN,NaN,239,Norman Goodfellows,no
 Southern Comfort Black,Liqueur,NaN,NaN,199,Norman Goodfellows,no
 Southern Comfort Lime,Liqueur,NaN,NaN,239,Norman Goodfellows,no
 Speyburn 10,Scotch,71,16,595,Whisky Brother,yes
-Speyburn 15,Scotch,63,22,1569,Norman Goodfellows,yes
-Speyburn 18,Scotch,80,30,2749,Norman Goodfellows,yes
+Speyburn 15,Scotch,63,22,1409.99,Decanter Liquor,yes
+Speyburn 18,Scotch,80,30,2649.99,Decanter Liquor,yes
 Speyburn Bourbon Cask,Scotch,36,14,479,Norman Goodfellows,yes
-Springbank 10,Scotch,48,45,,,no
+Springbank 10,Scotch,48,45,2700,Decanter Liquor,no
 Springbank 10 1990s,Scotch,48,36,7500,Whisky Brother,yes
+Springbank 10 Amontillado Cask,Scotch,53,38,6999.99,Decanter Liquor,yes
 Springbank 10 Local Barley 2021 Release,Scotch,76,47,14900,Whisky Brother,yes
 Springbank 10 Palo Cortado Cask,Scotch,48,45,7750,Whisky Brother,yes
+Springbank 10 Sherry Cask,Scotch,72,54,8999.99,Decanter Liquor,yes
+Springbank 12 Cask Strength,Scotch,50,35,5999.99,Decanter Liquor,yes
+Springbank 21,Scotch,62,38,15999.99,Decanter Liquor,yes
 Springbank 23 Private Barrel,Scotch,63,52,11000,Whisky Brother,yes
 Springbank 24 Authors' Series,Scotch,55,43,25000,Whisky Brother,yes
 Springbank 25 2014,Scotch,53,36,30000,Whisky Brother,yes
 Springbank 26 Boutique-y Whisky Company,Scotch,48,36,11900,Whisky Brother,yes
 Stateless Bourbon,American,NaN,NaN,320,Whisky Brother,no
 Strathmill 13 James Eadie Exclusive,Scotch,55,19,1890,Whisky Brother,yes
+Suntory Ao,Japanese,NaN,NaN,1999.99,Decanter Liquor,no
 Suntory Toki,Japanese,28,12,449.99,Whisky Emporium,yes
 Talisker 10,Scotch,45,83,999.9,Johnny's,no
-Talisker 18,Scotch,76,84,,,no
+Talisker 14,Scotch,65,36,3499.99,Decanter Liquor,yes
+Talisker 18,Scotch,76,84,4700,Decanter Liquor,no
 Talisker 25,Scotch,84,82,9499.9,Johnny's,no
-Talisker Distillers Edition,Scotch,60,79,,,no
-Tamdhu 12,Scotch,82,22,1149,Norman Goodfellows,yes
+Talisker Dark Storm,Scotch,68,86,2999.99,Decanter Liquor,yes
+Talisker Distillers Edition,Scotch,60,79,3199.99,Decanter Liquor,no
+Talisker Skye,Scotch,61,90,1699.99,Decanter Liquor,yes
+Talisker Surge,Scotch,62,60,2799.99,Decanter Liquor,yes
+Talisker Wilder Seas,Scotch,77,88,1739.99,Decanter Liquor,yes
+Tamdhu 12,Scotch,82,22,1049.99,Decanter Liquor,yes
 Tamdhu 15,Scotch,66,11,2320,Whisky Brother,yes
 Tamdhu 18,Scotch,67,9,3879,Norman Goodfellows,yes
 Tamdhu 21,Scotch,75,25,7350,Whisky Brother,yes
@@ -650,12 +1040,16 @@ Tamdhu Distinction Edition 2,Scotch,82,24,1309,Norman Goodfellows,yes
 Tamdhu Distinction Edition 3,Scotch,76,20,1309,Norman Goodfellows,yes
 Tamnavulin Double Cask,Scotch,76,15,469,Norman Goodfellows,yes
 Tamnavulin Sherry Cask,Scotch,68,14,449.99,Whisky Emporium,yes
+Teaninich 17,Scotch,NaN,NaN,6299.99,Decanter Liquor,no
+Teeling 12 Explorers Edition,Irish,46,18,1899.99,Decanter Liquor,yes
 Teeling Single Grain,Irish,58,8,899,Norman Goodfellows,yes
 Teeling Single Malt,Irish,54,10,1099,Norman Goodfellows,yes
 Teeling Small Batch,Irish,49,16,599,Norman Goodfellows,yes
 Templeton 6 Rye,American,47,14,490,Whisky Brother,yes
-Tenjaku Pure Malt,Japanese,42,26,640,Whisky Brother,yes
-Tenjaku Whisky,Japanese,40,24,560,Whisky Brother,yes
+Tenjaku Pure Malt,Japanese,42,26,699.99,Decanter Liquor,yes
+Tenjaku Whisky,Japanese,40,24,699.99,Decanter Liquor,yes
+The Deacon,Blend,NaN,NaN,899.99,Decanter Liquor,no
+The Epicurean,Blend,34,7,1299.99,Decanter Liquor,yes
 The Falkland Collection,Scotch,76,22,590,Whisky Brother,yes
 The Gladstone Axe Black Axe,Blend,52,38,359,Norman Goodfellows,yes
 The Inventer 10,South African,55,16,1359,Norman Goodfellows,yes
@@ -675,10 +1069,11 @@ Thomas H. Handy Sazerac 2023,American,46,12,9900,Whisky Brother,yes
 Three Ships 10 First Release 2003,South African,52,24,20000,Whisky Brother,yes
 Three Ships 10 PX Cask,South African,80,34,9995,Whisky Brother,yes
 Three Ships 10 Single Malt,South African,56,38,419.99,Liquor.co.za,yes
+Three Ships 10 Single Malt Vintage 2007,South African,NaN,NaN,,,no
 Three Ships 100% Scotch Malt 1980s,South African,NaN,NaN,8000,Whisky Brother,no
-Three Ships 11 Shiraz Finish,South African,66,28,1195,Whisky Brother,yes
+Three Ships 11 Shiraz Finish,South African,66,28,1099.99,Decanter Liquor,yes
 Three Ships 11 WhiskyBrother Exclusive,South African,58,32,1600,Whisky Brother,yes
-Three Ships 12 Double Wood,South African,54,10,1190,Whisky Brother,yes
+Three Ships 12 Double Wood,South African,54,10,1399.99,Decanter Liquor,yes
 Three Ships 12 Master Distiller's Private Collection,South African,56,24,,,yes
 Three Ships 13 Cape Ruby Finish,South African,70,30,1390,Whisky Brother,yes
 Three Ships 15 Pinotage Finish,South African,62,20,2900,Whisky Brother,yes
@@ -698,30 +1093,38 @@ Three Ships Mash Tun,South African,40,16,159,Norman Goodfellows,yes
 Three Ships Select,South African,28,36,199.99,Checkers,yes
 Three Ships Virgin Oak Cask,South African,60,30,,,yes
 Timorous Beastie,Blend,46,16,649,Norman Goodfellows,yes
+Timorous Beastie Limited Edition,Blend,NaN,NaN,2199.99,Decanter Liquor,no
 Tobermory 10,Scotch,6,40,,,no
 Tobermory 12,Scotch,9,32,1060,Whisky Brother,yes
 Tobermory 18,Scotch,9,38,3900,Whisky Brother,yes
+Togouchi 15,Japanese,51,38,4999.99,Decanter Liquor,yes
+Togouchi Kiwami,Japanese,NaN,NaN,1099.99,Decanter Liquor,no
 Tomatin 12,Scotch,69,10,1020,Whisky Brother,no
 Tomatin 14,Scotch,69,10,1720,Whisky Brother,yes
 Tomatin 18,Scotch,69,10,3059,Norman Goodfellows,yes
 Tomatin 2010 Single Cask WhiskyBrother Exclusive,Scotch,66,9,2400,Whisky Brother,yes
-Tomatin 21 Vault,Scotch,43,9,4320,Whisky Brother,yes
-Tomatin Legacy,Scotch,69,10,699,Norman Goodfellows,yes
+Tomatin 21 Vault,Scotch,43,9,4199.99,Decanter Liquor,yes
+Tomatin 8,Scotch,70,8,1199.99,Decanter Liquor,yes
+Tomatin Legacy,Scotch,69,10,679.99,Decanter Liquor,yes
 Tommy Ballard's Irish,Irish,30,9,325,Norman Goodfellows,yes
 Toor Kameeldoring,South African,52,22,,,yes
 Toor Original Grain,South African,30,10,369.99,Mothercity Liquor,yes
 Toor Rooibos,Liqueur,NaN,NaN,,,no
 Tullamore D.E.W.,Irish,30,9,299,Makro,yes
 Tullamore DEW 12,Irish,30,9,549,Norman Goodfellows,yes
+Tullamore DEW Phoenix,Irish,52,15,1549.99,Decanter Liquor,yes
 Tullamore DEW Rum Cask,Irish,30,9,389,Norman Goodfellows,yes
 Tullibardine 225 Sauternes Finish,Scotch,50,10,849,Norman Goodfellows,yes
+Tweeddale Grain of Truth,Blend,NaN,NaN,744.99,Decanter Liquor,no
 Two Stacks Blender's Cut Cask Strength,Irish,NaN,NaN,1349,Norman Goodfellows,no
 Two Stacks Double Barrel Single Grain,Irish,NaN,NaN,779,Norman Goodfellows,no
 Two Stacks Double Barrel Single Malt,Irish,NaN,NaN,949,Norman Goodfellows,no
 Two Stacks First Cut,Irish,NaN,NaN,779,Norman Goodfellows,no
 Two Stacks Smoke & Mirrors,Irish,NaN,NaN,1349,Norman Goodfellows,no
-Umiki,Japanese,49,12,1059,Norman Goodfellows,yes
+Umiki,Japanese,49,12,1049.99,Decanter Liquor,yes
 Vat 69,Blend,28,10,175,Norman Goodfellows,yes
+W.D. O'Connell Bill Phil,Irish,40,49,999.99,Decanter Liquor,yes
+Waterford Ballymorgan,Irish,53,12,1999.99,Decanter Liquor,yes
 Waterford Biodynamic Luna 1.1,Irish,NaN,NaN,1999,Norman Goodfellows,no
 Waterford Cooladine 1.1,Irish,NaN,NaN,1599,Norman Goodfellows,no
 Waterford Cuvée Argot,Irish,NaN,NaN,1299,Norman Goodfellows,no
@@ -742,10 +1145,15 @@ Woodford Reserve Rye,American,70,20,479,Norman Goodfellows,yes
 Writers' Tears Copper Pot Distiller's Edition,Irish,49,14,699,Norman Goodfellows,yes
 Writers' Tears Double Oak,Irish,49,10,879,Norman Goodfellows,yes
 Writers' Tears Red Head,Irish,72,10,789,Norman Goodfellows,yes
-Yamazaki 12,Japanese,73,43,,,no
-Yamazaki 18,Japanese,91,52,,,no
+Yamazaki 12,Japanese,73,43,5699.99,Decanter Liquor,no
+Yamazaki 18,Japanese,91,52,26999.99,Decanter Liquor,no
+Yamazaki Distillers Reserve,Japanese,54,15,2999.99,Decanter Liquor,yes
+Yamazaki Kogei Peated Malt 2024,Japanese,64,56,7499.99,Decanter Liquor,yes
+Yamazaki Limited Edition 2016,Japanese,80,20,13999.99,Decanter Liquor,yes
 Yamazaki Sherry Cask 2009,Japanese,87,36,105000,Whisky Brother,yes
 Yamazaki Sherry Cask 2012,Japanese,87,36,96000,Whisky Brother,yes
+Yamazakura,Japanese,NaN,NaN,2999.99,Decanter Liquor,no
+Yellow Rose Premium American,American,NaN,NaN,1499.99,Decanter Liquor,no
 Yellow Spot 12,Irish,66,9,1429,Norman Goodfellows,yes
 Yoichi 10,Japanese,26,75,,,no
 Yoichi 12,Japanese,67,78,,,no

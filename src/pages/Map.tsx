@@ -5,6 +5,7 @@ import { Bottle } from '../components/Bottle';
 import { FilterDialog } from '../components/Filters';
 import { MapIntro } from '../components/MapIntro';
 import { MapSearch } from '../components/MapSearch';
+import { Dropdown } from '../components/ui';
 import { countFilters, fits, RATING_GROUPS, ratingGroup, type Shelf } from '../lib/filters';
 import { matchesSearch, searchRank } from '../lib/search';
 import { brandEmblem } from '../lib/images';
@@ -729,10 +730,10 @@ export function MapPage() {
     setFind('');
   };
   const active = countFilters(filters);
-  const zoomButton = 'grid h-full min-w-11 place-items-center rounded-pill px-2 font-semibold hover:bg-band';
+  const zoomButton = 'grid h-full min-w-10 place-items-center rounded-pill px-2 text-[0.9375rem] font-semibold hover:bg-band';
   // Kept off the map itself, so no bottle or label ever sits under it.
-  const zoomControl = (
-    <div role="group" aria-label="Zoom" className="flex h-11 flex-none items-stretch rounded-pill border border-line bg-arch">
+  const mapControls = (
+    <div role="group" aria-label="Map size" className="flex h-11 flex-none items-stretch rounded-pill border border-line bg-arch">
       <button className={zoomButton} aria-label="Zoom out" onClick={() => zoomBy(1 / 1.6)}>
         <Minus size="1.1em" weight="bold" aria-hidden />
       </button>
@@ -742,8 +743,19 @@ export function MapPage() {
       <button className={`${zoomButton} px-3.5`} aria-label="Show the whole map" onClick={showEverything}>
         All
       </button>
+      <button
+        className={`${zoomButton} grid-flow-col gap-1.5 px-3.5 whitespace-nowrap`}
+        aria-label={full ? 'Exit full screen' : 'Full screen'}
+        onClick={full ? leaveFull : enterFull}
+      >
+        {full ? <ArrowsIn size="1.3em" aria-hidden /> : <ArrowsOut size="1.3em" aria-hidden />}
+        <span className="max-[359px]:hidden">{full ? 'Exit' : 'Full'}</span>
+        <span className="-ml-0.5 max-sm:hidden">{full ? 'full screen' : 'screen'}</span>
+      </button>
     </div>
   );
+  // Right under the map. With little height to spare, or on a big screen that is all map, they go beside the search.
+  const below = !wide || (!full && !matchMedia('(max-height: 480px)').matches);
 
   const chip = 'flex min-h-11 flex-none items-center gap-2 rounded-pill border bg-arch px-3.5 text-[0.9375rem] font-semibold whitespace-nowrap';
   const several = near.length > 0;
@@ -770,16 +782,7 @@ export function MapPage() {
             if (!q && middle) choose(null);
           }}
         />
-        {wide && zoomControl}
-        <button
-          className="btn px-4 whitespace-nowrap sm:px-5"
-          aria-label={full ? 'Exit full screen' : 'Full screen'}
-          onClick={full ? leaveFull : enterFull}
-        >
-          {full ? <ArrowsIn size="1.3em" aria-hidden /> : <ArrowsOut size="1.3em" aria-hidden />}
-          <span className="max-[359px]:hidden">{full ? 'Exit' : 'Full'}</span>
-          <span className="-ml-1 max-sm:hidden">{full ? 'full screen' : 'screen'}</span>
-        </button>
+        {!below && mapControls}
       </div>
 
       <div
@@ -798,21 +801,16 @@ export function MapPage() {
           <Crosshair size="1.3em" aria-hidden />
           My taste
         </button>
-        <select
-          aria-label="Colour the badges by"
-          className="field w-auto flex-none border-line font-semibold"
+        <Dropdown
+          label="Colour the badges by"
+          className="flex-none px-3.5"
           value={by}
-          onChange={(e) => {
-            setBy(e.target.value as ColourBy);
+          options={Object.entries(COLOURS).map(([k, c]) => ({ value: k as ColourBy, title: c.title }))}
+          onChange={(to) => {
+            setBy(to);
             setHidden(new Set());
           }}
-        >
-          {Object.entries(COLOURS).map(([k, c]) => (
-            <option key={k} value={k}>
-              {c.title}
-            </option>
-          ))}
-        </select>
+        />
         {groups.map((c) => {
           const on = !hidden.has(c.name);
           return (
@@ -953,14 +951,15 @@ export function MapPage() {
         )}
       </div>
       {(!full || !wide) && (
-        <div className={`flex flex-none flex-wrap items-center gap-x-3 gap-y-1 ${wide ? 'justify-center [@media(max-height:480px)]:hidden' : 'justify-between'} ${full ? 'px-2 pb-2' : ''}`}>
-          <button className="-ml-1 flex min-h-11 min-w-0 flex-[0_1_auto] items-center gap-2 text-left max-lg:basis-44 max-lg:grow text-sm leading-tight" onClick={() => setIntro(true)}>
+        <div className={`flex flex-none flex-wrap items-center gap-x-3 gap-y-1 justify-between ${wide ? '[@media(max-height:480px)]:hidden' : ''} ${full ? 'px-2 pb-2' : ''}`}>
+          <button className="-ml-1 flex min-h-11 min-w-0 flex-1 items-center gap-2 text-left text-sm leading-tight" onClick={() => setIntro(true)}>
             <Info size="1.5rem" className="flex-none" aria-hidden />
             <span>
-              Close together means similar taste. <span className="link">How the map works</span>
+              <span className="max-sm:hidden">Close together means similar taste. </span>
+              <span className="link">How the map works</span>
             </span>
           </button>
-          {!wide && zoomControl}
+          {below && mapControls}
         </div>
       )}
       <MapIntro

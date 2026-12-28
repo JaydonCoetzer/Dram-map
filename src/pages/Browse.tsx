@@ -3,7 +3,7 @@ import { mended } from '../lib/search';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ActiveFilters, FilterDialog } from '../components/Filters';
-import { Grid, SearchBox, WhiskyCard } from '../components/ui';
+import { Dropdown, Grid, SearchBox, WhiskyCard } from '../components/ui';
 import { ENOUGH } from '../lib/taste';
 import { COLLECTIONS, countFilters, SORTS, sortWhiskies, type SortKey } from '../lib/filters';
 import { REGIONS } from '../lib/whisky';
@@ -80,18 +80,13 @@ export function Browse() {
               <span className="font-semibold text-accent">{shown.length}</span> {shown.length === 1 ? 'bottle' : 'bottles'}
             </p>
           </div>
-          <select
-            aria-label="Sort by"
-            className="field max-sm:w-auto max-sm:min-w-44 max-sm:flex-1 sm:w-64"
+          <Dropdown
+            label="Sort by"
+            className="max-sm:min-w-44 max-sm:flex-1 sm:w-64"
             value={sort}
-            onChange={(e) => setSort(e.target.value as SortKey)}
-          >
-            {SORTS.map((s) => (
-              <option key={s.key} value={s.key}>
-                {s.title}
-              </option>
-            ))}
-          </select>
+            options={SORTS.map((s) => ({ value: s.key as SortKey, title: s.title }))}
+            onChange={setSort}
+          />
         </div>
         <div className="mt-4 mb-6 space-y-2">
           {fixed && shown.length > 0 && (

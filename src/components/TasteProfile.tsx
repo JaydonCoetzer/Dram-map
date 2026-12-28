@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
+import { myProfile, strongest } from '../lib/profile';
+import { listed } from '../lib/tasteStory';
 import { ENOUGH, profileOf } from '../lib/taste';
 import { leaning } from '../lib/versus';
+import { FlavourProfile } from './FlavourProfile';
 import { useApp } from '../state/AppState';
 
 const Pills = ({ list }: { list: { name: string; slug: string }[] }) => (
@@ -39,13 +42,20 @@ export function TasteProfile() {
       </section>
     );
   const { enjoys, avoids, smoke } = profileOf(rated);
+  const shape = myProfile(rated, quiz);
   return (
     <section className="my-9 rounded-lg bg-tint p-6 sm:p-8">
+      <div className={shape ? 'grid items-center gap-x-10 gap-y-4 md:grid-cols-[minmax(0,1fr)_18rem]' : ''}>
+      <div>
       <h2 className="text-3xl">What your ratings say</h2>
       <p className="mt-2 text-lg">
+        {shape && <strong>Mostly {listed(strongest(shape))}. </strong>}
         {smoke} {leaning(shelf, byKey)}
       </p>
       <p className="mt-1 text-mute">From {rated.length} ratings. The more you rate, the better we know your taste.</p>
+      </div>
+      {shape && <FlavourProfile shape={shape} about="Your taste" className="mx-auto w-full max-w-72" />}
+      </div>
       <dl className="mt-5 grid gap-x-12 gap-y-5 sm:grid-cols-2">
         <div>
           <dt className="mb-2 font-bold">Flavours you enjoy</dt>

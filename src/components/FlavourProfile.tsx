@@ -1,0 +1,72 @@
+import { level, PARTS, type Part, type Profile } from '../lib/profile';
+
+/** Colours from the flavour wheel. */
+const COLOURS: Record<Part, string> = { smoky: '#475257', rich: '#553725', sweet: '#cf8f2f', fruity: '#8a2f5c', spicy: '#b8452a' };
+const STEP = 360 / PARTS.length;
+const HUB = 17;
+const RIM = 84;
+const at = (r: number, degrees: number) => {
+  const a = (degrees * Math.PI) / 180;
+  return `${(Math.sin(a) * r).toFixed(1)} ${(-Math.cos(a) * r).toFixed(1)}`;
+};
+const slice = (r: number, i: number) =>
+  `M${at(HUB, i * STEP - STEP / 2)}L${at(r, i * STEP - STEP / 2)}A${r} ${r} 0 0 1 ${at(r, i * STEP + STEP / 2)}L${at(HUB, i * STEP + STEP / 2)}A${HUB} ${HUB} 0 0 0 ${at(HUB, i * STEP - STEP / 2)}Z`;
+const reach = (x: number) => HUB + (RIM - HUB) * Math.min(1, Math.max(0.05, x));
+/** Where each name goes: beside its slice, outside the circle. */
+const NAMES: Record<Part, { x: number; y: number; anchor: 'start' | 'middle' | 'end' }> = {
+  smoky: { x: 0, y: -93, anchor: 'middle' },
+  rich: { x: 87, y: -28, anchor: 'start' },
+  sweet: { x: 60, y: 82, anchor: 'start' },
+  fruity: { x: -60, y: 82, anchor: 'end' },
+  spicy: { x: -87, y: -28, anchor: 'end' },
+};
+
+const spoken = (p: Profile) => PARTS.map((k) => `${k} ${level(p[k])}`).join(', ');
+
+/** Five slices that reach further out the stronger that flavour is. `mine` draws someone's own taste over it. */
+export function FlavourProfile({ shape, mine, about, className = '' }: { shape: Profile; mine?: Profile | null; about: string; className?: string }) {
+  return (
+    <figure className={className}>
+      <svg
+        viewBox="-134 -110 268 204"
+        className="w-full"
+        role="img"
+        aria-label={`${about}: ${spoken(shape)}.${mine ? ` Your taste: ${spoken(mine)}.` : ''}`}
+      >
+        <circle r={RIM + 3} className="fill-arch stroke-line" />
+        {PARTS.map((k, i) => (
+          <path key={k} d={`M${at(HUB, i * STEP + STEP / 2)}L${at(RIM + 3, i * STEP + STEP / 2)}`} className="stroke-line" />
+        ))}
+        {PARTS.map((k, i) => (
+          <path key={k} d={slice(reach(shape[k]), i)} fill={COLOURS[k]} strokeWidth="2.5" strokeLinejoin="round" className="stroke-arch" />
+        ))}
+        {/* The star from the P in the logo. */}
+        <path d="M0-10Q1.8-1.8 10 0Q1.8 1.8 0 10Q-1.8 1.8-10 0Q-1.8-1.8 0-10Z" className="fill-accent" />
+        {mine &&
+          (['stroke-arch', 'stroke-ink'] as const).map((colour, layer) => (
+            <g key={colour} className={colour} fill="none" strokeWidth={layer ? 2.5 : 6} strokeLinecap="round">
+              {PARTS.map((k, i) => {
+                const r = reach(mine[k]);
+                return <path key={k} d={`M${at(r, (i - 0.42) * STEP)}A${r} ${r} 0 0 1 ${at(r, (i + 0.42) * STEP)}`} />;
+              })}
+            </g>
+          ))}
+        <g className="fill-ink text-[15px] font-semibold">
+          {PARTS.map((k) => (
+            <text key={k} x={NAMES[k].x} y={NAMES[k].y} textAnchor={NAMES[k].anchor}>
+              {k[0].toUpperCase() + k.slice(1)}
+            </text>
+          ))}
+        </g>
+      </svg>
+      {mine && (
+        <figcaption className="mt-1 flex items-center justify-center gap-2 text-sm text-mute">
+          <svg viewBox="0 0 24 6" className="w-6" aria-hidden="true">
+            <path d="M2 3H22" className="stroke-ink" strokeWidth="2.5" strokeLinecap="round" />
+          </svg>
+          Your taste
+        </figcaption>
+      )}
+    </figure>
+  );
+}

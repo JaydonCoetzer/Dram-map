@@ -22,7 +22,7 @@ export const listed = (words: string[], join = 'and') =>
 
 /** What someone's stars and quiz answers say about the flavours they enjoy. Null when there is too little to go on. */
 export function tasteStory(rated: Rated[], quiz: Quiz | null): TasteStory | null {
-  const loved = rated.filter((r) => r.stars >= 4).sort((a, b) => b.stars - a.stars);
+  const loved = rated.filter((r) => r.stars >= 4).sort((a, b) => b.score - a.score);
   const not = rated.filter((r) => r.stars <= 2);
   const share = (list: Rated[], id: string) => (list.length ? list.filter((r) => r.tastes.includes(id)).length / list.length : 0);
   const byStars =

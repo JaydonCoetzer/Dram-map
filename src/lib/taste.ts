@@ -1,11 +1,13 @@
 import { FAMILIES, flavoursOf, slug, typeId, TYPES } from './flavours';
 import type { ShelfItem } from './shelf';
+import { edges } from './versus';
 import { brand, CATALOGUE, distance, isLiqueur, isPlaced, region, smokeLevel, soldOut, type Placed, type Whisky } from './whisky';
 
 /** How many whiskeys someone rates before we say how well another one suits them. */
 export const ENOUGH = 5;
 
-export type Rated = { w: Whisky; stars: number; tastes: string[] };
+/** `score` is the stars, moved a little by which of two liked bottles they prefer. */
+export type Rated = { w: Whisky; stars: number; score: number; tastes: string[] };
 
 /** Flavour slugs for a bottle: what this person tasted, or else what our notes say. */
 const ours = new WeakMap<Whisky, string[]>();
@@ -15,11 +17,13 @@ export function flavourSlugs(w: Whisky) {
   return found;
 }
 
-export const ratedOf = (shelf: Record<string, ShelfItem>, byKey: Map<string, Whisky>): Rated[] =>
-  Object.entries(shelf).flatMap(([key, i]) => {
+export const ratedOf = (shelf: Record<string, ShelfItem>, byKey: Map<string, Whisky>): Rated[] => {
+  const edge = edges(shelf);
+  return Object.entries(shelf).flatMap(([key, i]) => {
     const w = byKey.get(key);
-    return w && i.stars ? [{ w, stars: i.stars, tastes: i.tastes?.length ? i.tastes.map(typeId) : flavourSlugs(w) }] : [];
+    return w && i.stars ? [{ w, stars: i.stars, score: i.stars + (edge.get(key) ?? 0), tastes: i.tastes?.length ? i.tastes.map(typeId) : flavourSlugs(w) }] : [];
   });
+};
 
 /** 0 to 1: how alike two whiskeys are. Place on the map counts most, then shared flavours, then where it is from. */
 function alike(w: Whisky, r: Rated) {
@@ -36,14 +40,14 @@ function alike(w: Whisky, r: Rated) {
  */
 export function matchFor(w: Whisky, rated: Rated[]): number | null {
   if (rated.length < ENOUGH) return null;
-  const like = (stars: number) => (stars - 1) / 4;
-  const usual = rated.reduce((t, r) => t + like(r.stars), 0) / rated.length;
+  const like = (score: number) => Math.min(1, (score - 1) / 4);
+  const usual = rated.reduce((t, r) => t + like(r.score), 0) / rated.length;
   const hold = 0.25;
   let sum = usual * hold;
   let weight = hold;
   for (const r of rated) {
     const a = alike(w, r) ** 2;
-    sum += a * like(r.stars);
+    sum += a * like(r.score);
     weight += a;
   }
   return Math.min(99, Math.max(1, Math.round((sum / weight) * 100)));
@@ -60,7 +64,7 @@ export function because(w: Whisky, rated: Rated[]) {
 
 /** What the ratings say in words. Only counts something once it has come up twice. */
 export function profileOf(rated: Rated[]) {
-  const mean = (list: Rated[]) => list.reduce((t, r) => t + r.stars, 0) / list.length;
+  const mean = (list: Rated[]) => list.reduce((t, r) => t + r.score, 0) / list.length;
   const usual = rated.length ? mean(rated) : 0;
   const flavours = TYPES.map(({ type }) => {
     const list = rated.filter((r) => r.tastes.includes(slug(type.name)));

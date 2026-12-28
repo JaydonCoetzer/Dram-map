@@ -1,5 +1,6 @@
 import { quizPoint, type Quiz } from './quiz';
 import type { ShelfItem } from './shelf';
+import { edges } from './versus';
 import { distance, isPlaced, type Placed, type Point, type Whisky } from './whisky';
 
 /** How strongly a spot on the map pulls (above 0) or pushes away (below 0). */
@@ -37,10 +38,11 @@ export function pullsOf(shelf: Record<string, ShelfItem>, byKey: Map<string, Whi
     if (w && isPlaced(w)) pulls.push({ rich: w.rich, smoky: w.smoky, weight });
   };
   let rated = 0;
+  const edge = edges(shelf);
   for (const [key, item] of Object.entries(shelf)) {
     if (!item.stars) continue;
     rated++;
-    add(byKey.get(key), { 1: -0.9, 2: -0.6, 3: 0, 4: 0.75, 5: 1 }[item.stars] ?? 0);
+    add(byKey.get(key), ({ 1: -0.9, 2: -0.6, 3: 0, 4: 0.75, 5: 1 }[item.stars] ?? 0) * (1 + (edge.get(key) ?? 0) * 0.6));
   }
   for (const key of quiz?.answers?.loves ?? []) if (!shelf[key]?.stars) add(byKey.get(key), 0.75);
   if (quiz) pulls.push({ ...quizPoint(quiz), weight: 0.6 / (1 + rated * 0.15) });

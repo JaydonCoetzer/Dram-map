@@ -238,7 +238,7 @@ const placedOf = (keys: string[] = [], byKey: Map<string, Whisky>) =>
 
 /** What someone enjoys: the ones they named, then those they gave 4 or 5 stars, best first. */
 export function enjoyed(a: Answers | undefined, byKey: Map<string, Whisky>, rated: Rated[] = []): Placed[] {
-  const high = rated.filter((r) => r.stars >= 4).sort((x, y) => y.stars - x.stars);
+  const high = rated.filter((r) => r.stars >= 4).sort((x, y) => y.score - x.score);
   return placedOf([...new Set([...(a?.loves ?? []), ...high.map((r) => r.w.key)])], byKey);
 }
 

@@ -1,7 +1,7 @@
 import type { Quiz } from './quiz';
 import { MERGED, toKey, type Imported } from './whisky';
 
-export type ShelfItem = { stars?: number; want?: boolean; have?: boolean; note?: string; /** Flavour wheel slugs. */ tastes?: string[] };
+export type ShelfItem = { stars?: number; want?: boolean; have?: boolean; note?: string; /** Flavour wheel slugs. */ tastes?: string[]; /** Other bottles it was put next to: 1 if this one was chosen, 0 if it was too close to call. */ versus?: Record<string, 0 | 1> };
 
 /** Everything personal: kept on this device, and in Supabase once signed in. */
 export type Personal = {

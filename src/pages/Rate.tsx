@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { RateCard } from '../components/RateCard';
 import { NewBadge, SaveStatus } from '../components/Rating';
+import { Versus } from '../components/Versus';
 import { WhiskyPicker } from '../components/WhiskyPicker';
 import { ENOUGH, nextRound } from '../lib/taste';
 import type { Whisky } from '../lib/whisky';
@@ -79,6 +80,7 @@ export function RatePage() {
           </div>
         </section>
       )}
+      {!w && <Versus className="mt-5" />}
       <NewBadge />
       <SaveStatus quiet />
 

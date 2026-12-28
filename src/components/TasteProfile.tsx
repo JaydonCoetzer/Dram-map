@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ENOUGH, profileOf } from '../lib/taste';
+import { leaning } from '../lib/versus';
 import { useApp } from '../state/AppState';
 
 const Pills = ({ list }: { list: { name: string; slug: string }[] }) => (
@@ -14,7 +15,7 @@ const Pills = ({ list }: { list: { name: string; slug: string }[] }) => (
 
 /** What someone's ratings say about them, or how far they still have to go. */
 export function TasteProfile() {
-  const { rated, quiz } = useApp();
+  const { rated, quiz, shelf, byKey } = useApp();
   const left = ENOUGH - rated.length;
   const again = (
     <Link to="/quiz" state={quiz ? { redo: true } : undefined} className="btn">
@@ -41,7 +42,9 @@ export function TasteProfile() {
   return (
     <section className="my-9 rounded-lg bg-tint p-6 sm:p-8">
       <h2 className="text-3xl">What your ratings say</h2>
-      <p className="mt-2 text-lg">{smoke}</p>
+      <p className="mt-2 text-lg">
+        {smoke} {leaning(shelf, byKey)}
+      </p>
       <p className="mt-1 text-mute">From {rated.length} ratings. The more you rate, the better we know your taste.</p>
       <dl className="mt-5 grid gap-x-12 gap-y-5 sm:grid-cols-2">
         <div>

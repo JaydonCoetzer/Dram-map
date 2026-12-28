@@ -1,4 +1,4 @@
-import { Heart, ArrowRight, MagnifyingGlass, Star, X } from '@phosphor-icons/react';
+import { ArrowRight, CaretDown, Heart, MagnifyingGlass, Star, X } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
 import { matchPercent, rand, region, REGIONS, soldOut, styleWords, type Point, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
@@ -94,6 +94,50 @@ export function WhiskyCard({
         <Heart size="1.4rem" weight={item?.want ? 'fill' : 'regular'} aria-hidden />
       </button>
     </div>
+  );
+}
+
+/**
+ * A drop-down that looks like the other buttons. The real one lies over it, unseen and with larger text, because an
+ * iPhone zooms the page in on any with text below 16px.
+ */
+export function Dropdown<T extends string | number>({
+  label,
+  value,
+  options,
+  onChange,
+  className = '',
+  id,
+}: {
+  label: string;
+  value: T;
+  options: readonly { value: T; title: string }[];
+  onChange: (value: T) => void;
+  className?: string;
+  id?: string;
+}) {
+  return (
+    <span
+      className={`btn relative min-w-0 justify-between has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent ${className}`}
+    >
+      <span className="truncate" aria-hidden>
+        {options.find((o) => o.value === value)?.title}
+      </span>
+      <CaretDown size="1em" weight="bold" className="flex-none" aria-hidden />
+      <select
+        id={id}
+        aria-label={label}
+        className="absolute inset-0 h-full w-full cursor-pointer appearance-none text-[16px] opacity-0"
+        value={value}
+        onChange={(e) => onChange(options[e.target.selectedIndex].value)}
+      >
+        {options.map((o) => (
+          <option key={o.value} value={o.value}>
+            {o.title}
+          </option>
+        ))}
+      </select>
+    </span>
   );
 }
 

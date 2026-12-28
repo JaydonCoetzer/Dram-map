@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useKept } from '../lib/kept';
+import { Dropdown } from '../components/ui';
 import { InfoButton } from '../components/InfoButton';
 import { FlavourWheel } from '../components/FlavourWheel';
 import { Row } from '../components/MyList';
@@ -237,20 +238,13 @@ export function Flavours() {
                   <X size="1em" weight="bold" aria-hidden />
                 </button>
               ))}
-              <select
+              <Dropdown
                 id="budget"
-                aria-label="Most you want to pay"
-                className="field w-auto"
+                label="Most you want to pay"
                 value={BUDGETS.includes(budget) ? budget : 0}
-                onChange={(e) => update(picks, Number(e.target.value))}
-              >
-                <option value={0}>Any price</option>
-                {BUDGETS.map((b) => (
-                  <option key={b} value={b}>
-                    Up to R{b.toLocaleString('en-US')}
-                  </option>
-                ))}
-              </select>
+                options={[{ value: 0, title: 'Any price' }, ...BUDGETS.map((b) => ({ value: b, title: `Up to R${b.toLocaleString('en-US')}` }))]}
+                onChange={(most) => update(picks, most)}
+              />
               <button className="link min-h-11 px-1" onClick={() => update([], budget)}>
                 Clear all
               </button>

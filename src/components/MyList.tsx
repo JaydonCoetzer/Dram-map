@@ -10,7 +10,7 @@ import { useApp, type ListView } from '../state/AppState';
 import { Bottle } from './Bottle';
 import { Cabinet, EmptyShelf } from './Cabinet';
 import { ActiveFilters, FilterDialog } from './Filters';
-import { SearchBox, StarRow } from './ui';
+import { Dropdown, SearchBox, StarRow } from './ui';
 
 /** How many show before "See full list". */
 const FIRST = 5;
@@ -119,18 +119,13 @@ export function MyList() {
             <SlidersHorizontal size="1.3em" aria-hidden />
             Filters{active ? ` (${active})` : ''}
           </button>
-          <select
-            aria-label="Sort my list by"
-            className="field w-auto min-w-40 flex-1 md:max-w-64"
+          <Dropdown
+            label="Sort my list by"
+            className="min-w-40 flex-1 md:max-w-64"
             value={sort}
-            onChange={(e) => change({ sort: e.target.value as ListSort })}
-          >
-            {LIST_SORTS.map((o) => (
-              <option key={o.key} value={o.key}>
-                {o.title}
-              </option>
-            ))}
-          </select>
+            options={LIST_SORTS.map((o) => ({ value: o.key as ListSort, title: o.title }))}
+            onChange={(sort) => change({ sort })}
+          />
         </div>
       )}
       {active > 0 && (

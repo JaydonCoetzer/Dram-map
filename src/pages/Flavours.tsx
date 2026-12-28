@@ -2,6 +2,7 @@ import { MagnifyingGlassMinus, MagnifyingGlassPlus, X } from '@phosphor-icons/re
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useSearchParams } from 'react-router-dom';
+import { useKept } from '../lib/kept';
 import { InfoButton } from '../components/InfoButton';
 import { FlavourWheel } from '../components/FlavourWheel';
 import { Row } from '../components/MyList';
@@ -110,7 +111,9 @@ export function Flavours() {
   const taste = params.get('taste') ?? '';
   const budget = Number(params.get('budget')) || 0;
   const picks = useMemo(() => taste.split(',').reduce(togglePick, [] as Flavour[]), [taste]);
-  const [limit, setLimit] = useState(STEP);
+  // How far the results were opened, for as long as the picks stay the same.
+  const [opened, setOpened] = useKept('dm_wheel', { picks: '', limit: STEP });
+  const limit = opened.picks === params.toString() ? opened.limit : STEP;
   const results = useRef<HTMLHeadingElement>(null);
 
   const ranked = useMemo(
@@ -123,7 +126,6 @@ export function Flavours() {
 
   // Kept in the address, so Back from a whisky returns to the same picks.
   const update = (nextPicks: Flavour[], nextBudget: number) => {
-    setLimit(STEP);
     const next = new URLSearchParams();
     if (nextPicks.length) next.set('taste', nextPicks.map((p) => p.id).join(','));
     if (nextBudget) next.set('budget', String(nextBudget));
@@ -279,7 +281,7 @@ export function Flavours() {
               ))}
             </ul>
             {list.length > limit && (
-              <button className="btn btn-main mt-4 w-full" onClick={() => setLimit(limit + STEP)}>
+              <button className="btn btn-main mt-4 w-full" onClick={() => setOpened({ picks: params.toString(), limit: limit + STEP })}>
                 Show more
               </button>
             )}

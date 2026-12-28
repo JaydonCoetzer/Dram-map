@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
+import { useKept } from '../lib/kept';
 import { fits, flipFilter, type FilterKey, type Filters, type SortKey } from '../lib/filters';
 import { matchesSearch } from '../lib/search';
 import { quizPoint } from '../lib/quiz';
@@ -101,31 +102,24 @@ function useAppState() {
   const updateItem = useCallback((key: string, patch: ShelfItem) => store.updateItem(key, patch), []);
 
   /* ---------- searching ---------- */
-  const [filters, setFilters] = useState<Filters>({});
-  const [query, setQueryState] = useState('');
-  const [sort, setSortState] = useState<SortKey>('known');
-  const [limit, setLimit] = useState(PAGE_SIZE);
+  const [browse, setBrowse] = useKept('dm_browse', { filters: {} as Filters, query: '', sort: 'known' as SortKey, limit: PAGE_SIZE });
+  const { filters, query, sort, limit } = browse;
   /** How My list is shown. Kept here, so coming back from a bottle finds it the same. */
-  const [listView, setListView] = useState<ListView>({ filters: {}, sort: null, query: '', full: false });
+  const [listView, setListView] = useKept<ListView>('dm_list', { filters: {}, sort: null, query: '', full: false });
 
-  const setQuery = useCallback((q: string) => {
-    setQueryState(q);
-    setLimit(PAGE_SIZE);
-  }, []);
-  const setSort = useCallback((s: SortKey) => {
-    setSortState(s);
-    setLimit(PAGE_SIZE);
-  }, []);
-  const toggleFilter = useCallback((key: FilterKey, value: string) => {
-    setLimit(PAGE_SIZE);
-    setFilters((f) => flipFilter(f, key, value));
-  }, []);
+  const setQuery = useCallback((query: string) => setBrowse((b) => ({ ...b, query, limit: PAGE_SIZE })), [setBrowse]);
+  const setSort = useCallback((sort: SortKey) => setBrowse((b) => ({ ...b, sort, limit: PAGE_SIZE })), [setBrowse]);
+  const setLimit = useCallback((limit: number) => setBrowse((b) => ({ ...b, limit })), [setBrowse]);
+  const toggleFilter = useCallback(
+    (key: FilterKey, value: string) => setBrowse((b) => ({ ...b, filters: flipFilter(b.filters, key, value), limit: PAGE_SIZE })),
+    [setBrowse],
+  );
   /** Starts a fresh search, dropping whatever was set before. */
-  const startSearch = useCallback((next: { filters?: Filters; query?: string } = {}) => {
-    setFilters(next.filters ?? {});
-    setQueryState(next.query ?? '');
-    setLimit(PAGE_SIZE);
-  }, []);
+  const startSearch = useCallback(
+    (next: { filters?: Filters; query?: string } = {}) =>
+      setBrowse((b) => ({ ...b, filters: next.filters ?? {}, query: next.query ?? '', limit: PAGE_SIZE })),
+    [setBrowse],
+  );
   const shown = useMemo(
     () => all.filter((w) => fits(w, filters, shelf) && matchesSearch(w, query)),
     [all, filters, shelf, query],

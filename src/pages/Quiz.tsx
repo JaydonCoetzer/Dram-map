@@ -5,7 +5,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
-import { RateCard } from '../components/RateCard';
+import { RateRound } from '../components/Versus';
 import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, WhiskyCard } from '../components/ui';
@@ -149,7 +149,7 @@ export function QuizPage() {
       <div className="mt-4 sm:mt-6" key={q.id}>
         {q.kind === 'rate' ? (
           round[here] && (
-            <RateCard
+            <RateRound
               small
               had={answers.loves?.includes(round[here].key)}
               whisky={round[here]}

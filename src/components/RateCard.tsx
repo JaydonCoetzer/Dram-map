@@ -13,6 +13,7 @@ export function RateCard({
   total,
   onNext,
   onBack,
+  onMiss,
   small,
   had,
 }: {
@@ -21,6 +22,8 @@ export function RateCard({
   total: number;
   onNext: () => void;
   onBack?: () => void;
+  /** They have not had this one. */
+  onMiss?: () => void;
   /** Takes less room, so a question fits above it. */
   small?: boolean;
   /** One they named as a favourite, so there is no need to ask if they have had it. */
@@ -37,6 +40,7 @@ export function RateCard({
   const notHad = (want: boolean) => {
     markNotHad(w.key, true);
     if (want) updateItem(w.key, { want: true });
+    onMiss?.();
     onNext();
   };
 

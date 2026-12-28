@@ -24,10 +24,15 @@ const SHOPS = [
   ['Makro', 'https://www.makro.co.za/search?q='],
   ['Checkers', 'https://www.checkers.co.za/search?q='],
 ];
+/** They sell only their own whisky, so they are not suggested for other bottles. */
+const MAKERS = [
+  ['Boplaas', 'https://boplaas.co.za/?post_type=product&s='],
+  ['Qualito', 'https://www.qualito.co.za/?post_type=product&s='],
+];
 
 /** A shop's name, as a link to this bottle there when we know its address. */
 function Shop({ name, search }: { name: string; search: string }) {
-  const url = SHOPS.find(([n]) => n === name)?.[1];
+  const url = [...SHOPS, ...MAKERS].find(([n]) => n === name)?.[1];
   if (!url) return name;
   return (
     <a className="link inline-flex min-h-11 items-center" href={url + search} target="_blank" rel="noreferrer">

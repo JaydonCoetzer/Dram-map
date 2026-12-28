@@ -162,6 +162,19 @@
   "chains": []
  },
  {
+  "key": "aerotudetheoriginalflyer",
+  "name": "Aerotude The Original Flyer",
+  "type": "South African",
+  "rich": 56,
+  "smoky": 12,
+  "estimated": true,
+  "price": {
+   "rand": 559,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": []
+ },
+ {
   "key": "aerstone10landcask",
   "name": "Aerstone 10 Land Cask",
   "type": "Scotch",
@@ -977,6 +990,34 @@
   "chains": []
  },
  {
+  "key": "bains10shirazfinish",
+  "name": "Bain's 10 Shiraz Finish",
+  "type": "South African",
+  "rich": 66,
+  "smoky": 14,
+  "estimated": true,
+  "price": {
+   "rand": 1500,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "bains10whiskybrotherexclusive",
+  "name": "Bain's 10 WhiskyBrother Exclusive",
+  "type": "South African",
+  "rich": 50,
+  "smoky": 12,
+  "estimated": true,
+  "price": {
+   "rand": 795,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
   "key": "bains15founderscollection",
   "name": "Bain's 15 Founder's Collection",
   "type": "South African",
@@ -987,6 +1028,36 @@
    "rand": 1590,
    "shop": "Whisky Brother"
   },
+  "chains": []
+ },
+ {
+  "key": "bains18finofinish",
+  "name": "Bain's 18 Fino Finish",
+  "type": "South African",
+  "rich": 54,
+  "smoky": 12,
+  "estimated": true,
+  "price": null,
+  "chains": []
+ },
+ {
+  "key": "bains18olorosofinish",
+  "name": "Bain's 18 Oloroso Finish",
+  "type": "South African",
+  "rich": 74,
+  "smoky": 12,
+  "estimated": true,
+  "price": null,
+  "chains": []
+ },
+ {
+  "key": "bains18pxfinish",
+  "name": "Bain's 18 PX Finish",
+  "type": "South African",
+  "rich": 80,
+  "smoky": 12,
+  "estimated": true,
+  "price": null,
   "chains": []
  },
  {
@@ -1025,6 +1096,20 @@
   "price": {
    "rand": 4390,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "bains7symphony",
+  "name": "Bain's 7 Symphony",
+  "type": "South African",
+  "rich": 48,
+  "smoky": 12,
+  "estimated": true,
+  "price": {
+   "rand": 650,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
   },
   "chains": []
  },
@@ -1725,6 +1810,47 @@
   "chains": []
  },
  {
+  "key": "boplaas10yearrumcask",
+  "name": "Boplaas 10 Year Rum Cask",
+  "type": "South African",
+  "rich": 58.4,
+  "smoky": 21.2,
+  "estimated": true,
+  "price": {
+   "rand": 990,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "boplaas10yearsinglemaltportcask",
+  "name": "Boplaas 10 Year Single Malt Port Cask",
+  "type": "South African",
+  "rich": 68,
+  "smoky": 26,
+  "estimated": true,
+  "price": {
+   "rand": 1500,
+   "shop": "Boplaas"
+  },
+  "chains": []
+ },
+ {
+  "key": "boplaas12yearrumcask",
+  "name": "Boplaas 12 Year Rum Cask",
+  "type": "South African",
+  "rich": 61.6,
+  "smoky": 19.4,
+  "estimated": true,
+  "price": {
+   "rand": 990,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
   "key": "boplaas13yearchristmascask",
   "name": "Boplaas 13 Year Christmas Cask",
   "type": "South African",
@@ -1751,6 +1877,20 @@
   "chains": []
  },
  {
+  "key": "boplaas6yearsinglemalt",
+  "name": "Boplaas 6 Year Single Malt",
+  "type": "South African",
+  "rich": 46,
+  "smoky": 48,
+  "estimated": true,
+  "price": {
+   "rand": 1440,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
   "key": "boplaas6yeartawnyportfinish",
   "name": "Boplaas 6 Year Tawny Port Finish",
   "type": "South African",
@@ -1758,15 +1898,47 @@
   "smoky": 14,
   "estimated": true,
   "price": {
-   "rand": 630,
-   "shop": "Whisky Brother"
+   "rand": 595,
+   "shop": "Boplaas"
   },
   "chains": [
+   {
+    "rand": 630,
+    "shop": "Whisky Brother"
+   },
    {
     "rand": 689,
     "shop": "Norman Goodfellows"
    }
   ]
+ },
+ {
+  "key": "boplaas6yearwhiskybrotherexclusive",
+  "name": "Boplaas 6 Year WhiskyBrother Exclusive",
+  "type": "South African",
+  "rich": 46,
+  "smoky": 11,
+  "estimated": true,
+  "price": {
+   "rand": 790,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "boplaas7yearwhiskybrotherexclusive",
+  "name": "Boplaas 7 Year WhiskyBrother Exclusive",
+  "type": "South African",
+  "rich": 58,
+  "smoky": 12,
+  "estimated": true,
+  "price": {
+   "rand": 790,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
  },
  {
   "key": "boplaas8yearmuscadelcask",
@@ -1808,6 +1980,44 @@
   "chains": []
  },
  {
+  "key": "boplaas8yearsinglemalt",
+  "name": "Boplaas 8 Year Single Malt",
+  "type": "South African",
+  "rich": 54,
+  "smoky": 48,
+  "estimated": true,
+  "price": {
+   "rand": 1000,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "boplaas8yearvirginoakfinish",
+  "name": "Boplaas 8 Year Virgin Oak Finish",
+  "type": "South African",
+  "rich": 57.0,
+  "smoky": 17.6,
+  "estimated": true,
+  "price": {
+   "rand": 890,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "boplaas9yearsinglemaltnoblelateharvest",
+  "name": "Boplaas 9 Year Single Malt Noble Late Harvest",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
+ },
+ {
   "key": "boplaasframedsinglecaskedition2",
   "name": "Boplaas Framed Single Cask Edition 2",
   "type": "South African",
@@ -1828,10 +2038,15 @@
   "smoky": 12,
   "estimated": true,
   "price": {
-   "rand": 381,
-   "shop": "Wine of the Month"
+   "rand": 360,
+   "shop": "Boplaas"
   },
-  "chains": [],
+  "chains": [
+   {
+    "rand": 381,
+    "shop": "Wine of the Month"
+   }
+  ],
   "checkers": true
  },
  {
@@ -2748,6 +2963,16 @@
   "region": "Speyside"
  },
  {
+  "key": "copperrepublicsinglegrain",
+  "name": "Copper Republic Single Grain",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
+ },
+ {
   "key": "crabbiesyardhead",
   "name": "Crabbie's Yardhead",
   "type": "Scotch",
@@ -3075,6 +3300,16 @@
    "rand": 365,
    "shop": "Drayman's"
   },
+  "chains": []
+ },
+ {
+  "key": "draymanssolera",
+  "name": "Drayman's Solera",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
   "chains": []
  },
  {
@@ -5361,6 +5596,19 @@
   "region": "Highlands and Lowlands"
  },
  {
+  "key": "heimerwhisky",
+  "name": "Heimer Whisky",
+  "type": "South African",
+  "rich": 56,
+  "smoky": 10,
+  "estimated": true,
+  "price": {
+   "rand": 460,
+   "shop": "Qualito"
+  },
+  "chains": []
+ },
+ {
   "key": "helden3yearsinglemalt500ml",
   "name": "Helden 3 Year Single Malt 500ml",
   "type": "South African",
@@ -5377,6 +5625,20 @@
     "shop": "Mothercity Liquor"
    }
   ]
+ },
+ {
+  "key": "heldenafricanbonfire",
+  "name": "Helden African Bonfire",
+  "type": "South African",
+  "rich": 56,
+  "smoky": 34,
+  "estimated": true,
+  "price": {
+   "rand": 1200,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
  },
  {
   "key": "heldencherrywoodmaltspirit500ml",
@@ -5408,6 +5670,30 @@
     "shop": "Mothercity Liquor"
    }
   ]
+ },
+ {
+  "key": "heldenmaltspiritwhiskybrotherexclusive",
+  "name": "Helden Malt Spirit WhiskyBrother Exclusive",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 450,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "heldentheenigma",
+  "name": "Helden The Enigma",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
  },
  {
   "key": "hibiki17",
@@ -7158,6 +7444,69 @@
   ]
  },
  {
+  "key": "lexiconshivermetimbers",
+  "name": "Lexicon Shiver Me Timbers",
+  "type": "South African",
+  "rich": 54,
+  "smoky": 10,
+  "estimated": true,
+  "price": null,
+  "chains": []
+ },
+ {
+  "key": "limpoporeserve10",
+  "name": "Limpopo Reserve 10",
+  "type": "South African",
+  "rich": 66,
+  "smoky": 14,
+  "estimated": true,
+  "price": {
+   "rand": 1440,
+   "shop": "Qualito"
+  },
+  "chains": []
+ },
+ {
+  "key": "limpoporeserve12",
+  "name": "Limpopo Reserve 12",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 2500,
+   "shop": "Qualito"
+  },
+  "chains": []
+ },
+ {
+  "key": "limpoporeserve3",
+  "name": "Limpopo Reserve 3",
+  "type": "South African",
+  "rich": 52.0,
+  "smoky": 12.2,
+  "estimated": true,
+  "price": {
+   "rand": 470,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "limpoporeserve5",
+  "name": "Limpopo Reserve 5",
+  "type": "South African",
+  "rich": 58,
+  "smoky": 12,
+  "estimated": true,
+  "price": {
+   "rand": 580,
+   "shop": "Qualito"
+  },
+  "chains": []
+ },
+ {
   "key": "linkwood14northstarwhiskybrotherexclusive",
   "name": "Linkwood 14 North Star WhiskyBrother Exclusive",
   "type": "Scotch",
@@ -8185,6 +8534,20 @@
   ]
  },
  {
+  "key": "metanoiasinglecaskwhiskybrotherexclusive",
+  "name": "Metanoia Single Cask WhiskyBrother Exclusive",
+  "type": "South African",
+  "rich": 72,
+  "smoky": 14,
+  "estimated": true,
+  "price": {
+   "rand": 1590,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
   "key": "milkhoneyapexdeadsea",
   "name": "Milk & Honey Apex Dead Sea",
   "type": "Israeli",
@@ -8376,6 +8739,16 @@
   },
   "chains": [],
   "region": "Speyside"
+ },
+ {
+  "key": "newharbourbushveldt",
+  "name": "New Harbour Bushveldt",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
  },
  {
   "key": "nikkafromthebarrel",
@@ -8753,6 +9126,26 @@
     "shop": "Whisky Brother"
    }
   ]
+ },
+ {
+  "key": "pienaarsontinybatchmediumchar",
+  "name": "Pienaar & Son Tiny Batch Medium Char",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
+ },
+ {
+  "key": "pienaarsontinybatchsix",
+  "name": "Pienaar & Son Tiny Batch Six",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
  },
  {
   "key": "pigsnose",
@@ -10386,8 +10779,45 @@
   "smoky": 15.8,
   "estimated": true,
   "price": {
-   "rand": 1500,
-   "shop": "Whisky Brother"
+   "rand": 1359,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 1500,
+    "shop": "Whisky Brother"
+   }
+  ]
+ },
+ {
+  "key": "inventer8",
+  "name": "The Inventer 8",
+  "type": "South African",
+  "rich": 45.6,
+  "smoky": 15.8,
+  "estimated": true,
+  "price": {
+   "rand": 1255,
+   "shop": "Norman Goodfellows"
+  },
+  "chains": [
+   {
+    "rand": 1200,
+    "shop": "Whisky Brother",
+    "note": "sold out when we checked"
+   }
+  ]
+ },
+ {
+  "key": "inventerolorosofinish",
+  "name": "The Inventer Oloroso Finish",
+  "type": "South African",
+  "rich": 70,
+  "smoky": 14,
+  "estimated": true,
+  "price": {
+   "rand": 1469,
+   "shop": "Norman Goodfellows"
   },
   "chains": []
  },
@@ -10556,6 +10986,20 @@
   "chains": []
  },
  {
+  "key": "threeships10firstrelease2003",
+  "name": "Three Ships 10 First Release 2003",
+  "type": "South African",
+  "rich": 52,
+  "smoky": 24,
+  "estimated": true,
+  "price": {
+   "rand": 20000,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
   "key": "threeships10pxcask",
   "name": "Three Ships 10 PX Cask",
   "type": "South African",
@@ -10587,6 +11031,20 @@
   ]
  },
  {
+  "key": "threeships100scotchmalt1980s",
+  "name": "Three Ships 100% Scotch Malt 1980s",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": {
+   "rand": 8000,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
   "key": "threeships11shirazfinish",
   "name": "Three Ships 11 Shiraz Finish",
   "type": "South African",
@@ -10613,6 +11071,30 @@
   "chains": []
  },
  {
+  "key": "threeships12doublewood",
+  "name": "Three Ships 12 Double Wood",
+  "type": "South African",
+  "rich": 53.8,
+  "smoky": 10.4,
+  "estimated": true,
+  "price": {
+   "rand": 1190,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "threeships12masterdistillersprivatecollection",
+  "name": "Three Ships 12 Master Distiller's Private Collection",
+  "type": "South African",
+  "rich": 56,
+  "smoky": 24,
+  "estimated": true,
+  "price": null,
+  "chains": []
+ },
+ {
   "key": "threeships13caperubyfinish",
   "name": "Three Ships 13 Cape Ruby Finish",
   "type": "South African",
@@ -10622,6 +11104,20 @@
   "price": {
    "rand": 1390,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "threeships15pinotagefinish",
+  "name": "Three Ships 15 Pinotage Finish",
+  "type": "South African",
+  "rich": 62,
+  "smoky": 20,
+  "estimated": true,
+  "price": {
+   "rand": 2900,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
   },
   "chains": []
  },
@@ -10659,6 +11155,16 @@
   "checkers": true
  },
  {
+  "key": "threeships6boutiqueywhiskycompany",
+  "name": "Three Ships 6 Boutique-y Whisky Company",
+  "type": "South African",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": []
+ },
+ {
   "key": "threeships6cheninblancfinish",
   "name": "Three Ships 6 Chenin Blanc Finish",
   "type": "South African",
@@ -10672,6 +11178,30 @@
   "chains": []
  },
  {
+  "key": "threeships7moscatowhiskybrotherexclusive",
+  "name": "Three Ships 7 Moscato WhiskyBrother Exclusive",
+  "type": "South African",
+  "rich": 66.6,
+  "smoky": 57.4,
+  "estimated": true,
+  "price": {
+   "rand": 1400,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "threeships7privatebarrelco",
+  "name": "Three Ships 7 Private Barrel Co.",
+  "type": "South African",
+  "rich": 54,
+  "smoky": 28,
+  "estimated": true,
+  "price": null,
+  "chains": []
+ },
+ {
   "key": "threeships8agavecask",
   "name": "Three Ships 8 Agave Cask",
   "type": "South African",
@@ -10681,6 +11211,48 @@
   "price": {
    "rand": 980,
    "shop": "Whisky Brother"
+  },
+  "chains": []
+ },
+ {
+  "key": "threeships8olorosofinish",
+  "name": "Three Ships 8 Oloroso Finish",
+  "type": "South African",
+  "rich": 78,
+  "smoky": 50,
+  "estimated": true,
+  "price": {
+   "rand": 2300,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "threeships8whiskybrotherexclusive",
+  "name": "Three Ships 8 WhiskyBrother Exclusive",
+  "type": "South African",
+  "rich": 54,
+  "smoky": 24,
+  "estimated": true,
+  "price": {
+   "rand": 2000,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
+  },
+  "chains": []
+ },
+ {
+  "key": "threeships9finofinish",
+  "name": "Three Ships 9 Fino Finish",
+  "type": "South African",
+  "rich": 62,
+  "smoky": 58,
+  "estimated": true,
+  "price": {
+   "rand": 1500,
+   "shop": "Whisky Brother",
+   "note": "sold out when we checked"
   },
   "chains": []
  },
@@ -10751,6 +11323,16 @@
    }
   ],
   "checkers": true
+ },
+ {
+  "key": "threeshipsvirginoakcask",
+  "name": "Three Ships Virgin Oak Cask",
+  "type": "South African",
+  "rich": 60,
+  "smoky": 30,
+  "estimated": true,
+  "price": null,
+  "chains": []
  },
  {
   "key": "timorousbeastie",
@@ -10928,6 +11510,16 @@
   "checkers": true
  },
  {
+  "key": "toorkameeldoring",
+  "name": "Toor Kameeldoring",
+  "type": "South African",
+  "rich": 52,
+  "smoky": 22,
+  "estimated": true,
+  "price": null,
+  "chains": []
+ },
+ {
   "key": "toororiginalgrain",
   "name": "Toor Original Grain",
   "type": "South African",
@@ -10939,6 +11531,17 @@
    "shop": "Mothercity Liquor"
   },
   "chains": []
+ },
+ {
+  "key": "toorrooibos",
+  "name": "Toor Rooibos",
+  "type": "Liqueur",
+  "rich": null,
+  "smoky": null,
+  "estimated": false,
+  "price": null,
+  "chains": [],
+  "region": "Liqueurs and flavoured"
  },
  {
   "key": "tullamoredew",

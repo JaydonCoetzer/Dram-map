@@ -280,10 +280,8 @@ test('best known first: common bottles lead, names lead a name search, and a fla
 });
 
 test('a brand link opens exactly the bottles it counts', () => {
-  for (const w of CATALOGUE) {
-    const f = brandFamily(w, CATALOGUE);
-    if (f) expect(CATALOGUE.filter((x) => matchesSearch(x, f.name)).length, f.name).toBe(f.count);
-  }
+  const links = new Map(CATALOGUE.map((w) => brandFamily(w, CATALOGUE)).flatMap((f) => (f ? [[`${f.name} ${f.count}`, f]] : [])));
+  for (const f of links.values()) expect(CATALOGUE.filter((x) => matchesSearch(x, f.name)).length, f.name).toBe(f.count);
   const of = (key: string) => brandFamily(CATALOGUE.find((w) => w.key === key)!, CATALOGUE);
   expect(of('johnniewalkerblacklabel')?.name).toBe('Johnnie Walker');
   expect(of('highlandpark12')).toBeNull();

@@ -78,7 +78,7 @@ export const brand = (name: string) =>
   bareName(name)
     .toLowerCase()
     .split(' ')
-    .slice(0, /^(glen|loch|old|port|isle|the|private) /i.test(name) ? 2 : 1)
+    .slice(0, /^(glen|loch|old|port|isle|the(?! inventer)|private|three|new|copper) /i.test(name) ? 2 : 1)
     .join(' ');
 
 export const rand = (value: number) =>

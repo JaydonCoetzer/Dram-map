@@ -8,6 +8,7 @@ Aberlour 16,Scotch,87,21,1499,Norman Goodfellows,yes
 Aberlour 18 Double Sherry Cask,Scotch,84,19,2895,Whisky Brother,yes
 Aberlour A'bunadh,Scotch,96,22,1899.9,Johnny's,yes
 Aerotude Fynbosity,Liqueur,NaN,NaN,559,Norman Goodfellows,no
+Aerotude The Original Flyer,South African,56,12,559,Norman Goodfellows,yes
 Aerstone 10 Land Cask,Scotch,52,92,385,Norman Goodfellows,yes
 Aerstone 10 Sea Cask,Scotch,17,9,385,Norman Goodfellows,yes
 Amrut Cask Strength,Indian,52,18,1200,Whisky Brother,yes
@@ -58,10 +59,16 @@ Auchroisk 30 Signatory,Scotch,NaN,NaN,5500,Whisky Brother,no
 Aultmore 11 Maggie's Collection Exclusive,Scotch,26,10,2290,Whisky Brother,yes
 Aultmore 18,Scotch,41,9,2799,Norman Goodfellows,yes
 Baileys Original Irish Cream,Liqueur,NaN,NaN,169,Norman Goodfellows,no
+Bain's 10 Shiraz Finish,South African,66,14,1500,Whisky Brother,yes
+Bain's 10 WhiskyBrother Exclusive,South African,50,12,795,Whisky Brother,yes
 Bain's 15 Founder's Collection,South African,57,18,1590,Whisky Brother,yes
+Bain's 18 Fino Finish,South African,54,12,,,yes
+Bain's 18 Oloroso Finish,South African,74,12,,,yes
+Bain's 18 PX Finish,South African,80,12,,,yes
 Bain's 21 Double Cask,South African,76,12,3790,Whisky Brother,yes
 Bain's 23 Chardonnay Cask Finish,South African,46,14,3990,Whisky Brother,yes
 Bain's 23 Pinotage Cask,South African,82,12,4390,Whisky Brother,yes
+Bain's 7 Symphony,South African,48,12,650,Whisky Brother,yes
 Bain's Cape Mountain,South African,44,10,259,Norman Goodfellows,yes
 Balblair 12,Scotch,44,13,980,Whisky Brother,yes
 Balblair 12 WhiskyBrother Exclusive,Scotch,44,13,980,Whisky Brother,yes
@@ -105,14 +112,23 @@ Blair Athol 12 Adelphi,Scotch,52,12,1750,Whisky Brother,yes
 Blanton's Gold Edition,American,55,14,1699,Norman Goodfellows,yes
 Blanton's Original,American,49,16,1189,Norman Goodfellows,yes
 Blue Spot 7,Irish,47,16,1499,Norman Goodfellows,yes
+Boplaas 10 Year Rum Cask,South African,58,21,990,Whisky Brother,yes
+Boplaas 10 Year Single Malt Port Cask,South African,68,26,1500,Boplaas,yes
+Boplaas 12 Year Rum Cask,South African,62,19,990,Whisky Brother,yes
 Boplaas 13 Year Christmas Cask,South African,76,14,1150,Whisky Brother,yes
 Boplaas 15 Year Bourbon Cask,South African,58,16,1350,Whisky Brother,yes
-Boplaas 6 Year Tawny Port Finish,South African,62,14,630,Whisky Brother,yes
+Boplaas 6 Year Single Malt,South African,46,48,1440,Whisky Brother,yes
+Boplaas 6 Year Tawny Port Finish,South African,62,14,595,Boplaas,yes
+Boplaas 6 Year WhiskyBrother Exclusive,South African,46,11,790,Whisky Brother,yes
+Boplaas 7 Year WhiskyBrother Exclusive,South African,58,12,790,Whisky Brother,yes
 Boplaas 8 Year Muscadel Cask,South African,64,12,995,Whisky Brother,yes
 Boplaas 8 Year Port Finish,South African,68,14,1050,Whisky Brother,yes
 Boplaas 8 Year Rum Cask,South African,56,12,995,Whisky Brother,yes
+Boplaas 8 Year Single Malt,South African,54,48,1000,Whisky Brother,yes
+Boplaas 8 Year Virgin Oak Finish,South African,57,18,890,Whisky Brother,yes
+Boplaas 9 Year Single Malt Noble Late Harvest,South African,NaN,NaN,,,no
 Boplaas Framed Single Cask Edition 2,South African,42,9,1690,Whisky Brother,yes
-Boplaas Single Grain,South African,44,12,381,Wine of the Month,yes
+Boplaas Single Grain,South African,44,12,360,Boplaas,yes
 Boplaas Single Grain Brandy Cask Finish,South African,52,10,399.99,Mothercity Liquor,yes
 Bowmore 10 Un-Chillfiltered Signatory,Scotch,69,36,1690,Whisky Brother,yes
 Bowmore 12,Scotch,39,78,779.99,Whisky Twins,no
@@ -169,6 +185,7 @@ Compass Box The Spaniard,Blend,38,9,1049,Norman Goodfellows,yes
 Compass Box Tobias & The Angel,Blend,NaN,NaN,15900,Whisky Brother,no
 Connemara Peated,Irish,46,79,1200,Whisky Brother,yes
 Convalmore 32 Special Releases 2017,Scotch,36,10,24000,Whisky Brother,yes
+Copper Republic Single Grain,South African,NaN,NaN,,,no
 Crabbie's Yardhead,Scotch,34,10,355,Norman Goodfellows,yes
 Cragganmore 12,Scotch,53,52,,,no
 Craigellachie 13,Scotch,57,43,1269,Norman Goodfellows,yes
@@ -189,6 +206,7 @@ Dewar's 15,Blend,46,10,749,Norman Goodfellows,yes
 Drambuie,Liqueur,NaN,NaN,479,Norman Goodfellows,no
 Drayman's Highveld Single Malt,South African,48,18,500,Drayman's,yes
 Drayman's Protea Smoked,South African,42,58,365,Drayman's,yes
+Drayman's Solera,South African,NaN,NaN,,,no
 Dublin Ink,Irish,47,10,449,Norman Goodfellows,yes
 Dunville's 10 PX Finish,Irish,67,14,1449,Norman Goodfellows,yes
 Dunville's 12 Exclusive,Irish,NaN,NaN,1950,Whisky Brother,no
@@ -323,9 +341,13 @@ Hanyu 2000 #359,Japanese,NaN,NaN,49500,Whisky Brother,no
 Hanyu Her Eyebrow,Japanese,NaN,NaN,60000,Whisky Brother,no
 Harrier,Blend,38,14,209,Norman Goodfellows,yes
 Hazelburn 21,Scotch,63,16,7500,Whisky Brother,yes
+Heimer Whisky,South African,56,10,460,Qualito,yes
 Helden 3 Year Single Malt 500ml,South African,40,20,695,Whisky Brother,yes
+Helden African Bonfire,South African,56,34,1200,Whisky Brother,yes
 Helden Cherrywood Malt Spirit 500ml,South African,42,48,499.99,Mothercity Liquor,yes
 Helden Hickory Malt Spirit 500ml,South African,40,55,450,Whisky Brother,yes
+Helden Malt Spirit WhiskyBrother Exclusive,South African,NaN,NaN,450,Whisky Brother,no
+Helden The Enigma,South African,NaN,NaN,,,no
 Hibiki 17,Japanese,65,30,,,yes
 Hibiki 21,Japanese,89,30,,,yes
 Hibiki Harmony,Japanese,64,18,1599.99,Whisky Emporium,yes
@@ -429,6 +451,11 @@ Laphroaig Oak Select,Scotch,46,88,619,Norman Goodfellows,yes
 Laphroaig Quarter Cask,Scotch,37,94,879.99,Solly Kramers Parkhurst,no
 Laphroaig Triplewood,Scotch,81,84,,,no
 Ledaig 10,Scotch,7,62,949.99,Whisky Twins,no
+Lexicon Shiver Me Timbers,South African,54,10,,,yes
+Limpopo Reserve 10,South African,66,14,1440,Qualito,yes
+Limpopo Reserve 12,South African,NaN,NaN,2500,Qualito,no
+Limpopo Reserve 3,South African,52,12,470,Whisky Brother,yes
+Limpopo Reserve 5,South African,58,12,580,Qualito,yes
 Linkwood 14 North Star WhiskyBrother Exclusive,Scotch,51,20,1750,Whisky Brother,yes
 Linkwood 1961 Gordon & MacPhail,Scotch,NaN,NaN,48000,Whisky Brother,no
 Linkwood 2011 Berry Bros,Scotch,39,41,1895,Whisky Brother,yes
@@ -492,6 +519,7 @@ Meikle Toir 5 Chinquapin One,Scotch,60,74,1090,Whisky Brother,yes
 Meikle Toir 5 Sherry One,Scotch,86,86,1090,Whisky Brother,yes
 Metanoia Klein Karoo Rye,South African,36,20,925,Whisky Brother,yes
 Metanoia Klein Karoo Single Malt,South African,46,20,949.99,Mothercity Liquor,yes
+Metanoia Single Cask WhiskyBrother Exclusive,South African,72,14,1590,Whisky Brother,yes
 Milk & Honey Apex Dead Sea,Israeli,55,21,1890,Whisky Brother,yes
 Milk & Honey Apex Pomegranate,Israeli,52,16,1849,Norman Goodfellows,yes
 Milk & Honey Apex Rye Cask,Israeli,58,18,1699,Norman Goodfellows,yes
@@ -504,6 +532,7 @@ Milk & Honey Stout Beer Cask,Israeli,55,16,1650,Whisky Brother,yes
 Monkey Shoulder,Blend,56,16,399.9,Johnny's,yes
 Mortlach 10 100 Proof Signatory,Scotch,84,26,1290,Whisky Brother,yes
 Mortlach 23 Rare Malts,Scotch,76,26,20000,Whisky Brother,yes
+New Harbour Bushveldt,South African,NaN,NaN,,,no
 Nikka from the Barrel,Japanese,49,18,1069,Norman Goodfellows,yes
 Nikka Nine Decades,Japanese,58,65,52500,Whisky Brother,yes
 Oban 12 Heart of the Harbour,Scotch,51,37,2895,Whisky Brother,yes
@@ -527,6 +556,8 @@ Penderyn Madeira Finish,Welsh,58,12,879,Norman Goodfellows,yes
 Penderyn Peated,Welsh,39,45,820,Whisky Brother,yes
 Penderyn Portwood,Welsh,67,19,1399,Norman Goodfellows,yes
 Penderyn Sherrywood,Welsh,67,12,979,Norman Goodfellows,yes
+Pienaar & Son Tiny Batch Medium Char,South African,NaN,NaN,,,no
+Pienaar & Son Tiny Batch Six,South African,NaN,NaN,,,no
 Pig's Nose,Blend,66,5,,,no
 Port Charlotte,Scotch,14,87,,,no
 Port Charlotte 10,Scotch,14,87,1890,Whisky Brother,yes
@@ -627,7 +658,9 @@ Tenjaku Pure Malt,Japanese,42,26,640,Whisky Brother,yes
 Tenjaku Whisky,Japanese,40,24,560,Whisky Brother,yes
 The Falkland Collection,Scotch,76,22,590,Whisky Brother,yes
 The Gladstone Axe Black Axe,Blend,52,38,359,Norman Goodfellows,yes
-The Inventer 10,South African,55,16,1500,Whisky Brother,yes
+The Inventer 10,South African,55,16,1359,Norman Goodfellows,yes
+The Inventer 8,South African,46,16,1255,Norman Goodfellows,yes
+The Inventer Oloroso Finish,South African,70,14,1469,Norman Goodfellows,yes
 The Irishman 12,Irish,46,12,1699,Norman Goodfellows,yes
 The Irishman 17,Irish,57,21,2799,Norman Goodfellows,yes
 The Irishman Caribbean Cask,Irish,55,19,929,Norman Goodfellows,yes
@@ -639,19 +672,31 @@ The Legendary Silkie,Irish,46,12,589,Norman Goodfellows,yes
 The Pogues,Irish,63,19,355,Norman Goodfellows,yes
 Thomas H. Handy Sazerac 2018,American,58,18,18000,Whisky Brother,yes
 Thomas H. Handy Sazerac 2023,American,46,12,9900,Whisky Brother,yes
+Three Ships 10 First Release 2003,South African,52,24,20000,Whisky Brother,yes
 Three Ships 10 PX Cask,South African,80,34,9995,Whisky Brother,yes
 Three Ships 10 Single Malt,South African,56,38,419.99,Liquor.co.za,yes
+Three Ships 100% Scotch Malt 1980s,South African,NaN,NaN,8000,Whisky Brother,no
 Three Ships 11 Shiraz Finish,South African,66,28,1195,Whisky Brother,yes
 Three Ships 11 WhiskyBrother Exclusive,South African,58,32,1600,Whisky Brother,yes
+Three Ships 12 Double Wood,South African,54,10,1190,Whisky Brother,yes
+Three Ships 12 Master Distiller's Private Collection,South African,56,24,,,yes
 Three Ships 13 Cape Ruby Finish,South African,70,30,1390,Whisky Brother,yes
+Three Ships 15 Pinotage Finish,South African,62,20,2900,Whisky Brother,yes
 Three Ships 21 Millennium,South African,72,36,3999.99,Mothercity Liquor,yes
 Three Ships 5,South African,36,40,230,Dry Dock Liquor,yes
+Three Ships 6 Boutique-y Whisky Company,South African,NaN,NaN,,,no
 Three Ships 6 Chenin Blanc Finish,South African,33,9,699,Norman Goodfellows,yes
+Three Ships 7 Moscato WhiskyBrother Exclusive,South African,67,57,1400,Whisky Brother,yes
+Three Ships 7 Private Barrel Co.,South African,54,28,,,yes
 Three Ships 8 Agave Cask,South African,42,28,980,Whisky Brother,yes
+Three Ships 8 Oloroso Finish,South African,78,50,2300,Whisky Brother,yes
+Three Ships 8 WhiskyBrother Exclusive,South African,54,24,2000,Whisky Brother,yes
+Three Ships 9 Fino Finish,South African,62,58,1500,Whisky Brother,yes
 Three Ships 9 WhiskyBrother Exclusive,South African,54,32,1500,Whisky Brother,yes
 Three Ships Bourbon Cask,South African,48,24,229.99,Liquor.co.za,yes
 Three Ships Mash Tun,South African,40,16,159,Norman Goodfellows,yes
 Three Ships Select,South African,28,36,199.99,Checkers,yes
+Three Ships Virgin Oak Cask,South African,60,30,,,yes
 Timorous Beastie,Blend,46,16,649,Norman Goodfellows,yes
 Tobermory 10,Scotch,6,40,,,no
 Tobermory 12,Scotch,9,32,1060,Whisky Brother,yes
@@ -663,7 +708,9 @@ Tomatin 2010 Single Cask WhiskyBrother Exclusive,Scotch,66,9,2400,Whisky Brother
 Tomatin 21 Vault,Scotch,43,9,4320,Whisky Brother,yes
 Tomatin Legacy,Scotch,69,10,699,Norman Goodfellows,yes
 Tommy Ballard's Irish,Irish,30,9,325,Norman Goodfellows,yes
+Toor Kameeldoring,South African,52,22,,,yes
 Toor Original Grain,South African,30,10,369.99,Mothercity Liquor,yes
+Toor Rooibos,Liqueur,NaN,NaN,,,no
 Tullamore D.E.W.,Irish,30,9,299,Makro,yes
 Tullamore DEW 12,Irish,30,9,549,Norman Goodfellows,yes
 Tullamore DEW Rum Cask,Irish,30,9,389,Norman Goodfellows,yes

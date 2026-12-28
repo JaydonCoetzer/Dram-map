@@ -218,7 +218,7 @@ Ballechin 9Yr First Fill Sherry Butt|Ballechin 9 Sherry Butt||Scotch|Highlands a
 Smokehead Sherry Bomb|-
 Mortlach 10YR|-
 Wolfburn Langskip Single Malt Scotch|Wolfburn Langskip|Wolfburn Langskip
-Aerotude The Original Flyer Whisky|-
+Aerotude The Original Flyer Whisky|=Aerotude The Original Flyer
 Hunter Laing Oldmalt Cask Belmenach 14yr|-
 William Lawsons Whisky|William Lawson's||Blend||An everyday blended Scotch whisky.
 The Singleton Glen Ord Special Release 14Yr|=Glen Ord 14
@@ -230,9 +230,9 @@ New York Irish Select Reserve Irish Whiskey|-
 New York Irish Original 3Yr Irish Whiskey|-
 Dalmore 25Yr 700ml|Dalmore 25|Dalmore 25
 Macaloneys Oaken Potstill|-
-The Inventer Single Cask Single Grain Whisky|-
-The Inventer Single Malt Whisky|-
-The Inventer Oroloso Single Malt Whisky|-
+The Inventer Single Cask Single Grain Whisky|=The Inventer 8
+The Inventer Single Malt Whisky|=The Inventer 10
+The Inventer Oroloso Single Malt Whisky|=The Inventer Oloroso Finish
 The Wiseman Kentucky Straight Bourbon|=Kentucky Owl The Wiseman
 Ardbeg Heavy Vapours|Ardbeg Heavy Vapours|Ardbeg Heavy Vapours
 Craigellachie 27yr|-

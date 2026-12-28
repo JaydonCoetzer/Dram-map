@@ -2,7 +2,7 @@
 
 Whisky guide and flavour map with South African prices. React, Tailwind and Supabase.
 
-706 whiskeys and whisky liqueurs, price and region filters, star ratings that turn into a personal match %, badges, notes, a want-to-try list, a taste quiz, match %, side by side comparison, a flavour map, a beginner guide and CSV import. The whole site works without an account. Signing in keeps ratings on every device.
+753 whiskeys and whisky liqueurs, price and region filters, star ratings that turn into a personal match %, badges, notes, a want-to-try list, a taste quiz, match %, side by side comparison, a flavour map, a beginner guide and CSV import. The whole site works without an account. Signing in keeps ratings on every device.
 
 ## Run it
 
@@ -82,6 +82,8 @@ Pages you have visited still open without internet.
 Other shops were left out on purpose. The terms of Pick n Pay, Liquor City, Mothercity Liquor and Guzzle (TOPS) do not allow collecting or reusing their prices or photos, Makro blocks automated visits, and so does Checkers, and WhiskyShop is behind an age check. Ask a shop for permission or a price list before adding it.
 
 `scripts/checkers.py` holds a hand-typed list of what Checkers sells, taken from public web search results. It adds the bottles no other shop here had and marks the rest, so "At Checkers" can find them. Run it before `normangoodfellows.py`, and edit the lists in it when the range changes.
+
+`scripts/southafrica.py` adds South African bottles from the makers' own sites and Whisky Brother's sold-out list. Run it after `checkers.py`.
 
 Bottles with no tasting notes get a hand-judged position from `JUDGED` in `scripts/whiskybrother.py`, or stay off the map.
 

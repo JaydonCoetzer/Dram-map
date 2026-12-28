@@ -64,6 +64,14 @@
   "url": "",
   "by": "hand"
  },
+ "aerotudetheoriginalflyer": {
+  "about": "A whisky from Cape Town, finished in French oak, Cape brandy and sherry casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
  "aerstone10landcask": {
   "about": "A 10 year old single malt from the Lowlands, with a smoky taste.",
   "strength": "43%",
@@ -439,6 +447,20 @@
   "url": "",
   "by": "hand"
  },
+ "bains10shirazfinish": {
+  "about": "A 10 year old South African grain whisky. Aged in red wine casks. No colour added.",
+  "strength": "63.5%",
+  "size": "1 litre",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/bains-10-year-old-shiraz-finish-south-african-whisky"
+ },
+ "bains10whiskybrotherexclusive": {
+  "about": "A 10 year old South African grain whisky. 612 bottles were made. No colour added.",
+  "strength": "56%",
+  "size": "750ml",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/bains-10-year-old-wb-south-african-whisky"
+ },
  "bains15founderscollection": {
   "about": "A 15 year old South African grain whisky. 3,600 bottles were made.",
   "strength": "52.5%",
@@ -447,6 +469,30 @@
   "palate": "Butterscotch, raisin, banana.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/bains-15-year-old-founders-collection-south-african-whisky"
+ },
+ "bains18finofinish": {
+  "about": "An 18 year old South African grain whisky, finished in dry fino sherry casks. Released in 2019.",
+  "strength": "50.5%",
+  "size": "1 litre",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "bains18olorosofinish": {
+  "about": "An 18 year old South African grain whisky, finished in oloroso sherry casks. Released in 2019.",
+  "size": "1 litre",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "bains18pxfinish": {
+  "about": "An 18 year old South African grain whisky, finished in sweet sherry casks. 1,900 bottles were made.",
+  "strength": "50.5%",
+  "size": "1 litre",
+  "palate": "Dark fruit, honey.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "bains21doublecask": {
   "about": "A 21 year old South African grain whisky. Aged in sherry casks. 3,920 bottles were made. No colour added.",
@@ -477,6 +523,15 @@
   "finish": "Smoke, pepper, banana, vanilla, cream.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/bains-23-year-old-pinotage-cask-finish-south-african-whisky"
+ },
+ "bains7symphony": {
+  "about": "A 7 year old South African whisky. 6,000 bottles were made.",
+  "strength": "48.6%",
+  "size": "750ml",
+  "nose": "Flowers, banana, honey, hazelnut, toffee, vanilla, spice.",
+  "palate": "Vanilla, cocoa, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/bains-7-year-old-symphony-south-african-whisky"
  },
  "bainscapemountain": {
   "about": "A South African whisky. Aged in bourbon casks.",
@@ -774,6 +829,37 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/blue-spot-7-year-old-cask-strength-irish-whiskey"
  },
+ "boplaas10yearrumcask": {
+  "about": "A 10 year old South African grain whisky. Aged in bourbon and rum casks. From a single cask.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Fruit cake, spice, clove, cardamom, charred oak, leather.",
+  "palate": "Apple, raisin, guava, oak, spice.",
+  "finish": "Vanilla.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/boplaas-10-year-old-rum-cask-south-african-whisky"
+ },
+ "boplaas10yearsinglemaltportcask": {
+  "about": "A 10 year old South African single malt. Aged in bourbon and port casks. 400 bottles were made.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Dried fruit, honey, a little smoke, apricot, peach, chocolate.",
+  "palate": "Malt, white peach, citrus, dried fruit, chocolate.",
+  "finish": "Long and smooth, with warm oak spice.",
+  "source": "Boplaas",
+  "url": "https://boplaas.co.za/product/boplaas-single-malt-whisky/",
+  "by": "hand"
+ },
+ "boplaas12yearrumcask": {
+  "about": "A 12 year old South African grain whisky. Aged in bourbon, rum and brandy casks. From a single cask. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Vanilla, caramel, toasted oak, dried fruit, spice.",
+  "palate": "Toffee, vanilla, cream, tropical fruit, dark chocolate, coffee, rum.",
+  "finish": "Oak, mocha.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/boplaas-12-year-old-rum-cask-south-african-whisky"
+ },
  "boplaas13yearchristmascask": {
   "about": "A 13 year old South African grain whisky. Aged in bourbon, muscadel and brandy casks. 343 bottles were made.",
   "strength": "46%",
@@ -794,6 +880,16 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/boplaas-15-year-old-south-african-whisky"
  },
+ "boplaas6yearsinglemalt": {
+  "about": "Boplaas's first single malt, made from smoky Scottish malt. Aged in bourbon and sweet Constantia wine casks. 500 bottles were made. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Peat, smoke, peach, citrus.",
+  "palate": "Peat, peach, citrus.",
+  "finish": "Oak, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/boplaas-6-year-old-single-cask-south-african-whisky"
+ },
  "boplaas6yeartawnyportfinish": {
   "about": "A 6 year old South African grain whisky. Aged in bourbon and port casks.",
   "strength": "43%",
@@ -801,6 +897,20 @@
   "finish": "Oak, spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/boplaas-6-year-old-port-finish-south-african-whisky"
+ },
+ "boplaas6yearwhiskybrotherexclusive": {
+  "about": "A 6 year old South African grain whisky. Aged in bourbon casks. From a single cask. 259 bottles were made. No colour added.",
+  "strength": "58%",
+  "size": "750ml",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/boplaas-6-year-old-wb-south-african-whisky"
+ },
+ "boplaas7yearwhiskybrotherexclusive": {
+  "about": "A 7 year old South African grain whisky. Aged in bourbon and new oak casks. 276 bottles were made. No colour added.",
+  "strength": "55%",
+  "size": "750ml",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/boplaas-7-year-old-single-cask-wb-south-african-whisky"
  },
  "boplaas8yearmuscadelcask": {
   "about": "An 8 year old South African grain whisky. Aged in bourbon, rum and muscadel casks. From a single cask. 120 bottles were made. No colour added.",
@@ -825,6 +935,32 @@
   "size": "750ml",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/boplaas-8-year-old-rum-cask-wb-south-african-whisky"
+ },
+ "boplaas8yearsinglemalt": {
+  "about": "An 8 year old South African single malt, made from smoky Scottish malt. Aged in bourbon and port casks. 500 bottles were made. No colour added.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Malt, peat, smoke, peach, citrus.",
+  "palate": "Peat, peach, citrus.",
+  "finish": "Oak, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/boplaas-8-year-old-single-cask-south-african-whisky"
+ },
+ "boplaas8yearvirginoakfinish": {
+  "about": "An 8 year old South African grain whisky. Aged in bourbon and new oak casks. 400 bottles were made.",
+  "strength": "46%",
+  "size": "750ml",
+  "nose": "Spice, caramel, toffee, butterscotch.",
+  "palate": "Cigar box, vanilla.",
+  "finish": "Oak, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/boplaas-8-year-old-virgin-oak-finish-south-african-whisky"
+ },
+ "boplaas9yearsinglemaltnoblelateharvest": {
+  "about": "A 9 year old South African single malt, finished in sweet Constantia wine casks. 300 bottles were made.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "boplaasframedsinglecaskedition2": {
   "about": "A South African grain whisky. Aged in bourbon casks. From a single cask. 200 bottles were made.",
@@ -1243,6 +1379,13 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/convalmore-32-year-old-special-releases-2017-scotch-whisky"
  },
+ "copperrepublicsinglegrain": {
+  "about": "A South African single grain whisky, made in small batches.",
+  "strength": "43%",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
  "crabbiesyardhead": {
   "about": "A Scottish single malt made for mixing in long drinks.",
   "source": "Norman Goodfellows",
@@ -1384,6 +1527,12 @@
   "strength": "40%",
   "size": "750ml",
   "palate": "Heather honey, herbs, orange, sweet spice.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "draymanssolera": {
+  "about": "A whisky from Drayman's in Pretoria, first sold in 2009. Older and younger whiskies are mixed in stages, as sherry makers do.",
   "source": "Potstill",
   "url": "",
   "by": "hand"
@@ -2511,6 +2660,13 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/hazelburn-21-year-old-2022-scotch-whisky"
  },
+ "heimerwhisky": {
+  "about": "A South African single grain whisky from Phalaborwa. It may turn slightly cloudy with ice or water, which is normal.",
+  "nose": "Hazelnut, butterscotch.",
+  "source": "Qualito",
+  "url": "https://www.qualito.co.za/",
+  "by": "hand"
+ },
  "helden3yearsinglemalt500ml": {
   "about": "A South African single malt. Aged in red wine casks. 140 bottles were made. No colour added.",
   "strength": "49%",
@@ -2519,6 +2675,16 @@
   "finish": "Dried fruit.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/helden-single-malt-south-african-whisky"
+ },
+ "heldenafricanbonfire": {
+  "about": "A 3 year old South African whisky made from sorghum and barley. Aged in French oak and camel thorn wood. 100 bottles were made. No colour added.",
+  "strength": "48%",
+  "size": "500ml",
+  "nose": "Oak, spice, earth, herbs.",
+  "palate": "Cream, spice, oak.",
+  "finish": "Herbs, spice, smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/helden-the-african-bonfire-batch-2-south-african-whisky"
  },
  "heldencherrywoodmaltspirit500ml": {
   "about": "A South African whisky. No colour added.",
@@ -2538,6 +2704,19 @@
   "palate": "Cream, spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/helden-hickory-single-malt-spirit"
+ },
+ "heldenmaltspiritwhiskybrotherexclusive": {
+  "about": "A young South African malt spirit, bottled before it was old enough to be called whisky. Aged in a red wine cask. 165 bottles were made. No colour added.",
+  "strength": "64.7%",
+  "size": "500ml",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/helden-single-malt-spirit-wb"
+ },
+ "heldentheenigma": {
+  "about": "A South African whisky from Parys in the Free State. From a single cask, released in 2025.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "hibikiharmony": {
   "about": "A Japanese whisky. Aged in sherry and mizunara oak casks.",
@@ -2718,6 +2897,24 @@
   "palate": "Nuts, oak.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/the-inventer-10-year-old-south-african-whisky"
+ },
+ "inventer8": {
+  "about": "An 8 year old South African grain whisky. Aged in bourbon casks. 270 bottles were made.",
+  "strength": "48.6%",
+  "size": "750ml",
+  "nose": "Vanilla, oak.",
+  "palate": "Vanilla, honey.",
+  "finish": "Oak, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/the-inventer-8-year-old-south-african-whisky"
+ },
+ "inventerolorosofinish": {
+  "about": "A 9 year old South African single malt. Aged in bourbon and oloroso sherry casks. 600 bottles were made.",
+  "strength": "51.6%",
+  "size": "750ml",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "irishman12": {
   "about": "A 12 year old Irish single malt. Aged in bourbon casks.",
@@ -3402,6 +3599,47 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/the-legendary-silkie-irish-whiskey"
  },
+ "lexiconshivermetimbers": {
+  "about": "A South African whisky made from barley and wheat at Incendo Distillery. Aged in bourbon and rum casks. 320 bottles were made.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Toffee, custard, spice, citrus.",
+  "finish": "Long, with a rum character.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "limpoporeserve10": {
+  "about": "A 10 year old South African single barrel whisky from Phalaborwa, next to the Kruger Park. Aged in red wine casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "source": "Qualito",
+  "url": "https://www.qualito.co.za/",
+  "by": "hand"
+ },
+ "limpoporeserve12": {
+  "about": "A 12 year old South African whisky from Phalaborwa, next to the Kruger Park. From a single barrel.",
+  "source": "Qualito",
+  "url": "https://www.qualito.co.za/",
+  "by": "hand"
+ },
+ "limpoporeserve3": {
+  "about": "A 3 year old South African grain whisky.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Vanilla.",
+  "palate": "Caramel, fruit cake.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/limpopo-reserve-3-year-old-south-african-whisky"
+ },
+ "limpoporeserve5": {
+  "about": "A 5 year old South African single barrel whisky from Phalaborwa, next to the Kruger Park. Aged in red wine casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "source": "Qualito",
+  "url": "https://www.qualito.co.za/",
+  "by": "hand"
+ },
  "linkwood14northstarwhiskybrotherexclusive": {
   "about": "A 14 year old single malt from Speyside. Bottled by an independent company, not the distillery, from a single cask. 130 bottles were made. No colour added.",
   "strength": "46.1%",
@@ -3865,6 +4103,13 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/metanoia-signature-single-malt-south-african-whisky"
  },
+ "metanoiasinglecaskwhiskybrotherexclusive": {
+  "about": "A South African single malt. Aged in oloroso sherry and red wine casks. From a single cask. 194 bottles were made. No colour added.",
+  "strength": "56.5%",
+  "size": "750ml",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/metanoia-single-cask-exclusive-south-african-whisky"
+ },
  "milkhoneyapexdeadsea": {
   "about": "An Israeli single malt. Aged in bourbon and red wine casks. No colour added.",
   "strength": "55.5%",
@@ -3975,6 +4220,12 @@
   "size": "750ml",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/mortlach-23-year-old-rare-malts-scotch-whisky"
+ },
+ "newharbourbushveldt": {
+  "about": "A smoked single grain whisky from Cape Town.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "nikkafromthebarrel": {
   "about": "A Japanese blended whisky.",
@@ -4142,6 +4393,20 @@
   "finish": "Toffee, sultana.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/penderyn-sherrywood-welsh-whisky"
+ },
+ "pienaarsontinybatchmediumchar": {
+  "about": "A whiskey from Cape Town, made in the style of an American bourbon. Aged in new American oak.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
+ "pienaarsontinybatchsix": {
+  "about": "A 6 year old whiskey from Cape Town, made in the style of an American bourbon. Aged in a heavily charred barrel.",
+  "strength": "46.4%",
+  "size": "500ml",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "pogues": {
   "about": "An Irish blended whiskey. Aged in bourbon and sherry casks.",
@@ -4927,6 +5192,18 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/thomas-h-handy-sazerac-2023"
  },
+ "threeships100scotchmalt1980s": {
+  "about": "A Scotch single malt sold in South Africa in the 1980s under the Three Ships name.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/three-ships-100-scotch-malt-1980s"
+ },
+ "threeships10firstrelease2003": {
+  "about": "The first South African single malt ever sold, in 2003. 10 years old and aged in bourbon and sherry casks. 6,500 bottles were made. No colour added.",
+  "strength": "43%",
+  "size": "750ml",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/three-ships-10-year-old-2003-south-african-whisky"
+ },
  "threeships10pxcask": {
   "about": "A 10 year old South African single malt, with a smoky taste. Aged in sweet sherry casks. 800 bottles were made. No colour added.",
   "strength": "46.2%",
@@ -4960,6 +5237,25 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/three-ships-11-year-old-whiskybrother-exclusive"
  },
+ "threeships12doublewood": {
+  "about": "A 12 year old South African blended whisky. Aged in American oak and amontillado sherry casks. 2,760 bottles were made.",
+  "strength": "49.6%",
+  "size": "750ml",
+  "nose": "Toffee apple, nuts, lemon zest, marmalade, banana, dried fruit, coconut.",
+  "palate": "Citrus, spice, cinnamon.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/three-ships-12-year-old-double-wood-south-african-whisky"
+ },
+ "threeships12masterdistillersprivatecollection": {
+  "about": "A 12 year old South African single malt, sold in the United Kingdom.",
+  "strength": "46.3%",
+  "nose": "Toffee apple, nuts, lemon, marmalade, banana, coconut.",
+  "palate": "Citrus, cinnamon, salted peanuts.",
+  "finish": "Long.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
  "threeships13caperubyfinish": {
   "about": "A 13 year old South African single malt.",
   "strength": "53.6%",
@@ -4969,6 +5265,12 @@
   "finish": "Peat, butterscotch.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/three-ships-13-year-old-cape-ruby-finish-south-african-whisky"
+ },
+ "threeships15pinotagefinish": {
+  "about": "A 15 year old South African blended whisky, finished in Pinotage wine casks. 4,000 bottles were made. No colour added.",
+  "strength": "46.2%",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/three-ships-15-year-old-pinotage-finish-south-african-whisky"
  },
  "threeships21millennium": {
   "about": "A 21 year old South African single malt. Aged in bourbon and oloroso sherry casks. 1,202 bottles were made.",
@@ -4989,6 +5291,14 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/three-ships-5-year-old-south-african-whisky"
  },
+ "threeships6boutiqueywhiskycompany": {
+  "about": "A 6 year old South African single malt. Bottled by an independent company, not the distillery.",
+  "strength": "53.7%",
+  "size": "500ml",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
  "threeships6cheninblancfinish": {
   "about": "A 6 year old South African single malt.",
   "strength": "46.3%",
@@ -4999,6 +5309,26 @@
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/three-ships-6-year-old-chenin-blanc-finish-south-african-whisky"
  },
+ "threeships7moscatowhiskybrotherexclusive": {
+  "about": "A 7 year old South African single malt. Aged in sherry casks. 716 bottles were made. No colour added.",
+  "strength": "55.1%",
+  "nose": "Hay, brown sugar, sultana, apricot, oak.",
+  "palate": "Smoke, nutmeg, ginger, pepper, spice.",
+  "finish": "Smoke, dried fruit, chocolate.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/three-ships-7-year-old-moscato-whiskybrother"
+ },
+ "threeships7privatebarrelco": {
+  "about": "A 7 year old South African single malt. Aged in bourbon casks and bottled for Checkers. 186 bottles were made.",
+  "strength": "63.8%",
+  "size": "750ml",
+  "nose": "Vanilla, toffee, fruit, a little smoke.",
+  "palate": "Honey, pear, pepper, oak.",
+  "finish": "Long and warm, with spice and a hint of smoke.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
  "threeships8agavecask": {
   "about": "An 8 year old South African single malt. Aged in bourbon casks.",
   "strength": "47.2%",
@@ -5008,6 +5338,31 @@
   "finish": "Citrus, pineapple, sweet spice.",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/three-ships-8-year-old-agave-finish-south-african-whisky"
+ },
+ "threeships8olorosofinish": {
+  "about": "An 8 year old South African single malt, with a smoky taste. Aged in oloroso sherry casks. 1,440 bottles were made. No colour added.",
+  "strength": "51.8%",
+  "nose": "Dried fruit, nuts, chocolate, tobacco, vanilla, cinnamon, smoke.",
+  "palate": "Dark chocolate, orange, fig, raisin, red berries, nuts.",
+  "finish": "Dark chocolate, cigar box, spice.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/three-ships-8-year-old-oloroso-finish-south-african-whisky"
+ },
+ "threeships8whiskybrotherexclusive": {
+  "about": "An 8 year old South African single malt. Aged in bourbon casks. From a single cask. 179 bottles were made. No colour added.",
+  "strength": "69.8%",
+  "size": "750ml",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/three-ships-8-year-old-whiskybrother-exclusive"
+ },
+ "threeships9finofinish": {
+  "about": "A 9 year old South African whisky. Aged in sherry casks. 2,940 bottles were made. No colour added.",
+  "strength": "48.6%",
+  "nose": "Smoke, peat, fig, pineapple, orange peel, pepper, spice.",
+  "palate": "Peat, treacle, syrup, tobacco, spice, nuts.",
+  "finish": "Tropical fruit, almond, smoke.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/three-ships-9-year-old-fino-finish-south-african-whisky"
  },
  "threeships9whiskybrotherexclusive": {
   "about": "A 9 year old South African single malt. Aged in sweet sherry casks. From a single cask. 546 bottles were made.",
@@ -5039,6 +5394,16 @@
   "size": "750ml",
   "source": "Whisky Brother",
   "url": "https://www.whiskybrother.com/products/three-ships-select-south-african-whisky"
+ },
+ "threeshipsvirginoakcask": {
+  "about": "A South African single malt, aged in new American oak and sold by Pick n Pay. 2,480 bottles were made.",
+  "strength": "48.6%",
+  "nose": "Peach, malva pudding, caramel, hay.",
+  "palate": "White pepper, a little smoke, cinnamon, apple, butterscotch.",
+  "finish": "Warm, with spice, vanilla and oak.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
  },
  "timorousbeastie": {
   "about": "A Scotch blended malt. No colour added.",
@@ -5124,6 +5489,32 @@
   "about": "A triple distilled Irish whiskey.",
   "source": "Potstill",
   "url": "",
+  "by": "hand"
+ },
+ "toorkameeldoring": {
+  "about": "A South African single grain whisky, aged in bourbon casks and finished in casks made of kameeldoring (camel thorn) wood.",
+  "size": "750ml",
+  "palate": "Layered, with gentle spice.",
+  "source": "Toor",
+  "url": "https://toorwhisky.co.za/",
+  "by": "hand"
+ },
+ "toororiginalgrain": {
+  "about": "A 5 year old South African grain whisky. Aged in bourbon casks.",
+  "strength": "43%",
+  "size": "750ml",
+  "nose": "Vanilla, oak.",
+  "palate": "Nuts, caramel.",
+  "source": "Whisky Brother",
+  "url": "https://www.whiskybrother.com/products/toor-5-year-old-south-african-whisky"
+ },
+ "toorrooibos": {
+  "about": "A South African grain whisky flavoured with rooibos.",
+  "strength": "40%",
+  "size": "750ml",
+  "palate": "Rooibos, honey, caramel, spice.",
+  "source": "Toor",
+  "url": "https://toorwhisky.co.za/",
   "by": "hand"
  },
  "tullamoredew": {

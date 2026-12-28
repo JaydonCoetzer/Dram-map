@@ -1,6 +1,7 @@
 import { ChartDonut, ListChecks, MagnifyingGlass, MapTrifold } from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
+import { keepScroll, pageKey, SCROLLS } from '../lib/kept';
 import { useApp } from '../state/AppState';
 import { BottleDefs } from './Bottle';
 import { Wordmark } from './Compass';
@@ -28,7 +29,8 @@ const menuLink =
 
 export function Layout() {
   const { user, authReady, accountsOn, recovering, carriedOver, dismissCarriedOver, startSearch } = useApp();
-  const { pathname, search } = useLocation();
+  const at = useLocation();
+  const { pathname, search } = at;
   const navigate = useNavigate();
   const account = accountsOn && authReady ? (user ? 'Account' : 'Sign in') : null;
   const onMap = pathname === '/map';
@@ -37,6 +39,14 @@ export function Layout() {
     // The guide opens from the home page, so it counts as part of it.
     to === '/' ? pathname === '/' || pathname === '/guide' : to === '/flavours' ? byTaste : pathname === to || pathname.startsWith(`${to}/`);
   const fullMap = onMap && new URLSearchParams(search).has('full');
+
+  // Before a tap opens another page, note how far down this one was.
+  const page = pageKey(at);
+  useEffect(() => {
+    const note = () => keepScroll(page);
+    document.addEventListener('click', note, true);
+    return () => document.removeEventListener('click', note, true);
+  }, [page]);
 
   // A "reset my password" link signs the visitor in, then they still need to choose a new one.
   useEffect(() => {
@@ -172,7 +182,7 @@ export function Layout() {
 
       <SavedNotice />
       <News />
-      <ScrollRestoration />
+      <ScrollRestoration storageKey={SCROLLS} getKey={pageKey} />
     </div>
   );
 }

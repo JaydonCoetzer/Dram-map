@@ -5,6 +5,7 @@ import { BadgeShelf } from '../components/Badges';
 import { AddCopy, KeepCopy } from '../components/ListCopy';
 import { MyList } from '../components/MyList';
 import { TasteProfile } from '../components/TasteProfile';
+import { Versus } from '../components/Versus';
 import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, Rail, WhiskyCard } from '../components/ui';
@@ -114,7 +115,10 @@ export function ShelfPage() {
           </Link>
         </section>
       ) : (
-        <MyList />
+        <>
+          <MyList />
+          <Versus className="mt-8" />
+        </>
       )}
 
       {tastesLike.length > 0 && (

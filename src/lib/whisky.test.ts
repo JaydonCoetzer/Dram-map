@@ -78,7 +78,7 @@ test('quiz matches start from the whiskeys named, within budget, and skip dislik
 
 test('ratings steer the quiz matches, and rated bottles are not suggested again', () => {
   const give = (stars: Record<string, number>) =>
-    Object.entries(stars).map(([k, n]) => ({ w: KEYS.get(k)!, stars: n, tastes: [] }));
+    Object.entries(stars).map(([k, n]) => ({ w: KEYS.get(k)!, stars: n, score: n, tastes: [] }));
   const smoky = give({ laphroaig10: 5, ardbeg10: 5, jameson: 1 });
   const light = give({ laphroaig10: 1, ardbeg10: 1, jameson: 5 });
   const smoke = (rated: typeof smoky) => {

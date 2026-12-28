@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { countFilters, fits, flipFilter, sortWhiskies, type FilterKey } from '../lib/filters';
 import { matchesSearch } from '../lib/search';
 import { LIST_SORTS, LISTS, savedWhiskies, type ListSort } from '../lib/shelf';
+import { edges } from '../lib/versus';
 import { rand, type Whisky } from '../lib/whisky';
 import { useApp, type ListView } from '../state/AppState';
 import { Bottle } from './Bottle';
@@ -68,6 +69,7 @@ export function MyList() {
   const current = LISTS.find((l) => l.id === params.get('list')) ?? LISTS[0];
   const sort = listView.sort ?? (current.id === 'liked' || current.id === 'rated' ? 'stars' : 'new');
   const q = query.trim().toLowerCase();
+  const edge = useMemo(() => edges(shelf), [shelf]);
   const inList = saved.filter((w) => current.has(shelf[w.key]));
   const searched = inList.filter((w) => !q || matchesSearch(w, q) || shelf[w.key].note?.toLowerCase().includes(q));
   const narrowed = searched.filter((w) => fits(w, filters, shelf));
@@ -75,7 +77,7 @@ export function MyList() {
     sort === 'new'
       ? narrowed
       : sort === 'stars'
-        ? [...narrowed].sort((a, b) => (shelf[b.key].stars ?? 0) - (shelf[a.key].stars ?? 0))
+        ? [...narrowed].sort((a, b) => (shelf[b.key].stars ?? 0) - (shelf[a.key].stars ?? 0) || (edge.get(b.key) ?? 0) - (edge.get(a.key) ?? 0))
         : sortWhiskies(narrowed, sort, []);
   const visible = full ? list : list.slice(0, FIRST);
   const own = {

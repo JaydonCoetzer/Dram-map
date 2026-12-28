@@ -1,98 +1,58 @@
 import { NEWS_ENDS } from './news';
 import { readLocal, writeLocal, type Personal, type ShelfItem } from './shelf';
-import { ENOUGH, nextRound, type Rated } from './taste';
-import { duelsOf, nextPair } from './versus';
 import type { Whisky } from './whisky';
 
 const HOUR = 3_600_000;
 const DAY = 24 * HOUR;
-/** After one question, how long until the next, and how long when they say not now. */
-const REST = 3 * DAY;
-const LONG_REST = 14 * DAY;
-/** A question stays for the rest of the visit, or until it is answered. */
+/** After asking once, how long until we ask again, and how long when they say not now. */
+const REST = 7 * DAY;
+const LONG_REST = 21 * DAY;
+/** The question stays for the rest of the visit, or until it is answered. */
 const STAYS = 8 * HOUR;
-/** How long to leave a bottle alone after saving it, and after "Not yet". */
-const SETTLE = 2 * DAY;
-const NOT_YET = 30 * DAY;
 /** Someone counts as returning when their list has something from an earlier day. */
 const RETURNING = 12 * HOUR;
-/** A few comparisons say enough. After these, we stop asking for them here. */
-const FEW_PAIRS = 6;
 
-export type Ask = { kind: 'tried' | 'known' | 'pair' | 'new'; keys: string[]; at: number };
+/** The home page asks people who come back if they have tried a new whisky. This is when it did, and when it may again. */
 export type Nudge = {
-  /** When we first knew about each bottle on their list. */
-  since: Record<string, number>;
-  /** Bottles they have not tried yet, and when to ask again. */
-  later: Record<string, number>;
+  /** When we first knew they had a list. Null while it is empty. */
+  since: number | null;
+  /** When the question that is still open was first shown. */
+  open: number | null;
   /** Ask nothing before this. */
   quiet: number;
-  ask: Ask | null;
-  last?: Ask['kind'];
-  lastNew?: number;
-};
-type Known = {
-  all: Whisky[];
-  byKey: Map<string, Whisky>;
-  shelf: Record<string, ShelfItem>;
-  rated: Rated[];
-  notHad: string[];
 };
 
-const KEY = 'dm_nudge';
+const KEY = 'dm_tried';
 
-/** Read as the site opens. Bottles already on the list before this feature count as there from an earlier day. */
+/** Read as the site opens. A list that is there already counts as being from an earlier day. */
 export function loadNudge(): Nudge {
   const saved = readLocal<Nudge>(KEY);
-  if (saved?.since) return saved;
-  const since: Nudge['since'] = {};
+  if (saved) return saved;
+  let had = false;
   try {
-    for (const k of Object.keys(localStorage))
-      if (k.startsWith('wk_')) for (const key of Object.keys(readLocal<Partial<Personal>>(k)?.shelf ?? {})) since[key] = 0;
+    had = Object.keys(localStorage).some((k) => k.startsWith('wk_') && Object.keys(readLocal<Partial<Personal>>(k)?.shelf ?? {}).length > 0);
   } catch {
-    // Storage is off, and then nothing below is asked either.
+    // Storage is off, and then we do not ask either.
   }
-  return { since, later: {}, quiet: 0, ask: null };
+  return { since: had ? 0 : null, open: null, quiet: 0 };
 }
 export const saveNudge = (n: Nudge) => writeLocal(KEY, n);
 
-/** Is the question from earlier still worth asking? */
-const stands = (ask: Ask, { byKey, shelf, notHad }: Known) =>
-  ask.keys.every((k) => byKey.has(k)) &&
-  (ask.kind === 'pair'
-    ? ask.keys.every((k) => (shelf[k]?.stars ?? 0) >= 4)
-    : ask.keys.every((k) => !shelf[k]?.stars && !notHad.includes(k)));
-
-/** Works out the one thing to ask on the home page now, if anything. */
-export function nextNudge(n: Nudge, known: Known, now = Date.now()): Nudge {
-  const { all, shelf, rated, notHad, byKey } = known;
-  const since = Object.fromEntries(Object.keys(shelf).map((k) => [k, n.since[k] ?? now]));
-  const next: Nudge = { ...n, since };
-  if (n.ask && now - n.ask.at < STAYS && stands(n.ask, known)) return next;
-  next.ask = null;
-  if (now < n.quiet || !Object.values(since).some((t) => now - t > RETURNING)) return next;
+export function nextNudge(n: Nudge, shelf: Record<string, ShelfItem>, now = Date.now()): Nudge {
+  const since = Object.keys(shelf).length ? (n.since ?? now) : null;
+  if (since === null) return { ...n, since, open: null };
+  if (n.open && now - n.open < STAYS) return { ...n, since };
   // The message about the new quiz comes first. One thing at a time.
-  if (now < NEWS_ENDS && !readLocal('potstill_news')) return next;
-
-  const asks: Ask[] = [];
-  const tried = Object.entries(shelf)
-    .filter(([k, i]) => (i.want || i.have) && !i.stars && byKey.has(k) && now - since[k] > SETTLE && now > (n.later[k] ?? 0))
-    // One they own, then the one saved longest ago.
-    .sort(([a, x], [b, y]) => +!!y.have - +!!x.have || since[a] - since[b])[0];
-  if (tried) asks.push({ kind: 'tried', keys: [tried[0]], at: now });
-  if (rated.length < ENOUGH) {
-    const w = nextRound(all, (k) => !!shelf[k] || notHad.includes(k), 1)[0];
-    if (w) asks.push({ kind: 'known', keys: [w.key], at: now });
-  }
-  const pair = duelsOf(shelf).length < FEW_PAIRS ? nextPair(rated, shelf, 3) : null;
-  if (pair) asks.push({ kind: 'pair', keys: pair.map((w) => w.key), at: now });
-  if (rated.length >= ENOUGH && now - (n.lastNew ?? 0) > LONG_REST) asks.push({ kind: 'new', keys: [], at: now });
-
-  const ask = asks.find((a) => a.kind !== n.last) ?? asks[0];
-  if (!ask) return next;
-  return { ...next, ask, last: ask.kind, quiet: now + REST, ...(ask.kind === 'new' && { lastNew: now }) };
+  const news = now < NEWS_ENDS && !readLocal('potstill_news');
+  if (now < n.quiet || now - since < RETURNING || news) return { ...n, since, open: null };
+  return { since, open: now, quiet: now + REST };
 }
+export const answered = (n: Nudge): Nudge => ({ ...n, open: null });
+export const notNow = (n: Nudge, now = Date.now()): Nudge => ({ ...n, open: null, quiet: now + LONG_REST });
 
-export const answered = (n: Nudge): Nudge => ({ ...n, ask: null });
-export const notNow = (n: Nudge, now = Date.now()): Nudge => ({ ...n, ask: null, quiet: now + LONG_REST });
-export const notYet = (n: Nudge, key: string, now = Date.now()): Nudge => ({ ...n, ask: null, later: { ...n.later, [key]: now + NOT_YET } });
+/** The bottles it is most likely to be: those they wanted to try or own, without stars yet. Longest saved first. */
+export const likelyTried = (shelf: Record<string, ShelfItem>, byKey: Map<string, Whisky>, most = 3) =>
+  Object.entries(shelf)
+    .filter(([, i]) => (i.want || i.have) && !i.stars)
+    .flatMap(([k]) => byKey.get(k) ?? [])
+    .slice(0, most);

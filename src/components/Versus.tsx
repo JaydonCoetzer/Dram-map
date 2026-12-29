@@ -123,7 +123,8 @@ export function Versus({ className = '', least = MANY }: { className?: string; /
   const says = leaning(shelf, byKey);
 
   return (
-    <section aria-labelledby="versus-title" className={`max-w-3xl rounded-lg bg-tint p-4 sm:p-7 ${className}`}>
+    <section aria-labelledby="versus-title" className={`rounded-lg bg-tint p-4 sm:p-7 ${pair ? 'lg:grid lg:grid-cols-[2fr_3fr] lg:grid-rows-[auto_1fr] lg:gap-x-12' : ''} ${className}`}>
+      <div>
       <div className="flex items-center gap-1">
         <h2 id="versus-title" className="text-3xl">
           {pair ? 'Which one is better?' : 'Thanks, that helps'}
@@ -135,7 +136,9 @@ export function Versus({ className = '', least = MANY }: { className?: string; /
           </InfoButton>
         )}
       </div>
-      <div aria-live="polite">
+      {pair && <p className="mt-1 text-mute">You like both. Tap the one you'd pick.</p>}
+      </div>
+      <div aria-live="polite" className={pair ? 'lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:-mt-3' : ''}>
         {pair ? (
           <>
             <p className="sr-only">
@@ -149,7 +152,7 @@ export function Versus({ className = '', least = MANY }: { className?: string; /
           </p>
         )}
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 self-start">
         {pair && <Close pair={pair} onAnswer={say} />}
         {more && (
           <button className="btn btn-main" onClick={() => setRound({ done: [] })}>

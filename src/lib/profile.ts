@@ -113,3 +113,21 @@ export function standsOut(w: Whisky) {
 /** Smoke and body as on the map, then the flavour that stands out: "Gentle, rich, fruity". */
 export const tasteWords = (w: Whisky) => [styleWords(w), standsOut(w)].filter(Boolean).join(', ');
 export const level = (x: number) => (x < 0.34 ? 'a little' : x < 0.67 ? 'medium' : 'strong');
+
+const MORE: Record<Part, [more: string, less: string]> = {
+  smoky: ['smokier', 'gentler'],
+  rich: ['richer', 'lighter'],
+  sweet: ['sweeter', 'less sweet'],
+  fruity: ['fruitier', 'less fruity'],
+  spicy: ['spicier', 'less spicy'],
+};
+/** How a bottle differs from what someone usually likes: its three clearest differences, biggest first. */
+export function nextToYours(bottle: Profile, mine: Profile) {
+  const words = PARTS.map((k) => ({ k, gap: bottle[k] - mine[k] }))
+    .filter((d) => Math.abs(d.gap) >= 0.2)
+    .sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap))
+    .slice(0, 3)
+    .map((d) => MORE[d.k][d.gap > 0 ? 0 : 1]);
+  if (!words.length) return 'Very close to what you usually like.';
+  return `${new Intl.ListFormat('en-GB').format(words)} than you usually like.`.replace(/^./, (c) => c.toUpperCase());
+}

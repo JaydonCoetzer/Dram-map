@@ -106,9 +106,9 @@ export function Home() {
         <div className="mt-5 max-w-[34rem]">
           <SearchBox id="home-search" value={query} onChange={setQuery} onSubmit={() => browse({ query })} />
         </div>
-        <div className="-mx-4 mt-5 flex gap-2.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0" role="group" aria-label="Collections">
+        <div className="-mx-4 mt-5 flex gap-2.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 lg:gap-2" role="group" aria-label="Collections">
           {COLLECTIONS.map((c) => (
-            <button key={c.title} onClick={() => browse({ filters: c.filters })} className="btn flex-none px-4">
+            <button key={c.title} onClick={() => browse({ filters: c.filters })} className="btn flex-none px-4 lg:px-3">
               {c.title}
             </button>
           ))}

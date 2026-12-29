@@ -14,7 +14,7 @@ import { bottlePhoto, brandEmblem } from '../lib/images';
 import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, shops,
   pricedAt, soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { brandFamily } from '../lib/search';
-import { myProfile, profile, standsOut } from '../lib/profile';
+import { myProfile, profile, standsOut, nextToYours } from '../lib/profile';
 import { because, moreLike } from '../lib/taste';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
@@ -230,13 +230,21 @@ export function WhiskyPage() {
               </>
             )}
             {here ? (
-              <div className={`mt-4 grid grid-cols-1 items-center gap-4 sm:gap-8 ${shape ? '@[30em]:grid-cols-[18rem_minmax(0,1fr)]' : '@[20em]:grid-cols-[9.5rem_minmax(0,1fr)] sm:@[20em]:grid-cols-[13rem_minmax(0,1fr)]'}`}>
-                {shape ? (
-                  <FlavourProfile shape={shape} mine={myShape} about={`How ${w.name} tastes`} className="mx-auto w-full max-w-72" />
+              <div className={`mt-4 grid grid-cols-1 items-center gap-4 sm:gap-8 ${shape && myShape ? '' : shape ? '@[30em]:grid-cols-[18rem_minmax(0,1fr)]' : '@[20em]:grid-cols-[9.5rem_minmax(0,1fr)] sm:@[20em]:grid-cols-[13rem_minmax(0,1fr)]'}`}>
+                {shape && myShape ? (
+                  <div>
+                    <div className="grid max-w-lg grid-cols-1 gap-x-2 gap-y-5 @[20em]:grid-cols-2 sm:gap-x-6">
+                      <FlavourProfile shape={shape} title="This whisky" about={`How ${w.name} tastes`} className="mx-auto w-full max-w-52 @[20em]:max-w-none" />
+                      <FlavourProfile shape={myShape} title="Your taste" about="Your taste" className="mx-auto w-full max-w-52 @[20em]:max-w-none" />
+                    </div>
+                    <p className="mt-3 text-lg font-semibold text-balance text-good">{nextToYours(shape, myShape)}</p>
+                  </div>
+                ) : shape ? (
+                  <FlavourProfile shape={shape} about={`How ${w.name} tastes`} className="mx-auto w-full max-w-72" />
                 ) : (
                   <FlavourDial whisky={w} className="w-full max-w-52" />
                 )}
-                <div>
+                <div className={shape && myShape ? 'order-first' : ''}>
                   <div className="flex items-center gap-1">
                     <p className="font-display text-2xl leading-tight">{flavourWords(w, standsOut(w))}</p>
                     <InfoButton about="How to read the flavours">

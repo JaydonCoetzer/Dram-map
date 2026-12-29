@@ -2,13 +2,14 @@ import { Plus, X } from '@phosphor-icons/react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
-import { MiniDial } from '../components/Compass';
+import { MiniProfile } from '../components/FlavourProfile';
+import { tasteWords } from '../lib/profile';
 import { pageUrl, ShareButton } from '../components/Share';
 import { SearchBox, StarRow } from '../components/ui';
 import { compareWords, MOST_COMPARED } from '../lib/compare';
 import { matchesSearch, searchRank } from '../lib/search';
 import { fame, moreLike } from '../lib/taste';
-import { age, isPlaced, rand, region, soldOut, styleWords, toKey, type Whisky } from '../lib/whisky';
+import { age, isPlaced, rand, region, soldOut, toKey, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
 const none = <span className="text-mute">Not known</span>;
@@ -67,8 +68,8 @@ export function Compare() {
       get: (w) =>
         isPlaced(w) && (
           <span className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
-            <MiniDial whisky={w} className="h-9 w-9 flex-none" />
-            {styleWords(w)}
+            <MiniProfile whisky={w} className="h-14 w-14 flex-none" />
+            {tasteWords(w)}
           </span>
         ),
     },

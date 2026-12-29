@@ -1,7 +1,7 @@
-import { level, PARTS, type Part, type Profile } from '../lib/profile';
+import { level, PART_COLOURS, PARTS, profile, type Part, type Profile } from '../lib/profile';
+import type { Whisky } from '../lib/whisky';
+import { MiniDial } from './Compass';
 
-/** Colours from the flavour wheel. */
-const COLOURS: Record<Part, string> = { smoky: '#475257', rich: '#553725', sweet: '#cf8f2f', fruity: '#8a2f5c', spicy: '#b8452a' };
 const STEP = 360 / PARTS.length;
 const HUB = 17;
 const RIM = 84;
@@ -21,6 +21,23 @@ const NAMES: Record<Part, { x: number; y: number; anchor: 'start' | 'middle' | '
   spicy: { x: -87, y: -28, anchor: 'end' },
 };
 
+/** The same five slices as a small icon. Bottles without a profile keep the needle. */
+export function MiniProfile({ whisky, className = '' }: { whisky: Whisky; className?: string }) {
+  const p = profile(whisky);
+  if (!p) return <MiniDial whisky={whisky} className={className} />;
+  return (
+    <svg viewBox="-90 -90 180 180" className={className} aria-hidden="true">
+      <circle r="85" className="fill-arch stroke-edge" strokeWidth="7" />
+      {PARTS.map((k, i) => {
+        const r = 14 + 64 * Math.max(0.08, p[k]);
+        return (
+          <path key={k} d={`M0 0L${at(r, (i - 0.5) * STEP)}A${r} ${r} 0 0 1 ${at(r, (i + 0.5) * STEP)}Z`} fill={PART_COLOURS[k]} strokeWidth="5" className="stroke-arch" />
+        );
+      })}
+    </svg>
+  );
+}
+
 const spoken = (p: Profile) => PARTS.map((k) => `${k} ${level(p[k])}`).join(', ');
 
 /** Five slices that reach further out the stronger that flavour is. `mine` draws someone's own taste over it. */
@@ -38,7 +55,7 @@ export function FlavourProfile({ shape, mine, about, className = '' }: { shape: 
           <path key={k} d={`M${at(HUB, i * STEP + STEP / 2)}L${at(RIM + 3, i * STEP + STEP / 2)}`} className="stroke-line" />
         ))}
         {PARTS.map((k, i) => (
-          <path key={k} d={slice(reach(shape[k]), i)} fill={COLOURS[k]} strokeWidth="2.5" strokeLinejoin="round" className="stroke-arch" />
+          <path key={k} d={slice(reach(shape[k]), i)} fill={PART_COLOURS[k]} strokeWidth="2.5" strokeLinejoin="round" className="stroke-arch" />
         ))}
         {/* The star from the P in the logo. */}
         <path d="M0-10Q1.8-1.8 10 0Q1.8 1.8 0 10Q-1.8 1.8-10 0Q-1.8-1.8 0-10Z" className="fill-accent" />

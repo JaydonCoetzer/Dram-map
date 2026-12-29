@@ -4,10 +4,12 @@ import casks from '../assets/photos/casks.webp';
 import moor from '../assets/photos/moor.webp';
 import welcome from '../assets/welcome.webp';
 import { Bottle } from '../components/Bottle';
+import { BrandLogo } from '../components/BrandLogo';
 import { HowTo } from '../components/HowTo';
 import { Nudge } from '../components/Nudge';
 import { Suggest } from '../components/Suggest';
 import { Rail, SearchBox } from '../components/ui';
+import { brands } from '../lib/brands';
 import { COLLECTIONS, type Filters } from '../lib/filters';
 import { bottlePhoto } from '../lib/images';
 import { fame } from '../lib/taste';
@@ -53,7 +55,7 @@ export function Home() {
           <div className="md:max-w-[44%] lg:max-w-[40%] xl:max-w-[42%]">
             <h1 className="text-[min(2.5rem,13vw)] leading-[1.02] md:text-6xl xl:text-7xl">Welcome to Potstill</h1>
             <p className="mt-5 max-w-[30rem] text-xl">
-              Your free guide to whisky in South Africa. Find one you'll enjoy from {all.filter((w) => !w.imported).length} bottles.
+              Your free guide to whisky in South Africa. Find one you'll enjoy from {all.filter((w) => !w.imported).length.toLocaleString('en-US')} bottles.
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <button
@@ -111,6 +113,17 @@ export function Home() {
             </button>
           ))}
         </div>
+        <h3 className="mt-7 text-3xl">Popular brands</h3>
+        <ul className="-mx-4 mt-4 flex gap-1.5 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-6 sm:gap-y-4 sm:px-0 lg:grid-cols-12">
+          {brands().slice(0, 12).map((b) => (
+            <li key={b.logo} className="w-22 flex-none sm:w-auto">
+              <BrandLogo brand={b} />
+            </li>
+          ))}
+        </ul>
+        <Link to="/brands" className="btn mt-4">
+          See all brands
+        </Link>
       </section>
 
       <section className="on-dark relative flex min-h-72 items-end overflow-hidden bg-moss text-[#fdf8ee] sm:min-h-80 lg:min-h-104">

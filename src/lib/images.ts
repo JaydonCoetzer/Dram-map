@@ -27,7 +27,11 @@ export const bottlePhoto = (w: Whisky) => bottles.get(w.key);
 declare const __BOTTLE_SHAPES__: Record<string, number>;
 /** Width divided by height, of the photo or else of the drawing. */
 export const bottleShape = (w: Whisky) => __BOTTLE_SHAPES__[w.key] ?? 60 / 160;
-export const brandEmblem = (w: Whisky) => {
+const emblemOf = (w: Whisky) => {
   const key = toKey(w.name);
-  return emblems.find(([start]) => key.startsWith(start))?.[1];
+  return emblems.find(([start]) => key.startsWith(start));
 };
+export const brandEmblem = (w: Whisky) => emblemOf(w)?.[1];
+/** The start of the key that its brand's emblem is filed under. */
+export const emblemStart = (w: Whisky) => emblemOf(w)?.[0];
+export const emblemUrl = (start: string) => emblems.find(([s]) => s === start)?.[1];

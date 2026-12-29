@@ -9,7 +9,7 @@ import { SearchBox, StarRow } from '../components/ui';
 import { compareWords, MOST_COMPARED } from '../lib/compare';
 import { matchesSearch, searchRank } from '../lib/search';
 import { fame, moreLike } from '../lib/taste';
-import { age, isPlaced, rand, region, soldOut, toKey, type Whisky } from '../lib/whisky';
+import { age, distillery, isPlaced, rand, region, soldOut, toKey, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
 const none = <span className="text-mute">Not known</span>;
@@ -74,7 +74,7 @@ export function Compare() {
         ),
     },
     { title: 'Smell', get: (w) => w.details?.nose },
-    { title: 'Taste', get: (w) => w.details?.palate },
+    { title: 'Taste', get: (w) => w.details?.palate ?? distillery(w)?.taste },
     { title: 'Finish', get: (w) => w.details?.finish },
     { title: 'From', get: region },
     { title: 'Age', get: (w) => age(w) && `${age(w)} years` },

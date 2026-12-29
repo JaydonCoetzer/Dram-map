@@ -37,7 +37,7 @@ export function Layout() {
   const byTaste = WAYS.some((w) => w.to === pathname);
   const here = (to: string) =>
     // The guide opens from the home page, so it counts as part of it.
-    to === '/' ? pathname === '/' || pathname === '/guide' : to === '/flavours' ? byTaste : pathname === to || pathname.startsWith(`${to}/`);
+    to === '/' ? pathname === '/' || pathname === '/guide' : to === '/flavours' ? byTaste : (to === '/whiskies' && pathname === '/brands') || pathname === to || pathname.startsWith(`${to}/`);
   const fullMap = onMap && new URLSearchParams(search).has('full');
 
   // Before a tap opens another page, note how far down this one was.

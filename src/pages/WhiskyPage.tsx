@@ -10,7 +10,7 @@ import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, Rail, RegionName, WhiskyCard } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
-import { bottlePhoto } from '../lib/images';
+import { bottlePhoto, brandEmblem } from '../lib/images';
 import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, shops,
   pricedAt, soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { brandFamily } from '../lib/search';
@@ -101,9 +101,9 @@ export function WhiskyPage() {
 
       <div className="mt-3 grid gap-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div className="self-start md:sticky md:top-28">
-          <div className="grid place-items-end justify-center overflow-hidden rounded-lg bg-tile pt-7">
-            <div className="arch grid h-84 w-[min(16rem,70vw)] place-items-end justify-center pt-8 pb-7 md:h-[30rem] md:w-80">
-              <Bottle whisky={w} className="h-68 w-auto md:h-[25rem]" />
+          <div className="grid place-items-end justify-center overflow-hidden rounded-lg bg-tile pt-5 md:pt-7">
+            <div className="arch grid h-68 w-[min(14rem,70vw)] place-items-end justify-center pt-6 pb-6 md:h-[30rem] md:w-80">
+              <Bottle whisky={w} className="h-55 w-auto md:h-[25rem]" />
             </div>
           </div>
           {!bottlePhoto(w) && <p className="mt-3 text-center text-sm text-mute">Drawing. We have no photo of this bottle yet.</p>}
@@ -115,6 +115,12 @@ export function WhiskyPage() {
               <RegionName whisky={w} />
             </p>
             <h1 className="mt-1 text-[min(2rem,10vw)] leading-tight wrap-anywhere hyphens-auto sm:text-6xl md:max-lg:text-[2.6rem]">{w.name}</h1>
+            {w.price && (
+              <p className="mt-2 text-mute">
+                <span className="mr-2 text-2xl font-semibold text-ink sm:text-4xl">{rand(w.price.rand)}</span>
+                {soldOut(w) ? 'last price, now sold out' : w.chains.length ? `lowest of ${w.chains.length + 1} shops` : `at ${w.price.shop}`}
+              </p>
+            )}
             {(own?.about || tasteNotes(w)) && (
               <p className="mt-4 max-w-prose text-xl leading-normal">{own?.about || tasteNotes(w)}</p>
             )}
@@ -144,39 +150,38 @@ export function WhiskyPage() {
             {family && (
               <p className="mt-5">
                 <button
-                  className="link min-h-11"
+                  className="group flex min-h-11 items-center gap-3 text-left"
                   onClick={() => {
                     startSearch({ query: family.name });
                     navigate('/whiskies');
                   }}
                 >
-                  See all {family.count} from {family.name}
+                  {brandEmblem(w) && (
+                    <img src={brandEmblem(w)} alt="" width="192" height="192" className="h-11 w-11 flex-none rounded-full border border-edge object-cover" />
+                  )}
+                  <span className="link">
+                    See all {family.count} from {family.name}
+                  </span>
                 </button>
               </p>
             )}
           </header>
 
           <section aria-labelledby="price-title" className="border-y border-line py-6">
-            <h2 id="price-title" className="font-sans text-base tracking-normal text-mute">
-              {!w.price ? 'No South African price found yet' : soldOut(w) ? 'Last price we found' : 'Lowest price we found'}
+            <h2 id="price-title" className="text-3xl">
+              {w.price ? 'Where to buy' : 'No South African price found yet'}
             </h2>
             {w.price && (
-              <>
-                <p className="text-4xl font-semibold sm:text-6xl">{rand(w.price.rand)}</p>
-                <p className="mt-1 text-lg">
-                  at <Shop name={w.price.shop} search={search} />
-                  {w.price.note && !soldOut(w) && <span className="text-mute"> ({w.price.note})</span>}
-                </p>
-                {soldOut(w) && <p className="mt-1 font-semibold">Sold out there when we checked.</p>}
-              </>
-            )}
-            {w.chains.length > 0 && (
-              <ul className="mt-3 max-w-md divide-y divide-line border-t border-line">
-                {w.chains.map((c) => (
+              <ul className="mt-2 max-w-md divide-y divide-line">
+                {[w.price, ...w.chains].map((c) => (
                   <li key={c.shop} className="flex min-h-11 items-center justify-between gap-4 py-0.5">
                     <span>
                       <Shop name={c.shop} search={search} />
-                      {c.note && <span className="block text-sm text-mute">{c.note}</span>}
+                      {c === w.price && soldOut(w) ? (
+                        <span className="block text-sm font-semibold">Sold out there when we checked</span>
+                      ) : (
+                        c.note && <span className="block text-sm text-mute">{c.note}</span>
+                      )}
                     </span>
                     <span className="font-semibold tabular-nums">{rand(c.rand)}</span>
                   </li>

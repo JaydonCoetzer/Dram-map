@@ -1,5 +1,5 @@
 import { SlidersHorizontal } from '@phosphor-icons/react';
-import { mended } from '../lib/search';
+import { matchesSearch, mended } from '../lib/search';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ActiveFilters, FilterDialog } from '../components/Filters';
@@ -26,7 +26,7 @@ const ABOUT: Record<RegionName, string> = {
 const same = (a: object, b: object) => JSON.stringify(a) === JSON.stringify(b);
 
 export function Browse() {
-  const { shown, query, setQuery, sort, setSort, anchors, matchFor, rated, filters, limit, setLimit, startSearch } = useApp();
+  const { all, shown, query, setQuery, sort, setSort, anchors, matchFor, rated, filters, limit, setLimit, startSearch } = useApp();
   const [open, setOpen] = useState(false);
   // The search button at the top of every page brings people here, ready to type.
   const { state, key: visit } = useLocation();
@@ -36,6 +36,8 @@ export function Browse() {
   const sorted = useMemo(() => sortWhiskies(shown, sort, anchors, matchFor, query), [shown, sort, anchors, matchFor, query]);
   const active = countFilters(filters);
   const fixed = mended(query);
+  // A filter left on from before can hide just what someone is looking for.
+  const hidden = !shown.length && active && query.trim() ? all.filter((w) => matchesSearch(w, query)).length : 0;
   const only = filters.region?.length === 1 ? (filters.region[0] as RegionName) : null;
   return (
     <div className="relative overflow-x-clip">
@@ -121,9 +123,15 @@ export function Browse() {
           ) : (
             <div className="rounded-lg bg-band px-6 py-8 text-center">
               <p className="font-display text-4xl">Nothing matches</p>
-              <p className="mt-2 text-mute">Try a shorter name, or remove a filter.</p>
-              <button className="btn btn-main mt-5" onClick={() => startSearch()}>
-                Show all whiskeys
+              <p className="mt-2 text-mute">
+                {hidden
+                  ? `Your filters are hiding ${hidden === 1 ? 'one bottle that matches' : `${hidden} bottles that match`} “${query.trim()}”.`
+                  : active
+                    ? 'Try a shorter name, or remove a filter.'
+                    : 'Try a shorter name, or a flavour such as honey.'}
+              </p>
+              <button className="btn btn-main mt-5" onClick={() => startSearch(hidden ? { query } : {})}>
+                {hidden ? `Show ${hidden === 1 ? 'it' : 'them'} without filters` : 'Show all whiskeys'}
               </button>
             </div>
           )}

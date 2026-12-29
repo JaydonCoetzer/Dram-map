@@ -87,6 +87,8 @@ Other shops were left out on purpose. The terms of Pick n Pay, Liquor City, Moth
 
 `scripts/decanter.py` does the same for Decanter Liquor, a shop with many older and rare bottles. Run it last: `download`, `merge`, `photos`, then `scripts/unbox.py`, which cuts a bottle out of a photo that shows it with its box, then `emblems` from `whiskybrother.py`. `scripts/decanter-names.txt` pairs its names with ours by hand.
 
+`scripts/links.py` finds each bottle's own page at Whisky Brother, Norman Goodfellows and Decanter Liquor, for the Buy button. Run it last, after the shop scripts.
+
 `scripts/notes.py` holds short hand-written tasting notes for well known bottles whose shops give none. Run it after the shop scripts.
 
 Bottles with no tasting notes get a hand-judged position from `JUDGED` in `scripts/whiskybrother.py`, or stay off the map.

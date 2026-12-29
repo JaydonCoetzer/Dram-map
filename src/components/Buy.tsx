@@ -1,4 +1,5 @@
 import { ArrowSquareOut } from '@phosphor-icons/react';
+import { useEffect, useState } from 'react';
 import { LOCAL_STORES, pricedAt, rand, shops, soldOut, type Whisky } from '../lib/whisky';
 
 const SHOPS = [
@@ -16,8 +17,37 @@ const SHOPS = [
 const LOOKED_AT = [...LOCAL_STORES, 'Whisky Brother', 'Norman Goodfellows', 'Decanter Liquor'];
 const names = (list: string[]) => new Intl.ListFormat('en-GB').format(list);
 
+/** The shops whose own page for each bottle we know. The list is only fetched on a bottle's page, so the site opens faster. */
+const PAGES: Record<string, string> = {
+  'Whisky Brother': 'https://www.whiskybrother.com/products/',
+  'Norman Goodfellows': 'https://ngf.co.za/products/',
+  'Decanter Liquor': 'https://decanterliquor.co.za/shop/',
+};
+type Links = Record<string, Record<string, string>>;
+let fetched: Links | null = null;
+function useLinks() {
+  const [links, setLinks] = useState(fetched);
+  useEffect(() => {
+    if (fetched) return;
+    let here = true;
+    import('../data/links.json').then(
+      (m) => {
+        fetched = m.default as Links;
+        if (here) setLinks(fetched);
+      },
+      () => {}, // Offline: the buttons search the shop instead.
+    );
+    return () => {
+      here = false;
+    };
+  }, []);
+  return links;
+}
+
 /** The bottle's own page at a shop when we know it, or else that shop's search for it. */
-function shopLink(w: Whisky, shop: string) {
+function linkTo(w: Whisky, shop: string, links: Links | null) {
+  const page = links?.[w.key]?.[shop];
+  if (page) return PAGES[shop] + page;
   if (w.details?.source === shop && w.details.url) return w.details.url;
   const search = SHOPS.find(([n]) => n === shop)?.[1];
   return search && search + encodeURIComponent(w.name);
@@ -26,9 +56,11 @@ const NewTab = () => <span className="sr-only"> (opens in a new tab)</span>;
 
 /** The price, one button to order, and every other place that has it a tap away. */
 export function Buy({ whisky: w }: { whisky: Whisky }) {
+  const links = useLinks();
+  const shopLink = (shop: string) => linkTo(w, shop, links);
   const gone = soldOut(w);
   const offers = w.price ? [w.price, ...w.chains] : [];
-  const order = offers.find((o) => !o.note?.startsWith('sold out') && shopLink(w, o.shop));
+  const order = offers.find((o) => !o.note?.startsWith('sold out') && shopLink(o.shop));
   const listed = shops(w).filter((name) => !pricedAt(w).includes(name));
   const missing = LOOKED_AT.filter((name) => !shops(w).includes(name));
   return (
@@ -48,7 +80,7 @@ export function Buy({ whisky: w }: { whisky: Whisky }) {
           <p className="font-semibold">No South African price found yet</p>
         )}
         {order && (
-          <a className="btn btn-main min-h-12 max-sm:w-full" href={shopLink(w, order.shop)} target="_blank" rel="noreferrer">
+          <a className="btn btn-main min-h-12 max-sm:w-full" href={shopLink(order.shop)} target="_blank" rel="noreferrer">
             Buy at {order.shop}
             {order !== w.price && `, ${rand(order.rand)}`}
             <ArrowSquareOut size="1.2em" className="flex-none" aria-hidden />
@@ -67,7 +99,7 @@ export function Buy({ whisky: w }: { whisky: Whisky }) {
           {offers.length > 1 && (
             <ul className="mb-3 grid grid-cols-1 gap-2">
               {offers.map((o) => {
-                const url = shopLink(w, o.shop);
+                const url = shopLink(o.shop);
                 const row = 'flex min-h-12 flex-wrap items-center gap-x-3 rounded-lg bg-page px-4 py-2';
                 const inside = (
                   <>

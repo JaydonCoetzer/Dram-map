@@ -82,7 +82,7 @@ export function MapIntro({ open, onClose }: { open: boolean; onClose: () => void
                   <Crosshair size="1.25rem" aria-hidden />
                 </span>
                 <span>
-                  <strong>The green outline</strong> is your taste, once you rate a few. Tap <strong>My taste</strong> for bottles to try.
+                  <strong>The green outline</strong> is your taste, once you rate a few. Tap <strong>Ideas for me</strong> for bottles to try.
                 </span>
               </li>
               <li className="flex items-center gap-3">

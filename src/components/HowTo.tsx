@@ -99,7 +99,7 @@ export function HowTo() {
       <p className="mt-2 max-w-prose sm:text-lg">A few quick questions, from your favourite bottle to your favourite pudding, then whiskeys picked for you.</p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <Link to="/quiz" className="btn btn-main">
-          {quiz ? 'See my matches' : 'Take the quiz'}
+          {quiz ? 'See my taste' : 'Take the quiz'}
         </Link>
         {quiz && (
           <Link to="/quiz" state={{ redo: true }} className="link inline-flex min-h-11 items-center">

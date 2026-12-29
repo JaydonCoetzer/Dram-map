@@ -69,5 +69,5 @@ it('finds saved whiskeys again, last one first', () => {
   const saved = savedWhiskies(shelf, byKey).map((w) => w.key);
   expect(saved).toEqual(['bells', 'talisker10', 'jameson']);
   const count = Object.fromEntries(LISTS.map((l) => [l.id, saved.filter((k) => l.has(shelf[k])).length]));
-  expect(count).toEqual({ all: 3, liked: 1, want: 1, rated: 2, own: 1 });
+  expect(count).toEqual({ all: 3, top: 0, liked: 1, want: 1, rated: 2, own: 1 });
 });

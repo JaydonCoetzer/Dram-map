@@ -1,7 +1,7 @@
 import type { Quiz } from './quiz';
 import { MERGED, toKey, type Imported } from './whisky';
 
-export type ShelfItem = { stars?: number; want?: boolean; have?: boolean; note?: string; /** Flavour wheel slugs. */ tastes?: string[]; /** Other bottles it was put next to: 1 if this one was chosen, 0 if it was too close to call. */ versus?: Record<string, 0 | 1> };
+export type ShelfItem = { stars?: number; want?: boolean; have?: boolean; note?: string; /** Flavour wheel slugs. */ tastes?: string[]; /** Other bottles it was put next to: 1 if this one was chosen, 0 if it was too close to call. */ versus?: Record<string, 0 | 1>; /** Place in their top 5, 1 is best. */ top?: number };
 
 /** Everything personal: kept on this device, and in Supabase once signed in. */
 export type Personal = {
@@ -169,6 +169,7 @@ export function mergeOnSignIn(
 /** The lists on the My list page. "Liked" is 4 or 5 stars, the same as everywhere else. */
 export const LISTS = [
   { id: 'all', name: 'All', has: (i: ShelfItem) => !isEmptyItem(i), empty: 'Nothing saved yet.' },
+  { id: 'top', name: 'Top 5', has: (i: ShelfItem) => !!i.top && (i.stars ?? 0) >= 4, empty: 'Your five favourites, in order. Give a whisky 4 or 5 stars and you can add it here.' },
   { id: 'liked', name: 'Liked', has: (i: ShelfItem) => (i.stars ?? 0) >= 4, empty: 'Whiskeys you give 4 or 5 stars show up here.' },
   { id: 'want', name: 'Want to try', has: (i: ShelfItem) => !!i.want, empty: 'Tap the heart on any bottle to add it here.' },
   { id: 'rated', name: 'Rated', has: (i: ShelfItem) => !!i.stars, empty: 'Open a whisky and tap a star to see it here.' },

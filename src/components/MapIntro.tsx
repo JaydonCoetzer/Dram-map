@@ -1,5 +1,6 @@
 import { Crosshair, MagnifyingGlass } from '@phosphor-icons/react';
 import { useEffect, useRef } from 'react';
+import { PART_COLOURS, PARTS } from '../lib/profile';
 import { CORNERS } from '../lib/tasteMap';
 import { useApp } from '../state/AppState';
 import { Bottle } from './Bottle';
@@ -31,8 +32,8 @@ export function MapIntro({ open, onClose }: { open: boolean; onClose: () => void
               How the map works
             </h2>
             <p className="mt-2">
-              Each badge is a whisky, placed by how it tastes. Higher up is smokier. Further left is lighter and more
-              delicate, further right is fuller and richer. Price plays no part.
+              Each badge is a whisky, placed by how it tastes. Higher up is <strong>smokier</strong>, lower down is gentler.
+              Further right is <strong>richer</strong>, further left is lighter. Price plays no part.
             </p>
             <ul className="mt-4 grid grid-cols-2 gap-px overflow-hidden rounded-lg bg-line">
               {CORNERS.map(([name, key]) => {
@@ -49,6 +50,15 @@ export function MapIntro({ open, onClose }: { open: boolean; onClose: () => void
                   )
                 );
               })}
+            </ul>
+            <p className="mt-4">The colour of its ring is its main flavour:</p>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1.5">
+              {PARTS.map((k) => (
+                <li key={k} className="flex items-center gap-1.5 font-semibold">
+                  <span className="h-4 w-4 rounded-full" style={{ background: PART_COLOURS[k] }} aria-hidden />
+                  {k[0].toUpperCase() + k.slice(1)}
+                </li>
+              ))}
             </ul>
             <ul className="mt-5 space-y-3.5 leading-snug">
               <li className="flex items-center gap-3">

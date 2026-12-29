@@ -78,8 +78,8 @@ export function FlavourDial({ whisky, className = '' }: { whisky: Whisky; classN
   );
 }
 
-/** "Smoky and rich", in the words the filters use. */
-export const flavourWords = (w: Whisky) => {
+/** "Smoky and rich", or "Smoky, rich and spicy" with the flavour that stands out. */
+export const flavourWords = (w: Whisky, also?: string | null) => {
   const body = bodyLevel(w)?.toLowerCase();
-  return `${smokeLevel(w)} and ${body === 'medium' ? 'medium bodied' : body}`;
+  return `${smokeLevel(w)}${also ? ',' : ' and'} ${body === 'medium' ? 'medium bodied' : body}${also ? ` and ${also}` : ''}`;
 };

@@ -14,7 +14,7 @@ import { bottlePhoto } from '../lib/images';
 import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, shops,
   pricedAt, soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { brandFamily } from '../lib/search';
-import { myProfile, profile } from '../lib/profile';
+import { myProfile, profile, standsOut } from '../lib/profile';
 import { because, moreLike } from '../lib/taste';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
@@ -233,9 +233,9 @@ export function WhiskyPage() {
                 )}
                 <div>
                   <div className="flex items-center gap-1">
-                    <p className="font-display text-2xl leading-tight">{flavourWords(w)}</p>
+                    <p className="font-display text-2xl leading-tight">{flavourWords(w, standsOut(w))}</p>
                     <InfoButton about="How to read the flavours">
-                      {shape && 'The further a colour reaches, the stronger that flavour is next to other whiskeys. '}
+                      {shape && 'The further a colour reaches, the stronger that flavour is next to other whiskeys. A short smoky slice means gentle, and a short rich slice means light. '}
                       Smoke is the taste of peat fires, strongest in whiskeys from Islay. Rich whiskeys taste fuller and
                       sweeter, often from sherry casks. Light ones are fresher and easier to sip.
                     </InfoButton>

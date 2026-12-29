@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { myProfile, PARTS, profile, strongest, USUAL, usualShares } from './profile';
+import { myProfile, PARTS, profile, strongest, tasteWords, USUAL, usualShares } from './profile';
 import type { Rated } from './taste';
 import { CATALOGUE } from './whisky';
 
@@ -27,4 +27,8 @@ it('compares with shares that still match our bottles', () => {
   const now = usualShares();
   for (const part of ['sweet', 'fruity', 'spicy'] as const)
     now[part].forEach((x, i) => expect(Math.abs(x - USUAL[part][i]), `Put these in USUAL: ${JSON.stringify(now)}`).toBeLessThan(0.03));
+});
+it('describes a bottle by smoke and body first, then what stands out', () => {
+  expect(tasteWords(of('macallan12'))).toBe('Gentle, rich, spicy');
+  expect(tasteWords(of('laphroaig10'))).toBe('Smoky, light');
 });

@@ -18,23 +18,30 @@ import {
   rand,
   region,
   REGIONS,
-  soldOut,
-  SMOKE_LEVELS,
   smokeLevel,
-  styleWords,
+  SMOKE_LEVELS,
+  soldOut,
   type Placed,
   type Point,
   type Whisky,
 } from '../lib/whisky';
+import { mainPart, PART_COLOURS, PARTS, tasteWords } from '../lib/profile';
 import { fame, moreLike, similarPrice } from '../lib/taste';
 import { pullsOf, tasteIdeas, tasteMap } from '../lib/tasteMap';
 import { useApp } from '../state/AppState';
 
-type ColourBy = 'region' | 'price' | 'smoke' | 'mine';
+type ColourBy = 'flavour' | 'region' | 'price' | 'smoke' | 'mine';
+const named = (part: string) => part[0].toUpperCase() + part.slice(1);
+const UNCLEAR = 'Mild or unknown';
 const COLOURS: Record<
   ColourBy,
   { title: string; groups: readonly { name: string; colour: string }[]; get: (w: Whisky, s: Shelf) => string | null }
 > = {
+  flavour: {
+    title: 'Colour by flavour',
+    groups: [...PARTS.map((k) => ({ name: named(k), colour: PART_COLOURS[k] })), { name: UNCLEAR, colour: '#8f918a' }],
+    get: (w) => named(mainPart(w) ?? UNCLEAR),
+  },
   region: { title: 'Colour by region', groups: REGIONS.filter((r) => r.name !== 'Liqueurs and flavoured'), get: region },
   price: { title: 'Colour by price', groups: PRICE_BANDS, get: priceBand },
   smoke: { title: 'Colour by smoke level', groups: SMOKE_LEVELS, get: smokeLevel },
@@ -147,7 +154,7 @@ export function MapPage() {
   const focus = asked && isPlaced(asked) ? asked : null;
   const [find, setFind] = useState(focus?.name ?? '');
   const taste = !focus && params.has('taste');
-  const [by, setBy] = useState<ColourBy>('region');
+  const [by, setBy] = useState<ColourBy>('flavour');
   const [hidden, setHidden] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState(false);
   const [intro, setIntro] = useState(false);
@@ -888,7 +895,7 @@ export function MapPage() {
                   {several
                     ? 'Tap one to see what is near it.'
                     : focus
-                      ? `${styleWords(focus)}${focus.price ? `. ${rand(focus.price.rand)}` : wide ? '. No price yet' : ''}`
+                      ? `${tasteWords(focus)}${focus.price ? `. ${rand(focus.price.rand)}` : wide ? '. No price yet' : ''}`
                       : wide
                         ? `${zones && zones.areas.length > 1 ? `The ${zones.areas.length} shaded areas are` : 'The shaded area is'} what you enjoy. Every rating changes the shape.`
                         : 'Grows as you rate'}

@@ -1,9 +1,10 @@
 import { ArrowRight, CaretDown, Heart, MagnifyingGlass, Star, X } from '@phosphor-icons/react';
 import { Link } from 'react-router-dom';
-import { matchPercent, rand, region, REGIONS, soldOut, styleWords, type Point, type Whisky } from '../lib/whisky';
+import { matchPercent, rand, region, REGIONS, soldOut, type Point, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { Bottle } from './Bottle';
-import { MiniDial } from './Compass';
+import { tasteWords } from '../lib/profile';
+import { MiniProfile } from './FlavourProfile';
 
 export function StarRow({ stars, className = '' }: { stars: number; className?: string }) {
   return (
@@ -60,8 +61,8 @@ export function WhiskyCard({
         <span className="mt-1 text-sm text-mute">
           {placed ? (
             <span className="flex items-center gap-2">
-              <MiniDial whisky={whisky} className="h-5.5 w-5.5 flex-none" />
-              {styleWords(whisky)}
+              <MiniProfile whisky={whisky} className="h-5.5 w-5.5 flex-none" />
+              {tasteWords(whisky)}
             </span>
           ) : (
             region(whisky)

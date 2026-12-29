@@ -40,7 +40,7 @@ export function Browse() {
   return (
     <div className="relative overflow-x-clip">
       <title>{`${only ?? 'Browse whiskeys'} | Potstill`}</title>
-      <div aria-hidden="true" className="arch absolute top-6 left-1/2 h-140 w-[min(34rem,94vw)] -translate-x-1/2" />
+      <div aria-hidden="true" className="arch absolute top-6 left-1/2 h-140 w-[min(34rem,94vw)] -translate-x-1/2 mask-[linear-gradient(#000_45%,transparent)]" />
       <div className="wrap relative pt-8 pb-9 lg:pt-12 lg:pb-12">
         <header className="mx-auto max-w-xl text-center">
           <h1 className="text-[min(2rem,10vw)] wrap-anywhere sm:text-6xl">{only ?? 'Browse whiskeys'}</h1>
@@ -56,6 +56,9 @@ export function Browse() {
           role="group"
           aria-label="Quick picks"
         >
+          <Link to="/brands" className="btn flex-none px-4">
+            Brands A to Z
+          </Link>
           {COLLECTIONS.map((c) => {
             const on = same(filters, c.filters);
             return (
@@ -77,7 +80,7 @@ export function Browse() {
               Filters{active ? ` (${active})` : ''}
             </button>
             <p role="status" className="text-lg max-sm:order-last max-sm:w-full">
-              <span className="font-semibold text-accent">{shown.length}</span> {shown.length === 1 ? 'bottle' : 'bottles'}
+              <span className="font-semibold text-accent">{shown.length.toLocaleString('en-US')}</span> {shown.length === 1 ? 'bottle' : 'bottles'}
             </p>
           </div>
           <Dropdown
@@ -127,7 +130,7 @@ export function Browse() {
           {sorted.length > limit && (
             <div className="mt-8 text-center">
               <p className="mb-3 text-mute">
-                Showing {limit} of {sorted.length}
+                Showing {limit} of {sorted.length.toLocaleString('en-US')}
               </p>
               <button className="btn btn-main px-8" onClick={() => setLimit(limit + PAGE_SIZE)}>
                 Show more

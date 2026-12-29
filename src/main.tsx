@@ -4,6 +4,7 @@ import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { Account } from './pages/Account';
 import { Broken } from './pages/Broken';
+import { Brands } from './pages/Brands';
 import { Browse } from './pages/Browse';
 import { Compare } from './pages/Compare';
 import { Credits } from './pages/Credits';
@@ -28,6 +29,7 @@ const router = createBrowserRouter([
       { path: '/', element: <Home /> },
       { path: '/whiskies', element: <Browse /> },
       { path: '/whiskies/:key', element: <WhiskyPage /> },
+      { path: '/brands', element: <Brands /> },
       { path: '/compare', element: <Compare /> },
       { path: '/map', element: <MapPage /> },
       { path: '/flavours', element: <Flavours /> },

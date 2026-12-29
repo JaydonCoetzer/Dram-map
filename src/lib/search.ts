@@ -6,6 +6,8 @@ export const plain = (text: string) =>
     .normalize('NFD')
     .replace(/[\u0300-\u036f'’`]/g, '')
     .toLowerCase()
+    // "D.E.W." and "DEW" are the same word.
+    .replace(/\b(?:[a-z]\.){2,}/g, (x) => x.replaceAll('.', ''))
     .replace(/(\d+)\s*(yo|yrs?|years?)(\s+old)?\b/g, '$1')
     .replace(/[^\p{L}\p{N}]+/gu, ' ')
     .trim();

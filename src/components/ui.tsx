@@ -160,12 +160,14 @@ export function SearchBox({
   onSubmit,
   id,
   placeholder = 'Try honey or Irish',
+  label = 'Search by name, flavour or region',
 }: {
   value: string;
   onChange: (v: string) => void;
   onSubmit?: () => void;
   id: string;
   placeholder?: string;
+  label?: string;
 }) {
   return (
     <form
@@ -177,7 +179,7 @@ export function SearchBox({
       }}
     >
       <label htmlFor={id} className="sr-only">
-        Search by name, flavour or region
+        {label}
       </label>
       <MagnifyingGlass size="1.3rem" className="search-icon" aria-hidden />
       <input

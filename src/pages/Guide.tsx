@@ -112,7 +112,7 @@ const TOPICS: { id: string; title: string; body: ReactNode }[] = [
           ['Highlands', 'A wide range, from light to rich.', 'glenmorangie12'],
           ['Lowlands', 'Light and soft.', 'auchentoshan12'],
           ['Islay', 'Peat smoke and sea air.', 'laphroaig10'],
-          ['Campbeltown', 'Salty and a little oily.', 'glenscotiadoublecaskrumfinish'],
+          ['Campbeltown', 'Salty and a little oily.', 'springbank10'],
           ['Islands', 'Coastal, often with some smoke.', 'talisker10'],
         ]}
       />

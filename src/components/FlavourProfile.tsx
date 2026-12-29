@@ -1,6 +1,4 @@
-import { level, PART_COLOURS, PARTS, profile, type Part, type Profile } from '../lib/profile';
-import type { Whisky } from '../lib/whisky';
-import { MiniDial } from './Compass';
+import { level, PART_COLOURS, PARTS, type Part, type Profile } from '../lib/profile';
 
 const STEP = 360 / PARTS.length;
 const HUB = 17;
@@ -20,23 +18,6 @@ const NAMES: Record<Part, { x: number; y: number; anchor: 'start' | 'middle' | '
   fruity: { x: -60, y: 82, anchor: 'end' },
   spicy: { x: -87, y: -28, anchor: 'end' },
 };
-
-/** The same five slices as a small icon. Bottles without a profile keep the needle. */
-export function MiniProfile({ whisky, className = '' }: { whisky: Whisky; className?: string }) {
-  const p = profile(whisky);
-  if (!p) return <MiniDial whisky={whisky} className={className} />;
-  return (
-    <svg viewBox="-90 -90 180 180" className={className} aria-hidden="true">
-      <circle r="85" className="fill-arch stroke-edge" strokeWidth="7" />
-      {PARTS.map((k, i) => {
-        const r = 14 + 64 * Math.max(0.08, p[k]);
-        return (
-          <path key={k} d={`M0 0L${at(r, (i - 0.5) * STEP)}A${r} ${r} 0 0 1 ${at(r, (i + 0.5) * STEP)}Z`} fill={PART_COLOURS[k]} strokeWidth="5" className="stroke-arch" />
-        );
-      })}
-    </svg>
-  );
-}
 
 const spoken = (p: Profile) => PARTS.map((k) => `${k} ${level(p[k])}`).join(', ');
 

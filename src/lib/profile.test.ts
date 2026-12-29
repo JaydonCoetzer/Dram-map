@@ -31,6 +31,7 @@ it('compares with shares that still match our bottles', () => {
 it('describes a bottle by smoke and body first, then what stands out', () => {
   expect(tasteWords(of('macallan12'))).toBe('Gentle, rich, spicy');
   expect(tasteWords(of('laphroaig10'))).toBe('Smoky, light');
+  expect(tasteWords(of('talisker10'))).toBe('Smoky, spicy');
 });
 
 it('says in words how a bottle differs from your taste', () => {

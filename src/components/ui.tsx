@@ -5,7 +5,6 @@ import { matchPercent, rand, region, REGIONS, soldOut, type Point, type Whisky }
 import { useApp } from '../state/AppState';
 import { Bottle } from './Bottle';
 import { tasteWords } from '../lib/profile';
-import { MiniProfile } from './FlavourProfile';
 
 export function StarRow({ stars, className = '' }: { stars: number; className?: string }) {
   return (
@@ -60,14 +59,7 @@ export function WhiskyCard({
           {whisky.name}
         </span>
         <span className="mt-1 text-sm text-mute">
-          {placed ? (
-            <span className="flex items-center gap-2">
-              <MiniProfile whisky={whisky} className="h-5.5 w-5.5 flex-none" />
-              {tasteWords(whisky)}
-            </span>
-          ) : (
-            region(whisky)
-          )}
+          {placed ? tasteWords(whisky) : region(whisky)}
         </span>
         {!!item?.stars && <StarRow stars={item.stars} className="mt-1" />}
         {matchTo && placed && (

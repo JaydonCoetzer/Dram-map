@@ -1,4 +1,5 @@
-import { ArrowRight, CaretDown, Heart, MagnifyingGlass, Star, X } from '@phosphor-icons/react';
+import { ArrowRight, CaretDown, CaretLeft, CaretRight, Heart, MagnifyingGlass, Star, X } from '@phosphor-icons/react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { matchPercent, rand, region, REGIONS, soldOut, type Point, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
@@ -146,13 +147,50 @@ export const Grid = ({ children }: { children: React.ReactNode }) => (
   <div className="grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4">{children}</div>
 );
 
-export const Rail = ({ whiskies, label, matchTo, extra }: { whiskies: Whisky[]; label: string; matchTo?: Point; extra?: (w: Whisky) => string }) => (
-  <div className="rail" role="group" aria-label={label} tabIndex={0}>
-    {whiskies.map((w) => (
-      <WhiskyCard key={w.key} whisky={w} matchTo={matchTo} extra={extra?.(w)} className="w-40 flex-none sm:w-52 snap-start scroll-mx-6" />
-    ))}
-  </div>
-);
+export function Rail({ whiskies, label, matchTo, extra }: { whiskies: Whisky[]; label: string; matchTo?: Point; extra?: (w: Whisky) => string }) {
+  const row = useRef<HTMLDivElement>(null);
+  const [more, setMore] = useState({ back: false, on: false });
+  const look = () => {
+    const r = row.current;
+    if (!r) return;
+    const back = r.scrollLeft > 8;
+    const on = r.scrollLeft + r.clientWidth < r.scrollWidth - 8;
+    setMore((m) => (m.back === back && m.on === on ? m : { back, on }));
+  };
+  useEffect(() => {
+    look();
+    const watch = new ResizeObserver(look);
+    watch.observe(row.current!);
+    return () => watch.disconnect();
+  }, [whiskies.length]);
+  const slide = (way: 1 | -1) => {
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    row.current?.scrollBy({ left: way * row.current.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
+  };
+  // A finger swipes the row, and the arrow keys move it, so the buttons are only for a mouse.
+  const arrow = (way: 1 | -1, side: string) => (
+    <button
+      type="button"
+      tabIndex={-1}
+      aria-hidden
+      onClick={() => slide(way)}
+      className={`absolute top-24 hidden h-11 w-11 place-items-center rounded-full border border-line bg-arch shadow-[0_2px_10px_rgb(35_37_34/0.14)] transition-[border-color,scale] duration-150 ease-out hover:border-ink active:scale-[0.95] pointer-fine:grid ${side}`}
+    >
+      {way > 0 ? <CaretRight size="1.2em" weight="bold" /> : <CaretLeft size="1.2em" weight="bold" />}
+    </button>
+  );
+  return (
+    <div className="relative">
+      <div ref={row} onScroll={look} className="rail" role="group" aria-label={label} tabIndex={0}>
+        {whiskies.map((w) => (
+          <WhiskyCard key={w.key} whisky={w} matchTo={matchTo} extra={extra?.(w)} className="w-40 flex-none sm:w-52 snap-start scroll-mx-6" />
+        ))}
+      </div>
+      {more.back && arrow(-1, 'left-0 sm:-left-4')}
+      {more.on && arrow(1, 'right-0 sm:-right-4')}
+    </div>
+  );
+}
 
 export function SearchBox({
   value,

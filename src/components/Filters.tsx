@@ -1,4 +1,4 @@
-import { X } from '@phosphor-icons/react';
+import { Check, X } from '@phosphor-icons/react';
 import { useEffect, useRef } from 'react';
 import { countFilters, FILTER_GROUPS, optionCounts, type FilterKey, type Filters } from '../lib/filters';
 import type { Whisky } from '../lib/whisky';
@@ -16,7 +16,7 @@ function Groups({ own }: { own?: OwnFilters }) {
   const { all, filters } = own ?? app;
   const toggleFilter = own?.toggle ?? app.toggleFilter;
   return (
-    <div className="divide-y divide-line border-y border-line">
+    <div className="divide-y divide-line">
       {FILTER_GROUPS.map((g) => {
         const counts = optionCounts(g, all, filters, shelf);
         const chosen = filters[g.key] ?? [];
@@ -26,27 +26,24 @@ function Groups({ own }: { own?: OwnFilters }) {
         return (
           <details key={g.key} open={OPEN.has(g.key) || chosen.length > 0}>
             <summary className="min-h-12 py-3 text-lg font-bold">{g.title}</summary>
-            <div className="pb-3">
-              {g.key === 'taste' && <p className="pb-1 text-sm text-mute">From the distillery's general notes.</p>}
-              {options.map((value) => {
-                const on = chosen.includes(value);
-                const n = counts[value] ?? 0;
-                return (
-                  <label
-                    key={value}
-                    className="flex min-h-11 items-center gap-3 rounded-md px-1 hover:bg-tint has-focus-visible:outline-3 has-focus-visible:outline-accent"
-                  >
-                    <input
-                      type="checkbox"
-                      className="h-6 w-6 flex-none accent-ink focus-visible:outline-none"
-                      checked={on}
-                      onChange={() => toggleFilter(g.key, value)}
-                    />
-                    <span className={`flex-1 leading-tight ${on ? 'font-bold' : ''}`}>{value}</span>
-                    <span className="text-sm text-mute tabular-nums">{n}</span>
-                  </label>
-                );
-              })}
+            <div className="relative pb-4">
+              {g.key === 'taste' && <p className="pb-2.5 text-sm text-mute">From the distillery's general notes.</p>}
+              <div className="flex flex-wrap gap-2">
+                {options.map((value) => {
+                  const on = chosen.includes(value);
+                  return (
+                    <label
+                      key={value}
+                      className={`relative inline-flex min-h-11 items-center gap-2 rounded-pill border px-4 py-1.5 leading-tight font-semibold transition-[color,background-color,border-color,scale] duration-150 ease-out active:scale-[0.97] has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent ${on ? 'border-olive bg-olive text-page' : 'border-line bg-arch hover:border-ink'}`}
+                    >
+                      <input type="checkbox" className="absolute inset-0 h-full w-full cursor-pointer opacity-0" checked={on} onChange={() => toggleFilter(g.key, value)} />
+                      {on && <Check size="1em" weight="bold" className="flex-none" aria-hidden />}
+                      {value}
+                      <span className={`text-sm font-normal tabular-nums ${on ? '' : 'text-mute'}`}>{counts[value] ?? 0}</span>
+                    </label>
+                  );
+                })}
+              </div>
             </div>
           </details>
         );
@@ -87,7 +84,7 @@ export function FilterDialog({ open, onClose, count, own }: { open: boolean; onC
               Clear all
             </button>
             <button className="btn btn-main flex-1" onClick={onClose}>
-              Show {found} {found === 1 ? 'bottle' : 'bottles'}
+              Show {found.toLocaleString('en-US')} {found === 1 ? 'bottle' : 'bottles'}
             </button>
           </div>
         </div>

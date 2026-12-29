@@ -35,7 +35,7 @@ export function Nudge() {
   const likely = likelyTried(shelf, byKey);
   return (
     <section aria-labelledby="nudge-title" className="wrap py-6">
-      <div className="max-w-3xl rounded-lg bg-band p-4 sm:p-6">
+      <div className="rounded-lg bg-band p-4 sm:p-6 lg:p-8">
         {thanks && w ? (
           <>
             <h2 ref={title} id="nudge-title" tabIndex={-1} className="text-2xl outline-none sm:text-3xl">
@@ -72,27 +72,30 @@ export function Nudge() {
             </div>
           </div>
         ) : (
-          <>
+          <div className={likely.length ? 'lg:grid lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:gap-x-12' : 'max-w-2xl'}>
+            <div>
             <h2 ref={title} id="nudge-title" tabIndex={-1} className="text-2xl outline-none sm:text-3xl">
               Tried a new whisky lately?
             </h2>
             <p className="mt-1 text-mute">Rate it while you remember it.{likely.length > 0 && ' Was it one of these?'}</p>
+            </div>
             {likely.length > 0 && (
-              <ul className="mt-3 grid grid-cols-3 gap-2.5 sm:max-w-md sm:gap-4">
+              <ul className="mt-3 grid grid-cols-3 gap-2.5 sm:gap-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-0">
                 {likely.map((b) => (
                   <li key={b.key}>
                     <button
                       onClick={() => setW(b)}
-                      className="flex h-full w-full flex-col items-center rounded-lg border border-line bg-page p-2.5 text-center transition-[scale,border-color] duration-150 ease-out hover:border-accent active:scale-[0.98]"
+                      className="flex h-full w-full flex-col items-center rounded-lg border border-line bg-page px-1 py-2.5 text-center transition-[scale,border-color] duration-150 ease-out hover:border-accent active:scale-[0.98]"
                     >
-                      <Bottle whisky={b} className="h-24 w-auto max-w-full object-contain sm:h-28" />
-                      <span className="mt-2 grid flex-1 place-items-center text-sm leading-snug font-semibold wrap-anywhere">{b.name}</span>
+                      <Bottle whisky={b} className="h-24 w-auto max-w-full object-contain sm:h-32" />
+                      <span className="mt-2 grid w-full flex-1 place-items-center text-[0.8rem] leading-snug font-semibold break-words sm:text-base">{b.name}</span>
                     </button>
                   </li>
                 ))}
               </ul>
             )}
             <div className="mt-3">
+              <div>
               <WhiskyPicker
                 chosen={[]}
                 most={1}
@@ -100,11 +103,12 @@ export function Nudge() {
                 hide={Object.keys(shelf).filter((k) => shelf[k].stars)}
                 onChange={([key]) => setW(byKey.get(key) ?? null)}
               />
+              </div>
+              <button className="btn btn-quiet mt-1" onClick={() => close(notNow(state))}>
+                Not now
+              </button>
             </div>
-            <button className="btn btn-quiet mt-2" onClick={() => close(notNow(state))}>
-              Not now
-            </button>
-          </>
+          </div>
         )}
       </div>
     </section>

@@ -157,8 +157,8 @@ export function Layout() {
             </div>
             <div className="max-w-prose space-y-3">
               <p>
-                Prices were checked in December 2026, so confirm with the shop before buying. Bottles we have no photo of
-                are drawn.
+                Prices were checked in December 2026, so confirm with the shop before buying. A drawing means
+                we have no photo of that bottle yet.
               </p>
               <p className="flex flex-wrap gap-x-6">
                 <Link

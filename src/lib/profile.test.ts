@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { myProfile, PARTS, profile, strongest, tasteWords, USUAL, usualShares } from './profile';
+import { myProfile, nextToYours, PARTS, profile, strongest, tasteWords, USUAL, usualShares } from './profile';
 import type { Rated } from './taste';
 import { CATALOGUE } from './whisky';
 
@@ -31,4 +31,10 @@ it('compares with shares that still match our bottles', () => {
 it('describes a bottle by smoke and body first, then what stands out', () => {
   expect(tasteWords(of('macallan12'))).toBe('Gentle, rich, spicy');
   expect(tasteWords(of('laphroaig10'))).toBe('Smoky, light');
+});
+
+it('says in words how a bottle differs from your taste', () => {
+  const mine = { smoky: 0.2, rich: 0.4, sweet: 0.6, fruity: 0.4, spicy: 0.4 };
+  expect(nextToYours({ ...mine, rich: 0.8, fruity: 0.7, sweet: 0.35 }, mine)).toBe('Richer, fruitier and less sweet than you usually like.');
+  expect(nextToYours({ ...mine, smoky: 0.3 }, mine)).toBe('Very close to what you usually like.');
 });

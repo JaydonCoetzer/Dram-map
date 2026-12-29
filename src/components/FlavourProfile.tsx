@@ -40,15 +40,16 @@ export function MiniProfile({ whisky, className = '' }: { whisky: Whisky; classN
 
 const spoken = (p: Profile) => PARTS.map((k) => `${k} ${level(p[k])}`).join(', ');
 
-/** Five slices that reach further out the stronger that flavour is. `mine` draws someone's own taste over it. */
-export function FlavourProfile({ shape, mine, about, className = '' }: { shape: Profile; mine?: Profile | null; about: string; className?: string }) {
+/** Five slices that reach further out the stronger that flavour is. `title` is for two side by side, which need larger names. */
+export function FlavourProfile({ shape, about, title, className = '' }: { shape: Profile; about: string; title?: string; className?: string }) {
   return (
     <figure className={className}>
+      {title && <figcaption className="mb-1 text-center font-semibold">{title}</figcaption>}
       <svg
-        viewBox="-134 -110 268 204"
+        viewBox={title ? '-142 -116 284 220' : '-134 -110 268 204'}
         className="w-full"
         role="img"
-        aria-label={`${about}: ${spoken(shape)}.${mine ? ` Your taste: ${spoken(mine)}.` : ''}`}
+        aria-label={`${about}: ${spoken(shape)}.`}
       >
         <circle r={RIM + 3} className="fill-arch stroke-line" />
         {PARTS.map((k, i) => (
@@ -59,31 +60,14 @@ export function FlavourProfile({ shape, mine, about, className = '' }: { shape: 
         ))}
         {/* The star from the P in the logo. */}
         <path d="M0-10Q1.8-1.8 10 0Q1.8 1.8 0 10Q-1.8 1.8-10 0Q-1.8-1.8 0-10Z" className="fill-accent" />
-        {mine &&
-          (['stroke-arch', 'stroke-ink'] as const).map((colour, layer) => (
-            <g key={colour} className={colour} fill="none" strokeWidth={layer ? 2.5 : 6} strokeLinecap="round">
-              {PARTS.map((k, i) => {
-                const r = reach(mine[k]);
-                return <path key={k} d={`M${at(r, (i - 0.42) * STEP)}A${r} ${r} 0 0 1 ${at(r, (i + 0.42) * STEP)}`} />;
-              })}
-            </g>
-          ))}
-        <g className="fill-ink text-[15px] font-semibold">
+        <g className={`fill-ink font-semibold ${title ? 'text-[21px]' : 'text-[15px]'}`}>
           {PARTS.map((k) => (
-            <text key={k} x={NAMES[k].x} y={NAMES[k].y} textAnchor={NAMES[k].anchor}>
+            <text key={k} x={NAMES[k].x} y={NAMES[k].y + (title && NAMES[k].y > 0 ? 8 : 0)} textAnchor={NAMES[k].anchor}>
               {k[0].toUpperCase() + k.slice(1)}
             </text>
           ))}
         </g>
       </svg>
-      {mine && (
-        <figcaption className="mt-1 flex items-center justify-center gap-2 text-sm text-mute">
-          <svg viewBox="0 0 24 6" className="w-6" aria-hidden="true">
-            <path d="M2 3H22" className="stroke-ink" strokeWidth="2.5" strokeLinecap="round" />
-          </svg>
-          Your taste
-        </figcaption>
-      )}
     </figure>
   );
 }

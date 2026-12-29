@@ -121,7 +121,7 @@ export function QuickActions({ whisky, children }: { whisky: Whisky; children?: 
         type="button"
         disabled={!canEdit}
         aria-pressed={!!item.want}
-        className={`btn ${item.want ? 'btn-on' : 'btn-main'}`}
+        className={`btn ${item.want ? 'btn-on' : item.stars || item.have ? '' : 'btn-main'}`}
         onClick={() => updateItem(whisky.key, { want: !item.want })}
       >
         <Heart size="1.3em" weight={item.want ? 'fill' : 'regular'} aria-hidden />

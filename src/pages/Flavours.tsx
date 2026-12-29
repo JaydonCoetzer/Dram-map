@@ -20,6 +20,9 @@ const BUDGETS = [400, 600, 1000, 2000];
 /** Most matching flavours first, then price, photo and how well known it is, with one bottle of each brand before any brand repeats. */
 function rank(all: Whisky[], picks: Flavour[]) {
   const turns = new Map<string, number>();
+  // Many gentle whiskeys mention a wisp of smoke. Someone who picks smoke wants the ones that really have it first.
+  const smoke = picks.some((p) => p.types.some((t) => t.name === 'Smoky'));
+  const faint = (w: Whisky) => +(smoke && (w.smoky ?? 0) <= 40);
   return all
     .map((w) => ({ w, hits: matched(w, picks) }))
     .filter((x) => x.hits.length)
@@ -29,7 +32,7 @@ function rank(all: Whisky[], picks: Flavour[]) {
       turns.set(brand(x.w.name), turn + 1);
       return { ...x, turn };
     })
-    .sort((a, b) => b.hits.length - a.hits.length || a.turn - b.turn);
+    .sort((a, b) => b.hits.length - a.hits.length || faint(a.w) - faint(b.w) || a.turn - b.turn);
 }
 
 /** A few words from the tasting notes, starting with the ones that match what was picked. */

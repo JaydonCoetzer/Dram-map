@@ -51,7 +51,7 @@ export function Compare() {
   }, [first, rest, seenKeys, byKey, chosen]);
   const list = typed ? found.slice(0, 6) : ideas.slice(0, chosen.length > 1 ? 3 : 6);
 
-  const rows: { title: string; get: (w: Whisky) => ReactNode }[] = [
+  const rows: { title: string; get: (w: Whisky) => ReactNode; blank?: string }[] = [
     {
       title: 'Lowest price we found',
       get: (w) =>
@@ -72,7 +72,7 @@ export function Compare() {
     { title: 'From', get: region },
     { title: 'Age', get: (w) => age(w) && `${age(w)} years` },
     { title: 'Alcohol', get: (w) => w.details?.strength },
-    { title: 'Your stars', get: (w) => !!shelf[w.key]?.stars && <StarRow stars={shelf[w.key].stars!} /> },
+    { title: 'Your stars', get: (w) => !!shelf[w.key]?.stars && <StarRow stars={shelf[w.key].stars!} />, blank: 'Not rated' },
   ];
   const says = compareWords(chosen);
 
@@ -141,7 +141,7 @@ export function Compare() {
                 ))}
               </tr>
             </thead>
-            {rows.map(({ title, get }) => {
+            {rows.map(({ title, get, blank }) => {
               const cells = chosen.map(get);
               if (!cells.some((c) => c || c === 0)) return null;
               return (
@@ -154,7 +154,7 @@ export function Compare() {
                   <tr>
                     {cells.map((c, i) => (
                       <td key={chosen[i].key} className="pt-0.5 pr-3 pb-3 align-top [overflow-wrap:anywhere] last:pr-0 sm:pr-6 sm:text-lg">
-                        {c || c === 0 ? c : none}
+                        {c || c === 0 ? c : blank ? <span className="text-mute">{blank}</span> : none}
                       </td>
                     ))}
                   </tr>

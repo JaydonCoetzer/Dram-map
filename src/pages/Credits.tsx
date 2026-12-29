@@ -92,7 +92,18 @@ export function Credits() {
           </li>
         ))}
       </ul>
-      <h2 className="mt-7 text-3xl">Emblems</h2>
+      <h2 className="mt-7 text-3xl">Brand logos on the map</h2>
+      <p className="mt-3 max-w-prose">
+        These logos come from the brands' own websites. They belong to the brands, and we only fitted them into a circle.
+      </p>
+      <ul className="mt-3 gap-x-8 sm:columns-2">
+        {[...new Set(Object.values(credits.brands).map((site) => site.replace(/^www\./, '')))].sort().map((site) => (
+          <li key={site} className="py-1.5">
+            {site}
+          </li>
+        ))}
+      </ul>
+      <h2 className="mt-7 text-3xl">Emblems from labels</h2>
       {list(emblems)}
     </div>
   );

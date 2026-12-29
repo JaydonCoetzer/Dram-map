@@ -96,7 +96,7 @@ Map positions for new bottles are estimates, worked out from the brand's other b
 Pictures are found by file name, so adding one needs no code:
 
 - `src/assets/bottles/<whisky key>.webp`: a photo of that exact bottle with the background removed. The key is the last part of the whisky's web address.
-- `src/assets/emblems/<start of the key>.webp`: a square crop of the brand's emblem, used on the map and on drawn bottles.
+- `src/assets/emblems/<start of the key>.webp`: the brand's logo or emblem in a square, used on the map and on drawn bottles. `scripts/brandlogos.py` makes most of them from the logos on brands' own websites, and lists where each came from. The rest are cut from bottle photos, as set in `scripts/emblem-crops.json`.
 
 Whiskeys without a photo get a drawing, and brands without an emblem show initials on the map.
 

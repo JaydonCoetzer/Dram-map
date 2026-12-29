@@ -144,7 +144,7 @@ test('every picture belongs to a whisky and has a credit', () => {
   const bottles = names(import.meta.glob('../assets/bottles/*'));
   const emblems = names(import.meta.glob('../assets/emblems/*'));
   expect(bottles).toEqual([...Object.keys(credits.bottles), ...Object.values(credits.shops).flatMap((s) => s.bottles)].sort());
-  expect(emblems).toEqual([...Object.keys(credits.emblems), ...Object.values(credits.shops).flatMap((s) => s.emblems)].sort());
+  expect(emblems).toEqual([...Object.keys(credits.brands), ...Object.keys(credits.emblems), ...Object.values(credits.shops).flatMap((s) => s.emblems)].sort());
   for (const b of bottles) expect(CATALOGUE.some((w) => w.key === b), b).toBe(true);
   for (const e of emblems) expect(CATALOGUE.some((w) => w.key.startsWith(e)), e).toBe(true);
 });

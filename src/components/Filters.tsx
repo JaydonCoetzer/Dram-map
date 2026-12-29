@@ -1,7 +1,7 @@
 import { Check, X } from '@phosphor-icons/react';
 import { useEffect, useRef } from 'react';
 import { countFilters, FILTER_GROUPS, optionCounts, type FilterKey, type Filters } from '../lib/filters';
-import type { Whisky } from '../lib/whisky';
+import { LOCAL_STORES, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
 /** The groups most people start with stay open. The rest open with a tap. */
@@ -100,7 +100,11 @@ export function ActiveFilters({ own }: { own?: OwnFilters }) {
   const filters = own?.filters ?? app.filters;
   const query = own ? '' : app.query;
   const toggleFilter = own?.toggle ?? app.toggleFilter;
-  const chips = Object.entries(filters).flatMap(([key, values]) => values.map((v) => [key as FilterKey, v] as const));
+  // All the local stores together read as one choice.
+  const local = LOCAL_STORES.every((v) => filters.shop?.includes(v));
+  const chips = Object.entries(filters).flatMap(([key, values]) =>
+    values.filter((v) => !(local && key === 'shop' && LOCAL_STORES.includes(v))).map((v) => [key as FilterKey, v] as const),
+  );
   if (!countFilters(filters) && !query.trim()) return null;
   const chip = (text: string, remove: () => void) => (
     <button
@@ -116,6 +120,7 @@ export function ActiveFilters({ own }: { own?: OwnFilters }) {
   return (
     <div className="flex flex-wrap items-center gap-2">
       {query.trim() && chip(`“${query.trim()}”`, () => setQuery(''))}
+      {local && chip('Local stores', () => LOCAL_STORES.forEach((v) => toggleFilter('shop', v)))}
       {chips.map(([key, v]) => chip(v, () => toggleFilter(key, v)))}
       <button className="link min-h-11 px-2" onClick={() => (own ? own.clear() : startSearch())}>
         Clear all

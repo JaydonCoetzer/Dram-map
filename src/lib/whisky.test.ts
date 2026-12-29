@@ -9,7 +9,7 @@ import { FAMILIES, flavoursOf, matched, slug, togglePick, TYPES } from './flavou
 import { compareWords } from './compare';
 import { asked, questionsFor, quizMatches, quizPicks, scoreQuiz, STYLES } from './quiz';
 import details from '../data/details.json';
-import { brand, CATALOGUE, distillery, forLess, isLiqueur, isPlaced, matchPercent, pricedAt, region, shops, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
+import { brand, CATALOGUE, distillery, forLess, isLiqueur, isPlaced, LOCAL_STORES, matchPercent, pricedAt, region, shops, soldOut, tasteNotes, toKey, withImports, type Placed } from './whisky';
 
 test('catalogue matches the CSV export', () => {
   const lines = csv.trim().split(/\r?\n/).slice(1);
@@ -297,5 +297,6 @@ it('finds what Checkers lists, with or without its price', () => {
   const there = CATALOGUE.filter((w) => shops(w).includes('Checkers'));
   expect(there.length).toBeGreaterThan(90);
   expect(there.some((w) => !pricedAt(w).includes('Checkers'))).toBe(true);
+  for (const store of LOCAL_STORES) expect(CATALOGUE.filter((w) => shops(w).includes(store)).length, store).toBeGreaterThan(20);
   expect(CATALOGUE.every((w) => new Set(shops(w)).size === shops(w).length)).toBe(true);
 });

@@ -8,7 +8,7 @@ export function packList(shelf: Record<string, ShelfItem>) {
   const items = Object.entries(shelf)
     .filter(([, i]) => !isEmptyItem(i))
     .map(([key, i]) =>
-      [key, `${i.stars ?? 0}${i.want ? 'w' : ''}${i.have ? 'h' : ''}`, (i.tastes ?? []).map(pack).join('~'), pack(i.note ?? '')]
+      [key, `${i.stars ?? 0}${i.want ? 'w' : ''}${i.have ? 'h' : ''}${i.top ? `t${i.top}` : ''}`, (i.tastes ?? []).map(pack).join('~'), pack(i.note ?? '')]
         .join('.')
         .replace(/\.+$/, ''),
     );
@@ -21,12 +21,13 @@ export function unpackList(hash: string, known: (key: string) => boolean, tastes
   const list = new Map<string, ShelfItem>();
   for (const part of hash.slice(START.length).split('_')) {
     const [key, marks = '', flavours = '', note = ''] = part.split('.');
-    if (!known(key) || !/^[0-5]w?h?$/.test(marks)) continue;
+    if (!known(key) || !/^[0-5]w?h?(t[1-5])?$/.test(marks)) continue;
     try {
       const item: ShelfItem = {};
       if (+marks[0]) item.stars = +marks[0];
       if (marks.includes('w')) item.want = true;
       if (marks.includes('h')) item.have = true;
+      if (marks.includes('t')) item.top = +marks.slice(-1);
       const had = flavours.split('~').map(decodeURIComponent).filter((t) => tastes.has(t));
       if (had.length) item.tastes = [...new Set(had)];
       const text = decodeURIComponent(note).slice(0, 2000);
@@ -40,9 +41,12 @@ export function unpackList(hash: string, known: (key: string) => boolean, tastes
 }
 
 /** What a copy would add. Anything already saved here stays as it is. */
-export const missingFrom = (shelf: Record<string, ShelfItem>, copy: [string, ShelfItem][]) =>
-  copy.flatMap(([key, item]): [string, ShelfItem][] => {
+export const missingFrom = (shelf: Record<string, ShelfItem>, copy: [string, ShelfItem][]) => {
+  // Two top fives cannot be joined, so the one here wins.
+  const hasTop = Object.values(shelf).some((i) => i.top);
+  return copy.flatMap(([key, item]): [string, ShelfItem][] => {
     const mine = shelf[key] ?? {};
-    const extra = Object.fromEntries(Object.entries(item).filter(([k]) => !mine[k as keyof ShelfItem])) as ShelfItem;
+    const extra = Object.fromEntries(Object.entries(item).filter(([k]) => !mine[k as keyof ShelfItem] && !(hasTop && k === 'top'))) as ShelfItem;
     return isEmptyItem(extra) ? [] : [[key, extra]];
   });
+};

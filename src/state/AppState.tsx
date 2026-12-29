@@ -14,6 +14,7 @@ import { fits, flipFilter, type FilterKey, type Filters, type SortKey } from '..
 import { matchesSearch } from '../lib/search';
 import { quizPoint } from '../lib/quiz';
 import { readLocal, toggleStars, writeLocal, type ListSort, type ShelfItem } from '../lib/shelf';
+import { setTop } from '../lib/topFive';
 import { remote, supabase } from '../lib/supabase';
 import { badgesOf, matchFor as match, ratedOf } from '../lib/taste';
 import { isPlaced, withImports, type Point, type Whisky } from '../lib/whisky';
@@ -97,7 +98,12 @@ function useAppState() {
 
   const rate = useCallback((key: string, stars: number) => {
     const now = store.get().personal.shelf[key]?.stars;
-    return store.updateItem(key, { stars: toggleStars(now, stars) });
+    const next = toggleStars(now, stars);
+    // A bottle they no longer like leaves the top 5 too.
+    return store.updateItem(key, (next ?? 0) < 4 ? { stars: next, top: undefined } : { stars: next });
+  }, []);
+  const saveTop = useCallback((keys: string[]) => {
+    for (const [key, patch] of setTop(store.get().personal.shelf, keys)) store.updateItem(key, patch);
   }, []);
   const updateItem = useCallback((key: string, patch: ShelfItem) => store.updateItem(key, patch), []);
 
@@ -178,6 +184,7 @@ function useAppState() {
     badges,
     rate,
     updateItem,
+    saveTop,
     setQuiz: (q: typeof quiz) => store.updateProfile({ quiz: q }),
     setImports: (i: typeof imports) => store.updateProfile({ imports: i }),
     filters,

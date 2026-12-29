@@ -806,7 +806,7 @@ export function MapPage() {
           onClick={showTaste}
         >
           <Crosshair size="1.3em" aria-hidden />
-          My taste
+          Ideas for me
         </button>
         <Dropdown
           label="Colour the badges by"

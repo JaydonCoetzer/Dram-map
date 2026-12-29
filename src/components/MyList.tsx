@@ -1,23 +1,27 @@
-import { Heart, SlidersHorizontal } from '@phosphor-icons/react';
+import { ArrowUp, Heart, SlidersHorizontal, X } from '@phosphor-icons/react';
 import { useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { countFilters, fits, flipFilter, sortWhiskies, type FilterKey } from '../lib/filters';
 import { matchesSearch } from '../lib/search';
 import { LIST_SORTS, LISTS, savedWhiskies, type ListSort } from '../lib/shelf';
+import { topKeys } from '../lib/topFive';
 import { edges } from '../lib/versus';
 import { rand, type Whisky } from '../lib/whisky';
 import { useApp, type ListView } from '../state/AppState';
 import { Bottle } from './Bottle';
 import { Cabinet, EmptyShelf } from './Cabinet';
 import { ActiveFilters, FilterDialog } from './Filters';
+import { TopFiveHelp } from './TopFive';
 import { Dropdown, SearchBox, StarRow } from './ui';
 
 /** How many show before "See full list". */
 const FIRST = 5;
 
 /** One bottle as a row, so many fit on a screen and are easy to scan. `about` takes the place of their own note. */
-export function Row({ whisky, about }: { whisky: Whisky; about?: string }) {
-  const { shelf, updateItem, canEdit } = useApp();
+export function Row({ whisky, about, place }: { whisky: Whisky; about?: string; /** Its place in the top 5, from 1. */ place?: number }) {
+  const { shelf, updateItem, saveTop, canEdit } = useApp();
+  const top = place ? topKeys(shelf) : [];
+  const corner = 'grid h-11 w-11 place-items-center rounded-full bg-arch text-ink transition-[scale] duration-150 ease-out active:scale-90';
   const item = shelf[whisky.key] ?? {};
   const note = item.note?.trim();
   const marks = [item.want && 'Want to try', item.have && 'I own it'].filter(Boolean).join(', ');
@@ -29,6 +33,7 @@ export function Row({ whisky, about }: { whisky: Whisky; about?: string }) {
         </span>
         <span className="flex min-w-0 flex-col">
           <span className="text-lg leading-snug font-semibold [overflow-wrap:anywhere] group-hover:underline group-hover:underline-offset-4">
+            {place && <span className="mr-1.5 font-display text-2xl text-accent">{place}</span>}
             {whisky.name}
           </span>
           {!!item.stars && <StarRow stars={item.stars} className="mt-1" />}
@@ -44,15 +49,33 @@ export function Row({ whisky, about }: { whisky: Whisky; about?: string }) {
           )}
         </span>
       </Link>
-      <button
-        className="absolute top-2 right-2 grid h-11 w-11 place-items-center rounded-full bg-arch text-ink transition-[scale] duration-150 ease-out active:scale-90"
-        aria-pressed={!!item.want}
-        aria-label={`Want to try ${whisky.name}`}
-        disabled={!canEdit}
-        onClick={() => updateItem(whisky.key, { want: !item.want })}
-      >
-        <Heart size="1.4rem" weight={item.want ? 'fill' : 'regular'} aria-hidden />
-      </button>
+      {place ? (
+        <span className="absolute inset-y-2 right-2 flex flex-col justify-between">
+          <button className={corner} aria-label={`Take ${whisky.name} out of my top 5`} disabled={!canEdit} onClick={() => saveTop(top.filter((k) => k !== whisky.key))}>
+            <X size="1.2rem" aria-hidden />
+          </button>
+          {place > 1 && (
+            <button
+              className={corner}
+              aria-label={`Move ${whisky.name} up to number ${place - 1}`}
+              disabled={!canEdit}
+              onClick={() => saveTop([...top.slice(0, place - 2), whisky.key, top[place - 2], ...top.slice(place)])}
+            >
+              <ArrowUp size="1.2rem" aria-hidden />
+            </button>
+          )}
+        </span>
+      ) : (
+        <button
+          className={`absolute top-2 right-2 ${corner}`}
+          aria-pressed={!!item.want}
+          aria-label={`Want to try ${whisky.name}`}
+          disabled={!canEdit}
+          onClick={() => updateItem(whisky.key, { want: !item.want })}
+        >
+          <Heart size="1.4rem" weight={item.want ? 'fill' : 'regular'} aria-hidden />
+        </button>
+      )}
     </li>
   );
 }
@@ -70,11 +93,13 @@ export function MyList() {
   const sort = listView.sort ?? (current.id === 'liked' || current.id === 'rated' ? 'stars' : 'new');
   const q = query.trim().toLowerCase();
   const edge = useMemo(() => edges(shelf), [shelf]);
-  const inList = saved.filter((w) => current.has(shelf[w.key]));
-  const searched = inList.filter((w) => !q || matchesSearch(w, q) || shelf[w.key].note?.toLowerCase().includes(q));
-  const narrowed = searched.filter((w) => fits(w, filters, shelf));
+  const isTop = current.id === 'top';
+  const inList = isTop ? topKeys(shelf).flatMap((k) => byKey.get(k) ?? []) : saved.filter((w) => current.has(shelf[w.key]));
+  // Five at most, and in their own order, so there is nothing to search, filter or sort.
+  const searched = isTop ? inList : inList.filter((w) => !q || matchesSearch(w, q) || shelf[w.key].note?.toLowerCase().includes(q));
+  const narrowed = isTop ? inList : searched.filter((w) => fits(w, filters, shelf));
   const list =
-    sort === 'new'
+    isTop || sort === 'new'
       ? narrowed
       : sort === 'stars'
         ? [...narrowed].sort((a, b) => (shelf[b.key].stars ?? 0) - (shelf[a.key].stars ?? 0) || (edge.get(b.key) ?? 0) - (edge.get(a.key) ?? 0))
@@ -105,12 +130,12 @@ export function MyList() {
               setParams(l.id === 'all' ? {} : { list: l.id }, { replace: true, preventScrollReset: true });
             }}
           >
-            {l.name} <span className="tabular-nums">{saved.filter((w) => l.has(shelf[w.key])).length}</span>
+            {l.name} {l.id !== 'top' && <span className="tabular-nums">{saved.filter((w) => l.has(shelf[w.key])).length}</span>}
           </button>
         ))}
       </div>
       {list.length > 0 && <Cabinet whiskies={list} name={current.name} />}
-      {(saved.length > FIRST || q || active > 0) && (
+      {!isTop && (saved.length > FIRST || q || active > 0) && (
         <div className="mt-4 flex flex-wrap gap-2.5">
           <div className="w-full md:w-auto md:max-w-md md:flex-1">
             <SearchBox id="my-search" value={query} onChange={(v) => change({ query: v })} placeholder="Find one of yours" />
@@ -128,7 +153,7 @@ export function MyList() {
           />
         </div>
       )}
-      {active > 0 && (
+      {!isTop && active > 0 && (
         <div className="mt-3">
           <ActiveFilters own={own} />
         </div>
@@ -138,8 +163,8 @@ export function MyList() {
       </p>
       {visible.length ? (
         <ul className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {visible.map((w) => (
-            <Row key={w.key} whisky={w} />
+          {visible.map((w, i) => (
+            <Row key={w.key} whisky={w} place={isTop ? i + 1 : undefined} />
           ))}
           {/* Fills the last place of the grid on wide screens. */}
           {list.length > FIRST && (
@@ -184,6 +209,7 @@ export function MyList() {
           </button>
         </div>
       )}
+      {isTop && <TopFiveHelp />}
       <FilterDialog open={open} onClose={() => setOpen(false)} count={list.length} own={own} />
     </section>
   );

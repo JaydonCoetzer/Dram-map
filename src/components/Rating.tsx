@@ -7,6 +7,7 @@ import { ENOUGH } from '../lib/taste';
 import type { Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { BadgeMark } from './Badges';
+import { TopFiveButton } from './TopFive';
 
 const WORDS = ['', 'Not for me', 'Not great', 'It was fine', 'I like it', 'I love it'];
 
@@ -167,6 +168,7 @@ export function RatingPanel({ whisky }: { whisky: Whisky }) {
       </h2>
       <fieldset disabled={!canEdit}>
         <StarInput key={whisky.key} whisky={whisky} />
+        <TopFiveButton key={`top-${whisky.key}`} whisky={whisky} />
         <More key={`more-${whisky.key}`} whisky={whisky} />
       </fieldset>
       {!isEmptyItem(item) && (

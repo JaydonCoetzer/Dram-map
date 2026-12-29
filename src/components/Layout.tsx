@@ -1,4 +1,4 @@
-import { ChartDonut, ListChecks, MagnifyingGlass, MapTrifold } from '@phosphor-icons/react';
+import { ChartDonut, UserCircle, MagnifyingGlass, MapTrifold } from '@phosphor-icons/react';
 import { useEffect } from 'react';
 import { Link, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom';
 import { keepScroll, pageKey, SCROLLS } from '../lib/kept';
@@ -20,7 +20,7 @@ const NAV = [
 const WAYS = [
   { to: '/flavours', text: 'Wheel', Icon: ChartDonut },
   { to: '/map', text: 'Map', Icon: MapTrifold },
-  { to: '/quiz', text: 'Quiz', Icon: ListChecks },
+  { to: '/quiz', text: 'My taste', Icon: UserCircle },
 ];
 
 /** On phones the tabs share the row between the page's margins. Wider screens set them side by side. */

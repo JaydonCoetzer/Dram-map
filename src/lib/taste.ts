@@ -1,13 +1,14 @@
 import { FAMILIES, flavoursOf, slug, typeId, TYPES } from './flavours';
 import type { ShelfItem } from './shelf';
+import { topKeys } from './topFive';
 import { edges } from './versus';
 import { brand, CATALOGUE, distance, isLiqueur, isPlaced, region, smokeLevel, soldOut, type Placed, type Whisky } from './whisky';
 
 /** How many whiskeys someone rates before we say how well another one suits them. */
 export const ENOUGH = 5;
 
-/** `score` is the stars, moved a little by which of two liked bottles they prefer. */
-export type Rated = { w: Whisky; stars: number; score: number; tastes: string[] };
+/** `score` is the stars, moved a little by which of two liked bottles they prefer, and up for their top 5. */
+export type Rated = { w: Whisky; stars: number; score: number; tastes: string[]; top?: boolean };
 
 /** Flavour slugs for a bottle: what this person tasted, or else what our notes say. */
 const ours = new WeakMap<Whisky, string[]>();
@@ -19,9 +20,10 @@ export function flavourSlugs(w: Whisky) {
 
 export const ratedOf = (shelf: Record<string, ShelfItem>, byKey: Map<string, Whisky>): Rated[] => {
   const edge = edges(shelf);
+  const top = topKeys(shelf);
   return Object.entries(shelf).flatMap(([key, i]) => {
     const w = byKey.get(key);
-    return w && i.stars ? [{ w, stars: i.stars, score: i.stars + (edge.get(key) ?? 0), tastes: i.tastes?.length ? i.tastes.map(typeId) : flavourSlugs(w) }] : [];
+    return w && i.stars ? [{ w, stars: i.stars, score: i.stars + (edge.get(key) ?? 0) + (top.includes(key) ? 0.5 : 0), top: top.includes(key), tastes: i.tastes?.length ? i.tastes.map(typeId) : flavourSlugs(w) }] : [];
   });
 };
 
@@ -46,7 +48,7 @@ export function matchFor(w: Whisky, rated: Rated[]): number | null {
   let sum = usual * hold;
   let weight = hold;
   for (const r of rated) {
-    const a = alike(w, r) ** 2;
+    const a = alike(w, r) ** 2 * (r.top ? 1.5 : 1);
     sum += a * like(r.score);
     weight += a;
   }

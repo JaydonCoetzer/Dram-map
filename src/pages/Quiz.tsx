@@ -126,7 +126,7 @@ export function QuizPage() {
         ) : quiz ? (
           <button className="btn btn-quiet" onClick={() => setDraft(null)}>
             <ArrowLeft size="1.2em" weight="bold" aria-hidden />
-            My matches
+            My taste
           </button>
         ) : (
           <Link to="/" className="btn btn-quiet">

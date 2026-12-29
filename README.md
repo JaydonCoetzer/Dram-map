@@ -18,7 +18,7 @@ npm run dev
 Until this is done the site runs in guest mode and hides the Sign in button.
 
 1. Create a project at supabase.com.
-2. Open **SQL Editor**, paste `supabase/migrations/20261225000000_ratings_and_profiles.sql` and run it. Then do the same with `20261226000000_tastes.sql` and `20261228000000_versus.sql`.
+2. Open **SQL Editor**, paste `supabase/migrations/20261225000000_ratings_and_profiles.sql` and run it. Then do the same with `20261226000000_tastes.sql`, `20261228000000_versus.sql` and `20261229000000_top_five.sql`.
 3. Open **Project Settings > API Keys**. Copy `.env.example` to `.env.local` and fill in the project URL and the publishable key. Set the same two variables on your host, then deploy again. Never use the secret key here.
 4. Open **Authentication > URL Configuration**. Set the Site URL to your web address, and add `https://your-address/account` and `http://localhost:5173/account` to the Redirect URLs.
 5. Open **Authentication > Emails** and connect your own email sender (SMTP). Supabase's built-in one is for testing and only sends a few messages an hour.

@@ -1,5 +1,6 @@
 import { quizPoint, type Quiz } from './quiz';
 import type { ShelfItem } from './shelf';
+import { topKeys } from './topFive';
 import { edges } from './versus';
 import { distance, isPlaced, type Placed, type Point, type Whisky } from './whisky';
 
@@ -39,10 +40,11 @@ export function pullsOf(shelf: Record<string, ShelfItem>, byKey: Map<string, Whi
   };
   let rated = 0;
   const edge = edges(shelf);
+  const top = topKeys(shelf);
   for (const [key, item] of Object.entries(shelf)) {
     if (!item.stars) continue;
     rated++;
-    add(byKey.get(key), ({ 1: -0.9, 2: -0.6, 3: 0, 4: 0.75, 5: 1 }[item.stars] ?? 0) * (1 + (edge.get(key) ?? 0) * 0.6));
+    add(byKey.get(key), ({ 1: -0.9, 2: -0.6, 3: 0, 4: 0.75, 5: 1 }[item.stars] ?? 0) * (1 + (edge.get(key) ?? 0) * 0.6 + (top.includes(key) ? 0.4 : 0)));
   }
   for (const key of quiz?.answers?.loves ?? []) if (!shelf[key]?.stars) add(byKey.get(key), 0.75);
   if (quiz) pulls.push({ ...quizPoint(quiz), weight: 0.6 / (1 + rated * 0.15) });

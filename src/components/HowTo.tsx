@@ -101,8 +101,12 @@ export function HowTo() {
   );
   const quizCard = (
     <div className="rounded-lg bg-tint p-4 sm:p-7 lg:col-start-1">
-      <h3 className="text-3xl">The quiz learns your taste</h3>
-      <p className="mt-2 max-w-prose sm:text-lg">A few quick questions, from your favourite bottle to your favourite pudding, then whiskeys picked for you.</p>
+      <h3 className="text-3xl">{known ? 'My taste picks bottles for you' : 'The quiz learns your taste'}</h3>
+      <p className="mt-2 max-w-prose sm:text-lg">
+        {known
+          ? 'See which flavours you lean towards, and the whiskeys that suit you best.'
+          : 'A few quick questions, from your favourite bottle to your favourite pudding, then whiskeys picked for you.'}
+      </p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <Link to="/quiz" className="btn btn-main">
           {known ? 'See my taste' : 'Take the quiz'}

@@ -1,7 +1,8 @@
 import { ArrowLeft, Scales } from '@phosphor-icons/react';
-import { useEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { InfoButton } from '../components/InfoButton';
+import { Buy } from '../components/Buy';
 import { Bottle } from '../components/Bottle';
 import { FlavourDial, flavourWords } from '../components/Compass';
 import { FlavourProfile } from '../components/FlavourProfile';
@@ -12,42 +13,12 @@ import { Rail, RegionName } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto, brandEmblem } from '../lib/images';
-import { distillery, forLess, howToServe, isLiqueur, isPlaced, matchPercent, rand, shops,
-  LOCAL_STORES, pricedAt, soldOut, tasteNotes, toKey } from '../lib/whisky';
+import { distillery, forLess, howToServe, isLiqueur, isPlaced, matchPercent, rand, tasteNotes, toKey } from '../lib/whisky';
 import { brandFamily } from '../lib/search';
 import { myProfile, profile, standsOut, nextToYours, tasteWords } from '../lib/profile';
 import { because, moreLike } from '../lib/taste';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
-
-const SHOPS = [
-  ['Whisky Brother', 'https://www.whiskybrother.com/search?q='],
-  ['Norman Goodfellows', 'https://ngf.co.za/search?q='],
-  ['Decanter Liquor', 'https://decanterliquor.co.za/?post_type=product&s='],
-  ['Takealot', 'https://www.takealot.com/all?qsearch='],
-  ['Makro', 'https://www.makro.co.za/search?q='],
-  ['Checkers', 'https://www.checkers.co.za/search?q='],
-];
-/** Where we look for every bottle: three shops whose whole list we have read, and the stores found countrywide. */
-const LOOKED_AT = [...LOCAL_STORES, 'Whisky Brother', 'Norman Goodfellows', 'Decanter Liquor'];
-const names = (list: string[]) => new Intl.ListFormat('en-GB').format(list);
-/** They sell only their own whisky. */
-const MAKERS = [
-  ['Boplaas', 'https://boplaas.co.za/?post_type=product&s='],
-  ['Qualito', 'https://www.qualito.co.za/?post_type=product&s='],
-];
-
-/** A shop's name, as a link to this bottle there when we know its address. */
-function Shop({ name, search }: { name: string; search: string }) {
-  const url = [...SHOPS, ...MAKERS].find(([n]) => n === name)?.[1];
-  if (!url) return name;
-  return (
-    <a className="link inline-flex min-h-11 items-center" href={url + search} target="_blank" rel="noreferrer">
-      {name}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
 
 export function WhiskyPage() {
   const key = toKey(useParams().key ?? '');
@@ -55,7 +26,6 @@ export function WhiskyPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const w = byKey.get(key);
-  const buy = useRef<HTMLElement>(null);
   const found = !!w;
   useEffect(() => {
     if (found) markSeen(key);
@@ -80,9 +50,6 @@ export function WhiskyPage() {
   const shape = profile(w);
   const myShape = myProfile(rated, quiz);
   const reason = mine != null && mine >= 60 ? because(w, rated) : null;
-  const search = encodeURIComponent(w.name);
-  const listed = shops(w).filter((name) => !pricedAt(w).includes(name));
-  const missing = LOOKED_AT.filter((name) => !shops(w).includes(name));
 
   return (
     <article className="wrap pt-3 pb-7 lg:pt-5">
@@ -107,8 +74,8 @@ export function WhiskyPage() {
       <div className="mt-3 grid gap-7 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-14">
         <div className="self-start md:sticky md:top-28">
           <div className="grid place-items-end justify-center overflow-hidden rounded-lg bg-tile pt-5 md:pt-7">
-            <div className="arch grid h-68 w-[min(14rem,70vw)] place-items-end justify-center pt-6 pb-6 md:h-[30rem] md:w-80">
-              <Bottle whisky={w} className="h-55 w-auto md:h-[25rem]" />
+            <div className="arch grid h-62 w-[min(13rem,70vw)] place-items-end justify-center pt-5 pb-5 max-md:[@media(max-height:42rem)]:h-46 md:h-[30rem] md:w-80 md:pt-6 md:pb-6">
+              <Bottle whisky={w} className="h-52 w-auto max-md:[@media(max-height:42rem)]:h-36 md:h-[25rem]" />
             </div>
           </div>
           {!bottlePhoto(w) && <p className="mt-3 text-center text-sm text-mute">Drawing. We have no photo of this bottle yet.</p>}
@@ -120,20 +87,8 @@ export function WhiskyPage() {
               <RegionName whisky={w} />
             </p>
             <h1 className="mt-1 text-[min(2rem,10vw)] leading-tight wrap-anywhere hyphens-auto sm:text-6xl md:max-lg:text-[2.6rem]">{w.name}</h1>
-            {w.price && (
-              <p className="mt-2 text-mute">
-                <span className="mr-2 text-2xl font-semibold text-ink sm:text-4xl">{rand(w.price.rand)}</span>
-                <button
-                  className="link min-h-11"
-                  onClick={() => {
-                    buy.current?.scrollIntoView();
-                    buy.current?.focus({ preventScroll: true });
-                  }}
-                >
-                  {soldOut(w) ? 'last price, now sold out' : w.chains.length ? `lowest of ${w.chains.length + 1} shops` : `at ${w.price.shop}`}
-                </button>
-              </p>
-            )}
+            {here && <p className="mt-2 text-lg">{tasteWords(w)}</p>}
+            {!extra && <Buy whisky={w} />}
             {(own?.about || tasteNotes(w)) && (
               <p className="mt-4 max-w-prose text-xl leading-normal">{own?.about || tasteNotes(w)}</p>
             )}
@@ -154,30 +109,12 @@ export function WhiskyPage() {
                 </InfoButton>
               </div>
             )}
-            <QuickActions whisky={w}>
+            <QuickActions whisky={w} quiet={!!w.price}>
               <Link to={`/compare?w=${w.key}`} className="btn">
                 <Scales size="1.3em" aria-hidden />
                 Compare with another
               </Link>
             </QuickActions>
-            {family && (
-              <p className="mt-5">
-                <button
-                  className="group flex min-h-11 items-center gap-3 text-left"
-                  onClick={() => {
-                    startSearch({ query: family.name });
-                    navigate('/whiskies');
-                  }}
-                >
-                  {brandEmblem(w) && (
-                    <img src={brandEmblem(w)} alt="" width="192" height="192" className="h-11 w-11 flex-none rounded-full border border-edge object-cover" />
-                  )}
-                  <span className="link">
-                    See all {family.count} from {family.name}
-                  </span>
-                </button>
-              </p>
-            )}
           </header>
 
           <section aria-labelledby="taste-title" className="@container">
@@ -267,32 +204,23 @@ export function WhiskyPage() {
 
           <RatingPanel whisky={w} />
 
-          {!extra && (
-            <section ref={buy} tabIndex={-1} aria-labelledby="price-title" className="scroll-mt-16 border-y border-line py-5 outline-none">
-              <h2 id="price-title" className="text-2xl">
-                {w.price ? 'Where to buy' : 'No South African price found yet'}
-              </h2>
-              {w.price && (
-                <ul className="mt-1 flex flex-wrap gap-x-6">
-                  {[w.price, ...w.chains].map((c) => (
-                    <li key={c.shop} className="flex min-h-10 flex-wrap items-center gap-x-2">
-                      <Shop name={c.shop} search={search} />
-                      <span className="font-semibold tabular-nums">{rand(c.rand)}</span>
-                      {c === w.price && soldOut(w) ? <span className="text-sm">(sold out)</span> : c.note && <span className="text-sm text-mute">({c.note})</span>}
-                    </li>
-                  ))}
-                </ul>
-              )}
-              {listed.length > 0 && (
-                <p className="mt-1.5">
-                  {w.price ? 'Also listed at' : 'Listed at'} {names(listed)}.
-                </p>
-              )}
-              <p className="mt-1.5 text-sm text-mute">
-                {missing.length > 0 && `We could not find it at ${names(missing)}. `}Checked December 2026. Stock and prices differ
-                from store to store, so check before you go.
-              </p>
-            </section>
+          {family && (
+            <p>
+              <button
+                className="group flex min-h-11 items-center gap-3 text-left"
+                onClick={() => {
+                  startSearch({ query: family.name });
+                  navigate('/whiskies');
+                }}
+              >
+                {brandEmblem(w) && (
+                  <img src={brandEmblem(w)} alt="" width="192" height="192" className="h-11 w-11 flex-none rounded-full border border-edge object-cover" />
+                )}
+                <span className="link">
+                  See all {family.count} from {family.name}
+                </span>
+              </button>
+            </p>
           )}
 
           {notes && (

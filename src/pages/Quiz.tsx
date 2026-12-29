@@ -5,6 +5,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
+import { NextSteps, useNextSteps } from '../components/NextSteps';
 import { RateRound } from '../components/Versus';
 import { SaveStatus } from '../components/Rating';
 import { TasteProfile } from '../components/TasteProfile';
@@ -64,6 +65,8 @@ export function QuizPage() {
     const known = quiz?.answers || rated.length >= ENOUGH;
     return readDraft() ?? (known && !state?.redo ? null : { step: 0, answers: startFrom(quiz?.answers) });
   });
+  /** They answered the last question just now. */
+  const [finished, setFinished] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -97,7 +100,7 @@ export function QuizPage() {
     setDraft({ ...draft, round: [...mine, ...fresh.map((w) => w.key)], at: 0 });
   });
 
-  if (!draft && quiz) return <Results quiz={quiz} title={title} onRedo={() => setDraft({ step: 0, answers: startFrom(quiz.answers) })} />;
+  if (!draft && quiz) return <Results quiz={quiz} title={title} finished={finished} onRedo={() => setDraft({ step: 0, answers: startFrom(quiz.answers) })} />;
   if (!draft) return <FromRatings title={title} />;
 
   const { step, answers, round: keys, at = 0 } = draft ?? { step: 0, answers: {} as Answers };
@@ -113,6 +116,7 @@ export function QuizPage() {
       // How well they know whisky decides which bottles to rate.
       return setDraft({ step: step + 1, answers: all, ...(q.id !== 'know' && { round: keys, at }) });
     setQuiz(scoreQuiz(asked(all), byKey, rated));
+    setFinished(true);
     setDraft(null);
   };
 
@@ -259,10 +263,12 @@ function FromRatings({ title }: { title: React.RefObject<HTMLHeadingElement | nu
 function Results({
   quiz,
   title,
+  finished,
   onRedo,
 }: {
   quiz: Quiz;
   title: React.RefObject<HTMLHeadingElement | null>;
+  finished: boolean;
   onRedo: () => void;
 }) {
   const { all, byKey, disliked, rated } = useApp();
@@ -274,6 +280,12 @@ function Results({
   const loves = enjoyed(quiz.answers, byKey, rated).slice(0, 3).map((w) => w.name);
   const left = ENOUGH - rated.length;
   const shape = myProfile(rated, quiz);
+  const { steps } = useNextSteps();
+  const home = (
+    <Link to="/" state={{ next: true }} className="btn btn-main">
+      {finished ? "Done, what's next?" : 'Go to the home page'}
+    </Link>
+  );
   const newFirst = quiz.answers?.mood === 'new';
 
   const closeSection = (
@@ -303,6 +315,12 @@ function Results({
       <title>Your taste | Potstill</title>
       <div className={shape ? 'grid items-center gap-x-12 gap-y-4 md:grid-cols-[minmax(0,1fr)_18rem]' : ''}>
       <div>
+      {finished && (
+        <p className="mb-2 flex items-center gap-2 font-semibold text-good">
+          <Check size="1.2em" weight="bold" aria-hidden />
+          All done, thank you
+        </p>
+      )}
       <h1 ref={title} tabIndex={-1} className="text-[min(2rem,10vw)] outline-none sm:text-5xl">
         Your taste: {name.toLowerCase()}
       </h1>
@@ -314,12 +332,7 @@ function Results({
       {shape && <FlavourProfile shape={shape} about="Your taste" className="mx-auto w-full max-w-72" />}
       </div>
       <div className="mt-6 flex flex-wrap gap-3">
-        <button className="btn btn-main" onClick={onRedo}>
-          Take the quiz again
-        </button>
-        <Link to="/rate" className="btn">
-          Rate more whiskeys
-        </Link>
+        {home}
         <ShareButton
           label="Share my matches"
           title="My whisky matches"
@@ -334,7 +347,10 @@ function Results({
         The more you rate, the better these get.{' '}
         {left > 0
           ? `Rate ${left} more and every bottle shows how well it suits you.`
-          : `You have rated ${rated.length} so far.`}
+          : `You have rated ${rated.length} so far.`}{' '}
+        <Link to="/rate" className="link">
+          Rate more whiskeys
+        </Link>
       </p>
       <SaveStatus quiet />
 
@@ -360,6 +376,16 @@ function Results({
           </div>
         </section>
       )}
+
+      {steps ? <NextSteps steps={steps} /> : <div className="mt-9">{home}</div>}
+
+      <p className="mt-7 text-mute">
+        Changed your mind?{' '}
+        <button className="link min-h-11" onClick={onRedo}>
+          Take the quiz again
+        </button>{' '}
+        whenever you like.
+      </p>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import welcome from '../assets/welcome.webp';
 import { Bottle } from '../components/Bottle';
 import { BrandLogo } from '../components/BrandLogo';
 import { HowTo } from '../components/HowTo';
+import { NextSteps, useNextSteps } from '../components/NextSteps';
 import { Nudge } from '../components/Nudge';
 import { Suggest } from '../components/Suggest';
 import { Rail, SearchBox } from '../components/ui';
@@ -19,6 +20,7 @@ import { useApp } from '../state/AppState';
 export function Home() {
   const { all, byKey, seenKeys, startSearch } = useApp();
   const navigate = useNavigate();
+  const { steps, hide } = useNextSteps();
   const [query, setQuery] = useState('');
   const [asked, setAsked] = useState(0);
 
@@ -75,7 +77,8 @@ export function Home() {
         </div>
       </section>
 
-      <Nudge />
+      {/* One thing at a time: being shown around comes before being asked anything. */}
+      {steps ? <NextSteps steps={steps} onHide={hide} /> : <Nudge />}
 
       <Suggest asked={asked} />
 

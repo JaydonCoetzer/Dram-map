@@ -1066,6 +1066,15 @@
   "strength": "43%",
   "size": "750ml"
  },
+ "bells": {
+  "about": "A Scotch blended whisky, and one of South Africa's best known.",
+  "nose": "Malted barley, fudge, a little smoke.",
+  "palate": "Cereal, nuts, soft fruit, light spice.",
+  "finish": "Short, with pepper and smoke.",
+  "source": "Potstill",
+  "url": "",
+  "by": "hand"
+ },
  "bellsroyalvat12": {
   "about": "A 12 year old Scotch blended whisky.",
   "source": "Decanter Liquor",
@@ -1322,8 +1331,12 @@
  },
  "blackwhite": {
   "about": "An everyday blended Scotch whisky, known for the two terriers on its label.",
-  "source": "Norman Goodfellows",
-  "url": "https://ngf.co.za/products/black-and-white-blended-scotch-whisky-750ml"
+  "source": "Potstill",
+  "url": "",
+  "nose": "Citrus, biscuit.",
+  "palate": "Vanilla, caramel, lemon, dried fruit.",
+  "finish": "Short, with a touch of honey.",
+  "by": "hand"
  },
  "blairathol12adelphi": {
   "about": "A 12 year old Scotch single malt. Aged in bourbon casks. Bottled by an independent company, not the distillery, from a single cask. 252 bottles were made. No colour added.",
@@ -2672,9 +2685,13 @@
  },
  "famousgrouse": {
   "about": "A Scotch blended whisky.",
-  "source": "Decanter Liquor",
-  "url": "https://decanterliquor.co.za/shop/famous-grouse-scotch-whisky/",
-  "size": "750ml"
+  "source": "Potstill",
+  "url": "",
+  "size": "750ml",
+  "nose": "Honey, heather, soft fruit, a wisp of smoke.",
+  "palate": "Soft fruit, malt, light spice.",
+  "finish": "Dry, with a faint hint of smoke.",
+  "by": "hand"
  },
  "famousgrousesmokyblack": {
   "about": "A Scotch blended whisky.",
@@ -4084,9 +4101,13 @@
  },
  "glenmoray12": {
   "about": "A 12 year old single malt from Speyside.",
-  "source": "Decanter Liquor",
-  "url": "https://decanterliquor.co.za/shop/glen-moray-12-year-old/",
-  "size": "750ml"
+  "source": "Potstill",
+  "url": "",
+  "size": "750ml",
+  "nose": "Orchard fruit, vanilla, light honey, flowers.",
+  "palate": "Malt, honey, lemon zest, baked apple.",
+  "finish": "Medium, with vanilla and light oak.",
+  "by": "hand"
  },
  "glenmoray15": {
   "about": "A 15 year old single malt from Speyside. Aged in sherry casks.",
@@ -4311,9 +4332,13 @@
  },
  "grantstriplewood": {
   "about": "A blended Scotch whisky, aged in three types of cask.",
-  "source": "Decanter Liquor",
-  "url": "https://decanterliquor.co.za/shop/grants-whisky/",
-  "size": "750ml"
+  "source": "Potstill",
+  "url": "",
+  "size": "750ml",
+  "nose": "Toffee, vanilla, cereal, pear.",
+  "palate": "Honey, banana, malt, oak.",
+  "finish": "Sweet, with caramel and a hint of smoke.",
+  "by": "hand"
  },
  "grantstriplewood12": {
   "about": "A 12 year old blended Scotch whisky, aged in three types of cask.",
@@ -4398,8 +4423,12 @@
  },
  "harrier": {
   "about": "An everyday blended whisky.",
-  "source": "Norman Goodfellows",
-  "url": "https://ngf.co.za/products/harrier-whiskey-750ml"
+  "source": "Potstill",
+  "url": "",
+  "nose": "Honey, toffee, biscuit.",
+  "palate": "Gentle sweetness, cereal, coffee, light spice.",
+  "finish": "A touch of smoke.",
+  "by": "hand"
  },
  "hazelburn21": {
   "about": "A 21 year old single malt from Campbeltown. Aged in bourbon and sherry casks. No colour added.",
@@ -5141,8 +5170,12 @@
  },
  "jbrare": {
   "about": "A light blended Scotch whisky, often mixed with soda or ginger ale.",
-  "source": "Norman Goodfellows",
-  "url": "https://ngf.co.za/products/j-and-b-rare-blended-scotch-whisky-750ml"
+  "source": "Potstill",
+  "url": "",
+  "nose": "Toffee apple, orange zest, walnut, malt.",
+  "palate": "Fruit, a little toffee and malt.",
+  "finish": "Medium, with oak and cinnamon.",
+  "by": "hand"
  },
  "jimbeam": {
   "about": "An American bourbon.",
@@ -7686,10 +7719,14 @@
  },
  "propernotwelve": {
   "about": "An Irish blended whiskey. Aged in bourbon casks.",
-  "source": "Decanter Liquor",
-  "url": "https://decanterliquor.co.za/shop/proper-no12-irish-whiskey/",
+  "source": "Potstill",
+  "url": "",
   "strength": "40%",
-  "size": "750ml"
+  "size": "750ml",
+  "nose": "Baked apple, honey, ripe berries.",
+  "palate": "Vanilla, honey, toasted wood.",
+  "finish": "Warm, with creamy toffee.",
+  "by": "hand"
  },
  "redbreast12": {
   "about": "A 12 year old Irish single pot still whiskey. Aged in bourbon and oloroso sherry casks.",
@@ -8847,8 +8884,12 @@
   "about": "A South African blended whisky.",
   "strength": "43%",
   "size": "750ml",
-  "source": "Whisky Brother",
-  "url": "https://www.whiskybrother.com/products/three-ships-select-south-african-whisky"
+  "source": "Potstill",
+  "url": "",
+  "nose": "Vanilla, marshmallow.",
+  "palate": "Light and simple, with vanilla.",
+  "finish": "Short and gently sweet.",
+  "by": "hand"
  },
  "threeshipsvirginoakcask": {
   "about": "A South African single malt, aged in new American oak and sold by Pick n Pay. 2,480 bottles were made.",
@@ -9017,8 +9058,12 @@
   "about": "A 12 year old Irish blended whiskey. Aged in bourbon and oloroso sherry casks.",
   "strength": "43%",
   "size": "750ml",
-  "source": "Whisky Brother",
-  "url": "https://www.whiskybrother.com/products/tullamore-dew-12-year-old-irish-whiskey"
+  "source": "Potstill",
+  "url": "",
+  "nose": "Vanilla, citrus, nuts, spice.",
+  "palate": "Dried fruit, nuts, chocolate, vanilla.",
+  "finish": "Long, with raisin, marzipan and citrus.",
+  "by": "hand"
  },
  "tullamoredewphoenix": {
   "about": "An Irish blended whiskey. Aged in oloroso sherry casks.",
@@ -9083,8 +9128,12 @@
  },
  "vat69": {
   "about": "A light, everyday blended Scotch whisky.",
-  "source": "Norman Goodfellows",
-  "url": "https://ngf.co.za/products/vat-69-blended-scotch-whisky-750ml"
+  "source": "Potstill",
+  "url": "",
+  "nose": "Caramel, malt, pear, a hint of spice.",
+  "palate": "Almond, malt, biscuit, pear, a little pepper.",
+  "finish": "Malt, with a trace of smoke.",
+  "by": "hand"
  },
  "waterfordballymorgan": {
   "about": "An Irish single malt.",
@@ -9143,8 +9192,12 @@
  },
  "whitehorse": {
   "about": "A blended Scotch whisky with a touch of smoke.",
-  "source": "Norman Goodfellows",
-  "url": "https://ngf.co.za/products/white-horse-750ml"
+  "source": "Potstill",
+  "url": "",
+  "nose": "Soft peat smoke, malted barley, heather.",
+  "palate": "Malt, honey, toffee, fruit.",
+  "finish": "Fairly long, with spicy oak and vanilla.",
+  "by": "hand"
  },
  "wildturkeybourbon": {
   "about": "An American bourbon.",

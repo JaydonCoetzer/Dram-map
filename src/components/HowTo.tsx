@@ -1,12 +1,17 @@
 import { Link } from 'react-router-dom';
+import { mainPart, PART_COLOURS } from '../lib/profile';
 import { savedWhiskies } from '../lib/shelf';
-import { fame } from '../lib/taste';
-import { distance, isPlaced, region, REGIONS, type Placed, type Whisky } from '../lib/whisky';
+import { ENOUGH, fame } from '../lib/taste';
+import { distance, isPlaced, type Placed, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 import { Bottle } from './Bottle';
 import { Board } from './Cabinet';
 
-const COLOUR = new Map<string, string>(REGIONS.map((r) => [r.name, r.colour]));
+/** The same colours as the real map: each bottle's main flavour. */
+const colour = (w: Placed) => {
+  const part = mainPart(w);
+  return part ? PART_COLOURS[part] : '#8f918a';
+};
 const at = (w: Placed) => ({ x: 6 + w.rich * 1.88, y: 114 - w.smoky * 1.08 });
 
 /** The real flavour map in small, with one bottle ringed and those that taste most like it picked out. */
@@ -23,7 +28,7 @@ function MapPicture({ all, star }: { all: Whisky[]; star: Placed }) {
     <svg viewBox="0 0 200 120" className="block w-full rounded-lg bg-arch" aria-hidden="true">
       <path d="M100 0v120M0 60h200" stroke="var(--line)" strokeWidth=".5" />
       {placed.map((w) => (
-        <circle key={w.key} cx={at(w).x} cy={at(w).y} r={near.has(w) ? 2.6 : 1.9} fill={COLOUR.get(region(w))} opacity={near.has(w) ? 1 : 0.28} />
+        <circle key={w.key} cx={at(w).x} cy={at(w).y} r={near.has(w) ? 2.6 : 1.9} fill={colour(w)} opacity={near.has(w) ? 1 : 0.28} />
       ))}
       <circle cx={s.x} cy={s.y} r="11" fill="none" stroke="var(--color-gold)" strokeWidth="1.6" />
       <circle cx={s.x} cy={s.y} r="3.4" fill="var(--ink)" />
@@ -42,7 +47,8 @@ function MapPicture({ all, star }: { all: Whisky[]; star: Placed }) {
 
 /** The three parts of the site worth knowing, each shown with the real thing and one button to start. */
 export function HowTo() {
-  const { all, byKey, shelf, quiz } = useApp();
+  const { all, byKey, shelf, quiz, rated } = useApp();
+  const known = !!quiz || rated.length >= ENOUGH;
   const saved = savedWhiskies(shelf, byKey);
   const star = [
     ...saved.filter((w) => (shelf[w.key].stars ?? 0) >= 4).sort((a, b) => fame(b) - fame(a)),
@@ -99,11 +105,11 @@ export function HowTo() {
       <p className="mt-2 max-w-prose sm:text-lg">A few quick questions, from your favourite bottle to your favourite pudding, then whiskeys picked for you.</p>
       <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2">
         <Link to="/quiz" className="btn btn-main">
-          {quiz ? 'See my taste' : 'Take the quiz'}
+          {known ? 'See my taste' : 'Take the quiz'}
         </Link>
-        {quiz && (
+        {known && (
           <Link to="/quiz" state={{ redo: true }} className="link inline-flex min-h-11 items-center">
-            Take the quiz again
+            {quiz ? 'Take the quiz again' : 'Take the quiz'}
           </Link>
         )}
       </div>

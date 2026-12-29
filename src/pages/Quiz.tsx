@@ -7,13 +7,15 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
 import { RateRound } from '../components/Versus';
 import { SaveStatus } from '../components/Rating';
+import { TasteProfile } from '../components/TasteProfile';
 import { pageUrl, ShareButton } from '../components/Share';
 import { FlavourProfile } from '../components/FlavourProfile';
-import { Grid, WhiskyCard } from '../components/ui';
+import { Grid, Rail, WhiskyCard } from '../components/ui';
 import { WhiskyPicker } from '../components/WhiskyPicker';
 import { asked, enjoyed, questionsFor, quizMatches, scoreQuiz, startFrom, tasteName, type Answers, type Pick, type Quiz } from '../lib/quiz';
 import { myProfile } from '../lib/profile';
-import { ENOUGH, nextRound } from '../lib/taste';
+import { suggestions } from '../lib/suggest';
+import { ENOUGH, nextRound, spend } from '../lib/taste';
 import { rand, region } from '../lib/whisky';
 import { useApp } from '../state/AppState';
 
@@ -58,15 +60,20 @@ export function QuizPage() {
   const [draft, setDraft] = useState<Draft | null>(() => {
     // Starting over: nothing filled in. Their old matches stay until they finish.
     if (state?.fresh) return { step: 0, answers: {} };
-    return readDraft() ?? (quiz?.answers && !state?.redo ? null : { step: 0, answers: startFrom(quiz?.answers) });
+    // Enough ratings show a taste too, so nobody has to do the quiz to see theirs.
+    const known = quiz?.answers || rated.length >= ENOUGH;
+    return readDraft() ?? (known && !state?.redo ? null : { step: 0, answers: startFrom(quiz?.answers) });
   });
   const title = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
     keepDraft(draft);
     // Used once. Otherwise coming back to this page would start the quiz again.
-    if (state) navigate('/quiz', { replace: true, state: null, preventScrollReset: true });
-  }, [draft, state, navigate]);
+    if (!state) return;
+    // Asked for from the results on this very page, which is already open.
+    if (!draft) setDraft({ step: 0, answers: startFrom(quiz?.answers) });
+    navigate('/quiz', { replace: true, state: null, preventScrollReset: true });
+  }, [draft, state, navigate, quiz]);
 
   // Move focus with the question, so screen readers read it and Tab starts at the answers.
   const page = draft?.step ?? -1;
@@ -91,6 +98,7 @@ export function QuizPage() {
   });
 
   if (!draft && quiz) return <Results quiz={quiz} title={title} onRedo={() => setDraft({ step: 0, answers: startFrom(quiz.answers) })} />;
+  if (!draft) return <FromRatings title={title} />;
 
   const { step, answers, round: keys, at = 0 } = draft ?? { step: 0, answers: {} as Answers };
   const q = questions[step];
@@ -123,7 +131,7 @@ export function QuizPage() {
             <ArrowLeft size="1.2em" weight="bold" aria-hidden />
             Back
           </button>
-        ) : quiz ? (
+        ) : quiz || rated.length >= ENOUGH ? (
           <button className="btn btn-quiet" onClick={() => setDraft(null)}>
             <ArrowLeft size="1.2em" weight="bold" aria-hidden />
             My taste
@@ -220,6 +228,34 @@ const Picks = ({ picks }: { picks: Pick[] }) => (
   </Grid>
 );
 
+/** Their taste going by stars alone, for those who rated plenty but have not done the quiz. */
+function FromRatings({ title }: { title: React.RefObject<HTMLHeadingElement | null> }) {
+  const { all, byKey, shelf, rated, anchors, matchFor } = useApp();
+  const picks = useMemo(
+    () => suggestions('like', { all, shelf, rated, anchors, matchFor, limit: spend(shelf, byKey) }).slice(0, 8),
+    [all, byKey, shelf, rated, anchors, matchFor],
+  );
+  return (
+    <div className="wrap py-5">
+      <title>Your taste | Potstill</title>
+      <h1 ref={title} tabIndex={-1} className="text-[min(2rem,10vw)] outline-none sm:text-5xl">
+        My taste
+      </h1>
+      <div className="-mt-4">
+        <TasteProfile />
+      </div>
+      {picks.length > 0 && (
+        <section aria-labelledby="picks-title">
+          <h2 id="picks-title" className="mb-5 text-3xl">
+            Bottles that fit your taste
+          </h2>
+          <Rail whiskies={picks} label="Bottles that fit your taste" extra={(w) => `${matchFor(w)}% match for you`} />
+        </section>
+      )}
+    </div>
+  );
+}
+
 function Results({
   quiz,
   title,
@@ -303,6 +339,8 @@ function Results({
       <SaveStatus quiet />
 
       {newFirst ? [curiousSection, closeSection] : [closeSection, curiousSection]}
+
+      {left <= 0 && <TasteProfile brief />}
 
       {wild && (
         <section className="mt-9 grid items-center gap-6 rounded-lg bg-band p-5 sm:grid-cols-[16rem_minmax(0,1fr)] sm:gap-10 sm:p-8">

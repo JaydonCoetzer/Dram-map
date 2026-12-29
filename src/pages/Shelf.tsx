@@ -4,7 +4,7 @@ import { InfoButton } from '../components/InfoButton';
 import { BadgeShelf } from '../components/Badges';
 import { AddCopy, KeepCopy } from '../components/ListCopy';
 import { MyList } from '../components/MyList';
-import { TasteProfile } from '../components/TasteProfile';
+import { TasteLine } from '../components/TasteProfile';
 import { Versus } from '../components/Versus';
 import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
@@ -143,7 +143,7 @@ export function ShelfPage() {
         </section>
       )}
 
-      <TasteProfile />
+      <TasteLine />
 
       <BadgeShelf />
     </div>

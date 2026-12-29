@@ -55,7 +55,7 @@ function YourTaste({ story, onShow }: { story: TasteStory | null; onShow: () => 
           Rate whiskeys you know
         </Link>{' '}
         or{' '}
-        <Link to="/quiz" className="link">
+        <Link to="/quiz" state={{ redo: true }} className="link">
           take the quiz
         </Link>
         , and we'll mark your own flavours in gold.

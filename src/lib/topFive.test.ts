@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import { missingFrom, packList, unpackList } from './copy';
 import type { ShelfItem } from './shelf';
+import { myProfile } from './profile';
 import { ENOUGH, matchFor, ratedOf } from './taste';
 import { setTop, topKeys } from './topFive';
 import { CATALOGUE } from './whisky';
@@ -29,6 +30,13 @@ it('travels in a copy, without mixing with a top 5 already there', () => {
   expect(topKeys(Object.fromEntries(copy))).toEqual(['jameson', 'talisker10']);
   expect(missingFrom({}, copy).every(([, i]) => i.top)).toBe(true);
   expect(missingFrom({ ardbeg10: { stars: 5, top: 1 } }, copy).some(([, i]) => i.top)).toBe(false);
+});
+it('pulls the taste circle towards the bottles in it', () => {
+  const byKey = new Map(CATALOGUE.map((w) => [w.key, w]));
+  const shelf: Record<string, ShelfItem> = { ardbeg10: { stars: 5 }, glenlivet12: { stars: 5 }, macallan12: { stars: 5 } };
+  const plain = myProfile(ratedOf(shelf, byKey), null)!;
+  expect(myProfile(ratedOf(save(shelf, ['ardbeg10']), byKey), null)!.smoky).toBeGreaterThan(plain.smoky + 0.05);
+  expect(myProfile(ratedOf(save(shelf, ['macallan12']), byKey), null)!.rich).toBeGreaterThan(plain.rich);
 });
 it('counts for more than other bottles with the same stars', () => {
   const byKey = new Map(CATALOGUE.map((w) => [w.key, w]));

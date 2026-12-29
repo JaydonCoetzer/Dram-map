@@ -101,7 +101,7 @@ export function Browse() {
           {sort === 'match' && !anchors.length && rated.length < ENOUGH && (
             <p className="rounded-lg bg-tint px-5 py-3">
               We don't know your taste yet.{' '}
-              <Link to="/quiz" className="link">
+              <Link to="/quiz" state={{ redo: true }} className="link">
                 Take the taste quiz
               </Link>{' '}
               or{' '}

@@ -4,15 +4,14 @@ import { InfoButton } from '../components/InfoButton';
 import { BadgeShelf } from '../components/Badges';
 import { AddCopy, KeepCopy } from '../components/ListCopy';
 import { MyList } from '../components/MyList';
-import { TasteLine } from '../components/TasteProfile';
+import { TasteProfile, useTasteWords } from '../components/TasteProfile';
 import { Versus } from '../components/Versus';
 import { SaveStatus } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
 import { Grid, Rail, WhiskyCard } from '../components/ui';
-import { countFilters } from '../lib/filters';
 import { bottlePhoto } from '../lib/images';
 import { isEmptyItem, savedWhiskies } from '../lib/shelf';
-import { oneEach, spend } from '../lib/taste';
+import { ENOUGH, oneEach, spend } from '../lib/taste';
 import { quizPoint } from '../lib/quiz';
 import { brand, distance, isPlaced, matchPercent, rand, soldOut, type Whisky } from '../lib/whisky';
 import { useApp } from '../state/AppState';
@@ -44,7 +43,7 @@ function starters(all: Whisky[]) {
 }
 
 export function ShelfPage() {
-  const { all, byKey, shown, shelf, matchFor, quiz, likedWhiskies, disliked, filters, query, startSearch } = useApp();
+  const { all, byKey, shelf, matchFor, quiz, likedWhiskies, disliked } = useApp();
   const tastesLike = [
     ...likedWhiskies.map((w) => ({ rich: w.rich, smoky: w.smoky, name: w.name })),
     ...(quiz ? [{ ...quizPoint(quiz), name: 'your quiz taste' }] : []),
@@ -52,7 +51,7 @@ export function ShelfPage() {
   const avoid = all.filter(isPlaced).filter(disliked);
   const limit = Math.round(spend(shelf, byKey) / 50) * 50;
   const scored = tastesLike.length
-    ? shown
+    ? all
         .filter(isPlaced)
         .filter((w) => w.price && w.price.rand <= limit && !soldOut(w) && isEmptyItem(shelf[w.key]))
         .map((w) => {
@@ -68,9 +67,9 @@ export function ShelfPage() {
   const want = all.filter((w) => shelf[w.key]?.want);
   const have = all.filter((w) => shelf[w.key]?.have);
   const rated = all.filter((w) => shelf[w.key]?.stars);
+  const taste = useTasteWords();
   const empty = !savedWhiskies(shelf, byKey).length;
   const first = useMemo(() => starters(all), [all]);
-  const narrowed = countFilters(filters) > 0 || !!query.trim();
 
   return (
     <div className="wrap py-8 lg:py-8">
@@ -121,29 +120,33 @@ export function ShelfPage() {
         </>
       )}
 
-      {tastesLike.length > 0 && (
+      {suggestions.length > 0 && (
         <section id="matches" className="mt-7 scroll-mt-16 border-t border-line py-7">
-          <h2 className="text-3xl">Suggested for you</h2>
-          <p className="mt-1 text-mute">Up to {rand(limit)}, going by what you like and own.</p>
-          {narrowed && (
-            <p className="mt-1">
-              Only showing bottles that fit your search and filters.{' '}
-              <button className="link min-h-11" onClick={() => startSearch()}>
-                Clear them
-              </button>
-            </p>
-          )}
-          <div className="mt-5">
-            {suggestions.length ? (
-              <Rail whiskies={suggestions} label="Suggested for you" extra={(w) => why.get(w.key)!} />
-            ) : (
-              <p className="text-lg text-mute">Nothing fits these filters.</p>
+          <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+            <div>
+              <h2 className="text-3xl">Suggested for you</h2>
+              <p className="mt-1 text-mute">
+                {taste && (
+                  <>
+                    Your taste is <strong className="text-ink">{taste}</strong>.{' '}
+                  </>
+                )}
+                Up to {rand(limit)}, going by what you like and own.
+              </p>
+            </div>
+            {rated.length >= ENOUGH && (
+              <Link to="/quiz" className="btn">
+                See my taste
+              </Link>
             )}
+          </div>
+          <div className="mt-5">
+            <Rail whiskies={suggestions} label="Suggested for you" extra={(w) => why.get(w.key)!} />
           </div>
         </section>
       )}
 
-      <TasteLine />
+      {(rated.length < ENOUGH || !suggestions.length) && <TasteProfile />}
 
       <BadgeShelf />
     </div>

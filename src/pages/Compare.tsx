@@ -96,7 +96,25 @@ export function Compare() {
         </section>
       )}
 
-      {chosen.length > 0 && (
+      {chosen.length === 1 && (
+        <div className="mt-6 flex max-w-md items-center gap-4 rounded-lg bg-band p-3">
+          <span className="grid h-24 w-18 flex-none place-items-center rounded-lg bg-tile">
+            <Bottle whisky={chosen[0]} className="h-20 w-auto" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <Link to={`/whiskies/${chosen[0].key}`} className="text-lg leading-snug font-semibold underline decoration-line underline-offset-4 wrap-anywhere hover:decoration-ink">
+              {chosen[0].name}
+            </Link>
+            <span className="block text-mute">{chosen[0].price ? rand(chosen[0].price.rand) : 'No price yet'}</span>
+            {isPlaced(chosen[0]) && <span className="block text-sm text-mute">{tasteWords(chosen[0])}</span>}
+          </span>
+          <button className="grid h-11 w-11 flex-none place-items-center rounded-full bg-arch" aria-label={`Remove ${chosen[0].name}`} onClick={() => set([])}>
+            <X size="1.2rem" weight="bold" aria-hidden />
+          </button>
+        </div>
+      )}
+
+      {chosen.length > 1 && (
         <div className="relative mt-7 overflow-x-auto [scrollbar-color:var(--line)_transparent]" role="group" aria-label="Side by side" tabIndex={0}>
           <table className="w-full table-fixed text-left" style={{ minWidth: `${chosen.length * 6.75}rem`, maxWidth: `${chosen.length * 24}rem` }}>
             <thead>
@@ -159,8 +177,8 @@ export function Compare() {
       )}
 
       {chosen.length < MOST_COMPARED && (
-        <section aria-labelledby="add-title" className={chosen.length ? 'mt-7 border-t border-line pt-8' : 'mt-6'}>
-          <h2 id="add-title" className={chosen.length ? 'text-3xl' : 'sr-only'}>
+        <section aria-labelledby="add-title" className={chosen.length > 1 ? 'mt-7 border-t border-line pt-8' : 'mt-6'}>
+          <h2 id="add-title" className={chosen.length > 1 ? 'text-3xl' : 'sr-only'}>
             {chosen.length > 1 ? 'Add a third' : 'Add a whisky'}
           </h2>
           <div className="mt-4 max-w-md">

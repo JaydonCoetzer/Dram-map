@@ -16,21 +16,11 @@ const Pills = ({ list }: { list: { name: string; slug: string }[] }) => (
   </span>
 );
 
-/** On My list: one line on their taste with a way to the full page, or how far they still have to go. */
-export function TasteLine() {
+/** "mostly smoky and rich", once there are enough ratings to say so. */
+export function useTasteWords() {
   const { rated, quiz } = useApp();
-  const shape = myProfile(rated, quiz);
-  if (rated.length < ENOUGH) return <TasteProfile />;
-  return (
-    <section aria-label="Your taste" className="my-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-lg bg-tint p-5 sm:px-8">
-      <p className="text-lg">
-        Your taste: <strong>{shape ? `mostly ${listed(strongest(shape))}` : `from ${rated.length} ratings`}</strong>
-      </p>
-      <Link to="/quiz" className="btn">
-        See my taste
-      </Link>
-    </section>
-  );
+  const shape = rated.length < ENOUGH ? null : myProfile(rated, quiz);
+  return shape && `mostly ${listed(strongest(shape))}`;
 }
 
 /** What someone's ratings say about them, or how far they still have to go. `brief` leaves out what the quiz results already show. */

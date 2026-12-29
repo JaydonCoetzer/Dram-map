@@ -9,6 +9,7 @@ import {
   nearest,
   PRICE_BANDS,
   priceBand,
+  rand,
   region,
   LOCAL_STORES,
   REGIONS,
@@ -36,6 +37,10 @@ export function ratingGroup(w: Whisky, shelf: Shelf) {
   return !stars ? 'Not rated' : stars >= 4 ? 'Liked' : stars === 3 ? 'It was fine' : 'Not for me';
 }
 
+/** The most someone wants to spend, chosen on the home page. Browse shows it as a filter like any other. */
+export const BUDGETS = [300, 500, 800, 1200, 2000];
+export const upTo = (most: number) => `Up to ${rand(most)}`;
+
 type Group = {
   key: FilterKey;
   title: string;
@@ -43,7 +48,7 @@ type Group = {
   get: (w: Whisky, shelf: Shelf) => string | string[] | null;
 };
 export const FILTER_GROUPS: Group[] = [
-  { key: 'price', title: 'Price', options: () => PRICE_BANDS.map((b) => b.name), get: priceBand },
+  { key: 'price', title: 'Price', options: () => PRICE_BANDS.map((b) => b.name), get: (w) => [priceBand(w), ...BUDGETS.filter((b) => w.price && w.price.rand <= b).map(upTo)] },
   { key: 'region', title: 'Region or country', options: () => REGIONS.map((r) => r.name), get: region },
   { key: 'smoke', title: 'Smoke', options: () => SMOKE_LEVELS.map((s) => s.name), get: smokeLevel },
   { key: 'body', title: 'Body', options: () => ['Light', 'Medium', 'Rich'], get: bodyLevel },
@@ -54,7 +59,7 @@ export const FILTER_GROUPS: Group[] = [
     options: () => TASTES.map(([name]) => name),
     get: tastes,
   },
-  { key: 'shop', title: 'Shop', options: (all) => [...new Set(all.flatMap(shops))].sort(), get: shops },
+  { key: 'shop', title: 'Shop', options: (all) => [...new Set([...LOCAL_STORES, ...all.flatMap(shops).sort()])], get: shops },
   { key: 'mine', title: 'My ratings', options: () => RATING_GROUPS.map((r) => r.name), get: ratingGroup },
 ];
 

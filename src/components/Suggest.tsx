@@ -1,6 +1,7 @@
 import { ArrowsClockwise, Compass, Fire, Heart, MapPin, OrangeSlice, Cookie, Shuffle, ThumbsUp } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BUDGETS, fits, upTo, type Filters } from '../lib/filters';
 import { useKept } from '../lib/kept';
 import { flavoursFor, MOODS, reasonFor, suggestions, type Mood } from '../lib/suggest';
 import { spend } from '../lib/taste';
@@ -27,7 +28,7 @@ const SAVED = 'potstill_pick';
 /** Where someone is shopping and the most they want to pay. Empty and 0 mean it does not matter. */
 type Ask = { shop: string; most: number };
 const SHOPS = [{ value: '', title: 'Any shop' }, ...LOCAL_STORES.map((s) => ({ value: s, title: s }))];
-const BUDGETS = [{ value: 0, title: 'Any price' }, ...[300, 500, 800, 1200, 2000].map((r) => ({ value: r, title: `Up to ${rand(r)}` }))];
+const PRICES = [{ value: 0, title: 'Any price' }, ...BUDGETS.map((r) => ({ value: r, title: upTo(r) }))];
 type Pick = { mood: Mood; key: string; why: string | null; seen: string[] };
 
 function lastPick(): Pick | null {
@@ -40,7 +41,7 @@ function lastPick(): Pick | null {
 
 /** One tap on what you feel like, one whisky to try. `asked` goes up each time the banner's button is pressed. */
 export function Suggest({ asked }: { asked: number }) {
-  const { all, byKey, shelf, rated, anchors, matchFor, updateItem, canEdit, setJustSaved } = useApp();
+  const { all, byKey, shelf, rated, anchors, matchFor, updateItem, canEdit, setJustSaved, startSearch } = useApp();
   // Kept for this visit, so Back from a bottle returns to it.
   const [pick, setPick] = useState(lastPick);
   const section = useRef<HTMLElement>(null);
@@ -101,6 +102,10 @@ export function Suggest({ asked }: { asked: number }) {
   }, [asked]);
 
   const whisky = !none && pick && byKey.get(pick.key);
+  /** Everything that shop lists at that price, for anyone who would rather look around. */
+  const filters: Filters = { ...(ask.shop && { shop: [ask.shop] }), ...(ask.most && { price: [upTo(ask.most)] }) };
+  const asking = !!ask.shop || ask.most > 0;
+  const count = asking ? all.filter((w) => fits(w, filters, shelf)).length : 0;
   const flavours = whisky ? flavoursFor(whisky, pick.mood).map((id) => NAMES[id] ?? id) : [];
   const wanted = whisky && !!shelf[whisky.key]?.want;
 
@@ -121,7 +126,7 @@ export function Suggest({ asked }: { asked: number }) {
         </div>
         <div className="mt-4 grid grid-cols-2 gap-2.5 sm:flex" role="group" aria-label="Where you are shopping and what to spend">
           <Dropdown label="Shop" className={`min-h-12 max-sm:gap-1 max-sm:px-3.5 sm:min-w-44 ${ask.shop ? 'btn-on' : ''}`} value={ask.shop} options={SHOPS} onChange={(shop) => change({ shop })} />
-          <Dropdown label="Most to spend" className={`min-h-12 max-sm:gap-1 max-sm:px-3.5 sm:min-w-44 ${ask.most ? 'btn-on' : ''}`} value={ask.most} options={BUDGETS} onChange={(most) => change({ most })} />
+          <Dropdown label="Most to spend" className={`min-h-12 max-sm:gap-1 max-sm:px-3.5 sm:min-w-44 ${ask.most ? 'btn-on' : ''}`} value={ask.most} options={PRICES} onChange={(most) => change({ most })} />
         </div>
         <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap" role="group" aria-labelledby="suggest-title">
           {moods.map(({ id, label }, i) => {
@@ -201,6 +206,12 @@ export function Suggest({ asked }: { asked: number }) {
             </div>
           )}
         </div>
+        {count > 1 && (
+          <Link to="/whiskies" className="link mt-4 inline-flex min-h-11 items-center" onClick={() => startSearch({ filters })}>
+            See all {count.toLocaleString('en-US')} {ask.shop ? `at ${ask.shop}` : 'bottles'}
+            {ask.most > 0 && ` up to ${rand(ask.most)}`}
+          </Link>
+        )}
       </div>
     </section>
   );

@@ -67,7 +67,8 @@ export function Row({ whisky, about, place }: { whisky: Whisky; about?: string; 
           )}
         </span>
       ) : (
-        <button
+        // Next to stars, an empty heart reads as "not liked".
+        (!item.stars || item.want) && <button
           className={`absolute top-2 right-2 ${corner}`}
           aria-pressed={!!item.want}
           aria-label={`Want to try ${whisky.name}`}

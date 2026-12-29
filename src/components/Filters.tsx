@@ -21,7 +21,9 @@ function Groups({ own }: { own?: OwnFilters }) {
         const counts = optionCounts(g, all, filters, shelf);
         const chosen = filters[g.key] ?? [];
         // A short list only offers what is in it. Its own buttons already sort by rating.
-        const options = own ? g.options(all).filter((v) => counts[v] || chosen.includes(v)) : g.options(all);
+        const listed = own ? g.options(all).filter((v) => counts[v] || chosen.includes(v)) : g.options(all);
+        // A budget chosen on the home page can be switched off here too.
+        const options = [...chosen.filter((v) => !listed.includes(v)), ...listed];
         if (own && (g.key === 'mine' || !options.length)) return null;
         return (
           <details key={g.key} open={OPEN.has(g.key) || chosen.length > 0}>

@@ -74,7 +74,8 @@ export function WhiskyCard({
           {soldOut(whisky) && <span className="block text-sm font-normal text-mute">Sold out when checked</span>}
         </span>
       </Link>
-      <button
+      {/* Next to stars, an empty heart reads as "not liked". */}
+      {(!item?.stars || item.want) && <button
         className="absolute top-1.5 right-1.5 grid h-11 w-11 place-items-center rounded-full bg-arch text-ink transition-[scale] duration-150 ease-out active:scale-90"
         aria-pressed={!!item?.want}
         aria-label={`Want to try ${whisky.name}`}
@@ -86,7 +87,7 @@ export function WhiskyCard({
         }}
       >
         <Heart size="1.4rem" weight={item?.want ? 'fill' : 'regular'} aria-hidden />
-      </button>
+      </button>}
     </div>
   );
 }

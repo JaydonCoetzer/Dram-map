@@ -1,4 +1,5 @@
 import { expect, test } from 'vitest';
+import { fits, upTo } from './filters';
 import { MOODS, reasonFor, suggestions, type Taste } from './suggest';
 import { matchFor, ratedOf } from './taste';
 import { CATALOGUE, isPlaced, LOCAL_STORES, shops, type Placed } from './whisky';
@@ -58,4 +59,11 @@ test('in a store, a bottle they saved to try comes first', () => {
   const [first] = suggestions('smoky', t);
   expect(first.key).toBe('lagavulin16');
   expect(reasonFor(first, 'smoky', t)).toBe('You saved this one to try.');
+});
+
+test('"See all" on the home page finds every bottle in that shop at that price', () => {
+  const found = CATALOGUE.filter((w) => fits(w, { shop: ['TOPS at SPAR'], price: [upTo(500)] }, {}));
+  const byHand = CATALOGUE.filter((w) => shops(w).includes('TOPS at SPAR') && w.price && w.price.rand <= 500);
+  expect(found.length).toBeGreaterThan(10);
+  expect(found).toEqual(byHand);
 });

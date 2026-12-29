@@ -28,6 +28,7 @@ import {
 import { mainPart, PART_COLOURS, PARTS, tasteWords } from '../lib/profile';
 import { fame, moreLike, similarPrice } from '../lib/taste';
 import { pullsOf, tasteIdeas, tasteMap } from '../lib/tasteMap';
+import { saveSteps } from '../lib/steps';
 import { useApp } from '../state/AppState';
 
 type ColourBy = 'flavour' | 'region' | 'price' | 'smoke' | 'mine';
@@ -143,6 +144,10 @@ function spreadOut(list: Placed[], fixed: Placed | null, v: View, s: Size, r: nu
 type Spot = { w: Placed; x: number; y: number; all: Placed[] };
 
 export function MapPage() {
+  // Ticks the map off the list of what to try next.
+  useEffect(() => {
+    saveSteps({ map: true });
+  }, []);
   const { all, byKey, shelf, quiz, matchFor, filters, startSearch, liked, disliked } = useApp();
   const navigate = useNavigate();
   const { state } = useLocation();

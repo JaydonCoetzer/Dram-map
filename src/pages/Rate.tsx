@@ -68,11 +68,11 @@ export function RatePage() {
                 Show me ten more
               </button>
             )}
-            <Link to={left > 0 ? '/shelf' : '/shelf#matches'} className={`btn min-h-12 px-6 ${left > 0 ? '' : 'btn-main'}`}>
-              {left > 0 ? 'Go to My list' : 'See my matches'}
+            <Link to={left > 0 ? '/shelf' : '/quiz'} className={`btn min-h-12 px-6 ${left > 0 ? '' : 'btn-main'}`}>
+              {left > 0 ? 'Go to My list' : 'See my taste'}
             </Link>
             {!quiz && (
-              <Link to="/quiz" className="btn min-h-12 px-6">
+              <Link to="/quiz" state={{ redo: true }} className="btn min-h-12 px-6">
                 Take the taste quiz
               </Link>
             )}

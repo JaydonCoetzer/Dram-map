@@ -24,7 +24,8 @@ export function Row({ whisky, about, place }: { whisky: Whisky; about?: string; 
   const corner = 'grid h-11 w-11 place-items-center rounded-full bg-arch text-ink transition-[scale] duration-150 ease-out active:scale-90';
   const item = shelf[whisky.key] ?? {};
   const note = item.note?.trim();
-  const marks = [item.want && 'Want to try', item.have && 'I own it'].filter(Boolean).join(', ');
+  const ranked = place ? 0 : topKeys(shelf).indexOf(whisky.key) + 1;
+  const marks = [ranked > 0 && `Number ${ranked} in my top 5`, item.want && 'Want to try', item.have && 'I own it'].filter(Boolean).join(', ');
   return (
     <li className="relative flex rounded-lg bg-band">
       <Link to={`/whiskies/${whisky.key}`} className="group flex min-w-0 flex-1 items-center gap-4 rounded-lg p-3 pr-14">
@@ -162,7 +163,7 @@ export function MyList() {
         {current.name}: {list.length} {list.length === 1 ? 'whisky' : 'whiskeys'}
       </p>
       {visible.length ? (
-        <ul className="mt-5 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-5 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
           {visible.map((w, i) => (
             <Row key={w.key} whisky={w} place={isTop ? i + 1 : undefined} />
           ))}

@@ -16,12 +16,29 @@ const Pills = ({ list }: { list: { name: string; slug: string }[] }) => (
   </span>
 );
 
-/** What someone's ratings say about them, or how far they still have to go. */
-export function TasteProfile() {
+/** On My list: one line on their taste with a way to the full page, or how far they still have to go. */
+export function TasteLine() {
+  const { rated, quiz } = useApp();
+  const shape = myProfile(rated, quiz);
+  if (rated.length < ENOUGH) return <TasteProfile />;
+  return (
+    <section aria-label="Your taste" className="my-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-lg bg-tint p-5 sm:px-8">
+      <p className="text-lg">
+        Your taste: <strong>{shape ? `mostly ${listed(strongest(shape))}` : `from ${rated.length} ratings`}</strong>
+      </p>
+      <Link to="/quiz" className="btn">
+        See my taste
+      </Link>
+    </section>
+  );
+}
+
+/** What someone's ratings say about them, or how far they still have to go. `brief` leaves out what the quiz results already show. */
+export function TasteProfile({ brief = false }: { brief?: boolean }) {
   const { rated, quiz, shelf, byKey } = useApp();
   const left = ENOUGH - rated.length;
   const again = (
-    <Link to="/quiz" state={quiz ? { redo: true } : undefined} className="btn">
+    <Link to="/quiz" state={{ redo: true }} className="btn">
       {quiz ? 'Take the quiz again' : 'Take the quiz'}
     </Link>
   );
@@ -42,7 +59,7 @@ export function TasteProfile() {
       </section>
     );
   const { enjoys, avoids, smoke } = profileOf(rated);
-  const shape = myProfile(rated, quiz);
+  const shape = brief ? null : myProfile(rated, quiz);
   return (
     <section className="my-9 rounded-lg bg-tint p-6 sm:p-8">
       <div className={shape ? 'grid items-center gap-x-10 gap-y-4 md:grid-cols-[minmax(0,1fr)_18rem]' : ''}>
@@ -52,7 +69,7 @@ export function TasteProfile() {
         {shape && <strong>Mostly {listed(strongest(shape))}. </strong>}
         {smoke} {leaning(shelf, byKey)}
       </p>
-      <p className="mt-1 text-mute">From {rated.length} ratings. The more you rate, the better we know your taste.</p>
+      <p className="mt-1 text-mute">From {rated.length} ratings.{rated.some((r) => r.top) && ' Your top 5 counts most.'} The more you rate, the better we know your taste.</p>
       </div>
       {shape && <FlavourProfile shape={shape} about="Your taste" className="mx-auto w-full max-w-72" />}
       </div>
@@ -74,10 +91,14 @@ export function TasteProfile() {
         <Link to="/map?taste=1" className="btn btn-main">
           See my taste on the map
         </Link>
-        <Link to="/rate" className="btn">
-          Rate more whiskeys
-        </Link>
-        {again}
+        {!brief && (
+          <>
+            <Link to="/rate" className="btn">
+              Rate more whiskeys
+            </Link>
+            {again}
+          </>
+        )}
       </div>
     </section>
   );

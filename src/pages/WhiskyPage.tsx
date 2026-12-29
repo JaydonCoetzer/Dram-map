@@ -7,14 +7,15 @@ import { FlavourDial, flavourWords } from '../components/Compass';
 import { FlavourProfile } from '../components/FlavourProfile';
 import { QuickActions, RatingPanel } from '../components/Rating';
 import { pageUrl, ShareButton } from '../components/Share';
-import { Grid, Rail, RegionName, WhiskyCard } from '../components/ui';
+import { Row } from '../components/MyList';
+import { Rail, RegionName } from '../components/ui';
 import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto, brandEmblem } from '../lib/images';
-import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, shops,
+import { distillery, forLess, howToServe, isLiqueur, isPlaced, matchPercent, rand, shops,
   LOCAL_STORES, pricedAt, soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { brandFamily } from '../lib/search';
-import { myProfile, profile, standsOut, nextToYours } from '../lib/profile';
+import { myProfile, profile, standsOut, nextToYours, tasteWords } from '../lib/profile';
 import { because, moreLike } from '../lib/taste';
 import { useApp } from '../state/AppState';
 import { NotFound } from './NotFound';
@@ -193,6 +194,7 @@ export function WhiskyPage() {
                     </div>
                   ))}
                 </dl>
+                {!own.url && <p className="mt-3 text-mute">Our own short notes.</p>}
                 {own.url && <p className="mt-3 text-mute">
                   Tasting notes from{' '}
                   <a className="link" href={own.url} target="_blank" rel="noreferrer">
@@ -330,11 +332,11 @@ export function WhiskyPage() {
           {cheaper.length > 2 ? (
             <Rail whiskies={cheaper} label="Similar for less" matchTo={here!} />
           ) : (
-            <Grid>
+            <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {cheaper.map((x) => (
-                <WhiskyCard key={x.key} whisky={x} matchTo={here!} />
+                <Row key={x.key} whisky={x} about={`${tasteWords(x)}. ${matchPercent(x, here!)}% match`} />
               ))}
-            </Grid>
+            </ul>
           )}
         </section>
       )}

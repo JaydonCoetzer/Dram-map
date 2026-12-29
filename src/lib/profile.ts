@@ -79,7 +79,8 @@ export function profile(w: Whisky): Profile | null {
 export function myProfile(rated: Rated[], quiz: Quiz | null): Profile | null {
   const loved = rated.flatMap((r) => {
     const p = r.stars >= 4 && profile(r.w);
-    return p ? [{ p, weight: r.score - 3 }] : [];
+    // Their top 5 counts for nearly twice as much as another bottle with five stars.
+    return p ? [{ p, weight: (r.score - 3) * (r.top ? 1.5 : 1) }] : [];
   });
   if (loved.length > 1) {
     const total = loved.reduce((t, l) => t + l.weight, 0);

@@ -41,6 +41,8 @@ export type Whisky = {
   chains: Price[];
   /** Checkers lists it on its website. We know that much, but not always its price. */
   checkers?: boolean;
+  /** Other walk-in stores that list it, again without a price. */
+  stores?: string[];
   imported?: Imported;
   details?: Details;
 };
@@ -155,7 +157,9 @@ export const soldOut = (w: Whisky) => !!w.price?.note?.startsWith('sold out') &&
 
 /** The shops whose price we have. */
 export const pricedAt = (w: Whisky) => [w.price?.shop, ...w.chains.map((c) => c.shop)].filter((s): s is string => !!s);
-export const shops = (w: Whisky) => [...new Set([...pricedAt(w), ...(w.checkers ? ['Checkers'] : [])])];
+export const shops = (w: Whisky) => [...new Set([...pricedAt(w), ...(w.checkers ? ['Checkers'] : []), ...(w.stores ?? [])])];
+/** Liquor stores found all over the country. */
+export const LOCAL_STORES = ['Checkers', 'Pick n Pay', 'TOPS at SPAR', 'Liquor City', 'Ultra Liquors', 'Makro'];
 
 export const distillery = (w: Whisky) =>
   DISTILLERIES.find((d) => bareName(w.name).toLowerCase().startsWith(d.prefix.toLowerCase()));

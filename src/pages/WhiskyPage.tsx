@@ -1,5 +1,5 @@
 import { ArrowLeft, Scales } from '@phosphor-icons/react';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { InfoButton } from '../components/InfoButton';
 import { Bottle } from '../components/Bottle';
@@ -12,7 +12,7 @@ import { countFilters, fits } from '../lib/filters';
 import { flavoursOf, slug } from '../lib/flavours';
 import { bottlePhoto, brandEmblem } from '../lib/images';
 import { distillery, forLess, howToServe, isLiqueur, isPlaced, rand, shops,
-  pricedAt, soldOut, tasteNotes, toKey } from '../lib/whisky';
+  LOCAL_STORES, pricedAt, soldOut, tasteNotes, toKey } from '../lib/whisky';
 import { brandFamily } from '../lib/search';
 import { myProfile, profile, standsOut, nextToYours } from '../lib/profile';
 import { because, moreLike } from '../lib/taste';
@@ -27,7 +27,10 @@ const SHOPS = [
   ['Makro', 'https://www.makro.co.za/search?q='],
   ['Checkers', 'https://www.checkers.co.za/search?q='],
 ];
-/** They sell only their own whisky, so they are not suggested for other bottles. */
+/** Where we look for every bottle: three shops whose whole list we have read, and the stores found countrywide. */
+const LOOKED_AT = [...LOCAL_STORES, 'Whisky Brother', 'Norman Goodfellows', 'Decanter Liquor'];
+const names = (list: string[]) => new Intl.ListFormat('en-GB').format(list);
+/** They sell only their own whisky. */
 const MAKERS = [
   ['Boplaas', 'https://boplaas.co.za/?post_type=product&s='],
   ['Qualito', 'https://www.qualito.co.za/?post_type=product&s='],
@@ -51,6 +54,7 @@ export function WhiskyPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const w = byKey.get(key);
+  const buy = useRef<HTMLElement>(null);
   const found = !!w;
   useEffect(() => {
     if (found) markSeen(key);
@@ -76,8 +80,8 @@ export function WhiskyPage() {
   const myShape = myProfile(rated, quiz);
   const reason = mine != null && mine >= 60 ? because(w, rated) : null;
   const search = encodeURIComponent(w.name);
-  const listed = shops(w);
-  const others = SHOPS.filter(([name]) => !listed.includes(name));
+  const listed = shops(w).filter((name) => !pricedAt(w).includes(name));
+  const missing = LOOKED_AT.filter((name) => !shops(w).includes(name));
 
   return (
     <article className="wrap pt-3 pb-7 lg:pt-5">
@@ -118,7 +122,15 @@ export function WhiskyPage() {
             {w.price && (
               <p className="mt-2 text-mute">
                 <span className="mr-2 text-2xl font-semibold text-ink sm:text-4xl">{rand(w.price.rand)}</span>
-                {soldOut(w) ? 'last price, now sold out' : w.chains.length ? `lowest of ${w.chains.length + 1} shops` : `at ${w.price.shop}`}
+                <button
+                  className="link min-h-11"
+                  onClick={() => {
+                    buy.current?.scrollIntoView();
+                    buy.current?.focus({ preventScroll: true });
+                  }}
+                >
+                  {soldOut(w) ? 'last price, now sold out' : w.chains.length ? `lowest of ${w.chains.length + 1} shops` : `at ${w.price.shop}`}
+                </button>
               </p>
             )}
             {(own?.about || tasteNotes(w)) && (
@@ -166,44 +178,6 @@ export function WhiskyPage() {
               </p>
             )}
           </header>
-
-          <section aria-labelledby="price-title" className="border-y border-line py-6">
-            <h2 id="price-title" className="text-3xl">
-              {w.price ? 'Where to buy' : 'No South African price found yet'}
-            </h2>
-            {w.price && (
-              <ul className="mt-2 max-w-md divide-y divide-line">
-                {[w.price, ...w.chains].map((c) => (
-                  <li key={c.shop} className="flex min-h-11 items-center justify-between gap-4 py-0.5">
-                    <span>
-                      <Shop name={c.shop} search={search} />
-                      {c === w.price && soldOut(w) ? (
-                        <span className="block text-sm font-semibold">Sold out there when we checked</span>
-                      ) : (
-                        c.note && <span className="block text-sm text-mute">{c.note}</span>
-                      )}
-                    </span>
-                    <span className="font-semibold tabular-nums">{rand(c.rand)}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-            {w.checkers && !pricedAt(w).includes('Checkers') && (
-              <p className="mt-3 flex flex-wrap items-center gap-x-1.5">
-                <span>Also listed at</span>
-                <Shop name="Checkers" search={search} />
-              </p>
-            )}
-            {others.length > 0 && (
-              <p className="mt-4 flex flex-wrap items-center gap-x-4">
-                <span>Also try</span>
-                {others.map(([name]) => (
-                  <Shop key={name} name={name} search={search} />
-                ))}
-              </p>
-            )}
-            <p className="mt-2 text-mute">Checked Dec 2026. Confirm price and stock before buying.</p>
-          </section>
 
           <section aria-labelledby="taste-title" className="@container">
             <h2 id="taste-title" className="text-3xl">
@@ -290,6 +264,34 @@ export function WhiskyPage() {
           </section>
 
           <RatingPanel whisky={w} />
+
+          {!extra && (
+            <section ref={buy} tabIndex={-1} aria-labelledby="price-title" className="scroll-mt-16 border-y border-line py-5 outline-none">
+              <h2 id="price-title" className="text-2xl">
+                {w.price ? 'Where to buy' : 'No South African price found yet'}
+              </h2>
+              {w.price && (
+                <ul className="mt-1 flex flex-wrap gap-x-6">
+                  {[w.price, ...w.chains].map((c) => (
+                    <li key={c.shop} className="flex min-h-10 flex-wrap items-center gap-x-2">
+                      <Shop name={c.shop} search={search} />
+                      <span className="font-semibold tabular-nums">{rand(c.rand)}</span>
+                      {c === w.price && soldOut(w) ? <span className="text-sm">(sold out)</span> : c.note && <span className="text-sm text-mute">({c.note})</span>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {listed.length > 0 && (
+                <p className="mt-1.5">
+                  {w.price ? 'Also listed at' : 'Listed at'} {names(listed)}.
+                </p>
+              )}
+              <p className="mt-1.5 text-sm text-mute">
+                {missing.length > 0 && `We could not find it at ${names(missing)}. `}Checked December 2026. Stock and prices differ
+                from store to store, so check before you go.
+              </p>
+            </section>
+          )}
 
           {notes && (
             <section aria-labelledby="history-title">

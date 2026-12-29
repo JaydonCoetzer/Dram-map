@@ -118,7 +118,10 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "aberlour12nonchillfiltered",
@@ -563,6 +566,10 @@
     "rand": 899.99,
     "shop": "Decanter Liquor"
    }
+  ],
+  "stores": [
+   "Pick n Pay",
+   "Ultra Liquors"
   ]
  },
  {
@@ -961,6 +968,9 @@
     "rand": 699.99,
     "shop": "Decanter Liquor"
    }
+  ],
+  "stores": [
+   "Ultra Liquors"
   ]
  },
  {
@@ -1326,7 +1336,10 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "auchentoshanbloodoak",
@@ -1598,7 +1611,14 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "balblair12",
@@ -1828,7 +1848,13 @@
    }
   ],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "ballantinestruemusiciconsgorillazedition",
@@ -1907,7 +1933,13 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "balvenie12goldencask",
@@ -1957,6 +1989,9 @@
     "rand": 2195,
     "shop": "Whisky Brother"
    }
+  ],
+  "stores": [
+   "Ultra Liquors"
   ]
  },
  {
@@ -2227,7 +2262,13 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "bellsroyalvat12",
@@ -2257,7 +2298,10 @@
   },
   "chains": [],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "TOPS at SPAR"
+  ]
  },
  {
   "key": "bennevis10signatory",
@@ -2717,7 +2761,13 @@
   },
   "chains": [],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "blackbottle",
@@ -3150,6 +3200,10 @@
     "rand": 820,
     "shop": "Whisky Brother"
    }
+  ],
+  "stores": [
+   "Pick n Pay",
+   "Ultra Liquors"
   ]
  },
  {
@@ -3454,7 +3508,11 @@
     "shop": "Norman Goodfellows"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR"
+  ]
  },
  {
   "key": "bulleitbourbon",
@@ -3473,7 +3531,10 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "bulleitrye12",
@@ -3783,6 +3844,9 @@
     "rand": 489.99,
     "shop": "Decanter Liquor"
    }
+  ],
+  "stores": [
+   "Ultra Liquors"
   ]
  },
  {
@@ -3828,7 +3892,13 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "bushmillsrumcask",
@@ -4075,7 +4145,14 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "chivasregal13irishcask",
@@ -4131,7 +4208,10 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "region": "Blends and other"
+  "region": "Blends and other",
+  "stores": [
+   "Makro"
+  ]
  },
  {
   "key": "chivasregal18japaneseoak",
@@ -4785,6 +4865,9 @@
     "rand": 1499.99,
     "shop": "Decanter Liquor"
    }
+  ],
+  "stores": [
+   "Pick n Pay"
   ]
  },
  {
@@ -5030,7 +5113,10 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Makro"
+  ]
  },
  {
   "key": "dalwhinniedistillersedition",
@@ -5188,7 +5274,10 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "draymanshighveldsinglemalt",
@@ -5445,7 +5534,13 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "famousgrousesmokyblack",
@@ -5618,7 +5713,13 @@
    }
   ],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "fourrosessinglebarrel",
@@ -5710,7 +5811,10 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "georgetstagg2018",
@@ -5795,7 +5899,10 @@
    "b": null
   },
   "price": null,
-  "chains": []
+  "chains": [],
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "glengrant12",
@@ -5878,7 +5985,10 @@
    "shop": "Decanter Liquor"
   },
   "chains": [],
-  "region": "Speyside"
+  "region": "Speyside",
+  "stores": [
+   "Liquor City"
+  ]
  },
  {
   "key": "glenmoray15",
@@ -6446,7 +6556,10 @@
    "shop": "Decanter Liquor"
   },
   "chains": [],
-  "region": "Highlands and Lowlands"
+  "region": "Highlands and Lowlands",
+  "stores": [
+   "Makro"
+  ]
  },
  {
   "key": "glenburgie10distillersart",
@@ -6552,6 +6665,9 @@
     "rand": 899.99,
     "shop": "Decanter Liquor"
    }
+  ],
+  "stores": [
+   "Makro"
   ]
  },
  {
@@ -6828,7 +6944,14 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "glenfiddich12rumcask",
@@ -6871,7 +6994,13 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "glenfiddich15distillersedition",
@@ -6954,7 +7083,10 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "glenfiddich19bourboncask",
@@ -7638,7 +7770,14 @@
     "rand": 735
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "glenlivet12provenceedition",
@@ -7711,7 +7850,11 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "glenlivet18",
@@ -7744,7 +7887,11 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "glenlivet1973cellarcollection",
@@ -7822,6 +7969,9 @@
     "rand": 9499.99,
     "shop": "Decanter Liquor"
    }
+  ],
+  "stores": [
+   "Makro"
   ]
  },
  {
@@ -7938,7 +8088,11 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "TOPS at SPAR",
+   "Liquor City"
+  ]
  },
  {
   "key": "glenlivetfusioncask",
@@ -8041,7 +8195,10 @@
     "rand": 599
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Liquor City"
+  ]
  },
  {
   "key": "glenmorangie12",
@@ -8060,7 +8217,11 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Makro"
+  ]
  },
  {
   "key": "glenmorangie12palocortado",
@@ -8161,6 +8322,9 @@
     "rand": 2149,
     "shop": "Norman Goodfellows"
    }
+  ],
+  "stores": [
+   "Ultra Liquors"
   ]
  },
  {
@@ -8754,7 +8918,12 @@
    }
   ],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Liquor City",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "grantstriplewood12",
@@ -8929,7 +9098,13 @@
   },
   "chains": [],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "hazelburn21",
@@ -9789,7 +9964,13 @@
   },
   "chains": [],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "jackdaniels",
@@ -9812,7 +9993,14 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "jackdanielsboldandspicy",
@@ -9952,7 +10140,10 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "jackdanielssinglebarrel100proof",
@@ -9998,7 +10189,10 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "jackdanielstennesseefire",
@@ -10017,6 +10211,10 @@
     "rand": 349.99,
     "shop": "Decanter Liquor"
    }
+  ],
+  "stores": [
+   "Pick n Pay",
+   "Ultra Liquors"
   ]
  },
  {
@@ -10037,7 +10235,12 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Liquor City",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "jackdanielstriplemash",
@@ -10091,7 +10294,14 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "jameson18",
@@ -10188,7 +10398,13 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "jamesonsinglepotstill",
@@ -10274,7 +10490,13 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "jimbeamhoney",
@@ -10322,7 +10544,11 @@
    }
   ],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Makro"
+  ]
  },
  {
   "key": "johnniewalkerblacklabel",
@@ -10360,7 +10586,14 @@
     61.32542037586548
    ]
   },
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "johnniewalkerblacklabel200years",
@@ -10451,7 +10684,10 @@
   },
   "chains": [],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "johnniewalkerbluelabel",
@@ -10471,7 +10707,11 @@
    }
   ],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "johnniewalkerbluelabelcitiesofthefutureberlin",
@@ -10620,7 +10860,12 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City"
+  ]
  },
  {
   "key": "johnniewalkerespressoroast",
@@ -10667,7 +10912,11 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "region": "Blends and other"
+  "region": "Blends and other",
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR"
+  ]
  },
  {
   "key": "johnniewalkergreenlabel",
@@ -10687,7 +10936,10 @@
    }
   ],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "johnniewalkerislandgreen",
@@ -10720,7 +10972,14 @@
     "shop": "Norman Goodfellows"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "johnniewalkerredsoul",
@@ -11402,7 +11661,10 @@
    "rand": 339,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [],
+  "stores": [
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "kilchomanpeated",
@@ -11818,7 +12080,11 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Makro"
+  ]
  },
  {
   "key": "lagavulin8",
@@ -11914,7 +12180,11 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Makro"
+  ]
  },
  {
   "key": "laphroaig10caskstrength",
@@ -12143,6 +12413,9 @@
     "rand": 695,
     "shop": "Whisky Brother"
    }
+  ],
+  "stores": [
+   "Pick n Pay"
   ]
  },
  {
@@ -12728,7 +13001,10 @@
    "rand": 495,
    "shop": "Whisky Brother"
   },
-  "chains": []
+  "chains": [],
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "lochlomondoriginaltripleoak",
@@ -13018,7 +13294,10 @@
    }
   ],
   "region": "Speyside",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "macallan12sherryoak",
@@ -13992,7 +14271,12 @@
     "shop": "Norman Goodfellows"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "makersmarkno46frenchoaked",
@@ -14354,7 +14638,14 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "mortlach10100proofsignatory",
@@ -14909,7 +15200,10 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Liquor City"
+  ]
  },
  {
   "key": "parkersheritage102013",
@@ -15314,7 +15608,10 @@
     "shop": "Norman Goodfellows"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "redspot15",
@@ -15359,7 +15656,11 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Liquor City"
+  ]
  },
  {
   "key": "redbreast12caskstrength",
@@ -15394,6 +15695,9 @@
     "rand": 2830,
     "shop": "Whisky Brother"
    }
+  ],
+  "stores": [
+   "Liquor City"
   ]
  },
  {
@@ -15923,7 +16227,10 @@
   },
   "chains": [],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "scottishleadersignature",
@@ -16035,7 +16342,13 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "singleton15",
@@ -16061,7 +16374,10 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "singleton17",
@@ -16202,7 +16518,10 @@
     "shop": "Norman Goodfellows"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "smokehead15",
@@ -16345,7 +16664,11 @@
    "shop": "Norman Goodfellows"
   },
   "chains": [],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "southerncomfortblack",
@@ -16375,7 +16698,10 @@
    "rand": 239,
    "shop": "Norman Goodfellows"
   },
-  "chains": []
+  "chains": [],
+  "stores": [
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "speyburn10",
@@ -16697,7 +17023,10 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "talisker10",
@@ -16734,7 +17063,10 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "talisker14",
@@ -17062,7 +17394,10 @@
    }
   ],
   "region": "Speyside",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "tamnavulinsherrycask",
@@ -17089,7 +17424,10 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "teaninich17",
@@ -17671,7 +18009,13 @@
     "shop": "Norman Goodfellows"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Makro"
+  ]
  },
  {
   "key": "threeships6boutiqueywhiskycompany",
@@ -17805,7 +18149,12 @@
     "shop": "Norman Goodfellows"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Makro"
+  ]
  },
  {
   "key": "threeshipsmashtun",
@@ -17841,7 +18190,14 @@
     "shop": "Norman Goodfellows"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "threeshipsvirginoakcask",
@@ -17851,7 +18207,10 @@
   "smoky": 30,
   "estimated": true,
   "price": null,
-  "chains": []
+  "chains": [],
+  "stores": [
+   "Pick n Pay"
+  ]
  },
  {
   "key": "timorousbeastie",
@@ -18155,7 +18514,13 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "tullamoredew12",
@@ -18174,7 +18539,10 @@
     "shop": "Whisky Brother"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Ultra Liquors"
+  ]
  },
  {
   "key": "tullamoredewphoenix",
@@ -18209,6 +18577,9 @@
     "rand": 429.99,
     "shop": "Decanter Liquor"
    }
+  ],
+  "stores": [
+   "Pick n Pay"
   ]
  },
  {
@@ -18335,7 +18706,14 @@
   },
   "chains": [],
   "region": "Blends and other",
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Liquor City",
+   "Ultra Liquors",
+   "Makro"
+  ]
  },
  {
   "key": "wdoconnellbillphil",
@@ -18579,7 +18957,12 @@
     "shop": "Decanter Liquor"
    }
   ],
-  "checkers": true
+  "checkers": true,
+  "stores": [
+   "Pick n Pay",
+   "TOPS at SPAR",
+   "Makro"
+  ]
  },
  {
   "key": "woodfordreservemalt",
@@ -18615,6 +18998,9 @@
     "rand": 580,
     "shop": "Whisky Brother"
    }
+  ],
+  "stores": [
+   "Makro"
   ]
  },
  {

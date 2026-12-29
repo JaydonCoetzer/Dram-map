@@ -41,21 +41,6 @@ function needle(w: { rich: number; smoky: number }, reach: number, shortest = 0.
   };
 }
 
-export function MiniDial({ whisky, className = '' }: { whisky: Whisky; className?: string }) {
-  if (!isPlaced(whisky)) return null;
-  const n = needle(whisky, 9.5, 0.8);
-  return (
-    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="10.75" fill="none" stroke="currentColor" strokeWidth="1.5" />
-      <path
-        d={`M12 ${12 - n.length}L15 13a3 3 0 0 1-6 0Z`}
-        transform={`rotate(${n.angle} 12 12)`}
-        className="fill-accent"
-      />
-    </svg>
-  );
-}
-
 export function FlavourDial({ whisky, className = '' }: { whisky: Whisky; className?: string }) {
   if (!isPlaced(whisky)) return null;
   const n = needle(whisky, 60);

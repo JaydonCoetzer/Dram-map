@@ -2,7 +2,6 @@ import { Plus, X } from '@phosphor-icons/react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
-import { MiniProfile } from '../components/FlavourProfile';
 import { tasteWords } from '../lib/profile';
 import { pageUrl, ShareButton } from '../components/Share';
 import { SearchBox, StarRow } from '../components/ui';
@@ -65,13 +64,7 @@ export function Compare() {
     },
     {
       title: 'Style',
-      get: (w) =>
-        isPlaced(w) && (
-          <span className="flex flex-col items-start gap-2 sm:flex-row sm:items-center">
-            <MiniProfile whisky={w} className="h-14 w-14 flex-none" />
-            {tasteWords(w)}
-          </span>
-        ),
+      get: (w) => isPlaced(w) && tasteWords(w),
     },
     { title: 'Smell', get: (w) => w.details?.nose },
     { title: 'Taste', get: (w) => w.details?.palate ?? distillery(w)?.taste },

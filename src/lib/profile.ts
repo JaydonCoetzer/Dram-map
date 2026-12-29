@@ -8,7 +8,7 @@ export const PARTS = ['smoky', 'rich', 'sweet', 'fruity', 'spicy'] as const;
 export type Part = (typeof PARTS)[number];
 /** How strong each part is, from 0 to 1. */
 export type Profile = Record<Part, number>;
-/** One colour for each, wherever it shows: the profile, the small icons and the map. */
+/** One colour for each, wherever it shows: the profile and the map. */
 export const PART_COLOURS: Record<Part, string> = { smoky: '#4f7387', rich: '#5e3a20', sweet: '#d9962b', fruity: '#8f2d68', spicy: '#c9432b' };
 
 const FROM: Record<'sweet' | 'fruity' | 'spicy', string[]> = {
@@ -110,8 +110,8 @@ export function standsOut(w: Whisky) {
   const top = [...NOTED].sort((a, b) => p[b] - p[a])[0];
   return p[top] >= MILD ? top : null;
 }
-/** Smoke and body as on the map, then the flavour that stands out: "Gentle, rich, fruity". */
-export const tasteWords = (w: Whisky) => [styleWords(w), standsOut(w)].filter(Boolean).join(', ');
+/** Smoke and body as on the map, then the flavour that stands out: "Gentle, rich, fruity". A medium body says little, so it is left out. */
+export const tasteWords = (w: Whisky) => [styleWords(w).replace(', medium', ''), standsOut(w)].filter(Boolean).join(', ');
 export const level = (x: number) => (x < 0.34 ? 'a little' : x < 0.67 ? 'medium' : 'strong');
 
 const MORE: Record<Part, [more: string, less: string]> = {

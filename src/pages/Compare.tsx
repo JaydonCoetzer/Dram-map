@@ -3,8 +3,9 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Bottle } from '../components/Bottle';
 import { tasteWords } from '../lib/profile';
+import { RankThese } from '../components/RankThese';
 import { pageUrl, ShareButton } from '../components/Share';
-import { SearchBox, StarRow } from '../components/ui';
+import { SearchBox } from '../components/ui';
 import { compareWords, MOST_COMPARED } from '../lib/compare';
 import { matchesSearch, searchRank } from '../lib/search';
 import { fame, moreLike } from '../lib/taste';
@@ -14,7 +15,7 @@ import { useApp } from '../state/AppState';
 const none = <span className="text-mute">Not known</span>;
 
 export function Compare() {
-  const { all, byKey, seenKeys, shelf } = useApp();
+  const { all, byKey, seenKeys } = useApp();
   const [params, setParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const asked = params.get('w') ?? '';
@@ -51,7 +52,7 @@ export function Compare() {
   }, [first, rest, seenKeys, byKey, chosen]);
   const list = typed ? found.slice(0, 6) : ideas.slice(0, chosen.length > 1 ? 3 : 6);
 
-  const rows: { title: string; get: (w: Whisky) => ReactNode; blank?: string }[] = [
+  const rows: { title: string; get: (w: Whisky) => ReactNode }[] = [
     {
       title: 'Lowest price we found',
       get: (w) =>
@@ -72,7 +73,6 @@ export function Compare() {
     { title: 'From', get: region },
     { title: 'Age', get: (w) => age(w) && `${age(w)} years` },
     { title: 'Alcohol', get: (w) => w.details?.strength },
-    { title: 'Your stars', get: (w) => !!shelf[w.key]?.stars && <StarRow stars={shelf[w.key].stars!} />, blank: 'Not rated' },
   ];
   const says = compareWords(chosen);
 
@@ -94,6 +94,17 @@ export function Compare() {
             ))}
           </ul>
         </section>
+      )}
+      {chosen.length > 1 && (
+        <button
+          className="btn mt-4"
+          onClick={() => {
+            document.getElementById('rank')?.scrollIntoView({ block: 'start' });
+            document.getElementById('rank-title')?.focus({ preventScroll: true });
+          }}
+        >
+          Tried them? Say which is best
+        </button>
       )}
 
       {chosen.length === 1 && (
@@ -141,7 +152,7 @@ export function Compare() {
                 ))}
               </tr>
             </thead>
-            {rows.map(({ title, get, blank }) => {
+            {rows.map(({ title, get }) => {
               const cells = chosen.map(get);
               if (!cells.some((c) => c || c === 0)) return null;
               return (
@@ -154,7 +165,7 @@ export function Compare() {
                   <tr>
                     {cells.map((c, i) => (
                       <td key={chosen[i].key} className="pt-0.5 pr-3 pb-3 align-top [overflow-wrap:anywhere] last:pr-0 sm:pr-6 sm:text-lg">
-                        {c || c === 0 ? c : blank ? <span className="text-mute">{blank}</span> : none}
+                        {c || c === 0 ? c : none}
                       </td>
                     ))}
                   </tr>
@@ -165,8 +176,10 @@ export function Compare() {
         </div>
       )}
 
+      {chosen.length > 1 && <RankThese key={chosen.map((w) => w.key).join()} list={chosen} />}
+
       {chosen.length > 1 && (
-        <div className="mt-4">
+        <div className="mt-5">
           <ShareButton
             title="Compare whiskeys"
             text={chosen.map((w) => w.name).join(' or ')}

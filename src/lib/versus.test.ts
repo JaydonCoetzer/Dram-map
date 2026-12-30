@@ -1,7 +1,7 @@
 import { expect, test } from 'vitest';
 import type { ShelfItem } from './shelf';
 import { matchFor, ratedOf } from './taste';
-import { answer, duelsOf, edges, leaning, nextPair } from './versus';
+import { answer, duelsOf, edges, forget, leaning, nextPair, orderOf, settle } from './versus';
 import { CATALOGUE, distance, type Placed } from './whisky';
 
 const byKey = new Map(CATALOGUE.map((w) => [w.key, w]));
@@ -53,4 +53,29 @@ test('an answer can be changed, and stops counting when a bottle is no longer li
   expect(edges(shelf).get('ardbeg10')).toBeGreaterThan(0);
   expect(edges(put(five(SMOKY), 'laphroaig10', 'ardbeg10', 0)).get('ardbeg10')).toBeCloseTo(0);
   expect(duelsOf({ ...shelf, laphroaig10: { ...shelf.laphroaig10, stars: 2 } })).toEqual([]);
+});
+
+test('putting three bottles in order is saved once they have stars, and moves the match', () => {
+  const keys = ['laphroaig10', 'jameson', 'talisker10'];
+  expect(settle({}, ['talisker10'], keys)).toEqual([]);
+  const four = Object.fromEntries([...keys, 'glenlivet12', 'bells'].map((k) => [k, { stars: 4 } as ShelfItem]));
+  const save = (shelf: Record<string, ShelfItem>, list: [string, ShelfItem][]) =>
+    list.reduce((s, [k, patch]) => ({ ...s, [k]: { ...s[k], ...patch } }), shelf);
+  let shelf = save(four, settle(four, ['talisker10'], keys));
+  expect(duelsOf(shelf)).toHaveLength(2);
+  expect(orderOf(shelf, keys)).toEqual(['talisker10']);
+  shelf = save(shelf, settle(shelf, ['talisker10', 'laphroaig10'], keys));
+  expect(orderOf(shelf, keys)).toEqual(['talisker10', 'laphroaig10']);
+  expect(settle(shelf, ['talisker10', 'laphroaig10'], keys)).toEqual([]);
+  const smoky = byKey.get('ardbeg10')!;
+  const gentle = byKey.get('tullamoredew')!;
+  const gap = (s: Record<string, ShelfItem>) => matchFor(smoky, ratedOf(s, byKey))! - matchFor(gentle, ratedOf(s, byKey))!;
+  expect(gap(shelf)).toBeGreaterThan(gap(four));
+  // Another order replaces it, and it can be taken back.
+  const other = save(shelf, settle(shelf, ['jameson', 'laphroaig10'], keys));
+  expect(orderOf(other, keys)).toEqual(['jameson', 'laphroaig10']);
+  expect(duelsOf(save(other, forget(other, keys)))).toEqual([]);
+  const even = save(four, settle(four, [], keys));
+  expect(duelsOf(even).every((d) => d.won === 0)).toBe(true);
+  expect(settle(even, [], keys)).toEqual([]);
 });

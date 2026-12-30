@@ -148,7 +148,7 @@ export class PersonalStore {
         const sent = this.snapshot.personal;
         this.set({ sync: 'saving' });
         const keys = sent.unsaved.shelf;
-        const gone = keys.filter((k) => isEmptyItem(sent.shelf[k]));
+        const gone = keys.filter((k) => isEmptyItem(sent.shelf[k]) && !Object.keys(sent.shelf[k]?.versus ?? {}).length);
         const kept = keys.filter((k) => !gone.includes(k));
         if (kept.length) await this.remote.saveShelf(userId, kept.map((k) => [k, sent.shelf[k]]));
         if (gone.length) await this.remote.removeShelf(userId, gone);

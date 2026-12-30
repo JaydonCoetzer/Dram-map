@@ -11,15 +11,16 @@ type Shelf = Record<string, ShelfItem>;
 /** `won` is 1 when `a` was chosen over `b`, and 0 when it was too close to call. */
 type Duel = { a: string; b: string; won: 0 | 1 };
 
-const liked = (i: ShelfItem | undefined) => (i?.stars ?? 0) >= 4;
-
-/** Every answer that still counts: both bottles still have 4 or 5 stars. */
+/** Every answer that still counts. With more than a star between them, the stars already say which is better. */
 export const duelsOf = (shelf: Shelf): Duel[] =>
   Object.entries(shelf).flatMap(([a, item]) =>
-    liked(item) ? Object.entries(item.versus ?? {}).flatMap(([b, won]) => (liked(shelf[b]) ? [{ a, b, won }] : [])) : [],
+    Object.entries(item.versus ?? {}).flatMap(([b, won]) => {
+      const [x, y] = [item.stars, shelf[b]?.stars];
+      return x && y && Math.abs(x - y) < 2 ? [{ a, b, won }] : [];
+    }),
   );
 
-/** Up to 0.6 of a star more or less for bottles that were chosen, or passed over, in favour of another they like. */
+/** Up to 0.6 of a star more or less for bottles that were chosen, or passed over, in favour of another. */
 export function edges(shelf: Shelf): Map<string, number> {
   const net = new Map<string, { sum: number; n: number }>();
   const add = (key: string, by: number) => {
@@ -40,6 +41,45 @@ export function answer(shelf: Shelf, winner: string, loser: string, won: 0 | 1):
     [winner, { versus: { ...shelf[winner]?.versus, [loser]: won } }],
     ...(before === undefined ? [] : [[loser, { versus: rest }] as [string, ShelfItem]]),
   ];
+}
+
+/**
+ * The changes that put a few bottles in someone's order, best first. Those not in `order` come after it, in no order of
+ * their own. With an empty order, none of them is better. Only bottles with stars count, and what is saved already stays.
+ */
+export function settle(shelf: Shelf, order: string[], keys: string[]): [string, ShelfItem][] {
+  const all = [...order, ...keys.filter((k) => !order.includes(k))];
+  let now = shelf;
+  const changed = new Set<string>();
+  all.forEach((a, i) =>
+    all.slice(i + 1).forEach((b) => {
+      if (!now[a]?.stars || !now[b]?.stars || (order.length && i >= order.length)) return;
+      const won = order.length ? 1 : 0;
+      if (now[a].versus?.[b] === won || (!won && now[b].versus?.[a] === won)) return;
+      for (const [k, patch] of answer(now, a, b, won)) {
+        now = { ...now, [k]: { ...now[k], ...patch } };
+        changed.add(k);
+      }
+    }),
+  );
+  return [...changed].map((k) => [k, { versus: now[k].versus }]);
+}
+
+/** Takes back what was said about these bottles next to each other. */
+export const forget = (shelf: Shelf, keys: string[]): [string, ShelfItem][] =>
+  keys.flatMap((k) => {
+    const all = Object.entries(shelf[k]?.versus ?? {});
+    const kept = all.filter(([other]) => !keys.includes(other));
+    return kept.length < all.length ? [[k, { versus: Object.fromEntries(kept) }] as [string, ShelfItem]] : [];
+  });
+
+/** The order these bottles were put in before, best first and without the last, or nothing when it is not complete. */
+export function orderOf(shelf: Shelf, keys: string[]): string[] {
+  const beats = (a: string, b: string) => shelf[a]?.versus?.[b] === 1;
+  const order = [...keys].sort((a, b) => keys.filter((k) => beats(b, k)).length - keys.filter((k) => beats(a, k)).length);
+  const best = order.length > 1 && order.slice(1).every((k) => beats(order[0], k));
+  if (!best) return [];
+  return order.length === 2 || !beats(order[1], order[2]) ? order.slice(0, 1) : order.slice(0, -1);
 }
 
 /**
@@ -97,5 +137,5 @@ export function leaning(shelf: Shelf, byKey: Map<string, Whisky>): string | null
     return { word: side === 'smoky' ? (more > less ? 'smokier' : 'gentler') : more > less ? 'richer' : 'lighter' };
   });
   if (!says.length) return null;
-  return `Between two you like, you mostly pick the ${says.map((s) => s.word).join(' or ')} one.`;
+  return `Between two bottles, you mostly pick the ${says.map((s) => s.word).join(' or ')} one.`;
 }

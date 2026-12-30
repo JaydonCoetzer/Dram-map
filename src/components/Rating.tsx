@@ -12,7 +12,7 @@ import { TopFiveButton } from './TopFive';
 const WORDS = ['', 'Not for me', 'Not great', 'It was fine', 'I like it', 'I love it'];
 
 /** Five stars to tap. */
-export function StarInput({ whisky, onRate }: { whisky: Whisky; onRate?: () => void }) {
+export function StarInput({ whisky, onRate, small }: { whisky: Whisky; onRate?: () => void; /** Only the stars, in a list. */ small?: boolean }) {
   const { shelf, rate } = useApp();
   const stars = shelf[whisky.key]?.stars ?? 0;
   const [hover, setHover] = useState(0);
@@ -20,7 +20,7 @@ export function StarInput({ whisky, onRate }: { whisky: Whisky; onRate?: () => v
   return (
     <>
       <div
-        className="mt-3 -ml-2 flex max-w-sm"
+        className={`-ml-2 flex ${small ? 'max-w-60' : 'mt-3 max-w-sm'}`}
         role="group"
         aria-label={`Your rating of ${whisky.name}`}
         onPointerLeave={() => setHover(0)}
@@ -37,20 +37,20 @@ export function StarInput({ whisky, onRate }: { whisky: Whisky; onRate?: () => v
             onPointerMove={(e) => e.pointerType === 'mouse' && setHover(i)}
             aria-pressed={stars === i}
             aria-label={`${i} out of 5 stars: ${WORDS[i]}`}
-            className={`grid min-w-0 flex-1 place-items-center rounded-full transition-[color,scale] duration-150 ease-out active:scale-90 h-14 ${i <= lit ? 'text-accent' : 'text-mute'}`}
+            className={`grid min-w-0 flex-1 place-items-center rounded-full transition-[color,scale] duration-150 ease-out active:scale-90 ${small ? 'h-11' : 'h-14'} ${i <= lit ? 'text-accent' : 'text-mute'}`}
           >
-            <Star size="2.4rem" weight={i <= lit ? 'fill' : 'regular'} aria-hidden />
+            <Star size={small ? '1.75rem' : '2.4rem'} weight={i <= lit ? 'fill' : 'regular'} aria-hidden />
           </button>
         ))}
       </div>
-      <div className="mt-2 flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1">
+      {!small && <div className="mt-2 flex min-h-11 flex-wrap items-center gap-x-4 gap-y-1">
         <span className="text-lg font-semibold">{lit ? WORDS[lit] : 'Tap a star to rate it'}</span>
         {!onRate && stars > 0 && (
           <button type="button" className="link min-h-11" onClick={() => rate(whisky.key, stars)}>
             Remove rating
           </button>
         )}
-      </div>
+      </div>}
     </>
   );
 }

@@ -1,4 +1,4 @@
-import { ArrowCounterClockwise, BookOpen, List, Scales, Star, X } from '@phosphor-icons/react';
+import { ArrowCounterClockwise, BookOpen, List, Scales, Star, Trophy, X } from '@phosphor-icons/react';
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { isEmptyItem, startFresh } from '../lib/shelf';
@@ -9,8 +9,9 @@ import { CopyButton } from './ListCopy';
 /** Useful pages that people need now and then, so they do not take up a tab. */
 const PAGES = [
   { to: '/guide', text: 'Whisky guide', Icon: BookOpen },
-  { to: '/compare', text: 'Compare bottles', Icon: Scales },
+  { to: '/better', text: 'Say which is better', Icon: Trophy },
   { to: '/rate', text: 'Rate whiskeys you know', Icon: Star },
+  { to: '/compare', text: 'Compare bottles', Icon: Scales },
 ];
 
 const row = 'flex min-h-12 w-full items-center gap-3 rounded-md px-3 text-left font-semibold hover:bg-band';

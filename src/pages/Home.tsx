@@ -82,6 +82,20 @@ export function Home() {
 
       <Suggest asked={asked} />
 
+      <section className="wrap pt-4" aria-labelledby="better-title">
+        <div className="flex flex-wrap items-center justify-between gap-x-8 gap-y-4 rounded-lg bg-tint p-4 sm:p-7">
+          <div>
+            <h2 id="better-title" className="text-2xl sm:text-3xl">
+              Tasting two whiskeys or more?
+            </h2>
+            <p className="mt-1 max-w-prose">Tell us which one is better, and we get to know your taste.</p>
+          </div>
+          <Link to="/better" className="btn btn-main">
+            Say which is better
+          </Link>
+        </div>
+      </section>
+
       <HowTo />
 
       <section className="wrap lg:pt-2">

@@ -57,7 +57,10 @@ test('an answer can be changed, and stops counting when a bottle is no longer li
 
 test('putting three bottles in order is saved once they have stars, and moves the match', () => {
   const keys = ['laphroaig10', 'jameson', 'talisker10'];
-  expect(settle({}, ['talisker10'], keys)).toEqual([]);
+  // Kept without stars, but it only counts once they are there.
+  const early = Object.fromEntries(settle({}, ['talisker10'], keys));
+  expect(early.talisker10.versus).toEqual({ laphroaig10: 1, jameson: 1 });
+  expect(duelsOf(early)).toEqual([]);
   const four = Object.fromEntries([...keys, 'glenlivet12', 'bells'].map((k) => [k, { stars: 4 } as ShelfItem]));
   const save = (shelf: Record<string, ShelfItem>, list: [string, ShelfItem][]) =>
     list.reduce((s, [k, patch]) => ({ ...s, [k]: { ...s[k], ...patch } }), shelf);

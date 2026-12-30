@@ -176,7 +176,7 @@ export function Compare() {
         </div>
       )}
 
-      {chosen.length > 1 && <RankThese key={chosen.map((w) => w.key).join()} list={chosen} />}
+      {chosen.length > 1 && <RankThese key={chosen.map((w) => w.key).join()} list={chosen} title="Have you tried these?" />}
 
       {chosen.length > 1 && (
         <div className="mt-5">

@@ -45,7 +45,7 @@ export function answer(shelf: Shelf, winner: string, loser: string, won: 0 | 1):
 
 /**
  * The changes that put a few bottles in someone's order, best first. Those not in `order` come after it, in no order of
- * their own. With an empty order, none of them is better. Only bottles with stars count, and what is saved already stays.
+ * their own. With an empty order, none of them is better. Kept even before they have stars, and counted once they do.
  */
 export function settle(shelf: Shelf, order: string[], keys: string[]): [string, ShelfItem][] {
   const all = [...order, ...keys.filter((k) => !order.includes(k))];
@@ -53,9 +53,9 @@ export function settle(shelf: Shelf, order: string[], keys: string[]): [string, 
   const changed = new Set<string>();
   all.forEach((a, i) =>
     all.slice(i + 1).forEach((b) => {
-      if (!now[a]?.stars || !now[b]?.stars || (order.length && i >= order.length)) return;
+      if (order.length && i >= order.length) return;
       const won = order.length ? 1 : 0;
-      if (now[a].versus?.[b] === won || (!won && now[b].versus?.[a] === won)) return;
+      if (now[a]?.versus?.[b] === won || (!won && now[b]?.versus?.[a] === won)) return;
       for (const [k, patch] of answer(now, a, b, won)) {
         now = { ...now, [k]: { ...now[k], ...patch } };
         changed.add(k);

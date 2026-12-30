@@ -11,6 +11,7 @@ const SECTIONS: Page[] = [
   { path: 'flavours', file: 'flavours.html', title: 'Flavour wheel', about: 'Tap the flavours you enjoy and see which whiskeys have them.' },
   { path: 'map', file: 'map.html', title: 'Flavour map', about: 'Every bottle on one map, from gentle to smoky and light to rich. Find a whisky you love, then try its neighbours.' },
   { path: 'brands', file: 'brands.html', title: 'Whisky brands', about: 'Browse whiskeys by brand, from Aberlour to Yamazaki.' },
+  { path: 'better', file: 'better.html', title: 'Say which whisky is better', about: 'Had two or three whiskeys? Say which one is better, and get suggestions closer to your taste.' },
   { path: 'compare', file: 'compare.html', title: 'Compare whiskeys', about: 'Put two or three whiskeys side by side: price, smoke, richness and tasting notes.' },
   { path: 'guide', file: 'guide.html', title: 'A short guide to whisky', about: 'Whisky types, Scotch regions, smoke, casks and how to taste, in plain words.' },
   { path: 'quiz', file: 'quiz.html', title: 'Taste quiz', about: 'A few quick questions about the whiskeys, puddings and smells you like, then bottles picked for your taste and budget.' },

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ENOUGH } from '../lib/taste';
 import { forget, orderOf, settle } from '../lib/versus';
@@ -10,17 +10,18 @@ import { StarInput } from './Rating';
 
 const names = (list: Whisky[]) => new Intl.ListFormat('en-GB').format(list.map((w) => w.name));
 
-/** Under a comparison: stars for each bottle, and which of them is best. Both teach us someone's taste. */
-export function RankThese({ list }: { list: Whisky[] }) {
+/** Two or three bottles: which is best, and stars for each. Both teach us someone's taste. */
+export function RankThese({ list, title }: { list: Whisky[]; /** Asked first, where they may not have had them. */ title?: string }) {
   const { shelf, updateItem, canEdit, rated } = useApp();
-  // Best first. An answer waits here until the bottles have stars, because it only means something next to those.
-  const [order, setOrder] = useState(() => orderOf(shelf, list.map((w) => w.key)));
+  const keys = list.map((w) => w.key);
+  // Best first.
+  const [order, setOrder] = useState(() => orderOf(shelf, keys));
   const [close, setClose] = useState(false);
-  const keys = list.map((w) => w.key).join();
+  // A second tap by accident should not answer the next question.
+  const ready = useRef(0);
   useEffect(() => {
-    if (!canEdit || (!order.length && !close)) return;
-    for (const [key, patch] of settle(shelf, close ? [] : order, keys.split(','))) updateItem(key, patch);
-  }, [order, close, shelf, keys, canEdit, updateItem]);
+    ready.current = Date.now() + 350;
+  }, [order]);
 
   const byKey = new Map(list.map((w) => [w.key, w]));
   const left = list.filter((w) => !order.includes(w.key));
@@ -28,26 +29,83 @@ export function RankThese({ list }: { list: Whisky[] }) {
   const ranked = [...order.map((k) => byKey.get(k)!), ...(left.length === 1 ? left : [])];
   const bare = list.filter((w) => !shelf[w.key]?.stars);
   const best = byKey.get(order[0]);
-  const above = best ? list.find((w) => (shelf[w.key]?.stars ?? 0) > (shelf[best.key]?.stars ?? 9)) : undefined;
+  const above = best && list.find((w) => (shelf[w.key]?.stars ?? 0) > (shelf[best.key]?.stars ?? 9));
+
+  const say = (next: string[]) => {
+    if (Date.now() < ready.current) return;
+    for (const [key, patch] of settle(shelf, next, keys)) updateItem(key, patch);
+    setOrder(next);
+    setClose(!next.length);
+  };
   const again = () => {
-    for (const [key, patch] of forget(shelf, keys.split(','))) updateItem(key, patch);
+    for (const [key, patch] of forget(shelf, keys)) updateItem(key, patch);
     setOrder([]);
     setClose(false);
   };
 
+  const Ask = title ? 'h3' : 'h2';
   return (
     <section id="rank" aria-labelledby="rank-title" className="mt-7 scroll-mt-32 rounded-lg bg-tint p-4 sm:p-7 lg:scroll-mt-20">
-      <div className="flex items-center gap-1">
+      {title && (
         <h2 id="rank-title" tabIndex={-1} className="text-3xl outline-none">
-          Have you tried these?
+          {title}
         </h2>
-        <InfoButton about="Why we ask">
-          Your stars, and which one you'd pick, tell us more about your taste. Your matches, suggestions and map get closer
-          with each answer.
-        </InfoButton>
+      )}
+      <div aria-live="polite">
+        {done ? (
+          <div className={title && 'mt-2'}>
+            <p id={title ? undefined : 'rank-title'} className="text-xl">
+              {close ? (
+                'Too close to call.'
+              ) : (
+                <>
+                  You like <strong>{ranked[0].name}</strong> {ranked.length > 2 ? 'best' : 'more'}
+                  {ranked.length > 2 && `, then ${ranked[1].name}, then ${ranked[2].name}`}.
+                </>
+              )}
+            </p>
+            <p className="mt-1">
+              {bare.length
+                ? `Give stars to ${bare.length === 2 && list.length === 2 ? 'both' : names(bare)} so this counts towards your taste.`
+                : above
+                  ? `You gave ${above.name} more stars, so change those if you've changed your mind.`
+                  : 'This now counts towards your taste.'}
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className={`flex items-center gap-1 ${title ? 'mt-1' : ''}`}>
+              <Ask id={title ? undefined : 'rank-title'} className={title ? 'text-xl' : 'text-3xl'}>
+                {order.length ? 'And of the other two?' : list.length > 2 ? 'Which one is best?' : 'Which one is better?'}
+              </Ask>
+              <InfoButton about="Why we ask">
+                Which one you'd pick, and your stars, tell us more about your taste. Your matches, suggestions and map get
+                closer with each answer.
+              </InfoButton>
+            </div>
+            <div className={`mt-3 grid max-w-2xl gap-2.5 sm:gap-4 ${left.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+              {left.map((w) => (
+                <button
+                  key={w.key}
+                  disabled={!canEdit}
+                  onClick={() => say([...order, w.key])}
+                  className="flex min-w-0 flex-col items-center rounded-lg border border-line bg-page px-1.5 py-3 text-center transition-[scale,border-color] duration-150 ease-out hover:border-accent active:scale-[0.98]"
+                >
+                  <Bottle whisky={w} className="h-28 w-auto max-w-full object-contain object-bottom sm:h-40" />
+                  <span className="mt-2 grid w-full flex-1 place-items-center text-sm leading-snug font-semibold wrap-anywhere sm:text-base">{w.name}</span>
+                </button>
+              ))}
+            </div>
+            {!order.length && (
+              <button className="btn mt-3" disabled={!canEdit} onClick={() => say([])}>
+                Too close to call
+              </button>
+            )}
+          </>
+        )}
       </div>
-      <p className="mt-1 text-mute">Give stars to the ones you've had.</p>
-      <ul className={`mt-3 grid grid-cols-1 gap-2.5 ${list.length > 2 ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
+
+      <ul aria-label="Your stars" className={`mt-4 grid grid-cols-1 gap-2.5 ${list.length > 2 ? 'lg:grid-cols-3' : 'md:grid-cols-2'}`}>
         {list.map((w) => (
           <li key={w.key} className="flex items-center gap-3 rounded-lg bg-page p-3">
             <Bottle whisky={w} className="h-18 w-9 flex-none object-contain" />
@@ -60,57 +118,18 @@ export function RankThese({ list }: { list: Whisky[] }) {
           </li>
         ))}
       </ul>
-
-      <div className="mt-5" aria-live="polite">
-        {done ? (
-          <>
-            <p className="text-lg">
-              {close ? (
-                'Too close to call.'
-              ) : (
-                <>
-                  You like <strong>{ranked[0].name}</strong> best{ranked.length > 2 && `, then ${ranked[1].name}, then ${ranked[2].name}`}.
-                </>
-              )}{' '}
-              {bare.length
-                ? `Give stars to ${names(bare)} too, so this counts towards your taste.`
-                : above
-                  ? `You gave ${above.name} more stars, so change those if you've changed your mind.`
-                  : 'This now counts towards your taste.'}
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              {rated.length >= ENOUGH && (
-                <Link to="/quiz" className="btn">
-                  See my taste
-                </Link>
-              )}
-              <button className="btn btn-quiet ml-0" disabled={!canEdit} onClick={again}>
-                Choose again
-              </button>
-            </div>
-          </>
-        ) : (
-          <>
-            <h3 className="text-2xl">{order.length ? 'And of the other two?' : list.length > 2 ? 'Which one is best?' : 'Which one is better?'}</h3>
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              {left.map((w) => (
-                <button key={w.key} className="btn min-h-12 max-sm:w-full" disabled={!canEdit} onClick={() => setOrder([...order, w.key])}>
-                  {w.name}
-                </button>
-              ))}
-              {order.length ? (
-                <button className="btn btn-quiet ml-0" onClick={again}>
-                  Choose again
-                </button>
-              ) : (
-                <button className="btn btn-quiet ml-0" disabled={!canEdit} onClick={() => setClose(true)}>
-                  Too close to call
-                </button>
-              )}
-            </div>
-          </>
-        )}
-      </div>
+      {(done || order.length > 0) && (
+        <div className="mt-3 flex flex-wrap gap-2.5">
+          {done && rated.length >= ENOUGH && (
+            <Link to="/quiz" className="btn">
+              See my taste
+            </Link>
+          )}
+          <button className="btn btn-quiet ml-0" disabled={!canEdit} onClick={again}>
+            Change my answer
+          </button>
+        </div>
+      )}
     </section>
   );
 }
